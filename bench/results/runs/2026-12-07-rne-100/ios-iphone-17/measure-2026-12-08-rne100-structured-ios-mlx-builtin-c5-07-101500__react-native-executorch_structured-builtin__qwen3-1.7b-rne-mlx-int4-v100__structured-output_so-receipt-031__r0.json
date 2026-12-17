@@ -1,0 +1,224 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-08-rne100-structured-ios-mlx-builtin-c5-07-101500__react-native-executorch_structured-builtin__qwen3-1.7b-rne-mlx-int4-v100__structured-output_so-receipt-031__r0",
+  "planId": "measure-2026-12-08-rne100-structured-ios-mlx-builtin-c5-07-101500",
+  "adapterId": "react-native-executorch/structured-builtin",
+  "tool": "react-native-executorch",
+  "toolVersion": "1.0.0",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "qwen3-1.7b-rne-mlx-int4-v100",
+    "name": "Qwen3 1.7B",
+    "file": "qwen_3_1_7b_mlx_int4.pte",
+    "sha256": "35f250d4821bba47f5cd1c4fb1742e4101393746ce157bc532b4184ddf07c531",
+    "bytes": 1548251048,
+    "quant": "int4",
+    "files": [
+      {
+        "name": "qwen_3_1_7b_mlx_int4.pte",
+        "sha256": "35f250d4821bba47f5cd1c4fb1742e4101393746ce157bc532b4184ddf07c531",
+        "bytes": 1536819968
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "bytes": 11422654
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "40baaad5ff41e28668add0a761c0e004fc7d79ff4b3c37e83762363f1cabae03",
+        "bytes": 8426
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "mlx",
+    "threads": null,
+    "evidence": "config",
+    "detail": "pte exported for mlx; linked backends: [XnnpackBackend, CoreMLBackend, MLXBackend]"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "structured-output:so-receipt-031",
+    "dataset": "structured-output",
+    "params": {
+      "temperature": 0,
+      "topK": 1,
+      "enableThinking": false,
+      "maxNewTokens": 512,
+      "freshSessionPerRun": true,
+      "method": "prompt (same as react-native-executorch/structured) + constrained decoding: the library's llm.compileJsonSchemaConstraints(schema).forGeneration() on SamplingConfig.constraints (RNE 1.0.0); then the same strip / JSON.parse / jsonschema validate",
+      "constrainedDecoding": true,
+      "grammar": {
+        "builtin": true,
+        "applied": true,
+        "cached": false,
+        "compileMs": 979
+      },
+      "schema": {
+        "type": "object",
+        "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+        "properties": {
+          "merchant": {
+            "type": "string",
+            "description": "Store or business name as printed"
+          },
+          "date": {
+            "type": "string",
+            "description": "Purchase date as YYYY-MM-DD"
+          },
+          "time": {
+            "type": "string",
+            "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "EUR",
+              "GBP",
+              "PLN",
+              "CHF",
+              "CAD",
+              "AUD",
+              "JPY",
+              "SEK"
+            ],
+            "description": "ISO 4217 code of the amounts; a bare $ means USD"
+          },
+          "items": {
+            "type": "array",
+            "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Item name as printed, without quantity or price"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "description": "Number of units bought; 1 if not shown"
+                },
+                "price": {
+                  "type": "number",
+                  "description": "Line total for this item as printed (all units)"
+                }
+              },
+              "required": [
+                "name",
+                "quantity",
+                "price"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Final amount paid as printed, after tax, discounts and tip"
+          },
+          "payment_method": {
+            "type": "string",
+            "enum": [
+              "cash",
+              "card",
+              "mobile",
+              "unknown"
+            ],
+            "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+          }
+        },
+        "required": [
+          "merchant",
+          "date",
+          "time",
+          "currency",
+          "items",
+          "total",
+          "payment_method"
+        ],
+        "additionalProperties": false
+      },
+      "rawCleanup": {
+        "chatPrefix": false,
+        "thinkBlocks": 0
+      },
+      "thinking": "off:api",
+      "thinkingDetail": "RNE generationConfig enableThinking: false (chat template)",
+      "ttftBasis": "stream"
+    }
+  },
+  "timing": {
+    "e2eMs": 5776.398874998093,
+    "clock": "performance.now",
+    "loadColdMs": 410.3680419921875,
+    "loadWarmMs": null,
+    "ttftMs": 2747.8583331108093,
+    "engineMs": 4495,
+    "prefillMs": 1722,
+    "decodeMs": 2773,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-08T20:48:01.357Z",
+  "memory": {
+    "baselineMb": 43.844627380371094,
+    "loadedMb": 1048.3917770385742,
+    "peakMb": 1552.6888580322266,
+    "metric": "phys_footprint",
+    "peakSamples": 24,
+    "disposedMb": 2861.9235305786133,
+    "disposeWaitMs": 3000
+  },
+  "tokens": {
+    "in": 517,
+    "out": 108,
+    "source": "library"
+  },
+  "output": {
+    "raw": "{\n\"merchant\": \"Peakform Gym\",\n\"date\": \"2027-10-01\",\n\"time\": \"24:00\",\n\"currency\": \"USD\",\n\"items\": [\n{\n\"name\": \"Monthly membership\",\n\"quantity\": 1,\n\"price\": 39.0\n},\n{\n\"name\": \"Towel rental\",\n\"quantity\": 1,\n\"price\": 2.0\n}\n],\n\"total\": 41.0,\n\"payment_method\": \"mobile\"\n}",
+    "json": {
+      "merchant": "Peakform Gym",
+      "date": "2027-10-01",
+      "time": "24:00",
+      "currency": "USD",
+      "items": [
+        {
+          "name": "Monthly membership",
+          "quantity": 1,
+          "price": 39
+        },
+        {
+          "name": "Towel rental",
+          "quantity": 1,
+          "price": 2
+        }
+      ],
+      "total": 41,
+      "payment_method": "mobile"
+    },
+    "parse": "direct",
+    "valid": true,
+    "validationErrors": [],
+    "finishReason": "stop"
+  }
+}

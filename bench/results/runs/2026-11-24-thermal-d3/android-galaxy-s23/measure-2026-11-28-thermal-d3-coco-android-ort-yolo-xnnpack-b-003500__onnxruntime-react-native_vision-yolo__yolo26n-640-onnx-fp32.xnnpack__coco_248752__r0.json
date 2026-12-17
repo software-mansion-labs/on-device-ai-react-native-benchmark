@@ -1,0 +1,564 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-28-thermal-d3-coco-android-ort-yolo-xnnpack-b-003500__onnxruntime-react-native_vision-yolo__yolo26n-640-onnx-fp32.xnnpack__coco_248752__r0",
+  "planId": "measure-2026-11-28-thermal-d3-coco-android-ort-yolo-xnnpack-b-003500",
+  "adapterId": "onnxruntime-react-native/vision-yolo",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "yolo26n-640-onnx-fp32",
+    "name": "YOLO26n (640)",
+    "file": "yolo26n.onnx",
+    "sha256": "2e947b787d9e787b93a16772a5f55b1d4d8c4d86f53146149c5d6a642442d6f7",
+    "bytes": 9941957,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "yolo26n.onnx",
+        "sha256": "2e947b787d9e787b93a16772a5f55b1d4d8c4d86f53146149c5d6a642442d6f7",
+        "bytes": 9941957
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "xnnpack",
+    "requested": "xnnpack",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"xnnpack\"}, cpu]; registered EPs [cpu, xnnpack, nnapi]; intraOpNumThreads 4; ORT profiler (probe run 123 ms): CPUExecutionProvider 197 kernels 24% time, XnnpackExecutionProvider 107 kernels 76% time; CPU ops: QuickGelux87 Concatx24 Addx21 Transposex15 Splitx13 Reshapex12 FusedMatMulx4 Unsqueezex3 Resizex2 TopKx2 Tilex2 GatherElementsx2"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:248752",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        640,
+        640
+      ],
+      "resizeMode": "letterbox",
+      "padValue": 114,
+      "normalisation": "/255",
+      "mean": null,
+      "std": null,
+      "tensor": "float32 1x3x640x640 NCHW RGB",
+      "head": "YOLO26 end2end output0 [1,300,6] = x1,y1,x2,y2,score,class (letterbox px)",
+      "labels": "COCO80",
+      "postprocess": "@bench/vision-pre-post decodeYoloEnd2End (JS)",
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "xnnpack"
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider",
+        "XnnpackExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 197,
+          "XnnpackExecutionProvider": 107
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 29160,
+          "XnnpackExecutionProvider": 90679
+        },
+        "cpuOps": {
+          "Transpose": 15,
+          "QuickGelu": 87,
+          "Split": 13,
+          "Add": 21,
+          "Concat": 24,
+          "Reshape": 12,
+          "FusedMatMul": 4,
+          "Resize": 2,
+          "Sigmoid": 1,
+          "Sub": 1,
+          "Mul": 1,
+          "ReduceMax": 1,
+          "TopK": 2,
+          "Unsqueeze": 3,
+          "Tile": 2,
+          "GatherElements": 2,
+          "Flatten": 2,
+          "Div": 1,
+          "Gather": 1,
+          "Mod": 1,
+          "Cast": 1
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "xnnpack"
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4
+      },
+      "inputW": 500,
+      "inputH": 375,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 152,
+      "preprocessMs": 59,
+      "sessionRunMs": 93,
+      "postprocessMs": 0
+    }
+  },
+  "timing": {
+    "e2eMs": 151.492967993021,
+    "clock": "performance.now",
+    "loadColdMs": 129.39479100704193,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-27T23:44:24.670Z",
+  "memory": {
+    "baselineMb": 102.4912109375,
+    "loadedMb": 152.6142578125,
+    "peakMb": 576.3447265625,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 338.751953125,
+    "disposeWaitMs": 750
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "person",
+        "score": 0.943,
+        "box": [
+          0.2664,
+          0.2024,
+          0.8269,
+          0.9922
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.5659,
+        "box": [
+          0.1832,
+          0.0059,
+          0.4469,
+          0.5389
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.1681,
+        "box": [
+          0.7247,
+          0.3886,
+          0.831,
+          0.4855
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.0537,
+        "box": [
+          0.6373,
+          0.349,
+          0.8303,
+          0.4874
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.0395,
+        "box": [
+          0.6373,
+          0.349,
+          0.8303,
+          0.4874
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.0221,
+        "box": [
+          0.435,
+          0.2114,
+          0.83,
+          0.4886
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.0134,
+        "box": [
+          0.4315,
+          0.2082,
+          0.8297,
+          0.4931
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.0096,
+        "box": [
+          0.4449,
+          0.2459,
+          0.5301,
+          0.3219
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.0088,
+        "box": [
+          0.184,
+          0.005,
+          0.3072,
+          0.2483
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.0078,
+        "box": [
+          0.4449,
+          0.2435,
+          0.5548,
+          0.3366
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.0068,
+        "box": [
+          0.4449,
+          0.2435,
+          0.5548,
+          0.3366
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.0056,
+        "box": [
+          0.1702,
+          0.0073,
+          0.8472,
+          0.9719
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.0054,
+        "box": [
+          0.1854,
+          0.0113,
+          0.3843,
+          0.3833
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.005,
+        "box": [
+          0.7761,
+          0.4027,
+          0.8307,
+          0.4841
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.0048,
+        "box": [
+          0.783,
+          0.6224,
+          0.9977,
+          0.712
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.0043,
+        "box": [
+          0.19,
+          0.0042,
+          0.4623,
+          0.9797
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.0041,
+        "box": [
+          0.6313,
+          0.3529,
+          0.7438,
+          0.4279
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.0038,
+        "box": [
+          0.7286,
+          0.3976,
+          0.8315,
+          0.4846
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.0037,
+        "box": [
+          0.7258,
+          0.3919,
+          0.7985,
+          0.486
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.0035,
+        "box": [
+          0.4446,
+          0.2085,
+          0.6543,
+          0.411
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0034,
+        "box": [
+          0.1593,
+          0.3988,
+          0.1739,
+          0.4227
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.003,
+        "box": [
+          0.6373,
+          0.3538,
+          0.7758,
+          0.4362
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.003,
+        "box": [
+          0.4431,
+          0.247,
+          0.5427,
+          0.3254
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.0029,
+        "box": [
+          0.4351,
+          0.2077,
+          0.8304,
+          0.5414
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.0025,
+        "box": [
+          0.4446,
+          0.2446,
+          0.5467,
+          0.3294
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.0024,
+        "box": [
+          0.6441,
+          0.3563,
+          0.7352,
+          0.4204
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0024,
+        "box": [
+          0.7761,
+          0.4027,
+          0.8307,
+          0.4841
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.002,
+        "box": [
+          0.4446,
+          0.2446,
+          0.5467,
+          0.3294
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.002,
+        "box": [
+          0.4933,
+          0.2303,
+          0.8308,
+          0.4781
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.0018,
+        "box": [
+          0.6448,
+          0.346,
+          0.7285,
+          0.4185
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.0016,
+        "box": [
+          0.7156,
+          0.3875,
+          0.8296,
+          0.5176
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.0015,
+        "box": [
+          0.4452,
+          0.2096,
+          0.5627,
+          0.3285
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.0015,
+        "box": [
+          0.723,
+          0.3916,
+          0.8307,
+          0.4874
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.0014,
+        "box": [
+          0.4439,
+          0.2448,
+          0.5367,
+          0.3271
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.0013,
+        "box": [
+          0.6382,
+          0.3367,
+          0.7402,
+          0.4247
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.0013,
+        "box": [
+          0.4452,
+          0.2096,
+          0.5627,
+          0.3285
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.0012,
+        "box": [
+          0.4513,
+          0.2098,
+          0.7379,
+          0.4395
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.0011,
+        "box": [
+          0.1611,
+          0.0596,
+          0.8334,
+          0.9133
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0011,
+        "box": [
+          0.7275,
+          0.3869,
+          0.7503,
+          0.4135
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.0011,
+        "box": [
+          0.4439,
+          0.2448,
+          0.5367,
+          0.3271
+        ]
+      }
+    ],
+    "count": 40,
+    "persons": 1
+  }
+}

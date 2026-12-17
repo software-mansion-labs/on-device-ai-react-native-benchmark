@@ -1,0 +1,314 @@
+{
+  "schemaVersion": "1.0.0",
+  "tool": "expo-local-llm",
+  "toolVersion": "0.8.1",
+  "platform": "ios",
+  "snapshotDate": "2026-11-20",
+  "assessor": "the benchmark authors during adapter work (AI assisted)",
+  "secondChecker": null,
+  "notes": [
+    "iOS = iPhone 17 (iOS 26.5.2) Release build of variant main; on the iOS 27 simulator generation fails (finding 1)."
+  ],
+  "readiness": {
+    "bringYourOwnModel": {
+      "value": "not-supported",
+      "note": "OS models only (\"You do not select or distribute model weights\").",
+      "evidence": [
+        "node_modules/expo-local-llm/README.md (Choosing this library)"
+      ]
+    },
+    "conversionEffort": {
+      "value": {
+        "llm": {
+          "referenceModel": "Qwen3 1.7B fine-tune (safetensors)",
+          "possible": false,
+          "toolchain": null,
+          "steps": null
+        }
+      },
+      "note": "Not possible: the package serves only the OS model.",
+      "evidence": [
+        "node_modules/expo-local-llm/README.md"
+      ]
+    },
+    "exampleAppRuns": {
+      "value": "yes",
+      "note": "Package's own example app (https://github.com/GijungKim/expo-local-llm at v0.8.1 (ee78a5f93a54a97df576d9f555cf87b7b11383e6), example/; Expo prebuild (CNG) app, Expo ~58.0.11, RN 0.88.0, New Architecture, bun), built on 2026-11-23. Checked on iOS simulator iPhone 17 Pro Max (D4-C, created for this run) iOS 27.0 (24A434) plus an unsigned arm64 device build (ok), not on the phone (deviation from the plan: a free Apple team cannot sign a dozen extra apps). Built and launched with no changes to the checkout. Inference in the example: Chat screen shows 'Status: available'. Prompt 'What is the capital of France?' -> red error 'Calling the streamResponse function has failed -> The operation couldn't be completed. (FoundationModels.LanguageModelError error -1.)' (same as bench finding 1: Apple FM does not generate on the iOS 27 sim… Library version the example built against: 0.8.1: example/package.json has \"expo-local-llm\": \"file:..\" and the root was built from the v0.8.1 checkout (root package.json version 0.8.1); tools/native-check/assert-autolinking.sh printed 'Verified expo-local-llm autolinking' for both platforms Notes: Both frozen-lockfile installs passed (the research's lockfile worry did not materialise). Release configuration was used for the simulator instead of the Debug + Metro of `expo run:ios`, so that no Metro server (port 8081, shared with other agents) was needed; this is a configuration choice, not a change. The documented `expo run:ios --device` needs a signed phone build (free team); the unsigned iphoneos build compiles. The assigned simulator 46F896EA (iPhone 17 Pro Max) was unusable (its iOS 2…",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/examples/expo-local-llm.json",
+        "bench/docs/data/d4-examples/expo-local-llm.ios.png",
+        "bench/docs/data/D4-examples-research.md"
+      ]
+    },
+    "buildTimeClean": {
+      "value": 46.4,
+      "note": "Clean Release build of a probe app = the bench app with only expo-local-llm linked (2026-11-20/23; unsigned arm64 Release xcodebuild, empty DerivedData, pod install timed separately; warm global Gradle / CocoaPods caches, prebuilt React Native core). 46.4 s against 52.9 s for the same app with no AI library (2 runs, stdev 1.6 s): the library adds -6.5 s; differences within about 5 s are noise. pod install 18.0 s (base 20.2 s), not included. One build per library.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/expo-local-llm.ios.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md"
+      ]
+    },
+    "appSizeDelta": {
+      "value": 0.084,
+      "note": "Zip of Payload/<App>.app (unsigned IPA equivalent, arm64) of the probe app with only expo-local-llm linked, minus the same app with no AI library (11.63 MB): +0.084 MB. Models are not included (downloaded at runtime). Size repeats to a few bytes. Earlier observation: iPhone .app 87 MB after adding it vs 85 MB after B3 (other changes in between), Android release APK 162 MB.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/expo-local-llm.ios.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md",
+        "bench/docs/tools/expo-local-llm.md, Definition of Done"
+      ]
+    },
+    "licenceClarity": {
+      "value": "partly",
+      "note": "MIT LICENSE file present; the package does not state terms for the OS models it calls (Apple Foundation Models, Gemini Nano).",
+      "evidence": [
+        "node_modules/expo-local-llm/LICENSE",
+        "bench/data/models/manifest.json"
+      ]
+    },
+    "installSteps": {
+      "value": {
+        "total": 4,
+        "outsideAppCode": 0
+      },
+      "note": "README Quick start: npx expo install expo-local-llm expo-dev-client expo-build-properties; expo-build-properties iOS deploymentTarget 16.4 / Android minSdkVersion 26; development build; scene support for Xcode 27 (SDK 57 only, not needed on SDK 58). The app already met the targets, so nothing outside app code was edited; the consumer ProGuard rule covered the Android release build.",
+      "evidence": [
+        "bench/docs/tools/expo-local-llm.md, Install log",
+        "node_modules/expo-local-llm/README.md (Quick start, Requirements)"
+      ]
+    },
+    "expoCompatibility": {
+      "value": "needs-prebuild",
+      "note": "No config plugin; deployment target and minSdk through expo-build-properties; development build only.",
+      "evidence": [
+        "node_modules/expo-local-llm/README.md (Quick start)",
+        "bench/docs/tools/expo-local-llm.md, Install log"
+      ]
+    },
+    "readyModels": {
+      "value": {
+        "llm": {
+          "count": 1,
+          "observed": [
+            "apple-foundation-models-system"
+          ]
+        },
+        "vlm": {
+          "count": 0,
+          "observed": []
+        },
+        "stt": {
+          "count": 0,
+          "observed": []
+        },
+        "tts": {
+          "count": 0,
+          "observed": []
+        },
+        "embed": {
+          "count": 0,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "One OS model: Apple Foundation Models (SystemLanguageModel.default, iOS 26+). Loaded on the iPhone 17.",
+      "evidence": [
+        "bench/docs/tools/expo-local-llm.md, header and Status per family",
+        "bench/data/models/manifest.json"
+      ]
+    },
+    "readyModelsCommercial": {
+      "value": {
+        "llm": {
+          "count": null,
+          "observed": []
+        },
+        "vlm": {
+          "count": 0,
+          "observed": []
+        },
+        "stt": {
+          "count": 0,
+          "observed": []
+        },
+        "tts": {
+          "count": 0,
+          "observed": []
+        },
+        "embed": {
+          "count": 0,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "Apple system model under Apple terms; not classified by the plan section 3 rule, so not counted.",
+      "evidence": [
+        "bench/data/models/manifest.json (apple-foundation-models-system)"
+      ]
+    },
+    "featuresOutOfTheBox": {
+      "value": {
+        "streaming": "works",
+        "cancellation": "works",
+        "structuredOutput": "works",
+        "toolCalling": "works",
+        "imageInput": "not-available",
+        "sttFile": "not-available",
+        "liveStt": "not-available",
+        "tts": "not-available",
+        "ttsStreaming": "not-available",
+        "embeddings": "not-available",
+        "batchEmbeddings": "not-available",
+        "rag": "not-available",
+        "modelDownload": "not-available",
+        "imageDecoding": "not-available",
+        "visionTaskApi": "not-available",
+        "unload": "works"
+      },
+      "note": "streaming: `token` delta events (llm) and `partial` JSON events (structured, finding 5). cancellation: cancelStream() and the hook's cancelStream (not exercised). structured: constrained DynamicGenerationSchema from the package's own schema format (field map, every field required), so the bench converts JSON Schema (toLocalSchema). tools: defineTool / registerTool on iOS (not exercised). Text only. Model download is OS-managed on iOS; session.release() frees the session.",
+      "evidence": [
+        "bench/docs/tools/expo-local-llm.md findings 5, 6; API used per family",
+        "node_modules/expo-local-llm/build/LLMSession.d.ts",
+        "node_modules/expo-local-llm/README.md"
+      ]
+    },
+    "backendsReady": {
+      "value": {
+        "system": true
+      },
+      "note": "Apple Foundation Models only; the package reports no backend (finding 8). llm 314 and structured 99 results on the iPhone 17.",
+      "evidence": [
+        "bench/docs/tools/expo-local-llm.md finding 8",
+        "bench/data/developer-level/_snapshot/backends-observed.json (expo-local-llm ios rows)"
+      ]
+    },
+    "modelManagement": {
+      "value": null,
+      "note": "Not applicable on iOS: the model ships with the OS and Apple manages its download (README: \"Managed by the OS\").",
+      "evidence": [
+        "node_modules/expo-local-llm/README.md (At a glance)"
+      ]
+    },
+    "platformParity": {
+      "value": {
+        "onlyOnThisPlatform": [
+          "structured output",
+          "tool calling",
+          "native conversation history (Android replays the last 10 exchanges)"
+        ],
+        "missingOnThisPlatform": [
+          "downloadModel() with progress (Android only)"
+        ]
+      },
+      "note": "Structured output and tools are rejected on Android by design (finding 2).",
+      "evidence": [
+        "bench/docs/tools/expo-local-llm.md finding 2, 9",
+        "node_modules/expo-local-llm/README.md (At a glance, Platform differences)"
+      ]
+    },
+    "maintenance": {
+      "value": {
+        "releasesLast12Months": 18,
+        "issuesOpened90d": 10,
+        "issuesClosed90d": 3,
+        "medianFirstResponseHours": null,
+        "newArchitecture": true,
+        "minOs": "iOS 16.4 (podspec), generation needs iOS 26"
+      },
+      "note": "Single repo GijungKim/expo-local-llm. medianFirstResponseHours is null because all 10 issues opened in 90 days are unanswered. 18 stable releases plus 1 pre-release in 12 months (first published 2026-03-21, latest 2026-11-06). newArchitecture true: Expo module (SharedObject), ran in the New Architecture app.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json (tools.expo-local-llm)",
+        "node_modules/expo-local-llm/ios/ExpoLocalLlm.podspec",
+        "node_modules/expo-local-llm/README.md (Requirements)"
+      ]
+    }
+  },
+  "rubric": {
+    "docs": {
+      "score": 2,
+      "note": "The README covers install, requirements, every exported function (getCapabilities, useLocalLLM, generate, generateObject, createLLMSession), error codes with meanings, platform differences and limits, with examples; the install guide matched 0.8.1 and the API matched tsc on the first try. One claim did not hold here: \"An iPhone simulator can run Foundation Models when the host Mac has Apple Intelligence enabled\" (fails for the iOS 27 simulator on a macOS 26 host, finding 1). The linked docs/troubleshooting.md is not in the tarball.",
+      "evidence": [
+        "node_modules/expo-local-llm/README.md",
+        "bench/docs/tools/expo-local-llm.md finding 1; Adaptation log (1 docs lookup, 0 non-existent API calls)"
+      ]
+    },
+    "types": {
+      "score": 1,
+      "note": "Types ship with schema inference (InferSchema for generateObject), but the exported ExpoLocalLlmModule declares `LLMSession: any`, and validateSchema takes `unknown`.",
+      "evidence": [
+        "node_modules/expo-local-llm/build/ExpoLocalLlmModule.d.ts",
+        "node_modules/expo-local-llm/build/validateSchema.d.ts",
+        "node_modules/expo-local-llm/build/index.d.ts"
+      ]
+    },
+    "errors": {
+      "score": 2,
+      "note": "Stable error codes, each documented with its meaning and what to do (e.g. ERR_CONTEXT_WINDOW_EXCEEDED: reset or start a new session; ERR_RATE_LIMITED: retry later; ERR_GUARDRAIL_VIOLATION / ERR_REFUSAL for Apple FM refusals). The only failure without a cause was the iOS 27 simulator host-inference fault, reported as ERR_GENERATION_FAILED with the OS text (LanguageModelError -1), the same OS defect seen through every Foundation Models wrapper.",
+      "evidence": [
+        "node_modules/expo-local-llm/README.md (Handle errors, Error codes)",
+        "bench/docs/tools/expo-local-llm.md finding 1"
+      ]
+    },
+    "apiShape": {
+      "score": 2,
+      "note": "Streaming (token and partial-JSON events, structured output included), cancelStream, release(), a React hook (useLocalLLM) and one-shot generate/generateObject. Streaming and release worked on the iPhone; cancellation documented, not exercised. One generation per session (ERR_SESSION_BUSY), no greedy sampling mode (finding 6).",
+      "evidence": [
+        "bench/docs/tools/expo-local-llm.md findings 5, 6; API used per family; Known limitations",
+        "node_modules/expo-local-llm/build/LLMSession.d.ts",
+        "node_modules/expo-local-llm/build/useLocalLLM.d.ts"
+      ]
+    }
+  },
+  "devTime": {
+    "assistant": null,
+    "priorExperience": null,
+    "features": {
+      "llmChatStreaming": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run (D4 protocol, section 4.3 and 4.4). Session times in the adaptation log are bench adapter work.",
+        "blockers": []
+      },
+      "sttFromFile": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run.",
+        "blockers": []
+      },
+      "visionFromPhoto": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run.",
+        "blockers": []
+      }
+    }
+  },
+  "evidence": [
+    {
+      "label": "Tool log",
+      "href": "bench/docs/tools/expo-local-llm.md"
+    },
+    {
+      "label": "Installed package (README is the official guide)",
+      "href": "node_modules/expo-local-llm/README.md"
+    },
+    {
+      "label": "Maintenance data",
+      "href": "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json"
+    },
+    {
+      "label": "Backends observed",
+      "href": "bench/data/developer-level/_snapshot/backends-observed.json"
+    }
+  ]
+}

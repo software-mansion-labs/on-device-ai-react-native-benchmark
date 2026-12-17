@@ -1,0 +1,482 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-08-rne100-structured-ios-mlx-builtin-c5-02-101500",
+ "mode": "measure",
+ "description": "RNE 1.0.0, Qwen3 MLX in chunks of 5 cases with an app restart between them (memory grows per new input length, the full plan is killed): cases 6-10 of measure-2026-12-07-rne100-structured-ios-mlx-builtin-b-003000",
+ "createdAt": "2026-11-17T07:44:03Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-executorch/structured-builtin",
+   "modelId": "qwen3-1.7b-rne-mlx-int4-v100",
+   "inputs": [
+    {
+     "id": "structured-output:so-receipt-006",
+     "dataset": "structured-output",
+     "text": "Extract the receipt from the text below as JSON.\n\nText:\nSakura Noodle House\n2027/08/19 12:40\nShoyu ramen   \u00a5980\nGyoza         \u00a5450\nTotal \u00a51,430\nCash",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+       "properties": {
+        "merchant": {
+         "type": "string",
+         "description": "Store or business name as printed"
+        },
+        "date": {
+         "type": "string",
+         "description": "Purchase date as YYYY-MM-DD"
+        },
+        "time": {
+         "type": "string",
+         "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+        },
+        "currency": {
+         "type": "string",
+         "enum": [
+          "USD",
+          "EUR",
+          "GBP",
+          "PLN",
+          "CHF",
+          "CAD",
+          "AUD",
+          "JPY",
+          "SEK"
+         ],
+         "description": "ISO 4217 code of the amounts; a bare $ means USD"
+        },
+        "items": {
+         "type": "array",
+         "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string",
+            "description": "Item name as printed, without quantity or price"
+           },
+           "quantity": {
+            "type": "integer",
+            "description": "Number of units bought; 1 if not shown"
+           },
+           "price": {
+            "type": "number",
+            "description": "Line total for this item as printed (all units)"
+           }
+          },
+          "required": [
+           "name",
+           "quantity",
+           "price"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "total": {
+         "type": "number",
+         "description": "Final amount paid as printed, after tax, discounts and tip"
+        },
+        "payment_method": {
+         "type": "string",
+         "enum": [
+          "cash",
+          "card",
+          "mobile",
+          "unknown"
+         ],
+         "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+        }
+       },
+       "required": [
+        "merchant",
+        "date",
+        "time",
+        "currency",
+        "items",
+        "total",
+        "payment_method"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-receipt-007",
+     "dataset": "structured-output",
+     "text": "Extract the receipt from the text below as JSON.\n\nText:\nHARBOR BOOKS\n22 Sep 2027 15:18\nPaperback: The Salt Road   14.99\nNotebook A5                 6.50\nSUBTOTAL                   21.49\nMember discount 10%        -2.15\nTOTAL USD                  19.34\nVISA card ending 4410",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+       "properties": {
+        "merchant": {
+         "type": "string",
+         "description": "Store or business name as printed"
+        },
+        "date": {
+         "type": "string",
+         "description": "Purchase date as YYYY-MM-DD"
+        },
+        "time": {
+         "type": "string",
+         "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+        },
+        "currency": {
+         "type": "string",
+         "enum": [
+          "USD",
+          "EUR",
+          "GBP",
+          "PLN",
+          "CHF",
+          "CAD",
+          "AUD",
+          "JPY",
+          "SEK"
+         ],
+         "description": "ISO 4217 code of the amounts; a bare $ means USD"
+        },
+        "items": {
+         "type": "array",
+         "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string",
+            "description": "Item name as printed, without quantity or price"
+           },
+           "quantity": {
+            "type": "integer",
+            "description": "Number of units bought; 1 if not shown"
+           },
+           "price": {
+            "type": "number",
+            "description": "Line total for this item as printed (all units)"
+           }
+          },
+          "required": [
+           "name",
+           "quantity",
+           "price"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "total": {
+         "type": "number",
+         "description": "Final amount paid as printed, after tax, discounts and tip"
+        },
+        "payment_method": {
+         "type": "string",
+         "enum": [
+          "cash",
+          "card",
+          "mobile",
+          "unknown"
+         ],
+         "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+        }
+       },
+       "required": [
+        "merchant",
+        "date",
+        "time",
+        "currency",
+        "items",
+        "total",
+        "payment_method"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-receipt-008",
+     "dataset": "structured-output",
+     "text": "Extract the receipt from the text below as JSON.\n\nText:\nNorrsken Kaffebar\n2027-11-02 10:05\nCardamom bun   2 x 35,00   70,00\nFilter coffee  1 x 32,00   32,00\nTotal SEK 102,00\nPaid by mobile app",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+       "properties": {
+        "merchant": {
+         "type": "string",
+         "description": "Store or business name as printed"
+        },
+        "date": {
+         "type": "string",
+         "description": "Purchase date as YYYY-MM-DD"
+        },
+        "time": {
+         "type": "string",
+         "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+        },
+        "currency": {
+         "type": "string",
+         "enum": [
+          "USD",
+          "EUR",
+          "GBP",
+          "PLN",
+          "CHF",
+          "CAD",
+          "AUD",
+          "JPY",
+          "SEK"
+         ],
+         "description": "ISO 4217 code of the amounts; a bare $ means USD"
+        },
+        "items": {
+         "type": "array",
+         "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string",
+            "description": "Item name as printed, without quantity or price"
+           },
+           "quantity": {
+            "type": "integer",
+            "description": "Number of units bought; 1 if not shown"
+           },
+           "price": {
+            "type": "number",
+            "description": "Line total for this item as printed (all units)"
+           }
+          },
+          "required": [
+           "name",
+           "quantity",
+           "price"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "total": {
+         "type": "number",
+         "description": "Final amount paid as printed, after tax, discounts and tip"
+        },
+        "payment_method": {
+         "type": "string",
+         "enum": [
+          "cash",
+          "card",
+          "mobile",
+          "unknown"
+         ],
+         "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+        }
+       },
+       "required": [
+        "merchant",
+        "date",
+        "time",
+        "currency",
+        "items",
+        "total",
+        "payment_method"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-receipt-009",
+     "dataset": "structured-output",
+     "text": "Extract the receipt from the text below as JSON.\n\nText:\nMaple Ridge Fuel\nPump 4\nOct 30, 2027 7:02 AM\nRegular unleaded     60.00\nCar wash basic       12.00\nTOTAL CAD 72.00\nDebit card",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+       "properties": {
+        "merchant": {
+         "type": "string",
+         "description": "Store or business name as printed"
+        },
+        "date": {
+         "type": "string",
+         "description": "Purchase date as YYYY-MM-DD"
+        },
+        "time": {
+         "type": "string",
+         "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+        },
+        "currency": {
+         "type": "string",
+         "enum": [
+          "USD",
+          "EUR",
+          "GBP",
+          "PLN",
+          "CHF",
+          "CAD",
+          "AUD",
+          "JPY",
+          "SEK"
+         ],
+         "description": "ISO 4217 code of the amounts; a bare $ means USD"
+        },
+        "items": {
+         "type": "array",
+         "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string",
+            "description": "Item name as printed, without quantity or price"
+           },
+           "quantity": {
+            "type": "integer",
+            "description": "Number of units bought; 1 if not shown"
+           },
+           "price": {
+            "type": "number",
+            "description": "Line total for this item as printed (all units)"
+           }
+          },
+          "required": [
+           "name",
+           "quantity",
+           "price"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "total": {
+         "type": "number",
+         "description": "Final amount paid as printed, after tax, discounts and tip"
+        },
+        "payment_method": {
+         "type": "string",
+         "enum": [
+          "cash",
+          "card",
+          "mobile",
+          "unknown"
+         ],
+         "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+        }
+       },
+       "required": [
+        "merchant",
+        "date",
+        "time",
+        "currency",
+        "items",
+        "total",
+        "payment_method"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-receipt-010",
+     "dataset": "structured-output",
+     "text": "Extract the receipt from the text below as JSON.\n\nText:\nWattle & Co Hardware\n9 January 2027 11:26 AM\nPaint roller        AUD 18.95\nMasking tape x3     AUD 11.85\nDrop sheet          AUD 9.20\nTOTAL               AUD 40.00\nIncludes GST        AUD 3.64\nCard",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+       "properties": {
+        "merchant": {
+         "type": "string",
+         "description": "Store or business name as printed"
+        },
+        "date": {
+         "type": "string",
+         "description": "Purchase date as YYYY-MM-DD"
+        },
+        "time": {
+         "type": "string",
+         "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+        },
+        "currency": {
+         "type": "string",
+         "enum": [
+          "USD",
+          "EUR",
+          "GBP",
+          "PLN",
+          "CHF",
+          "CAD",
+          "AUD",
+          "JPY",
+          "SEK"
+         ],
+         "description": "ISO 4217 code of the amounts; a bare $ means USD"
+        },
+        "items": {
+         "type": "array",
+         "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string",
+            "description": "Item name as printed, without quantity or price"
+           },
+           "quantity": {
+            "type": "integer",
+            "description": "Number of units bought; 1 if not shown"
+           },
+           "price": {
+            "type": "number",
+            "description": "Line total for this item as printed (all units)"
+           }
+          },
+          "required": [
+           "name",
+           "quantity",
+           "price"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "total": {
+         "type": "number",
+         "description": "Final amount paid as printed, after tax, discounts and tip"
+        },
+        "payment_method": {
+         "type": "string",
+         "enum": [
+          "cash",
+          "card",
+          "mobile",
+          "unknown"
+         ],
+         "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+        }
+       },
+       "required": [
+        "merchant",
+        "date",
+        "time",
+        "currency",
+        "items",
+        "total",
+        "payment_method"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

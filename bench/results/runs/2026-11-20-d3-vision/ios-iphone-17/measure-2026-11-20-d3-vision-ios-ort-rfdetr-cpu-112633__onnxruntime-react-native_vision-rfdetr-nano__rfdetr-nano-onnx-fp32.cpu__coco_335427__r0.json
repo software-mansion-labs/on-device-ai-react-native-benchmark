@@ -1,0 +1,1188 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-20-d3-vision-ios-ort-rfdetr-cpu-112633__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.cpu__coco_335427__r0",
+  "planId": "measure-2026-11-20-d3-vision-ios-ort-rfdetr-cpu-112633",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "cpu",
+    "requested": "cpu",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.2); requested [cpu]; registered EPs [cpu, xnnpack, coreml]; intraOpNumThreads 4; ORT profiler (probe run 177 ms): CPUExecutionProvider 775 kernels 100% time; CPU ops: Reshapex238 Gemmx102 Transposex76 Addx51 Mulx51 LayerNormalizationx29 ReduceMeanx18 Slicex17 Softmaxx16 Unsqueezex16 Divx15 FusedMatMulx14"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:335427",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 775
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 174419
+        },
+        "cpuOps": {
+          "Conv": 9,
+          "Reshape": 238,
+          "Transpose": 76,
+          "Concat": 13,
+          "Add": 51,
+          "Split": 7,
+          "Tile": 2,
+          "LayerNormalization": 29,
+          "Gemm": 102,
+          "FusedMatMul": 14,
+          "Softmax": 16,
+          "MatMul": 14,
+          "Mul": 51,
+          "Gelu": 12,
+          "SkipLayerNormalization": 7,
+          "Slice": 17,
+          "ReduceMean": 18,
+          "Sub": 11,
+          "Pow": 9,
+          "Sqrt": 9,
+          "Div": 15,
+          "QuickGelu": 8,
+          "Where": 1,
+          "Relu": 7,
+          "Exp": 2,
+          "ReduceMax": 1,
+          "TopK": 1,
+          "Unsqueeze": 16,
+          "GatherElements": 1,
+          "Squeeze": 4,
+          "Cos": 4,
+          "Sin": 4,
+          "Gather": 2,
+          "GridSample": 2,
+          "ReduceSum": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 640,
+      "inputH": 448,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 299,
+      "preprocessMs": 27,
+      "sessionRunMs": 176,
+      "postprocessMs": 17
+    }
+  },
+  "timing": {
+    "e2eMs": 219.9299999475479,
+    "clock": "performance.now",
+    "loadColdMs": 163.6498339176178,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-20T11:06:08.093Z",
+  "memory": {
+    "baselineMb": 25.578933715820312,
+    "loadedMb": 159.14157104492188,
+    "peakMb": 508.87640380859375,
+    "metric": "phys_footprint",
+    "peakSamples": 3,
+    "disposedMb": 531.8297348022461,
+    "disposeWaitMs": 0
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "spoon",
+        "score": 0.956,
+        "box": [
+          0.0033,
+          0.3229,
+          0.3765,
+          0.9896
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.9546,
+        "box": [
+          0.3318,
+          0.0027,
+          0.9914,
+          0.8565
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.8914,
+        "box": [
+          0.0817,
+          0.2614,
+          0.4383,
+          0.986
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.4255,
+        "box": [
+          0.6333,
+          0.007,
+          0.8339,
+          0.1751
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.3833,
+        "box": [
+          0.5338,
+          0.0438,
+          0.716,
+          0.1932
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.3747,
+        "box": [
+          0.7563,
+          0.1733,
+          0.9737,
+          0.5536
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.3738,
+        "box": [
+          0.7001,
+          0.4672,
+          0.8323,
+          0.6962
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.3619,
+        "box": [
+          0.5453,
+          0.1925,
+          0.7141,
+          0.5168
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.3389,
+        "box": [
+          0.6714,
+          0.2088,
+          0.7884,
+          0.4717
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.3177,
+        "box": [
+          0.5605,
+          0.4715,
+          0.7153,
+          0.6765
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.2952,
+        "box": [
+          0,
+          0.0041,
+          0.9972,
+          0.9875
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.2923,
+        "box": [
+          0.8205,
+          0.0764,
+          0.9092,
+          0.2146
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.2752,
+        "box": [
+          0.4639,
+          0.3618,
+          0.5654,
+          0.5194
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.2603,
+        "box": [
+          0.6231,
+          0.0095,
+          0.9726,
+          0.554
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.2601,
+        "box": [
+          0.7573,
+          0.2854,
+          0.925,
+          0.5527
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.2498,
+        "box": [
+          0.4961,
+          0.0093,
+          0.9793,
+          0.701
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.2359,
+        "box": [
+          0.4747,
+          0.0393,
+          0.7272,
+          0.5148
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.2328,
+        "box": [
+          0.4778,
+          0.1725,
+          0.5852,
+          0.4089
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.2283,
+        "box": [
+          0.7601,
+          0.0744,
+          0.9727,
+          0.5522
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.2155,
+        "box": [
+          0.01,
+          0.3235,
+          0.3761,
+          0.9865
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.2008,
+        "box": [
+          0.4639,
+          0.0162,
+          0.9725,
+          0.7006
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.2002,
+        "box": [
+          0.4739,
+          0.0341,
+          0.7204,
+          0.6778
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1986,
+        "box": [
+          0.5418,
+          0.1941,
+          0.7198,
+          0.6752
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1868,
+        "box": [
+          0.4633,
+          0.0178,
+          0.9722,
+          0.6897
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1867,
+        "box": [
+          0.665,
+          0.1788,
+          0.9743,
+          0.5536
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.183,
+        "box": [
+          0.7682,
+          0.1731,
+          0.9718,
+          0.3471
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1722,
+        "box": [
+          0.6161,
+          0.1742,
+          0.7215,
+          0.301
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1713,
+        "box": [
+          0.8296,
+          0.3636,
+          0.9196,
+          0.5515
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1712,
+        "box": [
+          0.5334,
+          0.0437,
+          0.7244,
+          0.2637
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.159,
+        "box": [
+          0.4808,
+          0.1873,
+          0.832,
+          0.6979
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.1584,
+        "box": [
+          0.3306,
+          0.0123,
+          0.9847,
+          0.8665
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.1574,
+        "box": [
+          0.0732,
+          0.3439,
+          0.3806,
+          0.9875
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.1553,
+        "box": [
+          0.0885,
+          0.2602,
+          0.4399,
+          0.9895
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1531,
+        "box": [
+          0.5556,
+          0.4542,
+          0.8314,
+          0.6942
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1519,
+        "box": [
+          0.4661,
+          0.362,
+          0.5635,
+          0.4682
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1496,
+        "box": [
+          0.4818,
+          0.1723,
+          0.5837,
+          0.369
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1456,
+        "box": [
+          0.4758,
+          0.1623,
+          0.7689,
+          0.5116
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1453,
+        "box": [
+          0.4666,
+          0.1751,
+          0.5862,
+          0.5227
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1445,
+        "box": [
+          0.479,
+          0.0329,
+          0.7226,
+          0.4246
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1429,
+        "box": [
+          0.4311,
+          0.0161,
+          0.977,
+          0.5405
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1425,
+        "box": [
+          0.8097,
+          0.0739,
+          0.9738,
+          0.3886
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.137,
+        "box": [
+          0.6644,
+          0.2075,
+          0.8336,
+          0.6988
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.1334,
+        "box": [
+          0.081,
+          0.3504,
+          0.434,
+          0.9849
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1318,
+        "box": [
+          0.4747,
+          0.1797,
+          0.9684,
+          0.6993
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1313,
+        "box": [
+          0.6304,
+          0.012,
+          0.961,
+          0.3131
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1306,
+        "box": [
+          0.8565,
+          0.2708,
+          0.972,
+          0.3878
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1295,
+        "box": [
+          0.557,
+          0.2006,
+          0.8321,
+          0.6976
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1287,
+        "box": [
+          0.4794,
+          0.1697,
+          0.7112,
+          0.4324
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.1252,
+        "box": [
+          0.0817,
+          0.2614,
+          0.4383,
+          0.986
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1245,
+        "box": [
+          0.7654,
+          0.1755,
+          0.9733,
+          0.4693
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.124,
+        "box": [
+          0.6743,
+          0.175,
+          0.9716,
+          0.6973
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.1235,
+        "box": [
+          0.0795,
+          0.2662,
+          0.4417,
+          0.9881
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.122,
+        "box": [
+          0.6662,
+          0.2099,
+          0.9185,
+          0.6955
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1214,
+        "box": [
+          0.7614,
+          0.1758,
+          0.8838,
+          0.3218
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1196,
+        "box": [
+          0.4751,
+          0.1848,
+          0.9706,
+          0.5612
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.119,
+        "box": [
+          0.6126,
+          0.1775,
+          0.788,
+          0.4714
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.1188,
+        "box": [
+          0.0853,
+          0.2628,
+          0.4354,
+          0.9859
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1182,
+        "box": [
+          0.4538,
+          0.0282,
+          0.8614,
+          0.6995
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1157,
+        "box": [
+          0.4094,
+          0.0065,
+          0.9678,
+          0.6935
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1154,
+        "box": [
+          0.8434,
+          0.2739,
+          0.9696,
+          0.5324
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1142,
+        "box": [
+          0.4786,
+          0.2347,
+          0.5778,
+          0.4283
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1123,
+        "box": [
+          0,
+          0.0059,
+          0.9884,
+          0.9917
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.111,
+        "box": [
+          0.7581,
+          0.2875,
+          0.8738,
+          0.4813
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1083,
+        "box": [
+          0.8599,
+          0.2281,
+          0.976,
+          0.3557
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1047,
+        "box": [
+          0.4516,
+          0.0055,
+          0.9719,
+          0.5245
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.1021,
+        "box": [
+          0.0514,
+          0.0014,
+          0.9859,
+          0.8624
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.1001,
+        "box": [
+          0.4689,
+          0.0465,
+          0.7296,
+          0.6884
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0952,
+        "box": [
+          0.0489,
+          0.005,
+          0.993,
+          0.8524
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0949,
+        "box": [
+          0.736,
+          0.0078,
+          0.8338,
+          0.1631
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.0938,
+        "box": [
+          0.01,
+          0.3235,
+          0.3761,
+          0.9865
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0935,
+        "box": [
+          0.7587,
+          0.2892,
+          0.8956,
+          0.4859
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0926,
+        "box": [
+          0.6293,
+          0.007,
+          0.8448,
+          0.2654
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0923,
+        "box": [
+          0.5349,
+          0.0443,
+          0.6328,
+          0.1858
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0893,
+        "box": [
+          0.8164,
+          0.0794,
+          0.9054,
+          0.2158
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0885,
+        "box": [
+          0.6325,
+          0.0206,
+          0.7392,
+          0.1057
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0875,
+        "box": [
+          0.501,
+          0.1765,
+          0.9721,
+          0.5598
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0852,
+        "box": [
+          0.4737,
+          0.176,
+          0.8363,
+          0.6983
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0834,
+        "box": [
+          0.0012,
+          0.2907,
+          0.9818,
+          0.987
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0832,
+        "box": [
+          0.0051,
+          0.5117,
+          0.9893,
+          0.9884
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0827,
+        "box": [
+          0.4704,
+          0.0424,
+          0.7906,
+          0.5269
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0821,
+        "box": [
+          0.6238,
+          0.0069,
+          0.976,
+          0.6975
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0816,
+        "box": [
+          0.4578,
+          0.1845,
+          0.8419,
+          0.6995
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0808,
+        "box": [
+          0.8152,
+          0.447,
+          0.9168,
+          0.5561
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0804,
+        "box": [
+          0.3367,
+          0.0054,
+          0.9894,
+          0.8505
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0803,
+        "box": [
+          0.0092,
+          0.3256,
+          0.6712,
+          0.9877
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.08,
+        "box": [
+          0.7216,
+          0.0541,
+          0.9738,
+          0.6969
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0795,
+        "box": [
+          0.5101,
+          0.4488,
+          0.5629,
+          0.5255
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0792,
+        "box": [
+          0.5346,
+          0.0251,
+          0.8134,
+          0.1988
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0792,
+        "box": [
+          0.3295,
+          0.0058,
+          0.9961,
+          0.8661
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.079,
+        "box": [
+          0.0033,
+          0.3229,
+          0.3765,
+          0.9896
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0786,
+        "box": [
+          0.5128,
+          0.4502,
+          0.5542,
+          0.5252
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0782,
+        "box": [
+          0.8484,
+          0.239,
+          0.9731,
+          0.3931
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0781,
+        "box": [
+          0.4773,
+          0.042,
+          0.7249,
+          0.4297
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0772,
+        "box": [
+          0.0121,
+          0.0068,
+          0.9953,
+          0.9723
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0768,
+        "box": [
+          0.7086,
+          0.5791,
+          0.8315,
+          0.6983
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0766,
+        "box": [
+          0.6283,
+          0.0508,
+          0.7363,
+          0.1244
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0759,
+        "box": [
+          0.4145,
+          0.0271,
+          0.8222,
+          0.6922
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0757,
+        "box": [
+          0.4961,
+          0.0093,
+          0.9793,
+          0.701
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0754,
+        "box": [
+          0.4188,
+          0.0044,
+          0.9787,
+          0.6962
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0753,
+        "box": [
+          0.5565,
+          0.5289,
+          0.6309,
+          0.6676
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 0
+  }
+}

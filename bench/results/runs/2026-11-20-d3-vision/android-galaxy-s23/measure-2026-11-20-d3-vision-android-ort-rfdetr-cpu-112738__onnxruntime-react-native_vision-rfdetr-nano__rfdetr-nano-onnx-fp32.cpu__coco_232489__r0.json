@@ -1,0 +1,1187 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-20-d3-vision-android-ort-rfdetr-cpu-112738__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.cpu__coco_232489__r0",
+  "planId": "measure-2026-11-20-d3-vision-android-ort-rfdetr-cpu-112738",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "cpu",
+    "requested": "cpu",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [cpu]; registered EPs [cpu, xnnpack, nnapi]; intraOpNumThreads 4; ORT profiler (probe run 289 ms): CPUExecutionProvider 775 kernels 100% time; CPU ops: Reshapex238 Gemmx102 Transposex76 Addx51 Mulx51 LayerNormalizationx29 ReduceMeanx18 Slicex17 Softmaxx16 Unsqueezex16 Divx15 FusedMatMulx14"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:232489",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 775
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 281189
+        },
+        "cpuOps": {
+          "Conv": 9,
+          "Reshape": 238,
+          "Transpose": 76,
+          "Concat": 13,
+          "Add": 51,
+          "Split": 7,
+          "Tile": 2,
+          "LayerNormalization": 29,
+          "Gemm": 102,
+          "FusedMatMul": 14,
+          "Softmax": 16,
+          "MatMul": 14,
+          "Mul": 51,
+          "Gelu": 12,
+          "SkipLayerNormalization": 7,
+          "Slice": 17,
+          "ReduceMean": 18,
+          "Sub": 11,
+          "Pow": 9,
+          "Sqrt": 9,
+          "Div": 15,
+          "QuickGelu": 8,
+          "Where": 1,
+          "Relu": 7,
+          "Exp": 2,
+          "ReduceMax": 1,
+          "TopK": 1,
+          "Unsqueeze": 16,
+          "GatherElements": 1,
+          "Squeeze": 4,
+          "Cos": 4,
+          "Sin": 4,
+          "Gather": 2,
+          "GridSample": 2,
+          "ReduceSum": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 640,
+      "inputH": 640,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 569,
+      "preprocessMs": 41,
+      "sessionRunMs": 441,
+      "postprocessMs": 50
+    }
+  },
+  "timing": {
+    "e2eMs": 531.9413020014763,
+    "clock": "performance.now",
+    "loadColdMs": 645.1967189908028,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-20T11:24:04.658Z",
+  "memory": {
+    "baselineMb": 108.134765625,
+    "loadedMb": 258.5888671875,
+    "peakMb": 596.9140625,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 319.1806640625,
+    "disposeWaitMs": 500
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "pizza",
+        "score": 0.7045,
+        "box": [
+          0.002,
+          0.0719,
+          0.9941,
+          0.9703
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.5127,
+        "box": [
+          0.0013,
+          0.0004,
+          0.9993,
+          0.9886
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.4915,
+        "box": [
+          0.6482,
+          0.0002,
+          0.8435,
+          0.0747
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.3048,
+        "box": [
+          0.2084,
+          0.0826,
+          0.9713,
+          0.611
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.281,
+        "box": [
+          0.2158,
+          0.0003,
+          0.4234,
+          0.0377
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.2212,
+        "box": [
+          0.0044,
+          0.4284,
+          0.7343,
+          0.9632
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.2152,
+        "box": [
+          0.6482,
+          0.0002,
+          0.8435,
+          0.0747
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.2109,
+        "box": [
+          0.662,
+          0.7597,
+          0.9991,
+          0.9923
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.209,
+        "box": [
+          0.0015,
+          0.0654,
+          0.2974,
+          0.4716
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.1988,
+        "box": [
+          0.0002,
+          0.0007,
+          0.0931,
+          0.0683
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1849,
+        "box": [
+          0.0048,
+          0.7573,
+          1,
+          0.9943
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1783,
+        "box": [
+          0.0051,
+          0.0017,
+          1,
+          0.6178
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.1734,
+        "box": [
+          0.0008,
+          0.0646,
+          0.3003,
+          0.4893
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.1651,
+        "box": [
+          0.0014,
+          0.0642,
+          0.745,
+          0.9644
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.145,
+        "box": [
+          0.0802,
+          0,
+          1,
+          0.3211
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1407,
+        "box": [
+          0.0064,
+          0.0002,
+          1,
+          0.5056
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.1382,
+        "box": [
+          0,
+          0.0576,
+          0.7364,
+          0.9648
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.1355,
+        "box": [
+          0.2158,
+          0.0003,
+          0.4234,
+          0.0377
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1326,
+        "box": [
+          0.3625,
+          0.0025,
+          0.9987,
+          0.5034
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.1292,
+        "box": [
+          0,
+          0.0721,
+          0.7419,
+          0.968
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.1261,
+        "box": [
+          0.0016,
+          0.07,
+          0.9755,
+          0.6294
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.118,
+        "box": [
+          0.0002,
+          0.0007,
+          0.0931,
+          0.0683
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1178,
+        "box": [
+          0.2767,
+          0.0018,
+          1,
+          0.5697
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1171,
+        "box": [
+          0.6346,
+          0.0029,
+          0.999,
+          0.4878
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1163,
+        "box": [
+          0.2235,
+          0.0011,
+          1,
+          0.9964
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1109,
+        "box": [
+          0.0013,
+          0.5299,
+          1,
+          0.9883
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.1104,
+        "box": [
+          0.2207,
+          0.0821,
+          0.9711,
+          0.6072
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.1096,
+        "box": [
+          0.2654,
+          0.0851,
+          0.9674,
+          0.5672
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1075,
+        "box": [
+          0.0006,
+          0.37,
+          0.9994,
+          0.9889
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.1075,
+        "box": [
+          0.0031,
+          0.2768,
+          0.7334,
+          0.9706
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.1057,
+        "box": [
+          0.0894,
+          0.5079,
+          0.7353,
+          0.9666
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1038,
+        "box": [
+          0.0027,
+          0.412,
+          0.9992,
+          0.9887
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.1034,
+        "box": [
+          0.6482,
+          0,
+          0.8453,
+          0.0752
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.101,
+        "box": [
+          0.374,
+          0.5841,
+          0.7343,
+          0.9668
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1009,
+        "box": [
+          0.672,
+          0.4814,
+          0.9994,
+          0.9902
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1,
+        "box": [
+          0.0201,
+          0,
+          0.9978,
+          0.3119
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0999,
+        "box": [
+          0.2158,
+          0.0003,
+          0.4234,
+          0.0377
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0996,
+        "box": [
+          0.6685,
+          0.3088,
+          0.9994,
+          0.9914
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0989,
+        "box": [
+          0.3557,
+          0.009,
+          1,
+          0.9968
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0986,
+        "box": [
+          0,
+          0.0773,
+          0.9728,
+          0.9682
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0984,
+        "box": [
+          0.0155,
+          0.0002,
+          1,
+          0.4948
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0983,
+        "box": [
+          0.0268,
+          0.453,
+          0.7374,
+          0.9679
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0972,
+        "box": [
+          0.1879,
+          0.5237,
+          0.7364,
+          0.9661
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0969,
+        "box": [
+          0.1852,
+          0,
+          1,
+          0.489
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0947,
+        "box": [
+          0.2318,
+          0.2203,
+          0.6731,
+          0.5947
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0932,
+        "box": [
+          0.3325,
+          0.0881,
+          0.9774,
+          0.4952
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0921,
+        "box": [
+          0.363,
+          0.0045,
+          1,
+          0.506
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0887,
+        "box": [
+          0.2302,
+          0.0834,
+          0.6716,
+          0.6062
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0878,
+        "box": [
+          0.4863,
+          0.7583,
+          0.9991,
+          0.9923
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0864,
+        "box": [
+          0.2716,
+          0.0242,
+          0.999,
+          0.9794
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0853,
+        "box": [
+          0.3254,
+          0.0013,
+          0.9991,
+          0.3221
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0824,
+        "box": [
+          0.6197,
+          0.001,
+          0.999,
+          0.3215
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0817,
+        "box": [
+          0,
+          0.1321,
+          0.7327,
+          0.9644
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0813,
+        "box": [
+          0.0027,
+          0.1171,
+          0.9991,
+          0.9843
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0809,
+        "box": [
+          0.0042,
+          0.7605,
+          0.9997,
+          0.9917
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0802,
+        "box": [
+          0.003,
+          0.4354,
+          0.9992,
+          0.9901
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0798,
+        "box": [
+          0.2202,
+          0.0795,
+          0.9824,
+          0.9607
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0779,
+        "box": [
+          0.4311,
+          0.5876,
+          0.7308,
+          0.9625
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0779,
+        "box": [
+          0.0013,
+          0.0016,
+          1,
+          0.982
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0773,
+        "box": [
+          0.002,
+          0.0719,
+          0.9941,
+          0.9703
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0748,
+        "box": [
+          0.2745,
+          0.7588,
+          0.994,
+          0.9958
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0735,
+        "box": [
+          0,
+          0.0094,
+          0.995,
+          0.9879
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.073,
+        "box": [
+          0.2152,
+          0.0002,
+          0.4243,
+          0.0385
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0712,
+        "box": [
+          0.5703,
+          0.5053,
+          0.9987,
+          0.9941
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0662,
+        "box": [
+          0.0026,
+          0.0754,
+          0.9608,
+          0.6076
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0659,
+        "box": [
+          0.0045,
+          0.0712,
+          0.9617,
+          0.6768
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.065,
+        "box": [
+          0.0033,
+          0.0035,
+          1,
+          0.8359
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.065,
+        "box": [
+          0.6224,
+          0.0056,
+          1,
+          0.5534
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0644,
+        "box": [
+          0.2093,
+          0.0835,
+          0.9711,
+          0.5693
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0643,
+        "box": [
+          0.0005,
+          0.0645,
+          0.3064,
+          0.622
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0642,
+        "box": [
+          0.2061,
+          0,
+          0.4475,
+          0.0393
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0628,
+        "box": [
+          0.0006,
+          0.0641,
+          0.3065,
+          0.6726
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0615,
+        "box": [
+          0.3157,
+          0.0864,
+          0.9597,
+          0.3658
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0608,
+        "box": [
+          0.6471,
+          0.0002,
+          0.848,
+          0.0751
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0608,
+        "box": [
+          0.0042,
+          0.0021,
+          1,
+          0.9845
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0588,
+        "box": [
+          0,
+          0.8903,
+          0.6,
+          0.998
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0588,
+        "box": [
+          0.0016,
+          0.2133,
+          0.998,
+          0.9912
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0587,
+        "box": [
+          0,
+          0.0007,
+          0.0959,
+          0.0867
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0583,
+        "box": [
+          0.3491,
+          0.0872,
+          0.9803,
+          0.5222
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0575,
+        "box": [
+          0,
+          0.887,
+          0.2886,
+          0.9972
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.057,
+        "box": [
+          0.6482,
+          0.0002,
+          0.8435,
+          0.0747
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0559,
+        "box": [
+          0.2071,
+          0.0885,
+          0.9699,
+          0.9009
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.055,
+        "box": [
+          0.0002,
+          0.0007,
+          0.0931,
+          0.0683
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0549,
+        "box": [
+          0.002,
+          0.0123,
+          1,
+          0.8228
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0541,
+        "box": [
+          0.0017,
+          0.063,
+          0.4488,
+          0.6211
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0535,
+        "box": [
+          0.643,
+          0.1847,
+          0.9974,
+          0.991
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0535,
+        "box": [
+          0.632,
+          0,
+          0.9973,
+          0.9951
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0528,
+        "box": [
+          0,
+          0.2604,
+          0.7274,
+          0.9587
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0519,
+        "box": [
+          0.2209,
+          0.0024,
+          1,
+          0.955
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0516,
+        "box": [
+          0.0016,
+          0.068,
+          0.4557,
+          0.8933
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0513,
+        "box": [
+          0.0019,
+          0.0667,
+          0.2954,
+          0.3162
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0513,
+        "box": [
+          0,
+          0.0651,
+          0.7247,
+          0.9532
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0511,
+        "box": [
+          0.0767,
+          0.0048,
+          1,
+          0.5316
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0511,
+        "box": [
+          0.0001,
+          0.0672,
+          0.6852,
+          0.7943
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0504,
+        "box": [
+          0.2596,
+          0.3448,
+          0.9964,
+          0.9818
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.049,
+        "box": [
+          0.0033,
+          0.8248,
+          0.988,
+          0.9956
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0488,
+        "box": [
+          0.4121,
+          0.0999,
+          0.9703,
+          0.3649
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0487,
+        "box": [
+          0.0006,
+          0.0721,
+          0.9962,
+          0.9834
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0481,
+        "box": [
+          0.2354,
+          0.091,
+          0.7106,
+          0.5948
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0477,
+        "box": [
+          0.6482,
+          0,
+          0.8453,
+          0.0752
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 0
+  }
+}

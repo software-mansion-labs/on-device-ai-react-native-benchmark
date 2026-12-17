@@ -1,0 +1,1187 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-26-thermal-d3-coco-android-ort-rfdetr-cpu-131500__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.cpu__coco_90891__r0",
+  "planId": "measure-2026-11-26-thermal-d3-coco-android-ort-rfdetr-cpu-131500",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "cpu",
+    "requested": "cpu",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [cpu]; registered EPs [cpu, xnnpack, qnn]; intraOpNumThreads 4; ORT profiler (probe run 267 ms): CPUExecutionProvider 775 kernels 100% time; CPU ops: Reshapex238 Gemmx102 Transposex76 Addx51 Mulx51 LayerNormalizationx29 ReduceMeanx18 Slicex17 Softmaxx16 Unsqueezex16 Divx15 FusedMatMulx14"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:90891",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 775
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 261716
+        },
+        "cpuOps": {
+          "Conv": 9,
+          "Reshape": 238,
+          "Transpose": 76,
+          "Concat": 13,
+          "Add": 51,
+          "Split": 7,
+          "Tile": 2,
+          "LayerNormalization": 29,
+          "Gemm": 102,
+          "FusedMatMul": 14,
+          "Softmax": 16,
+          "MatMul": 14,
+          "Mul": 51,
+          "Gelu": 12,
+          "SkipLayerNormalization": 7,
+          "Slice": 17,
+          "ReduceMean": 18,
+          "Sub": 11,
+          "Pow": 9,
+          "Sqrt": 9,
+          "Div": 15,
+          "QuickGelu": 8,
+          "Where": 1,
+          "Relu": 7,
+          "Exp": 2,
+          "ReduceMax": 1,
+          "TopK": 1,
+          "Unsqueeze": 16,
+          "GatherElements": 1,
+          "Squeeze": 4,
+          "Cos": 4,
+          "Sin": 4,
+          "Gather": 2,
+          "GridSample": 2,
+          "ReduceSum": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 640,
+      "inputH": 431,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 362,
+      "preprocessMs": 26,
+      "sessionRunMs": 282,
+      "postprocessMs": 43
+    }
+  },
+  "timing": {
+    "e2eMs": 350.9955199956894,
+    "clock": "performance.now",
+    "loadColdMs": 951.6731249988079,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-27T22:32:07.316Z",
+  "memory": {
+    "baselineMb": 106.6591796875,
+    "loadedMb": 250.810546875,
+    "peakMb": 470.2802734375,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 720.11328125,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "person",
+        "score": 0.9362,
+        "box": [
+          0.0813,
+          0.2523,
+          0.2554,
+          0.9874
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.9247,
+        "box": [
+          0.666,
+          0.4201,
+          0.835,
+          0.8525
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.9192,
+        "box": [
+          0.3741,
+          0.418,
+          0.5743,
+          0.9418
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.9152,
+        "box": [
+          0.2269,
+          0.4403,
+          0.3667,
+          0.8659
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.8757,
+        "box": [
+          0.7987,
+          0.3287,
+          0.9511,
+          0.8806
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.5693,
+        "box": [
+          0.9329,
+          0.0325,
+          0.9919,
+          0.1155
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.4605,
+        "box": [
+          0.8975,
+          0,
+          0.9607,
+          0.0432
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.4458,
+        "box": [
+          0.6531,
+          0.0031,
+          0.6956,
+          0.0673
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.401,
+        "box": [
+          0.2737,
+          0.6334,
+          0.3918,
+          0.883
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.4003,
+        "box": [
+          0.0314,
+          0.7643,
+          0.1431,
+          0.9965
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.3841,
+        "box": [
+          0.2733,
+          0.7442,
+          0.392,
+          0.8817
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.3666,
+        "box": [
+          0.6874,
+          0.0443,
+          0.7185,
+          0.1018
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.3602,
+        "box": [
+          0.8625,
+          0.7344,
+          0.993,
+          0.8815
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.3542,
+        "box": [
+          0.2107,
+          0.8558,
+          0.4038,
+          0.9987
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.3434,
+        "box": [
+          0.6429,
+          0.0022,
+          0.7197,
+          0.1668
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.324,
+        "box": [
+          0.6414,
+          0.0601,
+          0.6852,
+          0.1615
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.3178,
+        "box": [
+          0.5775,
+          0.7982,
+          0.9112,
+          0.9985
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.3174,
+        "box": [
+          0.4467,
+          0.8126,
+          0.6054,
+          0.962
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.3041,
+        "box": [
+          0.9064,
+          0.0393,
+          0.9343,
+          0.1064
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.2958,
+        "box": [
+          0.6429,
+          0.055,
+          0.7155,
+          0.167
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.273,
+        "box": [
+          0.8645,
+          0.7362,
+          0.9824,
+          0.8244
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.2641,
+        "box": [
+          0.6433,
+          0.0616,
+          0.6713,
+          0.1139
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.2619,
+        "box": [
+          0.6004,
+          0.8146,
+          0.6713,
+          0.8814
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.2568,
+        "box": [
+          0.0024,
+          0.1202,
+          0.082,
+          0.2661
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.2567,
+        "box": [
+          0.6492,
+          0.1011,
+          0.6937,
+          0.1637
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.2545,
+        "box": [
+          0.6887,
+          0.1002,
+          0.7143,
+          0.1501
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.253,
+        "box": [
+          0.1142,
+          0.0511,
+          0.2514,
+          0.2639
+        ]
+      },
+      {
+        "label": "tie",
+        "score": 0.249,
+        "box": [
+          0.2021,
+          0.4112,
+          0.2185,
+          0.4876
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.2414,
+        "box": [
+          0.6061,
+          0.429,
+          0.7132,
+          0.4944
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.2396,
+        "box": [
+          0.1788,
+          0.0555,
+          0.2491,
+          0.2168
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.234,
+        "box": [
+          0.6878,
+          0.1049,
+          0.7135,
+          0.1622
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.2237,
+        "box": [
+          0.4728,
+          0.3669,
+          0.5837,
+          0.4965
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.2174,
+        "box": [
+          0.445,
+          0.8153,
+          0.5142,
+          0.9459
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.2164,
+        "box": [
+          0.8095,
+          0.8594,
+          0.8987,
+          0.9683
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.2133,
+        "box": [
+          0.0001,
+          0.7668,
+          0.0681,
+          0.9261
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.2112,
+        "box": [
+          0.0732,
+          0.7657,
+          0.1305,
+          0.8306
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.2094,
+        "box": [
+          0.6455,
+          0.102,
+          0.6777,
+          0.161
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1996,
+        "box": [
+          0.6934,
+          0.0025,
+          0.7179,
+          0.0573
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.198,
+        "box": [
+          0.5828,
+          0.8758,
+          0.6771,
+          0.9973
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1962,
+        "box": [
+          0.1134,
+          0.0713,
+          0.1833,
+          0.224
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1952,
+        "box": [
+          0.9004,
+          0.0009,
+          0.9769,
+          0.117
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.1951,
+        "box": [
+          0.5186,
+          0.8356,
+          0.6037,
+          0.9649
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1914,
+        "box": [
+          0.876,
+          0.8529,
+          0.9991,
+          0.9978
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1912,
+        "box": [
+          0.9341,
+          0.7506,
+          0.9805,
+          0.7899
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1869,
+        "box": [
+          0.1144,
+          0.0712,
+          0.195,
+          0.2258
+        ]
+      },
+      {
+        "label": "tie",
+        "score": 0.1843,
+        "box": [
+          0.2022,
+          0.4151,
+          0.2198,
+          0.5249
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1823,
+        "box": [
+          0.2134,
+          0.9339,
+          0.31,
+          0.9996
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.182,
+        "box": [
+          0.5758,
+          0.83,
+          0.8065,
+          0.9965
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1813,
+        "box": [
+          0.66,
+          0.9197,
+          0.8021,
+          0.999
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1812,
+        "box": [
+          0.6557,
+          0.7948,
+          0.7686,
+          0.9222
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.1799,
+        "box": [
+          0.2796,
+          0.746,
+          0.5209,
+          0.94
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1784,
+        "box": [
+          0.3414,
+          0.892,
+          0.4001,
+          0.9617
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1774,
+        "box": [
+          0.6709,
+          0.7941,
+          0.7277,
+          0.863
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1772,
+        "box": [
+          0.7095,
+          0.8525,
+          0.7672,
+          0.9308
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.176,
+        "box": [
+          0.9469,
+          0.4811,
+          0.9856,
+          0.5541
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1755,
+        "box": [
+          0.9496,
+          0.4363,
+          0.9982,
+          0.4895
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1731,
+        "box": [
+          0.8972,
+          0.0007,
+          0.9307,
+          0.0396
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1724,
+        "box": [
+          0.9336,
+          0.3302,
+          0.9976,
+          0.4038
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1711,
+        "box": [
+          0.8956,
+          0,
+          0.9911,
+          0.1211
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.171,
+        "box": [
+          0.9069,
+          0.0206,
+          0.9922,
+          0.1189
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.17,
+        "box": [
+          0.669,
+          0.8614,
+          0.7256,
+          0.9411
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1686,
+        "box": [
+          0.2916,
+          0.8653,
+          0.3476,
+          0.9395
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1654,
+        "box": [
+          0.9237,
+          0.3258,
+          0.9992,
+          0.5001
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1654,
+        "box": [
+          0.5926,
+          0.8143,
+          0.9954,
+          0.9976
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1646,
+        "box": [
+          0.2458,
+          0.8714,
+          0.2919,
+          0.9345
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1645,
+        "box": [
+          0.0001,
+          0.7761,
+          0.0595,
+          0.8675
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1637,
+        "box": [
+          0.5976,
+          0.4289,
+          0.7144,
+          0.535
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1629,
+        "box": [
+          0.9428,
+          0.7847,
+          0.9989,
+          0.8618
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.162,
+        "box": [
+          0.7387,
+          0.3249,
+          0.8186,
+          0.4243
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1587,
+        "box": [
+          0.9468,
+          0.0371,
+          0.9766,
+          0.1151
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1586,
+        "box": [
+          0.8986,
+          0.873,
+          0.9364,
+          0.9478
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1584,
+        "box": [
+          0.8694,
+          0.7436,
+          0.9243,
+          0.8164
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1509,
+        "box": [
+          0.2119,
+          0.8981,
+          0.2719,
+          0.955
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1507,
+        "box": [
+          0.5147,
+          0.7931,
+          0.6505,
+          0.9627
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.15,
+        "box": [
+          0.7525,
+          0.8488,
+          0.8073,
+          0.9148
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1497,
+        "box": [
+          0.6421,
+          0.0595,
+          0.6601,
+          0.1112
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1487,
+        "box": [
+          0.0738,
+          0.7662,
+          0.1398,
+          0.8476
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1486,
+        "box": [
+          0.5141,
+          0.7958,
+          0.6531,
+          0.9648
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1482,
+        "box": [
+          0.8227,
+          0.8995,
+          0.8671,
+          0.9643
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1456,
+        "box": [
+          0.5364,
+          0.3724,
+          0.5846,
+          0.4889
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.1445,
+        "box": [
+          0.26,
+          0.6491,
+          0.7015,
+          0.9309
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1444,
+        "box": [
+          0.7145,
+          0.9128,
+          0.7586,
+          0.9845
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1434,
+        "box": [
+          0.6696,
+          0.4315,
+          0.7149,
+          0.4803
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1427,
+        "box": [
+          0.9392,
+          0.3258,
+          0.9963,
+          0.3793
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1425,
+        "box": [
+          0.626,
+          0.8721,
+          0.6759,
+          0.9307
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1424,
+        "box": [
+          0.0037,
+          0.525,
+          0.0874,
+          0.7491
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.142,
+        "box": [
+          0.2132,
+          0.0976,
+          0.2474,
+          0.1867
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1403,
+        "box": [
+          0.0402,
+          0.8415,
+          0.0854,
+          0.9176
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.1397,
+        "box": [
+          0.2601,
+          0.6451,
+          0.6158,
+          0.9044
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1393,
+        "box": [
+          0.7994,
+          0.8799,
+          0.8428,
+          0.9481
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1379,
+        "box": [
+          0.0892,
+          0.8351,
+          0.131,
+          0.8974
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.1361,
+        "box": [
+          0.2737,
+          0.6334,
+          0.3918,
+          0.883
+        ]
+      },
+      {
+        "label": "dog",
+        "score": 0.136,
+        "box": [
+          0.3063,
+          0.1486,
+          0.3604,
+          0.2614
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1352,
+        "box": [
+          0.6592,
+          0.935,
+          0.7157,
+          0.9999
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1345,
+        "box": [
+          0.0144,
+          0.2319,
+          0.04,
+          0.2601
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1331,
+        "box": [
+          0.6254,
+          0.4684,
+          0.6841,
+          0.5344
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1328,
+        "box": [
+          0.6459,
+          0.0008,
+          0.6716,
+          0.0556
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1296,
+        "box": [
+          0.5962,
+          0.4531,
+          0.6374,
+          0.5164
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1278,
+        "box": [
+          0.2149,
+          0.8593,
+          0.2663,
+          0.9434
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1278,
+        "box": [
+          0.673,
+          0.8489,
+          0.7197,
+          0.9033
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 5
+  }
+}

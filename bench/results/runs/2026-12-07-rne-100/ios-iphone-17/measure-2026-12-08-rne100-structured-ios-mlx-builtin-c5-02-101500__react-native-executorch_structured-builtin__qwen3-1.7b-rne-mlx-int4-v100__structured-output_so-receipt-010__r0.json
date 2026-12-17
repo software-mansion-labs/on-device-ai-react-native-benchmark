@@ -1,0 +1,229 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-08-rne100-structured-ios-mlx-builtin-c5-02-101500__react-native-executorch_structured-builtin__qwen3-1.7b-rne-mlx-int4-v100__structured-output_so-receipt-010__r0",
+  "planId": "measure-2026-12-08-rne100-structured-ios-mlx-builtin-c5-02-101500",
+  "adapterId": "react-native-executorch/structured-builtin",
+  "tool": "react-native-executorch",
+  "toolVersion": "1.0.0",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "qwen3-1.7b-rne-mlx-int4-v100",
+    "name": "Qwen3 1.7B",
+    "file": "qwen_3_1_7b_mlx_int4.pte",
+    "sha256": "35f250d4821bba47f5cd1c4fb1742e4101393746ce157bc532b4184ddf07c531",
+    "bytes": 1548251048,
+    "quant": "int4",
+    "files": [
+      {
+        "name": "qwen_3_1_7b_mlx_int4.pte",
+        "sha256": "35f250d4821bba47f5cd1c4fb1742e4101393746ce157bc532b4184ddf07c531",
+        "bytes": 1536819968
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "bytes": 11422654
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "40baaad5ff41e28668add0a761c0e004fc7d79ff4b3c37e83762363f1cabae03",
+        "bytes": 8426
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "mlx",
+    "threads": null,
+    "evidence": "config",
+    "detail": "pte exported for mlx; linked backends: [XnnpackBackend, CoreMLBackend, MLXBackend]"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "structured-output:so-receipt-010",
+    "dataset": "structured-output",
+    "params": {
+      "temperature": 0,
+      "topK": 1,
+      "enableThinking": false,
+      "maxNewTokens": 512,
+      "freshSessionPerRun": true,
+      "method": "prompt (same as react-native-executorch/structured) + constrained decoding: the library's llm.compileJsonSchemaConstraints(schema).forGeneration() on SamplingConfig.constraints (RNE 1.0.0); then the same strip / JSON.parse / jsonschema validate",
+      "constrainedDecoding": true,
+      "grammar": {
+        "builtin": true,
+        "applied": true,
+        "cached": true,
+        "compileMs": 0
+      },
+      "schema": {
+        "type": "object",
+        "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+        "properties": {
+          "merchant": {
+            "type": "string",
+            "description": "Store or business name as printed"
+          },
+          "date": {
+            "type": "string",
+            "description": "Purchase date as YYYY-MM-DD"
+          },
+          "time": {
+            "type": "string",
+            "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "EUR",
+              "GBP",
+              "PLN",
+              "CHF",
+              "CAD",
+              "AUD",
+              "JPY",
+              "SEK"
+            ],
+            "description": "ISO 4217 code of the amounts; a bare $ means USD"
+          },
+          "items": {
+            "type": "array",
+            "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Item name as printed, without quantity or price"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "description": "Number of units bought; 1 if not shown"
+                },
+                "price": {
+                  "type": "number",
+                  "description": "Line total for this item as printed (all units)"
+                }
+              },
+              "required": [
+                "name",
+                "quantity",
+                "price"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Final amount paid as printed, after tax, discounts and tip"
+          },
+          "payment_method": {
+            "type": "string",
+            "enum": [
+              "cash",
+              "card",
+              "mobile",
+              "unknown"
+            ],
+            "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+          }
+        },
+        "required": [
+          "merchant",
+          "date",
+          "time",
+          "currency",
+          "items",
+          "total",
+          "payment_method"
+        ],
+        "additionalProperties": false
+      },
+      "rawCleanup": {
+        "chatPrefix": false,
+        "thinkBlocks": 0
+      },
+      "thinking": "off:api",
+      "thinkingDetail": "RNE generationConfig enableThinking: false (chat template)",
+      "ttftBasis": "stream"
+    }
+  },
+  "timing": {
+    "e2eMs": 5247.0043749809265,
+    "clock": "performance.now",
+    "loadColdMs": 444.75187492370605,
+    "loadWarmMs": null,
+    "ttftMs": 1139.3743748664856,
+    "engineMs": 4883,
+    "prefillMs": 1096,
+    "decodeMs": 3787,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-08T20:34:07.534Z",
+  "memory": {
+    "baselineMb": 45.500877380371094,
+    "loadedMb": 1048.9230270385742,
+    "peakMb": 2721.0641555786133,
+    "metric": "phys_footprint",
+    "peakSamples": 24,
+    "disposedMb": 2699.189109802246,
+    "disposeWaitMs": 3000
+  },
+  "tokens": {
+    "in": 546,
+    "out": 138,
+    "source": "library"
+  },
+  "output": {
+    "raw": "{\n\"merchant\": \"Wattle & Co Hardware\",\n\"date\": \"2027-01-09\",\n\"time\": \"11:26\",\n\"currency\": \"AUD\",\n\"items\": [\n{\n\"name\": \"Paint roller\",\n\"quantity\": 1,\n\"price\": 18.95\n},\n{\n\"name\": \"Masking tape x3\",\n\"quantity\": 3,\n\"price\": 11.85\n},\n{\n\"name\": \"Drop sheet\",\n\"quantity\": 1,\n\"price\": 9.20\n}\n],\n\"total\": 40.00,\n\"payment_method\": \"card\"\n}",
+    "json": {
+      "merchant": "Wattle & Co Hardware",
+      "date": "2027-01-09",
+      "time": "11:26",
+      "currency": "AUD",
+      "items": [
+        {
+          "name": "Paint roller",
+          "quantity": 1,
+          "price": 18.95
+        },
+        {
+          "name": "Masking tape x3",
+          "quantity": 3,
+          "price": 11.85
+        },
+        {
+          "name": "Drop sheet",
+          "quantity": 1,
+          "price": 9.2
+        }
+      ],
+      "total": 40,
+      "payment_method": "card"
+    },
+    "parse": "direct",
+    "valid": true,
+    "validationErrors": [],
+    "finishReason": "stop"
+  }
+}

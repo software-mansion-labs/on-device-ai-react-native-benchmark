@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-11-wtools-bfcl-ios-expoai-b-200000__expo-ai_tools__apple-foundation-models-system__bfcl_multiple_180__r0",
+  "planId": "measure-2026-12-11-wtools-bfcl-ios-expoai-b-200000",
+  "adapterId": "expo-ai/tools",
+  "tool": "expo-ai",
+  "toolVersion": "0.1.2",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "apple-foundation-models-system",
+    "name": "Apple Foundation Models (on-device, ~3B)",
+    "file": "",
+    "sha256": "unverified",
+    "bytes": 0,
+    "quant": null,
+    "files": []
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "system",
+    "threads": null,
+    "evidence": "config",
+    "detail": "FoundationModels SystemLanguageModel.default, native tools (guided generation of arguments); provider apple-foundation-models, model null (OS-managed; compute unit not exposed by expo-ai 0.1.2)"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "bfcl:multiple_180",
+    "dataset": "bfcl",
+    "params": {
+      "api": "createSessionAsync({ tools }) + session.generateStream(prompt, { maximumToolCalls }); calls recorded in execute",
+      "request": {
+        "maximumOutputTokens": 512,
+        "maximumToolCalls": 4
+      },
+      "sampling": "package default (no sampling control in expo-ai 0.1.2)",
+      "toolNamesSentToModel": "underscore",
+      "declaredTools": [
+        "flight_book",
+        "event_finder_find_upcoming",
+        "get_scientist_for_discovery",
+        "game_stats_fetch_player_statistics"
+      ],
+      "packageSchemas": [
+        {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": "string",
+              "description": "The date of the flight. Accepts standard date format e.g., 2022-04-28."
+            },
+            "departure_location": {
+              "type": "string",
+              "description": "The location you are departing from."
+            },
+            "destination_location": {
+              "type": "string",
+              "description": "The location you are flying to."
+            },
+            "direct_flight": {
+              "type": "boolean",
+              "description": "If set to true, only direct flights will be searched. Default is false"
+            },
+            "time": {
+              "type": "string",
+              "description": "Preferred time of flight. Default is ''"
+            }
+          },
+          "required": [
+            "departure_location",
+            "destination_location",
+            "date"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "days_ahead": {
+              "type": "integer",
+              "description": "The number of days from now to include in the search."
+            },
+            "genre": {
+              "type": "string",
+              "description": "The genre of events."
+            },
+            "location": {
+              "type": "string",
+              "description": "The city and state where the search will take place, e.g. New York, NY."
+            }
+          },
+          "required": [
+            "location",
+            "genre"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "discovery": {
+              "type": "string",
+              "description": "The scientific discovery or theory."
+            }
+          },
+          "required": [
+            "discovery"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "game": {
+              "type": "string",
+              "description": "The name of the video game."
+            },
+            "platform": {
+              "type": "string",
+              "description": "The platform user is playing on."
+            },
+            "username": {
+              "type": "string",
+              "description": "The username of the player."
+            }
+          },
+          "required": [
+            "game",
+            "username"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "capabilities": {
+        "provider": "apple-foundation-models",
+        "model": null,
+        "execution": "on-device",
+        "constrainedOutput": "supported",
+        "runtimeToolDeclarations": "supported",
+        "images": "unsupported",
+        "imageTools": "supported",
+        "contextTokens": 4096
+      },
+      "availability": [
+        "available"
+      ],
+      "stubDelayMs": 150,
+      "timeToFirstCallMs": 884,
+      "callsFirstTurn": 1,
+      "callsLaterTurns": 0,
+      "firstTurnRule": "calls handed to the app before the first stub returned (stub waits stubDelayMs)",
+      "loopStop": "a call of a later turn is refused, which ends the library loop",
+      "loopStopped": false,
+      "tools": [
+        "flight.book",
+        "event_finder.find_upcoming",
+        "get_scientist_for_discovery",
+        "game_stats.fetch_player_statistics"
+      ],
+      "toolSource": "payload.tools",
+      "singleTurn": true,
+      "toolExecution": "stub result; the framework owns the loop",
+      "singleTurnNote": "framework-owned loop: the stub result is fed back and the model answers once more inside the timed run",
+      "thinking": "n/a",
+      "thinkingDetail": "system model (Apple Foundation Models / Gemini Nano), no thinking mode",
+      "ttftBasis": "none",
+      "ttftNote": "text snapshots arrive only after the tool call; see timeToFirstCallMs"
+    }
+  },
+  "timing": {
+    "e2eMs": 1295.1931660175323,
+    "clock": "performance.now",
+    "loadColdMs": 1.4514169692993164,
+    "loadWarmMs": 0.7045841217041016,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-11T19:09:04.164Z",
+  "memory": {
+    "baselineMb": 81.87592315673828,
+    "loadedMb": 81.87592315673828,
+    "peakMb": 93.50094604492188,
+    "metric": "phys_footprint",
+    "peakSamples": 8,
+    "disposedMb": 90.51657104492188,
+    "disposeWaitMs": 0
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "game_stats.fetch_player_statistics",
+        "arguments": {
+          "game": "Zelda",
+          "username": "Sam",
+          "platform": "Switch"
+        },
+        "result": null,
+        "step": 0,
+        "atMs": 884
+      }
+    ],
+    "text": "",
+    "loopError": "ERR_GENERATION_FAILED: Calling the 'generateAsync' function has failed\n→ Caused by: The operation couldn’t be completed. (FoundationModels.LanguageModelSession.GenerationError error -1.)",
+    "libraryToolCalls": [
+      {
+        "type": "tool-start",
+        "toolName": "game_stats_fetch_player_statistics"
+      },
+      {
+        "type": "tool-end",
+        "toolName": "game_stats_fetch_player_statistics"
+      }
+    ]
+  }
+}

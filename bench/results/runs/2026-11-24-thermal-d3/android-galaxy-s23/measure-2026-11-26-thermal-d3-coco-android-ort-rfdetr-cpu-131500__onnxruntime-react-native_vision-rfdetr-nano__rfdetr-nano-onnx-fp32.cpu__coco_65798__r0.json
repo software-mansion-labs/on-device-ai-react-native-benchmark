@@ -1,0 +1,1187 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-26-thermal-d3-coco-android-ort-rfdetr-cpu-131500__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.cpu__coco_65798__r0",
+  "planId": "measure-2026-11-26-thermal-d3-coco-android-ort-rfdetr-cpu-131500",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "cpu",
+    "requested": "cpu",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [cpu]; registered EPs [cpu, xnnpack, qnn]; intraOpNumThreads 4; ORT profiler (probe run 267 ms): CPUExecutionProvider 775 kernels 100% time; CPU ops: Reshapex238 Gemmx102 Transposex76 Addx51 Mulx51 LayerNormalizationx29 ReduceMeanx18 Slicex17 Softmaxx16 Unsqueezex16 Divx15 FusedMatMulx14"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:65798",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 775
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 261716
+        },
+        "cpuOps": {
+          "Conv": 9,
+          "Reshape": 238,
+          "Transpose": 76,
+          "Concat": 13,
+          "Add": 51,
+          "Split": 7,
+          "Tile": 2,
+          "LayerNormalization": 29,
+          "Gemm": 102,
+          "FusedMatMul": 14,
+          "Softmax": 16,
+          "MatMul": 14,
+          "Mul": 51,
+          "Gelu": 12,
+          "SkipLayerNormalization": 7,
+          "Slice": 17,
+          "ReduceMean": 18,
+          "Sub": 11,
+          "Pow": 9,
+          "Sqrt": 9,
+          "Div": 15,
+          "QuickGelu": 8,
+          "Where": 1,
+          "Relu": 7,
+          "Exp": 2,
+          "ReduceMax": 1,
+          "TopK": 1,
+          "Unsqueeze": 16,
+          "GatherElements": 1,
+          "Squeeze": 4,
+          "Cos": 4,
+          "Sin": 4,
+          "Gather": 2,
+          "GridSample": 2,
+          "ReduceSum": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 640,
+      "inputH": 480,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 285,
+      "preprocessMs": 26,
+      "sessionRunMs": 284,
+      "postprocessMs": 39
+    }
+  },
+  "timing": {
+    "e2eMs": 348.58974000811577,
+    "clock": "performance.now",
+    "loadColdMs": 951.6731249988079,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-27T22:31:52.227Z",
+  "memory": {
+    "baselineMb": 106.6591796875,
+    "loadedMb": 250.810546875,
+    "peakMb": 419.9404296875,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 720.11328125,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "person",
+        "score": 0.9293,
+        "box": [
+          0.746,
+          0.5735,
+          0.8229,
+          0.8016
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.8773,
+        "box": [
+          0.4319,
+          0.5178,
+          0.4959,
+          0.6563
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.8236,
+        "box": [
+          0.3065,
+          0.5175,
+          0.3385,
+          0.6605
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.7056,
+        "box": [
+          0.3414,
+          0.5694,
+          0.3932,
+          0.658
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.6032,
+        "box": [
+          0.3311,
+          0.5042,
+          0.3572,
+          0.6094
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.4636,
+        "box": [
+          0.3287,
+          0.5046,
+          0.3552,
+          0.631
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.3269,
+        "box": [
+          0.6395,
+          0.4875,
+          0.6645,
+          0.5917
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.2723,
+        "box": [
+          0.3781,
+          0.6193,
+          0.3936,
+          0.6425
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2466,
+        "box": [
+          0.2835,
+          0.5286,
+          0.308,
+          0.6197
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2262,
+        "box": [
+          0.7409,
+          0.5267,
+          0.7696,
+          0.5821
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2242,
+        "box": [
+          0.8374,
+          0.5176,
+          0.8617,
+          0.5765
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.214,
+        "box": [
+          0.5499,
+          0.486,
+          0.5785,
+          0.5231
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.213,
+        "box": [
+          0.865,
+          0.5165,
+          0.8927,
+          0.576
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2044,
+        "box": [
+          0.6667,
+          0.5601,
+          0.6945,
+          0.5921
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1996,
+        "box": [
+          0.2419,
+          0.3805,
+          0.2687,
+          0.4245
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1975,
+        "box": [
+          0.3946,
+          0.4967,
+          0.4232,
+          0.5337
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1908,
+        "box": [
+          0.2027,
+          0.4376,
+          0.2271,
+          0.4733
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1722,
+        "box": [
+          0.6164,
+          0.4831,
+          0.6352,
+          0.5265
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1719,
+        "box": [
+          0.6779,
+          0.5439,
+          0.7103,
+          0.5876
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1715,
+        "box": [
+          0.0775,
+          0.5433,
+          0.0945,
+          0.564
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1713,
+        "box": [
+          0.4538,
+          0.4957,
+          0.4777,
+          0.5326
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1694,
+        "box": [
+          0.711,
+          0.5418,
+          0.7374,
+          0.5865
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1693,
+        "box": [
+          0.7096,
+          0.5293,
+          0.7368,
+          0.5751
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1675,
+        "box": [
+          0.6556,
+          0.5302,
+          0.6839,
+          0.5897
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1672,
+        "box": [
+          0.9763,
+          0.49,
+          0.9999,
+          0.5633
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1626,
+        "box": [
+          0.4738,
+          0.491,
+          0.4997,
+          0.5272
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1605,
+        "box": [
+          0.102,
+          0.415,
+          0.1244,
+          0.4437
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.1593,
+        "box": [
+          0.3469,
+          0.6168,
+          0.3685,
+          0.6472
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.1592,
+        "box": [
+          0.753,
+          0.5266,
+          0.8512,
+          0.5784
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1587,
+        "box": [
+          0.5847,
+          0.436,
+          0.6086,
+          0.466
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.1582,
+        "box": [
+          0.7938,
+          0.6806,
+          0.8071,
+          0.7051
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1539,
+        "box": [
+          0.6716,
+          0.429,
+          0.6966,
+          0.4606
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.1534,
+        "box": [
+          0.3364,
+          0.615,
+          0.3556,
+          0.6448
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1527,
+        "box": [
+          0.5061,
+          0.4881,
+          0.532,
+          0.5229
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.1457,
+        "box": [
+          0.7818,
+          0.5462,
+          0.8352,
+          0.5788
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.1453,
+        "box": [
+          0.3501,
+          0.5915,
+          0.3697,
+          0.6255
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.1438,
+        "box": [
+          0.4346,
+          0.5335,
+          0.4534,
+          0.558
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1423,
+        "box": [
+          0.3455,
+          0.499,
+          0.3667,
+          0.5533
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1382,
+        "box": [
+          0.0402,
+          0.5419,
+          0.0563,
+          0.5674
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1375,
+        "box": [
+          0.9325,
+          0.5146,
+          0.9615,
+          0.57
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1367,
+        "box": [
+          0.6238,
+          0.4808,
+          0.6427,
+          0.526
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1361,
+        "box": [
+          0.478,
+          0.4409,
+          0.5009,
+          0.4713
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.1358,
+        "box": [
+          0.9631,
+          0.9267,
+          0.9708,
+          0.9368
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1357,
+        "box": [
+          0.1714,
+          0.3588,
+          0.1941,
+          0.3878
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1355,
+        "box": [
+          0.3272,
+          0.4747,
+          0.3478,
+          0.5136
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1355,
+        "box": [
+          0.0518,
+          0.5431,
+          0.0698,
+          0.5672
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.134,
+        "box": [
+          0.8091,
+          0.4132,
+          0.8289,
+          0.4485
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.133,
+        "box": [
+          0.1151,
+          0.4153,
+          0.1406,
+          0.4463
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1308,
+        "box": [
+          0.3756,
+          0.4872,
+          0.4,
+          0.5313
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1301,
+        "box": [
+          0.1153,
+          0.392,
+          0.1397,
+          0.4238
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1287,
+        "box": [
+          0.4809,
+          0.4837,
+          0.5287,
+          0.5138
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.128,
+        "box": [
+          0.5865,
+          0.4941,
+          0.6059,
+          0.5243
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1275,
+        "box": [
+          0.3141,
+          0.5089,
+          0.3321,
+          0.5409
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1273,
+        "box": [
+          0.1706,
+          0.3884,
+          0.1941,
+          0.4203
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1265,
+        "box": [
+          0.4109,
+          0.4512,
+          0.4348,
+          0.4845
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1254,
+        "box": [
+          0.7881,
+          0.3391,
+          0.8113,
+          0.374
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1253,
+        "box": [
+          0.331,
+          0.4366,
+          0.3533,
+          0.4676
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1251,
+        "box": [
+          0.0119,
+          0.5433,
+          0.031,
+          0.5689
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.125,
+        "box": [
+          0.2718,
+          0.4295,
+          0.2966,
+          0.4635
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1247,
+        "box": [
+          0.2033,
+          0.3428,
+          0.2239,
+          0.3765
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.1223,
+        "box": [
+          0.7485,
+          0.669,
+          0.7602,
+          0.6939
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1214,
+        "box": [
+          0.2294,
+          0.5148,
+          0.2505,
+          0.5443
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1213,
+        "box": [
+          0.0344,
+          0.5423,
+          0.0526,
+          0.5674
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1211,
+        "box": [
+          0.5514,
+          0.4425,
+          0.5737,
+          0.4708
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1206,
+        "box": [
+          0.3471,
+          0.4617,
+          0.3703,
+          0.5035
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1203,
+        "box": [
+          0.1646,
+          0.5094,
+          0.1942,
+          0.5452
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1202,
+        "box": [
+          0.4486,
+          0.2601,
+          0.4844,
+          0.3112
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1198,
+        "box": [
+          0.7824,
+          0.4207,
+          0.8058,
+          0.4543
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1192,
+        "box": [
+          0.715,
+          0.4187,
+          0.738,
+          0.4554
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1192,
+        "box": [
+          0.3693,
+          0.3522,
+          0.3904,
+          0.389
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1191,
+        "box": [
+          0.2181,
+          0.3832,
+          0.2395,
+          0.4196
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1188,
+        "box": [
+          0.4525,
+          0.4354,
+          0.4756,
+          0.4682
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1176,
+        "box": [
+          0.6266,
+          0.4341,
+          0.652,
+          0.4646
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1174,
+        "box": [
+          0.6202,
+          0.3801,
+          0.6419,
+          0.4181
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1161,
+        "box": [
+          0.2848,
+          0.5582,
+          0.3015,
+          0.617
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1155,
+        "box": [
+          0.0926,
+          0.3926,
+          0.1138,
+          0.4251
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1144,
+        "box": [
+          0.4632,
+          0.4467,
+          0.484,
+          0.4777
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1142,
+        "box": [
+          0.0023,
+          0.5352,
+          0.0225,
+          0.5663
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1141,
+        "box": [
+          0.1688,
+          0.4081,
+          0.1943,
+          0.4408
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1137,
+        "box": [
+          0.9775,
+          0.4864,
+          0.9997,
+          0.5363
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1132,
+        "box": [
+          0.2669,
+          0.3583,
+          0.2966,
+          0.3974
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1127,
+        "box": [
+          0.4097,
+          0.437,
+          0.4328,
+          0.4707
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.1119,
+        "box": [
+          0.4489,
+          0.5776,
+          0.471,
+          0.6068
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1102,
+        "box": [
+          0.2903,
+          0.35,
+          0.3171,
+          0.3889
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1096,
+        "box": [
+          0.5578,
+          0.4156,
+          0.5767,
+          0.4473
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1095,
+        "box": [
+          0.3108,
+          0.4608,
+          0.3346,
+          0.4966
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1094,
+        "box": [
+          0.5163,
+          0.4453,
+          0.5388,
+          0.4717
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1092,
+        "box": [
+          0.3069,
+          0.4262,
+          0.3326,
+          0.462
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.1091,
+        "box": [
+          0.3358,
+          0.5803,
+          0.3546,
+          0.6184
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1091,
+        "box": [
+          0.0655,
+          0.394,
+          0.0882,
+          0.4287
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.109,
+        "box": [
+          0.9476,
+          0.5349,
+          0.9842,
+          0.5693
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1086,
+        "box": [
+          0.2446,
+          0.1663,
+          0.2653,
+          0.2086
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.1078,
+        "box": [
+          0.0309,
+          0.6377,
+          0.0379,
+          0.6464
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1074,
+        "box": [
+          0.5947,
+          0.3772,
+          0.6182,
+          0.4132
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1073,
+        "box": [
+          0.1332,
+          0.3532,
+          0.1542,
+          0.3943
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1072,
+        "box": [
+          0.4423,
+          0.5122,
+          0.4652,
+          0.5456
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.1059,
+        "box": [
+          0.6247,
+          0.2479,
+          0.6515,
+          0.283
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1056,
+        "box": [
+          0.2961,
+          0.3835,
+          0.3207,
+          0.4204
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1054,
+        "box": [
+          0.3615,
+          0.4421,
+          0.3847,
+          0.4774
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1053,
+        "box": [
+          0.8905,
+          0.5296,
+          0.9169,
+          0.5744
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 85
+  }
+}

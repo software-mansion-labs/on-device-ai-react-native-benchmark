@@ -1,0 +1,1180 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-20-d3-vision-ios-ort-rfdetr-coreml-112634__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.coreml__coco_88432__r0",
+  "planId": "measure-2026-11-20-d3-vision-ios-ort-rfdetr-coreml-112634",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "coreml",
+    "requested": "coreml",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.2); requested [{\"name\":\"coreml\",\"coreMlFlags\":16}, cpu]; registered EPs [cpu, xnnpack, coreml]; intraOpNumThreads 4; ORT profiler (probe run 162 ms): CoreMLExecutionProvider 11 kernels 99% time, CPUExecutionProvider 51 kernels 1% time; CPU ops: Reshapex12 Gatherx6 Mulx6 Transposex5 Cosx4 Sinx4 Tilex2 Divx2 Addx2 Subx2 Wherex1 TopKx1"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:88432",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "coreml",
+          "coreMlFlags": 16
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CoreMLExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CoreMLExecutionProvider": 11,
+          "CPUExecutionProvider": 51
+        },
+        "kernelUs": {
+          "CoreMLExecutionProvider": 160735,
+          "CPUExecutionProvider": 1098
+        },
+        "cpuOps": {
+          "Reshape": 12,
+          "Transpose": 5,
+          "Tile": 2,
+          "Where": 1,
+          "TopK": 1,
+          "GatherElements": 1,
+          "Concat": 1,
+          "Gather": 6,
+          "Cos": 4,
+          "Sin": 4,
+          "Unsqueeze": 1,
+          "Split": 1,
+          "Div": 2,
+          "Mul": 6,
+          "Add": 2,
+          "Sub": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "coreml",
+            "coreMlFlags": 16
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 480,
+      "inputH": 640,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 236,
+      "preprocessMs": 24,
+      "sessionRunMs": 45,
+      "postprocessMs": 13
+    }
+  },
+  "timing": {
+    "e2eMs": 82.3061249256134,
+    "clock": "performance.now",
+    "loadColdMs": 31473.190040946007,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-20T11:15:11.622Z",
+  "memory": {
+    "baselineMb": 24.672683715820312,
+    "loadedMb": 208.20457458496094,
+    "peakMb": 1394.0802841186523,
+    "metric": "phys_footprint",
+    "peakSamples": 128,
+    "disposedMb": 456.8454284667969,
+    "disposeWaitMs": 750
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "fire hydrant",
+        "score": 0.9075,
+        "box": [
+          0.2765,
+          0.6929,
+          0.4588,
+          0.9536
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.8559,
+        "box": [
+          0.0053,
+          0.4179,
+          0.6356,
+          0.6227
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.7442,
+        "box": [
+          0.2199,
+          0.1152,
+          0.2639,
+          0.1888
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.5884,
+        "box": [
+          0.3541,
+          0.1143,
+          0.4121,
+          0.1943
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.2743,
+        "box": [
+          0.3535,
+          0.1465,
+          0.39,
+          0.1934
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.2088,
+        "box": [
+          0.0114,
+          0.4197,
+          0.0942,
+          0.5682
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.1931,
+        "box": [
+          0.2002,
+          0.1679,
+          0.2225,
+          0.1958
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.1641,
+        "box": [
+          0.0114,
+          0.4197,
+          0.0942,
+          0.5682
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.1579,
+        "box": [
+          0.0003,
+          0.8613,
+          0.4293,
+          0.9993
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.1488,
+        "box": [
+          0.3981,
+          0.9441,
+          0.4698,
+          1
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.147,
+        "box": [
+          0.3833,
+          0.1367,
+          0.4167,
+          0.191
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.1414,
+        "box": [
+          0.0053,
+          0.4179,
+          0.6356,
+          0.6227
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.1377,
+        "box": [
+          0.0133,
+          0.4202,
+          0.6345,
+          0.6229
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.1348,
+        "box": [
+          0.2084,
+          0.4229,
+          0.6353,
+          0.6224
+        ]
+      },
+      {
+        "label": "parking meter",
+        "score": 0.13,
+        "box": [
+          0.5544,
+          0.4245,
+          0.5857,
+          0.4782
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.1113,
+        "box": [
+          0.0032,
+          0.4176,
+          0.6345,
+          0.6255
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.1055,
+        "box": [
+          0.3962,
+          0.1365,
+          0.4265,
+          0.178
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.1051,
+        "box": [
+          0.0093,
+          0.4178,
+          0.6347,
+          0.6141
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.1042,
+        "box": [
+          0.1996,
+          0.4208,
+          0.6339,
+          0.6216
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.1022,
+        "box": [
+          0.0092,
+          0.4176,
+          0.6326,
+          0.624
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0999,
+        "box": [
+          0.2009,
+          0.1483,
+          0.2309,
+          0.1926
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0925,
+        "box": [
+          0.3635,
+          0.4498,
+          0.4148,
+          0.48
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0919,
+        "box": [
+          0.2084,
+          0.4229,
+          0.6353,
+          0.6224
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0795,
+        "box": [
+          0,
+          0.8653,
+          0.1325,
+          0.9996
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0716,
+        "box": [
+          0.0106,
+          0.4172,
+          0.632,
+          0.6248
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0691,
+        "box": [
+          0.1793,
+          0.8746,
+          0.4057,
+          0.9998
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0679,
+        "box": [
+          0,
+          0.432,
+          0.0312,
+          0.5481
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0668,
+        "box": [
+          0.2033,
+          0.1097,
+          0.2663,
+          0.1932
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0661,
+        "box": [
+          0.2176,
+          0.4216,
+          0.6356,
+          0.6245
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.066,
+        "box": [
+          0.0093,
+          0.4178,
+          0.6347,
+          0.6141
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0659,
+        "box": [
+          0.1996,
+          0.4208,
+          0.6339,
+          0.6216
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0658,
+        "box": [
+          0.3762,
+          0.1148,
+          0.4134,
+          0.1916
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0645,
+        "box": [
+          0.3872,
+          0.8933,
+          0.4734,
+          0.9996
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0621,
+        "box": [
+          0.3401,
+          0.9067,
+          0.4335,
+          0.9968
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.061,
+        "box": [
+          0.1731,
+          0.8706,
+          0.2559,
+          0.9973
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0605,
+        "box": [
+          0.2294,
+          0.1195,
+          0.2651,
+          0.1837
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0602,
+        "box": [
+          0.5544,
+          0.4245,
+          0.5857,
+          0.4782
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0593,
+        "box": [
+          0.2457,
+          0.889,
+          0.4213,
+          0.9998
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0587,
+        "box": [
+          0.1983,
+          0.1112,
+          0.2333,
+          0.1938
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.0583,
+        "box": [
+          0.0032,
+          0.4176,
+          0.6345,
+          0.6255
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0577,
+        "box": [
+          0.3709,
+          0.1239,
+          0.4117,
+          0.1695
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0576,
+        "box": [
+          0.1053,
+          0.8716,
+          0.4132,
+          0.9996
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0574,
+        "box": [
+          0.2866,
+          0.9049,
+          0.4689,
+          0.9991
+        ]
+      },
+      {
+        "label": "fire hydrant",
+        "score": 0.0567,
+        "box": [
+          0.3981,
+          0.9441,
+          0.4698,
+          1
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0551,
+        "box": [
+          0.3956,
+          0.155,
+          0.425,
+          0.1913
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0544,
+        "box": [
+          0.3139,
+          0.9039,
+          0.4286,
+          0.9972
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0539,
+        "box": [
+          0.2236,
+          0.4211,
+          0.6344,
+          0.6226
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0526,
+        "box": [
+          0.1051,
+          0.8691,
+          0.2602,
+          0.999
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0525,
+        "box": [
+          0.0106,
+          0.417,
+          0.5037,
+          0.5744
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0496,
+        "box": [
+          0.0071,
+          0.8559,
+          0.5822,
+          0.9997
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0489,
+        "box": [
+          0.0032,
+          0.4176,
+          0.6345,
+          0.6255
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0486,
+        "box": [
+          0.0007,
+          0.8693,
+          0.0731,
+          1
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.048,
+        "box": [
+          0.4002,
+          0.9465,
+          0.469,
+          0.9999
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0474,
+        "box": [
+          0,
+          0.432,
+          0.0312,
+          0.5481
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0473,
+        "box": [
+          0.1807,
+          0.3172,
+          0.2708,
+          0.4411
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0471,
+        "box": [
+          0.4517,
+          0.1442,
+          0.5069,
+          0.1662
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0466,
+        "box": [
+          0.0006,
+          0.8653,
+          0.1719,
+          0.9996
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0463,
+        "box": [
+          0.2669,
+          0.9009,
+          0.3485,
+          0.9995
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0462,
+        "box": [
+          0.3895,
+          0.1598,
+          0.4168,
+          0.196
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0461,
+        "box": [
+          0.0226,
+          0.4191,
+          0.0926,
+          0.4774
+        ]
+      },
+      {
+        "label": "parking meter",
+        "score": 0.046,
+        "box": [
+          0.5717,
+          0.4288,
+          0.6004,
+          0.48
+        ]
+      },
+      {
+        "label": "fire hydrant",
+        "score": 0.046,
+        "box": [
+          0.5544,
+          0.4245,
+          0.5857,
+          0.4782
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.046,
+        "box": [
+          0.365,
+          0.1504,
+          0.3962,
+          0.1941
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0452,
+        "box": [
+          0.3827,
+          0.4513,
+          0.4355,
+          0.4943
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0452,
+        "box": [
+          0.4528,
+          0.4503,
+          0.5001,
+          0.483
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.0443,
+        "box": [
+          0.0093,
+          0.4178,
+          0.6347,
+          0.6141
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0442,
+        "box": [
+          0.2128,
+          0.1129,
+          0.2533,
+          0.19
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0441,
+        "box": [
+          0.1998,
+          0.1625,
+          0.2776,
+          0.196
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0436,
+        "box": [
+          0.0106,
+          0.4157,
+          0.6346,
+          0.6221
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0434,
+        "box": [
+          0.3697,
+          0.1099,
+          0.3979,
+          0.1462
+        ]
+      },
+      {
+        "label": "couch",
+        "score": 0.0433,
+        "box": [
+          0.3541,
+          0.1143,
+          0.4121,
+          0.1943
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0429,
+        "box": [
+          0.5406,
+          0.3495,
+          0.9977,
+          0.9893
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0421,
+        "box": [
+          0.0106,
+          0.417,
+          0.5037,
+          0.5744
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0415,
+        "box": [
+          0.0092,
+          0.4176,
+          0.6326,
+          0.624
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0415,
+        "box": [
+          0.2363,
+          0.1591,
+          0.2625,
+          0.1885
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0401,
+        "box": [
+          0.2005,
+          0.169,
+          0.2272,
+          0.2006
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.04,
+        "box": [
+          0.0001,
+          0.9348,
+          0.0628,
+          1
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0395,
+        "box": [
+          0.0106,
+          0.4172,
+          0.632,
+          0.6248
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0392,
+        "box": [
+          0.0133,
+          0.4202,
+          0.6345,
+          0.6229
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0389,
+        "box": [
+          0.1984,
+          0.9366,
+          0.2777,
+          1
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0385,
+        "box": [
+          0.5717,
+          0.4288,
+          0.6004,
+          0.48
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0379,
+        "box": [
+          0.7597,
+          0.3483,
+          0.9992,
+          0.9907
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0375,
+        "box": [
+          0.7657,
+          0.601,
+          0.9984,
+          0.9935
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0372,
+        "box": [
+          0.1801,
+          0.4186,
+          0.6387,
+          0.6221
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.037,
+        "box": [
+          0.0133,
+          0.4202,
+          0.6345,
+          0.6229
+        ]
+      },
+      {
+        "label": "parking meter",
+        "score": 0.037,
+        "box": [
+          0.1811,
+          0.4857,
+          0.2344,
+          0.5547
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0364,
+        "box": [
+          0.0025,
+          0.8632,
+          0.2352,
+          0.9991
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0364,
+        "box": [
+          0.1942,
+          0.3643,
+          0.2461,
+          0.4231
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0362,
+        "box": [
+          0.2176,
+          0.4216,
+          0.6356,
+          0.6245
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.036,
+        "box": [
+          0.0106,
+          0.4172,
+          0.632,
+          0.6248
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0358,
+        "box": [
+          0,
+          0.4829,
+          0.0173,
+          0.5717
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0356,
+        "box": [
+          0.5544,
+          0.4245,
+          0.5857,
+          0.4782
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0353,
+        "box": [
+          0.0124,
+          0.4175,
+          0.6147,
+          0.5984
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0349,
+        "box": [
+          0,
+          0.4324,
+          0.0326,
+          0.4728
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0348,
+        "box": [
+          0.3635,
+          0.4498,
+          0.4148,
+          0.48
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0345,
+        "box": [
+          0.0043,
+          0.5305,
+          0.0951,
+          0.5693
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0343,
+        "box": [
+          0.5721,
+          0.5699,
+          0.9948,
+          0.9918
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0326,
+        "box": [
+          0.0124,
+          0.4175,
+          0.6147,
+          0.5984
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0324,
+        "box": [
+          0.2255,
+          0.4237,
+          0.6371,
+          0.6206
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0317,
+        "box": [
+          0.0709,
+          0.9404,
+          0.1342,
+          0.9998
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 5
+  }
+}

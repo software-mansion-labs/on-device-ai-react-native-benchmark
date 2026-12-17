@@ -1,0 +1,14 @@
+diff --git a/exporter_models/qwen3/xnnpack/export.py b/exporter_models/qwen3/xnnpack/export.py
+index 5124f1f..1804aea 100644
+--- a/exporter_models/qwen3/xnnpack/export.py
++++ b/exporter_models/qwen3/xnnpack/export.py
+@@ -152,6 +152,9 @@ def export(config: dict, out_dir: str) -> str:
+ 
+     original_forward = Transformer.forward
+ 
++    import functools
++
++    @functools.wraps(original_forward)
+     def forward_float32(self, *args, **kwargs):
+         logits = original_forward(self, *args, **kwargs)
+         return logits.to(torch.float32)

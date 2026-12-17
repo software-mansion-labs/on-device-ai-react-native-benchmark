@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "smoke-2026-11-06-b6-sherpa-emu-nnapi__react-native-sherpa-onnx_stt-live__smoke-librispeech-1188-133604-0022-live__r0",
+  "planId": "smoke-2026-11-06-b6-sherpa-emu-nnapi",
+  "adapterId": "react-native-sherpa-onnx/stt-live",
+  "tool": "react-native-sherpa-onnx",
+  "toolVersion": "0.4.4",
+  "variant": "onnx",
+  "family": "stt-live",
+  "model": {
+    "id": "zipformer-streaming-en-2023-06-21-sherpa-int8",
+    "name": "Streaming Zipformer en (2023-06-21, LibriSpeech + GigaSpeech)",
+    "file": "encoder-epoch-99-avg-1.int8.onnx",
+    "sha256": "32c98281c7bd8b63e3e142d007251b37f120572e8fdea9a4f5a79ce22b10ec4f",
+    "bytes": 188627621,
+    "quant": "int8",
+    "files": [
+      {
+        "name": "encoder-epoch-99-avg-1.int8.onnx",
+        "sha256": "32c98281c7bd8b63e3e142d007251b37f120572e8fdea9a4f5a79ce22b10ec4f",
+        "bytes": 187823992
+      },
+      {
+        "name": "decoder-epoch-99-avg-1.int8.onnx",
+        "sha256": "093e23c90869898f761f60aa3363f96d43b9c6e5c06a57860c3a5b3407ab8320",
+        "bytes": 539246
+      },
+      {
+        "name": "joiner-epoch-99-avg-1.int8.onnx",
+        "sha256": "831477d390e59a61f1b6a6f763b9903e6c6366ff6034f1ddba613be82637122f",
+        "bytes": 259335
+      },
+      {
+        "name": "tokens.txt",
+        "sha256": "49e3c2646595fd907228b3c6787069658f67b17377c60aeb8619c4551b2316fb",
+        "bytes": 5048
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "sdk_gphone64_arm64",
+    "os": "Android",
+    "osVersion": "16",
+    "isSimulator": true
+  },
+  "backend": {
+    "kind": "cpu",
+    "requested": "nnapi",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "react-native-sherpa-onnx 0.4.4 (sherpa-onnx 1.12.35, android); provider \"nnapi\", numThreads 4; getAvailableProviders() = [CPU, NNAPI, XNNPACK, QNN]; nnapi EP appended to the ORT session by sherpa-onnx; the package API does not report which EP ran each node (nodes the EP cannot take run on CPU); getNnapiSupport() = providerCompiled true, hasAccelerator false, canInit true; ORT profiler via provider config ProfilingFilePrefix (probe 18320 ms, 3 profile file(s)): CPUExecutionProvider 100215 kernels 100% time; CPU ops: Unsqueezex15164 Addx9052 Concatx8494 Mulx8344 Gatherx7853 Transposex5745 Reshapex5549 DynamicQuantizeMatMulx5461 Slicex4464 Shapex4376 Subx3658 Sigmoidx3348"
+  },
+  "mode": "smoke",
+  "input": {
+    "id": "smoke-librispeech-1188-133604-0022-live",
+    "params": {
+      "modelPath": {
+        "type": "file",
+        "path": "<models>/zipformer-streaming-en-2023-06-21-sherpa-int8"
+      },
+      "modelType": "transducer",
+      "enableEndpoint": false,
+      "decodingMethod": "greedy_search",
+      "numThreads": 4,
+      "provider": "nnapi",
+      "enableInputNormalization": false,
+      "chunkMs": 100,
+      "pacing": "real time (chunk i at t0 + i*chunkMs, awaited)",
+      "api": "createStreamingSTT + SttStream.processAudioChunk per chunk; acceptWaveform(tail padding) + inputFinished + decode while isReady + getResult",
+      "tailPaddingSec": 0.66,
+      "audioDurationMs": 9630
+    }
+  },
+  "timing": {
+    "e2eMs": 10386.264837998897,
+    "clock": "performance.now",
+    "loadWarmMs": 3919.50375200063,
+    "ttftMs": 1265.7716249972582,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "pass",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-06T18:13:54.792Z",
+  "output": {
+    "text": "YOU MUST LOOK AT HIM IN THE FACE FIGHT HIM CONQUER HIM WITH WHAT SCATH YOU MAY YOU NEED NOT THINK TO KEEP OUT OF THE WAY OF HIM",
+    "audioDurationMs": 9630,
+    "rtf": 1.0426321828658551,
+    "partials": [
+      {
+        "atMs": 1265.7716249972582,
+        "chunkIndex": 10,
+        "text": "YOU MUST",
+        "callMs": 248.164249997586
+      },
+      {
+        "atMs": 1500.9165419973433,
+        "chunkIndex": 13,
+        "text": "YOU MUST LOOK AT",
+        "callMs": 174.88145799934864
+      },
+      {
+        "atMs": 1780.704875998199,
+        "chunkIndex": 16,
+        "text": "YOU MUST LOOK AT HIM",
+        "callMs": 157.4414170011878
+      },
+      {
+        "atMs": 2207.2688339985907,
+        "chunkIndex": 20,
+        "text": "YOU MUST LOOK AT HIM IN",
+        "callMs": 197.8833330012858
+      },
+      {
+        "atMs": 2505.713126000017,
+        "chunkIndex": 23,
+        "text": "YOU MUST LOOK AT HIM IN THE FACE",
+        "callMs": 180.28008300065994
+      },
+      {
+        "atMs": 3427.507500998676,
+        "chunkIndex": 32,
+        "text": "YOU MUST LOOK AT HIM IN THE FACE FIGHT",
+        "callMs": 196.643082998693
+      },
+      {
+        "atMs": 3741.725417997688,
+        "chunkIndex": 36,
+        "text": "YOU MUST LOOK AT HIM IN THE FACE FIGHT HIM",
+        "callMs": 124.06316699832678
+      },
+      {
+        "atMs": 4060.798792999238,
+        "chunkIndex": 39,
+        "text": "YOU MUST LOOK AT HIM IN THE FACE FIGHT HIM CON",
+        "callMs": 134.37070799991488
+      },
+      {
+        "atMs": 4374.159084998071,
+        "chunkIndex": 42,
+        "text": "YOU MUST LOOK AT HIM IN THE FACE FIGHT HIM CONQUER",
+        "callMs": 154.83354200050235
+      },
+      {
+        "atMs": 4796.28695999831,
+        "chunkIndex": 45,
+        "text": "YOU MUST LOOK AT HIM IN THE FACE FIGHT HIM CONQUER HIM",
+        "callMs": 267.90049999952316
+      },
+      {
+        "atMs": 5742.722376998514,
+        "chunkIndex": 55,
+        "text": "YOU MUST LOOK AT HIM IN THE FACE FIGHT HIM CONQUER HIM WITH",
+        "callMs": 218.20724999904633
+      },
+      {
+        "atMs": 6213.14625299722,
+        "chunkIndex": 58,
+        "text": "YOU MUST LOOK AT HIM IN THE FACE FIGHT HIM CONQUER HIM WITH WHAT",
+        "callMs": 371.4696249999106
+      },
+      {
+        "atMs": 6498.171585999429,
+        "chunkIndex": 61,
+        "text": "YOU MUST LOOK AT HIM IN THE FACE FIGHT HIM CONQUER HIM WITH WHAT SCA",
+        "callMs": 212.65116700157523
+      },
+      {
+        "atMs": 6796.841419998556,
+        "chunkIndex": 64,
+        "text": "YOU MUST LOOK AT HIM IN THE FACE FIGHT HIM CONQUER HIM WITH WHAT SCATH YOU",
+        "callMs": 241.83029200136662
+      },
+      {
+        "atMs": 7074.926378000528,
+        "chunkIndex": 68,
+        "text": "YOU MUST LOOK AT HIM IN THE FACE FIGHT HIM CONQUER HIM WITH WHAT SCATH YOU MAY",
+        "callMs": 206.9577500000596
+      },
+      {
+        "atMs": 7616.579377997667,
+        "chunkIndex": 74,
+        "text": "YOU MUST LOOK AT HIM IN THE FACE FIGHT HIM CONQUER HIM WITH WHAT SCATH YOU MAY YOU",
+        "callMs": 213.82920799776912
+      },
+      {
+        "atMs": 7805.852837000042,
+        "chunkIndex": 77,
+        "text": "YOU MUST LOOK AT HIM IN THE FACE FIGHT HIM CONQUER HIM WITH WHAT SCATH YOU MAY YOU NEED",
+        "callMs": 99.13900000229478
+      },
+      {
+        "atMs": 8169.67004499957,
+        "chunkIndex": 80,
+        "text": "YOU MUST LOOK AT HIM IN THE FACE FIGHT HIM CONQUER HIM WITH WHAT SCATH YOU MAY YOU NEED NOT",
+        "callMs": 166.90866599977016
+      },
+      {
+        "atMs": 8637.137211997062,
+        "chunkIndex": 84,
+        "text": "YOU MUST LOOK AT HIM IN THE FACE FIGHT HIM CONQUER HIM WITH WHAT SCATH YOU MAY YOU NEED NOT THINK TO",
+        "callMs": 233.58429199829698
+      },
+      {
+        "atMs": 8968.214836999774,
+        "chunkIndex": 87,
+        "text": "YOU MUST LOOK AT HIM IN THE FACE FIGHT HIM CONQUER HIM WITH WHAT SCATH YOU MAY YOU NEED NOT THINK TO KEEP OUT",
+        "callMs": 251.89958300068974
+      },
+      {
+        "atMs": 9196.12133700028,
+        "chunkIndex": 90,
+        "text": "YOU MUST LOOK AT HIM IN THE FACE FIGHT HIM CONQUER HIM WITH WHAT SCATH YOU MAY YOU NEED NOT THINK TO KEEP OUT OF THE WAY",
+        "callMs": 160.7833750024438
+      },
+      {
+        "atMs": 9492.39229599759,
+        "chunkIndex": 93,
+        "text": "YOU MUST LOOK AT HIM IN THE FACE FIGHT HIM CONQUER HIM WITH WHAT SCATH YOU MAY YOU NEED NOT THINK TO KEEP OUT OF THE WAY OF HIM",
+        "callMs": 190.6438330002129
+      }
+    ],
+    "firstPartialMs": 1265.7716249972582,
+    "tailLatencyMs": 395.84629200026393,
+    "feedLagMs": 14.701628997921944,
+    "chunks": 97,
+    "chunkMs": 100,
+    "maxChunkCallMs": 371.4696249999106
+  },
+  "sanityNote": "22 partials; YOU MUST LOOK AT HIM IN THE FACE FIGHT HIM CONQUER HIM WITH WHAT SCATH YOU MAY YOU NEED NOT THINK TO"
+}

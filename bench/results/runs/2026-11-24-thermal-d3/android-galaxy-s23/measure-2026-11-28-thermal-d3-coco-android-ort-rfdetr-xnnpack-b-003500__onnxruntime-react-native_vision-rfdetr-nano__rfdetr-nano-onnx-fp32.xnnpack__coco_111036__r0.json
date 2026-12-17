@@ -1,0 +1,1193 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-28-thermal-d3-coco-android-ort-rfdetr-xnnpack-b-003500__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.xnnpack__coco_111036__r0",
+  "planId": "measure-2026-11-28-thermal-d3-coco-android-ort-rfdetr-xnnpack-b-003500",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "xnnpack",
+    "requested": "xnnpack",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"xnnpack\"}, cpu]; registered EPs [cpu, xnnpack, nnapi]; intraOpNumThreads 4; ORT profiler (probe run 716 ms): CPUExecutionProvider 676 kernels 18% time, XnnpackExecutionProvider 127 kernels 82% time; CPU ops: Reshapex238 Transposex79 Mulx75 Addx51 LayerNormalizationx29 MatMulx26 ReduceMeanx18 Slicex17 Unsqueezex16 Divx15 Concatx13 Gelux12"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:111036",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "xnnpack"
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider",
+        "XnnpackExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 676,
+          "XnnpackExecutionProvider": 127
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 124557,
+          "XnnpackExecutionProvider": 578241
+        },
+        "cpuOps": {
+          "Transpose": 79,
+          "Reshape": 238,
+          "Concat": 13,
+          "Add": 51,
+          "Split": 7,
+          "Tile": 2,
+          "LayerNormalization": 29,
+          "Mul": 75,
+          "Squeeze": 5,
+          "MatMul": 26,
+          "Gelu": 12,
+          "SkipLayerNormalization": 7,
+          "Slice": 17,
+          "ReduceMean": 18,
+          "Sub": 11,
+          "Pow": 9,
+          "Sqrt": 9,
+          "Div": 15,
+          "QuickGelu": 8,
+          "Where": 1,
+          "Relu": 7,
+          "Exp": 2,
+          "ReduceMax": 1,
+          "TopK": 1,
+          "Unsqueeze": 16,
+          "GatherElements": 1,
+          "Cos": 4,
+          "Sin": 4,
+          "FusedMatMul": 2,
+          "Gather": 2,
+          "GridSample": 2,
+          "ReduceSum": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "xnnpack"
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 425,
+      "inputH": 640,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 210,
+      "preprocessMs": 26,
+      "sessionRunMs": 603,
+      "postprocessMs": 28
+    }
+  },
+  "timing": {
+    "e2eMs": 656.9302600026131,
+    "clock": "performance.now",
+    "loadColdMs": 1324.8616140186787,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-27T23:35:32.039Z",
+  "memory": {
+    "baselineMb": 95.8828125,
+    "loadedMb": 366.2060546875,
+    "peakMb": 668.921875,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1097.7109375,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "car",
+        "score": 0.931,
+        "box": [
+          0.5891,
+          0.0006,
+          0.9999,
+          0.2188
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.7875,
+        "box": [
+          0.1085,
+          0.0266,
+          0.9239,
+          0.9374
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.1889,
+        "box": [
+          0.4794,
+          0.0001,
+          0.6767,
+          0.0544
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.1885,
+        "box": [
+          0.1066,
+          0.191,
+          0.9196,
+          0.9099
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.183,
+        "box": [
+          0.1068,
+          0.1876,
+          0.9226,
+          0.9319
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.1615,
+        "box": [
+          0.2134,
+          0.2492,
+          0.9226,
+          0.8689
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.1384,
+        "box": [
+          0.2204,
+          0.2452,
+          0.9214,
+          0.8736
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.1357,
+        "box": [
+          0.1088,
+          0.0274,
+          0.8145,
+          0.4129
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.1247,
+        "box": [
+          0.1107,
+          0.1606,
+          0.9232,
+          0.9354
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1205,
+        "box": [
+          0,
+          0.8542,
+          0.2232,
+          0.9982
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.1098,
+        "box": [
+          0.1317,
+          0.0242,
+          0.7094,
+          0.2399
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.109,
+        "box": [
+          0.2323,
+          0.3509,
+          0.8738,
+          0.6839
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.1022,
+        "box": [
+          0.2143,
+          0.2444,
+          0.9178,
+          0.9184
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0852,
+        "box": [
+          0.6733,
+          0,
+          0.8624,
+          0.0531
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0849,
+        "box": [
+          0.084,
+          0.0199,
+          0.9203,
+          0.963
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0824,
+        "box": [
+          0.2323,
+          0.3509,
+          0.8738,
+          0.6839
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0821,
+        "box": [
+          0.228,
+          0.3264,
+          0.8681,
+          0.6815
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0797,
+        "box": [
+          0.1055,
+          0.1033,
+          0.9133,
+          0.9183
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0783,
+        "box": [
+          0.4794,
+          0.0001,
+          0.6767,
+          0.0544
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0739,
+        "box": [
+          0.1107,
+          0.0314,
+          0.9129,
+          0.867
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0709,
+        "box": [
+          0.5923,
+          0.001,
+          0.9995,
+          0.2174
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.07,
+        "box": [
+          0.2134,
+          0.2492,
+          0.9226,
+          0.8689
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0696,
+        "box": [
+          0.2213,
+          0.2457,
+          0.8552,
+          0.6958
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0684,
+        "box": [
+          0.4696,
+          0,
+          0.7826,
+          0.0547
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0677,
+        "box": [
+          0.1124,
+          0.0277,
+          0.8596,
+          0.6357
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0675,
+        "box": [
+          0.228,
+          0.3264,
+          0.8681,
+          0.6815
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0668,
+        "box": [
+          0.4781,
+          0.0004,
+          0.5103,
+          0.0453
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0663,
+        "box": [
+          0.1232,
+          0.2259,
+          0.9955,
+          0.9837
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0626,
+        "box": [
+          0.662,
+          0.0001,
+          0.7563,
+          0.0504
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0617,
+        "box": [
+          0.1671,
+          0.1767,
+          0.8641,
+          0.6882
+        ]
+      },
+      {
+        "label": "suitcase",
+        "score": 0.0588,
+        "box": [
+          0,
+          0.8542,
+          0.2232,
+          0.9982
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0576,
+        "box": [
+          0.1551,
+          0.2181,
+          0.9169,
+          0.9075
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0574,
+        "box": [
+          0.1515,
+          0.0272,
+          0.7072,
+          0.1901
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0555,
+        "box": [
+          0.1165,
+          0.0305,
+          0.7171,
+          0.404
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0546,
+        "box": [
+          0.1106,
+          0.0295,
+          0.8543,
+          0.6666
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0545,
+        "box": [
+          0.1088,
+          0.0305,
+          0.7101,
+          0.4095
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0536,
+        "box": [
+          0.2341,
+          0.3533,
+          0.8739,
+          0.6844
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0536,
+        "box": [
+          0.2204,
+          0.2452,
+          0.9214,
+          0.8736
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.0531,
+        "box": [
+          0,
+          0.8542,
+          0.2232,
+          0.9982
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0519,
+        "box": [
+          0.1221,
+          0.0281,
+          0.709,
+          0.3671
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0506,
+        "box": [
+          0.1066,
+          0.191,
+          0.9196,
+          0.9099
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0505,
+        "box": [
+          0.2549,
+          0.6826,
+          0.9212,
+          0.8631
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0493,
+        "box": [
+          0.1035,
+          0.1637,
+          0.8544,
+          0.6885
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0489,
+        "box": [
+          0.2008,
+          0.203,
+          0.8676,
+          0.691
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0488,
+        "box": [
+          0.4794,
+          0.0001,
+          0.6767,
+          0.0544
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0488,
+        "box": [
+          0.1177,
+          0.1971,
+          0.9207,
+          0.9372
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0483,
+        "box": [
+          0.2089,
+          0.2324,
+          0.9979,
+          0.9506
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0482,
+        "box": [
+          0.2428,
+          0.678,
+          0.9196,
+          0.916
+        ]
+      },
+      {
+        "label": "couch",
+        "score": 0.0476,
+        "box": [
+          0.084,
+          0.0199,
+          0.9203,
+          0.963
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0476,
+        "box": [
+          0.4788,
+          0,
+          0.7127,
+          0.0553
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0473,
+        "box": [
+          0.1066,
+          0.191,
+          0.9196,
+          0.9099
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0472,
+        "box": [
+          0.671,
+          0,
+          1,
+          0.0509
+        ]
+      },
+      {
+        "label": "suitcase",
+        "score": 0.0471,
+        "box": [
+          0.1085,
+          0.0266,
+          0.9239,
+          0.9374
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0458,
+        "box": [
+          0.2086,
+          0.2633,
+          0.9051,
+          0.8711
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0456,
+        "box": [
+          0.1118,
+          0.1704,
+          1,
+          0.9855
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0454,
+        "box": [
+          0.084,
+          0.0199,
+          0.9203,
+          0.963
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0452,
+        "box": [
+          0.4781,
+          0.0004,
+          0.5103,
+          0.0453
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0451,
+        "box": [
+          0.6652,
+          0.0005,
+          0.7934,
+          0.0476
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0442,
+        "box": [
+          0.1926,
+          0.2196,
+          0.8988,
+          0.8731
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0439,
+        "box": [
+          0.2182,
+          0.2556,
+          0.907,
+          0.8684
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0436,
+        "box": [
+          0.8052,
+          0,
+          1,
+          0.0687
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0434,
+        "box": [
+          0.1093,
+          0.1643,
+          0.8269,
+          0.4072
+        ]
+      },
+      {
+        "label": "microwave",
+        "score": 0.0426,
+        "box": [
+          0.2323,
+          0.3509,
+          0.8738,
+          0.6839
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0425,
+        "box": [
+          0.4696,
+          0,
+          0.7826,
+          0.0547
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0421,
+        "box": [
+          0.0013,
+          0.3537,
+          0.1541,
+          0.8781
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0417,
+        "box": [
+          0.1121,
+          0.1624,
+          0.7945,
+          0.4099
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0416,
+        "box": [
+          0.084,
+          0.0199,
+          0.9203,
+          0.963
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0411,
+        "box": [
+          0.225,
+          0.2511,
+          0.9122,
+          0.8735
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.041,
+        "box": [
+          0.1697,
+          0.8482,
+          0.9212,
+          0.9943
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0408,
+        "box": [
+          0.1447,
+          0.8424,
+          0.9172,
+          0.9901
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0408,
+        "box": [
+          0.5923,
+          0.001,
+          0.9995,
+          0.2174
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0403,
+        "box": [
+          0.2341,
+          0.3533,
+          0.8739,
+          0.6844
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0402,
+        "box": [
+          0.4757,
+          0,
+          0.8105,
+          0.0892
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0398,
+        "box": [
+          0.1045,
+          0.0154,
+          0.8523,
+          0.673
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0394,
+        "box": [
+          0.81,
+          0.233,
+          0.9996,
+          0.9742
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0393,
+        "box": [
+          0.0013,
+          0.3537,
+          0.1541,
+          0.8781
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0388,
+        "box": [
+          0.1106,
+          0.0334,
+          0.9018,
+          0.8907
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0387,
+        "box": [
+          0,
+          0.8542,
+          0.2232,
+          0.9982
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0384,
+        "box": [
+          0.2147,
+          0.2501,
+          0.915,
+          0.8683
+        ]
+      },
+      {
+        "label": "couch",
+        "score": 0.0374,
+        "box": [
+          0.2134,
+          0.2492,
+          0.9226,
+          0.8689
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0374,
+        "box": [
+          0.8312,
+          0.4052,
+          0.9999,
+          0.9739
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0371,
+        "box": [
+          0.2302,
+          0.3508,
+          0.9182,
+          0.8681
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.037,
+        "box": [
+          0.2143,
+          0.2444,
+          0.9178,
+          0.9184
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.037,
+        "box": [
+          0.2088,
+          0.2577,
+          0.8907,
+          0.8795
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0369,
+        "box": [
+          0.1124,
+          0.1719,
+          0.9137,
+          0.8997
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0368,
+        "box": [
+          0.1129,
+          0.1818,
+          0.9057,
+          0.7372
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0367,
+        "box": [
+          0,
+          0.8542,
+          0.2232,
+          0.9982
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0364,
+        "box": [
+          0.2136,
+          0.254,
+          0.9093,
+          0.8712
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0361,
+        "box": [
+          0,
+          0.8542,
+          0.2232,
+          0.9982
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.036,
+        "box": [
+          0.1359,
+          0.025,
+          0.7132,
+          0.2332
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0357,
+        "box": [
+          0.662,
+          0.0001,
+          0.7563,
+          0.0504
+        ]
+      },
+      {
+        "label": "couch",
+        "score": 0.0355,
+        "box": [
+          0.1066,
+          0.191,
+          0.9196,
+          0.9099
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0354,
+        "box": [
+          0.6797,
+          0,
+          0.9978,
+          0.0613
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0354,
+        "box": [
+          0.1097,
+          0.0332,
+          0.9026,
+          0.7567
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0354,
+        "box": [
+          0.1055,
+          0.1033,
+          0.9133,
+          0.9183
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.035,
+        "box": [
+          0.1135,
+          0.0312,
+          0.9101,
+          0.8202
+        ]
+      },
+      {
+        "label": "microwave",
+        "score": 0.035,
+        "box": [
+          0.228,
+          0.3264,
+          0.8681,
+          0.6815
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0346,
+        "box": [
+          0.0057,
+          0.3371,
+          0.9228,
+          0.9913
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0346,
+        "box": [
+          0.81,
+          0.233,
+          0.9996,
+          0.9742
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.0345,
+        "box": [
+          0.084,
+          0.0199,
+          0.9203,
+          0.963
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 3
+  }
+}

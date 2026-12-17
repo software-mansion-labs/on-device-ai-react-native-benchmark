@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-10-d1-pilot-ios-160424-2026-11-10-17-33-20__llama.rn_llm__qwen3-1.7b-gguf-q4_0.metal__chat-latency_chat-01__r8",
+  "planId": "measure-2026-11-10-d1-pilot-ios-160424-2026-11-10-17-33-20",
+  "adapterId": "llama.rn/llm",
+  "tool": "llama.rn",
+  "toolVersion": "0.13.0-rc.9",
+  "variant": "main",
+  "family": "llm",
+  "model": {
+    "id": "qwen3-1.7b-gguf-q4_0",
+    "name": "Qwen3 1.7B",
+    "file": "Qwen3-1.7B-Q4_0.gguf",
+    "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+    "bytes": 1056782912,
+    "quant": "Q4_0",
+    "files": [
+      {
+        "name": "Qwen3-1.7B-Q4_0.gguf",
+        "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+        "bytes": 1056782912
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "metal",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "llama.rn 0.13.0-rc.9 (build 11960 8642541); n_threads 4; requested gpu; used devices [MTL0]; available [MTL0(MTL/gpu), BLAS(BLAS/accel), CPU(CPU/cpu)]; context.gpu = true; native log: offloaded 29/29 layers to GPU",
+    "requested": "metal"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 8,
+    "warmup": false,
+    "block": 8
+  },
+  "input": {
+    "id": "chat-latency:chat-01",
+    "dataset": "chat-latency",
+    "params": {
+      "temperature": 0,
+      "top_k": 1,
+      "enable_thinking": false,
+      "jinja": true,
+      "n_predict": 256,
+      "mode": "gpu",
+      "contextOptions": {
+        "n_ctx": 2048,
+        "n_threads": 4,
+        "use_mlock": false,
+        "n_gpu_layers": 99
+      },
+      "initLog": [
+        "llama_prepare_model_devices: using device MTL0 (Apple A19 GPU) (unknown id) - 5460 MiB free",
+        "load_tensors: offloading output layer to GPU",
+        "load_tensors: offloading 27 repeating layers to GPU",
+        "load_tensors: offloaded 29/29 layers to GPU",
+        "load_all_data: device MTL0 does not support async, host buffers or events",
+        "load_all_data: no device found for buffer type CPU for async uploads",
+        "ggml_metal_init: allocating",
+        "ggml_metal_init: picking default device: Apple A19 GPU",
+        "ggml_metal_init: use fusion         = true",
+        "ggml_metal_init: use concurrency    = true",
+        "ggml_metal_init: use graph optimize = true",
+        "llama_context: enumerating backends",
+        "llama_context: backend_ptrs.size() = 3"
+      ],
+      "availableDevices": [
+        {
+          "backend": "MTL",
+          "type": "gpu",
+          "deviceName": "MTL0"
+        },
+        {
+          "backend": "BLAS",
+          "type": "accel",
+          "deviceName": "BLAS"
+        },
+        {
+          "backend": "CPU",
+          "type": "cpu",
+          "deviceName": "CPU"
+        }
+      ],
+      "chatFormat": 2,
+      "api": "LlamaContext.completion({messages}, onToken)",
+      "thinking": "off:api",
+      "thinkingDetail": "llama.rn completion({ enable_thinking: false }) -> chat template kwarg",
+      "thinkStrip": {
+        "blocks": 1,
+        "emptyBlocks": 1,
+        "chars": 19,
+        "inTokensOut": true
+      },
+      "ttftBasis": "stream"
+    }
+  },
+  "timing": {
+    "e2eMs": 356.38291704654694,
+    "clock": "performance.now",
+    "loadColdMs": 389.7218749523163,
+    "loadWarmMs": 503.6343329548836,
+    "ttftMs": 76.09058302640915,
+    "engineMs": 409.37699999999995,
+    "prefillMs": 75.179,
+    "decodeMs": 334.198,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-10T17:00:32.633Z",
+  "tokens": {
+    "in": 19,
+    "out": 14,
+    "source": "library"
+  },
+  "output": {
+    "text": "Hello! I'm doing great, thanks for asking. How about you?",
+    "finishReason": "eos",
+    "prefillTokPerS": 252.73015070697932,
+    "decodeTokPerS": 41.8913338799155
+  },
+  "memory": {
+    "baselineMb": 38.45402526855469,
+    "loadedMb": 2138.8623809814453,
+    "peakMb": 2153.4717559814453,
+    "metric": "phys_footprint"
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "schemaVersion": "1.0.0",
+  "tool": "expo-ai-kit",
+  "toolVersion": "0.18.2",
+  "platform": "ios",
+  "snapshotDate": "2026-11-20",
+  "assessor": "the benchmark authors during adapter work (AI assisted)",
+  "secondChecker": null,
+  "notes": [
+    "iOS = iPhone 17 (iOS 26.5.2) Release build of variant native, and the iOS 27 simulator (only OCR and LiteRT-LM CPU run there, finding 3)."
+  ],
+  "readiness": {
+    "bringYourOwnModel": {
+      "value": "generic-format",
+      "note": "registerModel() accepts any `.litertlm` (downloadUrl, sha256, sizeBytes, licence, ...) and then downloadModel/setModel work like a built-in; the models guide says registrations are in memory and must be repeated each launch. Conversion to `.litertlm` is not documented by the package. There is no load-from-path API (finding 7): files must sit in the package's model dir. No custom STT, embedding or vision model API.",
+      "evidence": [
+        "node_modules/expo-ai-kit/build/models.d.ts (registerModel)",
+        "https://expo-ai-kit.dev/guides/models",
+        "bench/docs/tools/expo-ai-kit.md finding 7"
+      ]
+    },
+    "exampleAppRuns": {
+      "value": "after-fixes",
+      "note": "Package's own example app (https://github.com/saidkaban/expo-ai-kit at v0.18.2 (5567b82f97f0d2766e47f5662bf7e5fa447e10e1), example/; Expo prebuild (CNG) app, Expo ~56.0.8, RN 0.85.3, old architecture (newArchEnabled false), npm), built on 2026-11-23. Checked on iOS simulator iPhone 16 Pro Max (D4-C iOS18, created for this run) iOS 18.6 (22G86); on iOS 27.0 it does not launch plus an unsigned arm64 device build (ok), not on the phone (deviation from the plan: a free Apple team cannot sign a dozen extra apps). Built and launched only after changes. Fixes: (1) Bumped the Expo SDK 56 patch versions in example/package.json + package-lock.json (`npm i expo@~56.0.24 && npx expo install --fix`: expo ~56.0.8 -> ~56.0.24, expo-build-properties -> ~56.0.27, expo-constants -> ~56.0.27, expo-dev…; (2) After the bump, deleted the generated ios/Podfile.lock and re-ran pod install (CocoaPods refused: 'You should run pod update ExpoFont'); (3) Ran the app on an iOS 18.6 simulator runtime instead of iOS 27.0: on the iOS 27.0 simulator the app is killed at launch with 'Application failed to launch: UIScene life cycle is required for apps built with this SDK' (Expo SDK 56…. Undocumented steps: (1) The first `pod install` crashed with Errno::ENOENT in the shared CocoaPods cache (~/Library/Caches/CocoaPods/.../React-Core-prebuilt/.../InspectorInterfaces.h), most likely a race with other agents' concurrent pod installs; a pla…. Inference in the example: iOS 18.6 sim: 'Send' with active model apple-fm left the reply at '…' (Apple Foundation Models need iOS 26+ with Apple Intelligence); status lines show speech-to-text unavailable (os-version), vision cutout/labels/faces unavailable (device), OCR available. Gemma 4 E2B LiteRT-LM download (2.59 GB) n… Library version the example built against: 0.18.2: example/package.json has \"expo-ai-kit\": \"file:..\" and the root was built from the v0.18.2 checkout; `pod install` listed 'Installing ExpoAiKit (0.18.2)'; LiteRT-LM CLiteRTLM.xcframework downloaded by the podspec prepare_command into ios/Vendor Notes: Research guessed both blockers (SDK 56 vs Xcode 27). Consequence for phones: an app built with the iOS 27.2 SDK without scene lifecycle should also be refused on the iOS 27 iPhone 17, so on current toolchain + OS the example only runs on iOS <= 18.x (not verified on hardware). Fixing that properly needs a scene-delegate migration (e.g. moving to Expo SDK 57/58), out of the time box. Release configuration used to avoid Metro. The fixed package.json/lock are saved in /tmp/d4-examples/expo-ai-kit/…",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/examples/expo-ai-kit.json",
+        "bench/docs/data/d4-examples/expo-ai-kit.ios.png",
+        "bench/docs/data/D4-examples-research.md"
+      ]
+    },
+    "buildTimeClean": {
+      "value": 50.3,
+      "note": "Clean Release build of a probe app = the bench app with only expo-ai-kit linked (2026-11-20/23; unsigned arm64 Release xcodebuild, empty DerivedData, pod install timed separately; warm global Gradle / CocoaPods caches, prebuilt React Native core). 50.3 s against 52.9 s for the same app with no AI library (2 runs, stdev 1.6 s): the library adds -2.6 s; differences within about 5 s are noise. pod install 18.2 s (base 20.2 s), not included. One build per library.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/expo-ai-kit.ios.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md"
+      ]
+    },
+    "expoCompatibility": {
+      "value": "managed-config-plugin",
+      "note": "Ships a config plugin (app.plugin.js); on iOS no manual native edits were needed.",
+      "evidence": [
+        "node_modules/expo-ai-kit/app.plugin.js",
+        "bench/docs/tools/expo-ai-kit.md, Install log"
+      ]
+    },
+    "licenceClarity": {
+      "value": "partly",
+      "note": "MIT LICENSE file present and every registry model has a licence field, but the docs site and the registry disagree on the Gemma 4 licence (Apache-2.0 vs Gemma), and the OS / ML Kit models' terms are not stated by the package.",
+      "evidence": [
+        "node_modules/expo-ai-kit/LICENSE",
+        "node_modules/expo-ai-kit/src/models.ts",
+        "https://expo-ai-kit.dev/guides/models",
+        "bench/data/models/manifest.json"
+      ]
+    },
+    "readyModels": {
+      "value": {
+        "llm": {
+          "count": 7,
+          "observed": [
+            "apple-foundation-models-system",
+            "qwen3-1.7b-litertlm-wi4b32 (registered by the bench, LiteRT-LM CPU)"
+          ]
+        },
+        "vlm": {
+          "count": 0,
+          "observed": []
+        },
+        "stt": {
+          "count": 1,
+          "observed": [
+            "apple-speech-transcriber-system"
+          ]
+        },
+        "tts": {
+          "count": 0,
+          "observed": []
+        },
+        "embed": {
+          "count": 1,
+          "observed": [
+            "apple-nlcontextualembedding-system"
+          ]
+        },
+        "vision": {
+          "count": 4,
+          "observed": [
+            "apple-vision-text-recognition-system",
+            "apple-vision-classify-image-system",
+            "apple-vision-face-rectangles-system"
+          ]
+        }
+      },
+      "note": "llm = 1 OS model (Apple Foundation Models) + 6 downloadable LiteRT-LM models in the 0.18.2 registry (src/models.ts): Gemma 4 E2B, Gemma 4 E4B, Qwen3 0.6B, Qwen3 1.7B, Qwen3 4B, Phi-4 Mini, all text-only (LLMMessage content is a string). The qwen3-1.7b entry is stale: its pinned sha no longer matches the Hugging Face file, so downloadModel('qwen3-1.7b') would fail the hash check, and current HF files need LiteRT-LM >= 0.18 while the package bundles 0.12.0 (iOS) / 0.10.0 (Android) (finding 10); the bench registered an older 4-bit Qwen3 file itself. The docs site models page lists only gemma-e2b and gemma-e4b. OS families: SpeechAnalyzer (stt), NLContextualEmbedding (embed), Apple Vision (vision: 4, one per task the package exposes: OCR, labels, faces, background removal; same counting as the ML Kit models on Android). No TTS.",
+      "evidence": [
+        "node_modules/expo-ai-kit/src/models.ts",
+        "node_modules/expo-ai-kit/build/index.d.ts",
+        "bench/docs/tools/expo-ai-kit.md, Status per family and Manifest, finding 10",
+        "https://expo-ai-kit.dev/guides/models"
+      ]
+    },
+    "readyModelsCommercial": {
+      "value": {
+        "llm": {
+          "count": 6,
+          "observed": []
+        },
+        "vlm": {
+          "count": 0,
+          "observed": []
+        },
+        "stt": {
+          "count": null,
+          "observed": []
+        },
+        "tts": {
+          "count": 0,
+          "observed": []
+        },
+        "embed": {
+          "count": null,
+          "observed": []
+        },
+        "vision": {
+          "count": null,
+          "observed": []
+        }
+      },
+      "note": "LiteRT-LM catalogue licences from the registry: Gemma (2), Apache-2.0 (3 Qwen3), MIT (Phi-4 Mini), all commercial under the plan section 3 rule, so llm = 6 (a lower bound: the built-in OS model is not classified). Contradiction: the docs models page gives Gemma 4 E2B/E4B as Apache-2.0, the 0.18.2 registry says `Gemma`; both allow commercial use. OS and ML Kit models (Apple SLA, ML Kit Terms of Service) are not classified by the plan rule: null.",
+      "evidence": [
+        "node_modules/expo-ai-kit/src/models.ts (license fields)",
+        "https://expo-ai-kit.dev/guides/models",
+        "bench/data/models/manifest.json"
+      ]
+    },
+    "conversionEffort": {
+      "value": {
+        "llm": {
+          "referenceModel": "Qwen3 1.7B fine-tune (safetensors)",
+          "possible": null,
+          "toolchain": null,
+          "steps": null
+        },
+        "stt": {
+          "referenceModel": "Whisper small fine-tune (safetensors)",
+          "possible": false,
+          "toolchain": null,
+          "steps": null
+        },
+        "embed": {
+          "referenceModel": "BAAI/bge-small-en-v1.5 fine-tune (PyTorch)",
+          "possible": false,
+          "toolchain": null,
+          "steps": null
+        },
+        "vision": {
+          "referenceModel": "YOLO26n or RF-DETR Nano checkpoint (PyTorch)",
+          "possible": false,
+          "toolchain": null,
+          "steps": null
+        }
+      },
+      "note": "llm: the package loads any .litertlm through registerModel, but documents no conversion path; whether a Qwen3 fine-tune converts depends on Google's LiteRT-LM tooling (not checked here), and the file must match the bundled LiteRT-LM 0.12.0 (finding 10). stt, embed and vision use OS models only on iOS: no custom model.",
+      "evidence": [
+        "https://expo-ai-kit.dev/guides/models",
+        "node_modules/expo-ai-kit/build/models.d.ts",
+        "bench/docs/tools/expo-ai-kit.md finding 10"
+      ]
+    },
+    "featuresOutOfTheBox": {
+      "value": {
+        "streaming": "works",
+        "cancellation": "works",
+        "structuredOutput": "works",
+        "toolCalling": "works",
+        "imageInput": "not-available",
+        "sttFile": "works",
+        "liveStt": "works",
+        "tts": "not-available",
+        "ttsStreaming": "not-available",
+        "embeddings": "works",
+        "batchEmbeddings": "works",
+        "rag": "works",
+        "modelDownload": "works",
+        "imageDecoding": "works",
+        "visionTaskApi": "works",
+        "unload": "works"
+      },
+      "note": "streaming: streamMessage onToken (Apple FM, Gemini Nano, LiteRT-LM). cancellation: handle.stop() (not exercised). structured: generateObject = schema in the prompt, JSON extraction, the package's validator and up to 2 repair re-prompts; not constrained decoding on any engine; with Qwen3 it threw INFERENCE_FAILED for 23-24 % of the C2 cases (finding 15). tools: generateText({ tools }) (not exercised). No image input to the LLM. modelDownload: downloadModel with onProgress, sha256 check, cancel/delete (not exercised: the bench pre-seeds the file). rag: chunkText + createVectorStore (not exercised). vision task calls take a file URI. unload: unloadModel(). liveStt: streamTranscription is microphone-only (no file or chunk input), so it was not adapted (finding 11). stt: transcribe({ audio: { uri } }) whole file. Image labels and faces are refused on the simulator (finding 3). NLContextualEmbedding vectors do not work for retrieval (nDCG@10 0.135, finding 16).",
+      "evidence": [
+        "bench/docs/tools/expo-ai-kit.md findings 3, 4, 11, 15, 16; API used per family",
+        "node_modules/expo-ai-kit/build/index.d.ts",
+        "node_modules/expo-ai-kit/build/rag.d.ts",
+        "node_modules/expo-ai-kit/build/types.d.ts"
+      ]
+    },
+    "backendsReady": {
+      "value": {
+        "system": true,
+        "cpu": true,
+        "gpu-metal": false
+      },
+      "note": "system: Apple FM, Speech, NaturalLanguage and Vision produced results (llm 313, structured 100, stt 610, embed 172, vision 1600). cpu: LiteRT-LM Qwen3 (llm 320, structured 100). gpu-metal: setModel(id, { backend: 'gpu' }) failed with failedToCreateEngine for Qwen3 (34/994 ops delegated, finding 5); `auto` would fall back to CPU silently. The package reports no backend; values are the requested ones (finding 13).",
+      "evidence": [
+        "bench/docs/tools/expo-ai-kit.md findings 5, 13; Status per family",
+        "bench/data/developer-level/_snapshot/backends-observed.json (expo-ai-kit ios rows)"
+      ]
+    },
+    "installSteps": {
+      "value": {
+        "total": 3,
+        "outsideAppCode": 1
+      },
+      "note": "Guide (README, Get started): npx expo install expo-ai-kit; plugin options in app config; native build. Outside app code on iOS: the config plugin options (llm, speech, vision, androidEmbeddings) in app.config.ts. pod install runs the package's prepare_command, which downloads CLiteRTLM.xcframework 0.12.0 (~122 MB). The iPhone launch was blocked by signing / developer trust (finding 2), a bench account issue, not a package step.",
+      "evidence": [
+        "bench/docs/tools/expo-ai-kit.md, Install log steps 1-3, 5-6; finding 2",
+        "https://expo-ai-kit.dev/get-started",
+        "bench/apps/rn/app.config.ts"
+      ]
+    },
+    "modelManagement": {
+      "value": "download-cache-progress",
+      "note": "downloadModel(id, { onProgress }) with sha256 check, cancelDownload, deleteModel, getDownloadedModels; files live in Library/Application Support/ExpoAiKit/Models/<id>.litertlm. Not exercised: the bench registers the manifest model and moves its own file into that dir (finding 7).",
+      "evidence": [
+        "node_modules/expo-ai-kit/build/index.d.ts (downloadModel, deleteModel)",
+        "bench/docs/tools/expo-ai-kit.md finding 7"
+      ]
+    },
+    "appSizeDelta": {
+      "value": 12.32,
+      "note": "Zip of Payload/<App>.app (unsigned IPA equivalent, arm64) of the probe app with only expo-ai-kit linked, minus the same app with no AI library (11.63 MB): +12.32 MB. Models are not included (downloaded at runtime). Size repeats to a few bytes. Earlier observation: iPhone .app of variant native 76 MB; README states LiteRT-LM adds about 30 MB of iOS arm64 code.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/expo-ai-kit.ios.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md",
+        "bench/docs/tools/expo-ai-kit.md, Definition of Done",
+        "node_modules/expo-ai-kit/README.md (Build options)"
+      ]
+    },
+    "platformParity": {
+      "value": {
+        "onlyOnThisPlatform": [
+          "embeddings with no download (system NLContextualEmbedding)",
+          "vision with no build option (Apple Vision)",
+          "file STT faster than real time (RTF about 0.04)"
+        ],
+        "missingOnThisPlatform": [
+          "retrieval-grade embeddings (Android EmbeddingGemma nDCG@10 0.620 vs iOS 0.135)"
+        ]
+      },
+      "note": "Same JS API on both platforms; engines differ.",
+      "evidence": [
+        "bench/docs/tools/expo-ai-kit.md findings 8, 16",
+        "node_modules/expo-ai-kit/README.md"
+      ]
+    },
+    "maintenance": {
+      "value": {
+        "releasesLast12Months": 55,
+        "issuesOpened90d": 0,
+        "issuesClosed90d": 0,
+        "medianFirstResponseHours": null,
+        "newArchitecture": true,
+        "minOs": "iOS 15.1 (podspec); Apple FM and speech need iOS 26"
+      },
+      "note": "Single repo saidkaban/expo-ai-kit, no issues opened in the 90-day window (so no first-response median). 55 stable releases in 12 months (first published 2025-12-05, latest 2026-11-09), i.e. roughly one a week. newArchitecture true: Expo module, ran in the New Architecture app (Expo 58).",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json (tools.expo-ai-kit)",
+        "node_modules/expo-ai-kit/ios/ExpoAiKit.podspec",
+        "node_modules/expo-ai-kit/README.md"
+      ]
+    }
+  },
+  "rubric": {
+    "docs": {
+      "score": 1,
+      "note": "README + docs site + app.plugin.js JSDoc cover every option and the main APIs, and the install steps matched. Gaps: the Android release build needs keep rules for ML Kit, LiteRT-LM, protobuf and Flogger that are not documented (R8 broke vision, LLM and embeddings, finding 6); the GPU path needs a libOpenCL `<uses-native-library>` the package does not declare (finding 5); the registry entry qwen3-1.7b is stale (finding 10); the docs site's model list and licences differ from 0.18.2; the `'gpu'` backend doc promises ~40-50 tok/s while Qwen3 GPU fails on both phones; no conversion guide for registerModel.",
+      "evidence": [
+        "bench/docs/tools/expo-ai-kit.md findings 5, 6, 10; Install log",
+        "node_modules/expo-ai-kit/README.md",
+        "node_modules/expo-ai-kit/build/types.d.ts (InferenceBackend comment)",
+        "https://expo-ai-kit.dev/guides/models",
+        "https://expo-ai-kit.dev/get-started"
+      ]
+    },
+    "types": {
+      "score": 1,
+      "note": "Types ship for the whole API, but `Tool<TArgs = any, TResult = any>` puts `any` on the public surface, generateObject<T = unknown> does not infer T from the schema, and tool call args/results are `unknown`.",
+      "evidence": [
+        "node_modules/expo-ai-kit/build/types.d.ts (Tool, GenerateObjectResult, tool call types)",
+        "node_modules/expo-ai-kit/build/index.d.ts (generateObject)"
+      ]
+    },
+    "errors": {
+      "score": 1,
+      "note": "Typed ModelError codes (e.g. MODEL_NOT_DOWNLOADED, DEVICE_NOT_SUPPORTED, `unavailable (device)` on the simulator name the cause). But generateObject with Qwen3 throws INFERENCE_FAILED with no detail for 23 % of cases (finding 15), the Metal GPU failure is a bare failedToCreateEngine, and `auto` backend falls back to CPU without saying so (finding 13).",
+      "evidence": [
+        "bench/docs/tools/expo-ai-kit.md findings 3, 5, 13, 15",
+        "node_modules/expo-ai-kit/build/index.d.ts (@throws)",
+        "node_modules/expo-ai-kit/build/errors.d.ts"
+      ]
+    },
+    "apiShape": {
+      "score": 1,
+      "note": "streamMessage returns a handle with stop(), unloadModel() frees the LiteRT-LM model, and every capability is an async function (no hooks). Missing or not working as documented: generateObject cannot stream (no TTFT) and runs up to 3 hidden generations; sampling is fixed at setModel (no per-call options) and maxTokens is ignored by LiteRT-LM and ML Kit; Qwen3 thinking is hidden and cannot be switched off. stop() was not exercised.",
+      "evidence": [
+        "bench/docs/tools/expo-ai-kit.md finding 4; API used per family; Known limitations",
+        "node_modules/expo-ai-kit/build/types.d.ts (LLMStreamHandle)",
+        "node_modules/expo-ai-kit/build/index.d.ts (unloadModel)"
+      ]
+    }
+  },
+  "devTime": {
+    "assistant": null,
+    "priorExperience": null,
+    "features": {
+      "llmChatStreaming": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run (D4 protocol, section 4.3 and 4.4). Session times in the adaptation log are bench adapter work.",
+        "blockers": []
+      },
+      "sttFromFile": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run.",
+        "blockers": []
+      },
+      "visionFromPhoto": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run.",
+        "blockers": []
+      }
+    }
+  },
+  "evidence": [
+    {
+      "label": "Tool log",
+      "href": "bench/docs/tools/expo-ai-kit.md"
+    },
+    {
+      "label": "Installed package",
+      "href": "node_modules/expo-ai-kit"
+    },
+    {
+      "label": "Models guide (read 2026-11-20)",
+      "href": "https://expo-ai-kit.dev/guides/models"
+    },
+    {
+      "label": "Get started (read 2026-11-20)",
+      "href": "https://expo-ai-kit.dev/get-started"
+    },
+    {
+      "label": "Maintenance data",
+      "href": "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json"
+    },
+    {
+      "label": "Backends observed",
+      "href": "bench/data/developer-level/_snapshot/backends-observed.json"
+    }
+  ]
+}

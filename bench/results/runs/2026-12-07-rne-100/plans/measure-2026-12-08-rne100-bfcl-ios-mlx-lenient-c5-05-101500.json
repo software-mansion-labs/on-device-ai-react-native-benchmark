@@ -1,0 +1,221 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-08-rne100-bfcl-ios-mlx-lenient-c5-05-101500",
+ "mode": "measure",
+ "description": "RNE 1.0.0, Qwen3 MLX in chunks of 5 cases with an app restart between them (memory grows per new input length, the full plan is killed): cases 21-25 of measure-2026-12-07-rne100-bfcl-ios-mlx-lenient-231500",
+ "createdAt": "2026-12-01T09:30:00Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-executorch/tools-lenient",
+   "modelId": "qwen3-1.7b-rne-mlx-int4-v100",
+   "inputs": [
+    {
+     "id": "bfcl:simple_162",
+     "dataset": "bfcl",
+     "text": "Generate a customized law contract between John and Alice for rental agreement in California.",
+     "payload": {
+      "tools": [
+       {
+        "name": "generate_law_contract",
+        "description": "Generates a customized law contract given involved parties, contract type and location.",
+        "parameters": {
+         "properties": {
+          "contract_type": {
+           "description": "Type of the contract.",
+           "type": "string"
+          },
+          "location": {
+           "description": "Location where the contract will be in effect.",
+           "type": "string"
+          },
+          "parties": {
+           "description": "Parties involved in the contract.",
+           "items": {
+            "type": "string"
+           },
+           "type": "array"
+          }
+         },
+         "required": [
+          "parties",
+          "contract_type",
+          "location"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_177",
+     "dataset": "bfcl",
+     "text": "Find all Patent lawsuit cases of Facebook in 2018.",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_lawsuit_cases",
+        "description": "Retrieve all lawsuit cases related to a specific company during a particular year.",
+        "parameters": {
+         "properties": {
+          "company_name": {
+           "description": "The name of the company.",
+           "type": "string"
+          },
+          "status": {
+           "description": "The status of the lawsuit cases to retrieve. If not specified, defaults to 'all'.",
+           "enum": [
+            "open",
+            "closed",
+            "all"
+           ],
+           "type": "string"
+          },
+          "year": {
+           "description": "The specific year to search for lawsuit cases.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "company_name",
+          "year"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_180",
+     "dataset": "bfcl",
+     "text": "Find the lawsuits filed against the company Google in California in the year 2020.",
+     "payload": {
+      "tools": [
+       {
+        "name": "lawsuits_search",
+        "description": "Search for lawsuits against a specific company within a specific time and location.",
+        "parameters": {
+         "properties": {
+          "case_type": {
+           "description": "The type of the case. Options include: 'civil', 'criminal', 'small_claims', etc. Default is 'all'.",
+           "type": "string"
+          },
+          "company_name": {
+           "description": "The name of the company.",
+           "type": "string"
+          },
+          "location": {
+           "description": "The location where the lawsuit was filed.",
+           "type": "string"
+          },
+          "year": {
+           "description": "The year when the lawsuit was filed.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "company_name",
+          "location",
+          "year"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_195",
+     "dataset": "bfcl",
+     "text": "Calculate the carbon footprint of my lifestyle, assuming I drive 20 miles a day, consume 3 meat meals a week, and produce 500 lbs of trash in a year.",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_carbon_footprint",
+        "description": "Calculate the estimated carbon footprint of a lifestyle based on factors such as daily driving distance, weekly meat consumption, and yearly trash production.",
+        "parameters": {
+         "properties": {
+          "annual_trash_weight": {
+           "description": "The yearly weight of trash production in pounds.",
+           "type": "integer"
+          },
+          "daily_miles": {
+           "description": "The daily driving distance in miles.",
+           "type": "integer"
+          },
+          "flights_per_year": {
+           "description": "The number of flights taken per year. Default is 0.",
+           "type": "integer"
+          },
+          "meat_meals_per_week": {
+           "description": "The number of meat-based meals consumed per week.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "daily_miles",
+          "meat_meals_per_week",
+          "annual_trash_weight"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_200",
+     "dataset": "bfcl",
+     "text": "How much CO2 is produced annually by a gas-fueled car that travels 12,000 miles per year, with fuel efficiency of 25 MPG ?",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_emissions",
+        "description": "Calculates the annual carbon dioxide emissions produced by a vehicle based on the distance traveled, the fuel type and the fuel efficiency of the vehicle.",
+        "parameters": {
+         "properties": {
+          "distance": {
+           "description": "The distance travelled in miles.",
+           "type": "integer"
+          },
+          "efficiency_reduction": {
+           "description": "The percentage decrease in fuel efficiency per year (optional). Default is 0",
+           "type": "integer"
+          },
+          "fuel_efficiency": {
+           "description": "The vehicle's fuel efficiency in miles per gallon.",
+           "type": "number"
+          },
+          "fuel_type": {
+           "description": "Type of fuel used by the vehicle.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "distance",
+          "fuel_type",
+          "fuel_efficiency"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

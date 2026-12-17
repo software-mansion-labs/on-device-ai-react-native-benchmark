@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-09-mlxfix-structured-ios-mlx-builtin-003000__react-native-executorch_structured-builtin__qwen3-1.7b-rne-mlx-int4-v100__structured-output_so-contact-004__r0",
+  "planId": "measure-2026-12-09-mlxfix-structured-ios-mlx-builtin-003000",
+  "adapterId": "react-native-executorch/structured-builtin",
+  "tool": "react-native-executorch",
+  "toolVersion": "1.0.0",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "qwen3-1.7b-rne-mlx-int4-v100",
+    "name": "Qwen3 1.7B",
+    "file": "qwen_3_1_7b_mlx_int4.pte",
+    "sha256": "35f250d4821bba47f5cd1c4fb1742e4101393746ce157bc532b4184ddf07c531",
+    "bytes": 1548251048,
+    "quant": "int4",
+    "files": [
+      {
+        "name": "qwen_3_1_7b_mlx_int4.pte",
+        "sha256": "35f250d4821bba47f5cd1c4fb1742e4101393746ce157bc532b4184ddf07c531",
+        "bytes": 1536819968
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "bytes": 11422654
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "40baaad5ff41e28668add0a761c0e004fc7d79ff4b3c37e83762363f1cabae03",
+        "bytes": 8426
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "mlx",
+    "threads": null,
+    "evidence": "config",
+    "detail": "pte exported for mlx; linked backends: [XnnpackBackend, CoreMLBackend, MLXBackend]"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "structured-output:so-contact-004",
+    "dataset": "structured-output",
+    "params": {
+      "temperature": 0,
+      "topK": 1,
+      "enableThinking": false,
+      "maxNewTokens": 512,
+      "freshSessionPerRun": true,
+      "method": "prompt (same as react-native-executorch/structured) + constrained decoding: the library's llm.compileJsonSchemaConstraints(schema).forGeneration() on SamplingConfig.constraints (RNE 1.0.0); then the same strip / JSON.parse / jsonschema validate",
+      "constrainedDecoding": true,
+      "grammar": {
+        "builtin": true,
+        "applied": true,
+        "cached": true,
+        "compileMs": 0
+      },
+      "schema": {
+        "type": "object",
+        "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+          },
+          "nickname": {
+            "type": "string",
+            "description": "Nickname or short name the person goes by, or \"\""
+          },
+          "organization": {
+            "type": "string",
+            "description": "Current employer or organization name, or \"\""
+          },
+          "job_title": {
+            "type": "string",
+            "description": "Current job title or role, or \"\""
+          },
+          "email": {
+            "type": "string",
+            "description": "Email address, or \"\""
+          },
+          "phone": {
+            "type": "string",
+            "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+          },
+          "city": {
+            "type": "string",
+            "description": "City or town as written, or \"\""
+          },
+          "country": {
+            "type": "string",
+            "description": "Country as written, or \"\""
+          }
+        },
+        "required": [
+          "name",
+          "nickname",
+          "organization",
+          "job_title",
+          "email",
+          "phone",
+          "city",
+          "country"
+        ],
+        "additionalProperties": false
+      },
+      "rawCleanup": {
+        "chatPrefix": false,
+        "thinkBlocks": 0
+      },
+      "thinking": "off:api",
+      "thinkingDetail": "RNE generationConfig enableThinking: false (chat template)",
+      "ttftBasis": "stream"
+    }
+  },
+  "timing": {
+    "e2eMs": 4525.8187918663025,
+    "clock": "performance.now",
+    "loadColdMs": 432.871041059494,
+    "loadWarmMs": null,
+    "ttftMs": 1112.1349999904633,
+    "engineMs": 4251,
+    "prefillMs": 1056,
+    "decodeMs": 3195,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-09T00:48:41.122Z",
+  "memory": {
+    "baselineMb": 48.09467315673828,
+    "loadedMb": 1049.3918228149414,
+    "peakMb": 1880.3457260131836,
+    "metric": "phys_footprint",
+    "peakSamples": 22,
+    "disposedMb": 1093.3147506713867,
+    "disposeWaitMs": 3000
+  },
+  "tokens": {
+    "in": 413,
+    "out": 77,
+    "source": "library"
+  },
+  "output": {
+    "raw": "{\n\"name\": \"Tomás Ferreira\",\n\"nickname\": \"\",\n\"organization\": \"Solmar Imports\",\n\"job_title\": \"Account Manager\",\n\"email\": \"tomas@solmar.example\",\n\"phone\": \"+351 912 345 678\",\n\"city\": \"Porto Areia\",\n\"country\": \"Portugal\"\n}",
+    "json": {
+      "name": "Tomás Ferreira",
+      "nickname": "",
+      "organization": "Solmar Imports",
+      "job_title": "Account Manager",
+      "email": "tomas@solmar.example",
+      "phone": "+351 912 345 678",
+      "city": "Porto Areia",
+      "country": "Portugal"
+    },
+    "parse": "direct",
+    "valid": true,
+    "validationErrors": [],
+    "finishReason": "stop"
+  }
+}

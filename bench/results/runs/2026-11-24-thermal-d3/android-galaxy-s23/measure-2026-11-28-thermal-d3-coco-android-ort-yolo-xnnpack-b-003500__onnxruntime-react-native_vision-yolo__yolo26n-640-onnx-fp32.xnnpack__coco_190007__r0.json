@@ -1,0 +1,324 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-28-thermal-d3-coco-android-ort-yolo-xnnpack-b-003500__onnxruntime-react-native_vision-yolo__yolo26n-640-onnx-fp32.xnnpack__coco_190007__r0",
+  "planId": "measure-2026-11-28-thermal-d3-coco-android-ort-yolo-xnnpack-b-003500",
+  "adapterId": "onnxruntime-react-native/vision-yolo",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "yolo26n-640-onnx-fp32",
+    "name": "YOLO26n (640)",
+    "file": "yolo26n.onnx",
+    "sha256": "2e947b787d9e787b93a16772a5f55b1d4d8c4d86f53146149c5d6a642442d6f7",
+    "bytes": 9941957,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "yolo26n.onnx",
+        "sha256": "2e947b787d9e787b93a16772a5f55b1d4d8c4d86f53146149c5d6a642442d6f7",
+        "bytes": 9941957
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "xnnpack",
+    "requested": "xnnpack",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"xnnpack\"}, cpu]; registered EPs [cpu, xnnpack, nnapi]; intraOpNumThreads 4; ORT profiler (probe run 123 ms): CPUExecutionProvider 197 kernels 24% time, XnnpackExecutionProvider 107 kernels 76% time; CPU ops: QuickGelux87 Concatx24 Addx21 Transposex15 Splitx13 Reshapex12 FusedMatMulx4 Unsqueezex3 Resizex2 TopKx2 Tilex2 GatherElementsx2"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:190007",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        640,
+        640
+      ],
+      "resizeMode": "letterbox",
+      "padValue": 114,
+      "normalisation": "/255",
+      "mean": null,
+      "std": null,
+      "tensor": "float32 1x3x640x640 NCHW RGB",
+      "head": "YOLO26 end2end output0 [1,300,6] = x1,y1,x2,y2,score,class (letterbox px)",
+      "labels": "COCO80",
+      "postprocess": "@bench/vision-pre-post decodeYoloEnd2End (JS)",
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "xnnpack"
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider",
+        "XnnpackExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 197,
+          "XnnpackExecutionProvider": 107
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 29160,
+          "XnnpackExecutionProvider": 90679
+        },
+        "cpuOps": {
+          "Transpose": 15,
+          "QuickGelu": 87,
+          "Split": 13,
+          "Add": 21,
+          "Concat": 24,
+          "Reshape": 12,
+          "FusedMatMul": 4,
+          "Resize": 2,
+          "Sigmoid": 1,
+          "Sub": 1,
+          "Mul": 1,
+          "ReduceMax": 1,
+          "TopK": 2,
+          "Unsqueeze": 3,
+          "Tile": 2,
+          "GatherElements": 2,
+          "Flatten": 2,
+          "Div": 1,
+          "Gather": 1,
+          "Mod": 1,
+          "Cast": 1
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "xnnpack"
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4
+      },
+      "inputW": 640,
+      "inputH": 381,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 232,
+      "preprocessMs": 50,
+      "sessionRunMs": 97,
+      "postprocessMs": 0
+    }
+  },
+  "timing": {
+    "e2eMs": 147.42776000499725,
+    "clock": "performance.now",
+    "loadColdMs": 129.39479100704193,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-27T23:44:02.055Z",
+  "memory": {
+    "baselineMb": 102.4912109375,
+    "loadedMb": 152.6142578125,
+    "peakMb": 475.0986328125,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 338.751953125,
+    "disposeWaitMs": 750
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "person",
+        "score": 0.9231,
+        "box": [
+          0.3817,
+          0.4021,
+          0.5042,
+          0.6535
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.4707,
+        "box": [
+          0.4407,
+          0.6336,
+          0.5454,
+          0.7095
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.1406,
+        "box": [
+          0.4395,
+          0.6336,
+          0.5717,
+          0.7231
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0141,
+        "box": [
+          0.4404,
+          0.6344,
+          0.5406,
+          0.688
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0065,
+        "box": [
+          0.4428,
+          0.6328,
+          0.5412,
+          0.6872
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0045,
+        "box": [
+          0.4425,
+          0.6323,
+          0.5182,
+          0.6806
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0032,
+        "box": [
+          0.4426,
+          0.6327,
+          0.5451,
+          0.7023
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0027,
+        "box": [
+          0.4503,
+          0.5954,
+          0.5227,
+          0.677
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0024,
+        "box": [
+          0.4586,
+          0.593,
+          0.5033,
+          0.647
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0023,
+        "box": [
+          0.9836,
+          0.8026,
+          0.9996,
+          0.8201
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0019,
+        "box": [
+          0.4624,
+          0.6958,
+          0.5819,
+          0.7376
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0017,
+        "box": [
+          0.44,
+          0.636,
+          0.5448,
+          0.7065
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0017,
+        "box": [
+          0.4406,
+          0.6335,
+          0.5594,
+          0.7146
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0013,
+        "box": [
+          0.4393,
+          0.6348,
+          0.5684,
+          0.7399
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0012,
+        "box": [
+          0.4417,
+          0.6331,
+          0.518,
+          0.7
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0011,
+        "box": [
+          0.4456,
+          0.6371,
+          0.5407,
+          0.6906
+        ]
+      }
+    ],
+    "count": 16,
+    "persons": 1
+  }
+}

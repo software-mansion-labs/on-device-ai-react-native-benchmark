@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "smoke-2026-11-09-b9-rnai-llama-main-android-emulator-toolfix___react-native-ai_llama_tools__smoke-weather-tool__r0",
+  "planId": "smoke-2026-11-09-b9-rnai-llama-main-android-emulator-toolfix",
+  "adapterId": "@react-native-ai/llama/tools",
+  "tool": "@react-native-ai/llama",
+  "toolVersion": "0.12.0",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "qwen3-1.7b-gguf-q4_0",
+    "name": "Qwen3 1.7B",
+    "file": "Qwen3-1.7B-Q4_0.gguf",
+    "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+    "bytes": 1056782912,
+    "quant": "Q4_0",
+    "files": [
+      {
+        "name": "Qwen3-1.7B-Q4_0.gguf",
+        "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+        "bytes": 1056782912
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "sdk_gphone64_arm64",
+    "os": "Android",
+    "osVersion": "16",
+    "isSimulator": true
+  },
+  "backend": {
+    "kind": "cpu",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "@react-native-ai/llama 0.12.0 on llama.rn 0.13.0-rc.9 (build 11960 8642541); n_threads 4; requested gpu; used devices []; available [CPU(CPU/cpu)]; androidLib rnllama_jni_v8_2_dotprod_i8mm; context.gpu = false: GPU backend is not available; no offload line in native log"
+  },
+  "mode": "smoke",
+  "input": {
+    "id": "smoke-weather-tool",
+    "params": {
+      "temperature": 0,
+      "topK": 1,
+      "maxOutputTokens": 256,
+      "tools": [
+        "get_weather"
+      ],
+      "mode": "gpu",
+      "providerOptions": {
+        "contextParams": {
+          "n_threads": 4,
+          "use_mlock": false
+        },
+        "effectiveContextParams": {
+          "n_ctx": 2048,
+          "n_gpu_layers": 99,
+          "n_threads": 4,
+          "use_mlock": false
+        }
+      },
+      "initLog": [
+        "done_getting_tensors: tensor 'token_embd.weight' (q6_K) (and 116 others) cannot be used with preferred buffer type CPU_REPACK, using CPU instead",
+        "load_tensors:   CPU_REPACK model buffer size =   979.18 MiB",
+        "load_all_data: buffer type CPU_REPACK is not the default buffer type for device CPU for async uploads",
+        "load_all_data: no device found for buffer type CPU for async uploads",
+        "llama_context: enumerating backends",
+        "llama_context: backend_ptrs.size() = 1"
+      ],
+      "availableDevices": [
+        {
+          "backend": "CPU",
+          "type": "cpu",
+          "deviceName": "CPU"
+        }
+      ],
+      "thinking": "Qwen3 soft switch \"/no_think\" appended to the user turn (no enable_thinking passthrough in the provider)",
+      "maxSteps": 3,
+      "toolSchemaFix": true,
+      "loop": "AI SDK generateText multi-step (stopWhen: stepCountIs(3)); provider maps tools/tool_calls",
+      "perStep": [
+        {
+          "finishReason": "tool-calls",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "input": {
+                "city": "Paris",
+                "unit": "celsius"
+              },
+              "id": "DNxo4DSnrNfFvZ11"
+            }
+          ],
+          "prefillMs": 799.379,
+          "prefillTokens": 208,
+          "outTokens": 29
+        },
+        {
+          "finishReason": "stop",
+          "toolCalls": [],
+          "prefillMs": 305.471,
+          "prefillTokens": 59,
+          "outTokens": 20
+        }
+      ]
+    }
+  },
+  "timing": {
+    "e2eMs": 2035.251168012619,
+    "clock": "performance.now",
+    "loadWarmMs": 1192.0834999978542,
+    "ttftMs": null,
+    "engineMs": 1940.752,
+    "prefillMs": 1104.85,
+    "decodeMs": 835.902,
+    "firstAudioMs": null
+  },
+  "sanity": "pass",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-09T12:08:34.250Z",
+  "tokens": {
+    "in": 267,
+    "out": 49,
+    "source": "library"
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "get_weather",
+        "arguments": {
+          "city": "Paris",
+          "unit": "celsius"
+        },
+        "result": {
+          "temperature": 18,
+          "unit": "celsius",
+          "condition": "cloudy",
+          "city": "Paris"
+        }
+      }
+    ],
+    "text": "The current weather in Paris is cloudy, and the temperature is 18°C.",
+    "finishReason": "stop",
+    "toolTurns": 2,
+    "stepTexts": [
+      "",
+      "The current weather in Paris is cloudy, and the temperature is 18°C."
+    ],
+    "toolSchemaFix": true
+  },
+  "sanityNote": "call={\"city\":\"Paris\",\"unit\":\"celsius\"}; answer mentions 18: true; text: The current weather in Paris is cloudy, and the temperature "
+}

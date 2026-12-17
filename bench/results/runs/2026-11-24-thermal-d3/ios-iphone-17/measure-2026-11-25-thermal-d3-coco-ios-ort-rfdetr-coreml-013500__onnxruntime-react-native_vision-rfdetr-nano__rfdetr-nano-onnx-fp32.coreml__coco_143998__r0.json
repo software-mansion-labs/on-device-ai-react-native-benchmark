@@ -1,0 +1,1180 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-25-thermal-d3-coco-ios-ort-rfdetr-coreml-013500__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.coreml__coco_143998__r0",
+  "planId": "measure-2026-11-25-thermal-d3-coco-ios-ort-rfdetr-coreml-013500",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "coreml",
+    "requested": "coreml",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.2); requested [{\"name\":\"coreml\",\"coreMlFlags\":16}, cpu]; registered EPs [cpu, xnnpack, coreml]; intraOpNumThreads 4; ORT profiler (probe run 164 ms): CoreMLExecutionProvider 11 kernels 99% time, CPUExecutionProvider 51 kernels 1% time; CPU ops: Reshapex12 Gatherx6 Mulx6 Transposex5 Cosx4 Sinx4 Tilex2 Divx2 Addx2 Subx2 Wherex1 TopKx1"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:143998",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "coreml",
+          "coreMlFlags": 16
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CoreMLExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CoreMLExecutionProvider": 11,
+          "CPUExecutionProvider": 51
+        },
+        "kernelUs": {
+          "CoreMLExecutionProvider": 162535,
+          "CPUExecutionProvider": 1059
+        },
+        "cpuOps": {
+          "Reshape": 12,
+          "Transpose": 5,
+          "Tile": 2,
+          "Where": 1,
+          "TopK": 1,
+          "GatherElements": 1,
+          "Concat": 1,
+          "Gather": 6,
+          "Cos": 4,
+          "Sin": 4,
+          "Unsqueeze": 1,
+          "Split": 1,
+          "Div": 2,
+          "Mul": 6,
+          "Add": 2,
+          "Sub": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "coreml",
+            "coreMlFlags": 16
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 612,
+      "inputH": 612,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 277,
+      "preprocessMs": 24,
+      "sessionRunMs": 44,
+      "postprocessMs": 14
+    }
+  },
+  "timing": {
+    "e2eMs": 81.57095897197723,
+    "clock": "performance.now",
+    "loadColdMs": 29153.55054104328,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-25T02:48:32.792Z",
+  "memory": {
+    "baselineMb": 24.469558715820312,
+    "loadedMb": 215.45459747314453,
+    "peakMb": 1414.361557006836,
+    "metric": "phys_footprint",
+    "peakSamples": 119,
+    "disposedMb": 470.03295135498047,
+    "disposeWaitMs": 750
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "carrot",
+        "score": 0.4343,
+        "box": [
+          0.0843,
+          0.1975,
+          0.6712,
+          0.9908
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.4179,
+        "box": [
+          0.0683,
+          0.0456,
+          0.7286,
+          0.9904
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.3621,
+        "box": [
+          0.0106,
+          0.0732,
+          0.4543,
+          0.9098
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.3059,
+        "box": [
+          0.0062,
+          0.0011,
+          1,
+          0.9958
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.3056,
+        "box": [
+          0.598,
+          0.2069,
+          0.9988,
+          0.5357
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.2991,
+        "box": [
+          0.0009,
+          0.3937,
+          0.2357,
+          0.8996
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.2875,
+        "box": [
+          0.0091,
+          0.0335,
+          0.7309,
+          0.9145
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.2858,
+        "box": [
+          0.2885,
+          0.0248,
+          0.6058,
+          0.417
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.2799,
+        "box": [
+          0.3313,
+          0.049,
+          0.7284,
+          0.4788
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.2368,
+        "box": [
+          0.0387,
+          0.0739,
+          0.4565,
+          0.7532
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.23,
+        "box": [
+          0.0368,
+          0.0308,
+          0.5926,
+          0.9209
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.2269,
+        "box": [
+          0.064,
+          0.0396,
+          0.726,
+          0.7689
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.2166,
+        "box": [
+          0.0315,
+          0.4404,
+          0.2887,
+          0.9147
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.2159,
+        "box": [
+          0.0972,
+          0.7279,
+          0.2568,
+          0.9953
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.2111,
+        "box": [
+          0.2343,
+          0.079,
+          0.456,
+          0.3842
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.2106,
+        "box": [
+          0.0641,
+          0.0423,
+          0.7355,
+          0.9233
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.2096,
+        "box": [
+          0.2417,
+          0.0784,
+          0.4627,
+          0.3821
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1944,
+        "box": [
+          0.0128,
+          0.4033,
+          0.2374,
+          0.8118
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1917,
+        "box": [
+          0.2734,
+          0.0808,
+          0.472,
+          0.4163
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1892,
+        "box": [
+          0.0351,
+          0.0213,
+          0.6968,
+          0.9791
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1865,
+        "box": [
+          0.0885,
+          0.0108,
+          0.6025,
+          0.7318
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1838,
+        "box": [
+          0.0523,
+          0.0395,
+          0.6516,
+          0.9405
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1797,
+        "box": [
+          0.0607,
+          0.0332,
+          0.6115,
+          0.793
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1796,
+        "box": [
+          0.034,
+          0.0121,
+          0.6182,
+          0.9366
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1789,
+        "box": [
+          0.0261,
+          0.3872,
+          0.2337,
+          0.755
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1764,
+        "box": [
+          0.007,
+          0.0836,
+          0.4498,
+          0.9741
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1757,
+        "box": [
+          0.0059,
+          0.0224,
+          0.731,
+          0.9905
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1751,
+        "box": [
+          0.0582,
+          0.0474,
+          0.7312,
+          0.9379
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1729,
+        "box": [
+          0.04,
+          0.0165,
+          0.6053,
+          0.9808
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1726,
+        "box": [
+          0.0375,
+          0.0425,
+          0.7273,
+          0.9939
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1725,
+        "box": [
+          0.0835,
+          0.5257,
+          0.3854,
+          0.9932
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.171,
+        "box": [
+          0.066,
+          0.0439,
+          0.7255,
+          0.7746
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1696,
+        "box": [
+          0.0587,
+          0.0333,
+          0.7348,
+          0.9014
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1692,
+        "box": [
+          0.0559,
+          0.0397,
+          0.7316,
+          0.9206
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1689,
+        "box": [
+          0.0752,
+          0.4777,
+          0.3983,
+          0.9389
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1676,
+        "box": [
+          0.086,
+          0.4982,
+          0.3955,
+          0.9436
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1674,
+        "box": [
+          0.1308,
+          0.0472,
+          0.7222,
+          0.7578
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1525,
+        "box": [
+          0.085,
+          0.0505,
+          0.7218,
+          0.9892
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1495,
+        "box": [
+          0.0452,
+          0.0724,
+          0.4618,
+          0.7456
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1443,
+        "box": [
+          0.0382,
+          0.0275,
+          0.6139,
+          0.8916
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1433,
+        "box": [
+          0.0795,
+          0.0753,
+          0.4556,
+          0.6801
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1409,
+        "box": [
+          0.0945,
+          0.1751,
+          0.6399,
+          0.7333
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1406,
+        "box": [
+          0.0026,
+          0.0815,
+          0.468,
+          0.9201
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1393,
+        "box": [
+          0.0013,
+          0.1463,
+          0.3118,
+          0.914
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1387,
+        "box": [
+          0.1189,
+          0.0726,
+          0.4641,
+          0.5086
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1385,
+        "box": [
+          0.0155,
+          0.0695,
+          0.4443,
+          0.9757
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.138,
+        "box": [
+          0.0712,
+          0.481,
+          0.355,
+          0.8753
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1377,
+        "box": [
+          0.0087,
+          0.0178,
+          0.6051,
+          0.9624
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1372,
+        "box": [
+          0.4246,
+          0.0482,
+          0.7321,
+          0.3494
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1359,
+        "box": [
+          0.0042,
+          0.0005,
+          0.9967,
+          0.9322
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1346,
+        "box": [
+          0.0611,
+          0.4306,
+          0.2854,
+          0.7373
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1338,
+        "box": [
+          0.0027,
+          0.4361,
+          0.2056,
+          0.9153
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1302,
+        "box": [
+          0.0099,
+          0.4036,
+          0.3191,
+          0.9182
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.13,
+        "box": [
+          0.0534,
+          0.0457,
+          0.7097,
+          0.9458
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1296,
+        "box": [
+          0.0752,
+          0.0067,
+          0.9967,
+          0.9709
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1281,
+        "box": [
+          0.0035,
+          0.4728,
+          0.1603,
+          0.8316
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1259,
+        "box": [
+          0.0239,
+          0.0728,
+          0.4564,
+          0.7489
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.125,
+        "box": [
+          0.0093,
+          0.0694,
+          0.4508,
+          0.92
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1233,
+        "box": [
+          0,
+          0.14,
+          0.3135,
+          0.9026
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1194,
+        "box": [
+          0.3259,
+          0.1938,
+          0.6459,
+          0.4876
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1168,
+        "box": [
+          0.3744,
+          0.201,
+          0.6646,
+          0.515
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1161,
+        "box": [
+          0.0863,
+          0.073,
+          0.7352,
+          0.9877
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.116,
+        "box": [
+          0.0388,
+          0.4924,
+          0.3329,
+          0.9909
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1154,
+        "box": [
+          0.0896,
+          0.4521,
+          0.3436,
+          0.7387
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1131,
+        "box": [
+          0.0093,
+          0.3566,
+          0.3506,
+          0.9573
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1114,
+        "box": [
+          0.0126,
+          0.3693,
+          0.322,
+          0.9184
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1102,
+        "box": [
+          0.0047,
+          0.4316,
+          0.2778,
+          0.9778
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1086,
+        "box": [
+          0.0665,
+          0.1952,
+          0.6897,
+          0.9933
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1055,
+        "box": [
+          0.223,
+          0.023,
+          0.6051,
+          0.4398
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1047,
+        "box": [
+          0.0012,
+          0.1816,
+          0.2869,
+          0.9101
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1038,
+        "box": [
+          0.5727,
+          0.0486,
+          0.7311,
+          0.2089
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.1,
+        "box": [
+          0.0256,
+          0.0784,
+          0.4405,
+          0.737
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0996,
+        "box": [
+          0.0547,
+          0.5722,
+          0.3278,
+          0.9946
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0982,
+        "box": [
+          0.0969,
+          0.0352,
+          0.7302,
+          0.8328
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0972,
+        "box": [
+          0.1971,
+          0.0275,
+          0.6138,
+          0.6693
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0967,
+        "box": [
+          0.191,
+          0.0226,
+          0.6028,
+          0.6638
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0958,
+        "box": [
+          0.0339,
+          0.4056,
+          0.3096,
+          0.9207
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0956,
+        "box": [
+          0.0807,
+          0.0842,
+          0.4672,
+          0.6152
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0949,
+        "box": [
+          0.0418,
+          0.0042,
+          0.9759,
+          0.9341
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0943,
+        "box": [
+          0.3656,
+          0.0224,
+          0.6065,
+          0.3249
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0937,
+        "box": [
+          0.0521,
+          0.6854,
+          0.2455,
+          0.9858
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0931,
+        "box": [
+          0.2041,
+          0.1389,
+          0.6406,
+          0.6664
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0929,
+        "box": [
+          0.1407,
+          0.0351,
+          0.7233,
+          0.6515
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0926,
+        "box": [
+          0.0868,
+          0.5543,
+          0.3245,
+          0.9713
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0923,
+        "box": [
+          0.0012,
+          0.2121,
+          0.2512,
+          0.9031
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0911,
+        "box": [
+          0.0012,
+          0.5157,
+          0.1242,
+          0.9136
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0909,
+        "box": [
+          0.0436,
+          0.3984,
+          0.3842,
+          0.9838
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0904,
+        "box": [
+          0.0372,
+          0.4872,
+          0.2722,
+          0.9189
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0898,
+        "box": [
+          0.0648,
+          0.1956,
+          0.6717,
+          0.9771
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0895,
+        "box": [
+          0.3087,
+          0.0262,
+          0.6056,
+          0.376
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0884,
+        "box": [
+          0.2332,
+          0.1974,
+          0.6716,
+          0.7527
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0884,
+        "box": [
+          0.004,
+          0.0788,
+          0.37,
+          0.9466
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0875,
+        "box": [
+          0.2523,
+          0.0669,
+          0.5784,
+          0.456
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0859,
+        "box": [
+          0.3572,
+          0.1953,
+          0.6567,
+          0.4779
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0852,
+        "box": [
+          0.0589,
+          0.0855,
+          0.4783,
+          0.9884
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0849,
+        "box": [
+          0.2787,
+          0.0826,
+          0.4745,
+          0.4139
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0844,
+        "box": [
+          0.3439,
+          0.1988,
+          0.6654,
+          0.5475
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0841,
+        "box": [
+          0.6294,
+          0.0554,
+          0.7408,
+          0.2094
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.084,
+        "box": [
+          0.0368,
+          0.5299,
+          0.2607,
+          0.9273
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0836,
+        "box": [
+          0.024,
+          0.3566,
+          0.2415,
+          0.7133
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 0
+  }
+}

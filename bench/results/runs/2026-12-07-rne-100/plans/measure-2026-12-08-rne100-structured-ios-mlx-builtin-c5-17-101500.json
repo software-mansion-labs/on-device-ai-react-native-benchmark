@@ -1,0 +1,372 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-08-rne100-structured-ios-mlx-builtin-c5-17-101500",
+ "mode": "measure",
+ "description": "RNE 1.0.0, Qwen3 MLX in chunks of 5 cases with an app restart between them (memory grows per new input length, the full plan is killed): cases 81-85 of measure-2026-12-07-rne100-structured-ios-mlx-builtin-b-003000",
+ "createdAt": "2026-11-17T07:44:03Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-executorch/structured-builtin",
+   "modelId": "qwen3-1.7b-rne-mlx-int4-v100",
+   "inputs": [
+    {
+     "id": "structured-output:so-event-015",
+     "dataset": "structured-output",
+     "text": "Extract the event from the text below as JSON.\n\nText:\nSave the date for the \"Jensen-Moreau Wedding\": Saturday 4 September 2027, ceremony at 15:00, Orchard Chapel, Little Hensby.",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One calendar event. Every field is required; write \"\" for a text field the text does not state.",
+       "properties": {
+        "title": {
+         "type": "string",
+         "description": "Event name as written (the quoted or headed name), without quotes"
+        },
+        "date": {
+         "type": "string",
+         "description": "Date the event takes place (start date) as YYYY-MM-DD"
+        },
+        "start_time": {
+         "type": "string",
+         "description": "When the event itself starts, 24-hour HH:MM, or \"\" if no time is stated"
+        },
+        "end_time": {
+         "type": "string",
+         "description": "End or arrival time as 24-hour HH:MM if stated; \"\" otherwise (do not compute it from a duration)"
+        },
+        "location": {
+         "type": "string",
+         "description": "Place as written (for travel: the departure place); \"\" if none is stated or the event is online only (a video platform or website is not a location)"
+        },
+        "online": {
+         "type": "boolean",
+         "description": "true only if the event takes place online (video call, stream or website)"
+        },
+        "attendees": {
+         "type": "array",
+         "description": "Names of people explicitly listed as attendees, invitees, guests, players or participants, as written; [] if none",
+         "items": {
+          "type": "string"
+         }
+        },
+        "category": {
+         "type": "string",
+         "enum": [
+          "meeting",
+          "appointment",
+          "social",
+          "class",
+          "sports",
+          "performance",
+          "travel",
+          "other"
+         ],
+         "description": "meeting = work or school meeting; appointment = personal booking with a professional (doctor, dentist, vet, hairdresser, mechanic); social = party, dinner, wedding, gala, club gathering; class = lesson, course, workshop, lecture, talk, webinar; sports = match, race, training; performance = concert, play, film screening; travel = flight, train, ferry, bus trip; other = anything else"
+        }
+       },
+       "required": [
+        "title",
+        "date",
+        "start_time",
+        "end_time",
+        "location",
+        "online",
+        "attendees",
+        "category"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-event-016",
+     "dataset": "structured-output",
+     "text": "Extract the event from the text below as JSON.\n\nText:\nThe \"Spanish Conversation Class\" runs online every Tuesday; the first session is on 2027-01-12 from 18:00 to 19:00 on Google Meet.",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One calendar event. Every field is required; write \"\" for a text field the text does not state.",
+       "properties": {
+        "title": {
+         "type": "string",
+         "description": "Event name as written (the quoted or headed name), without quotes"
+        },
+        "date": {
+         "type": "string",
+         "description": "Date the event takes place (start date) as YYYY-MM-DD"
+        },
+        "start_time": {
+         "type": "string",
+         "description": "When the event itself starts, 24-hour HH:MM, or \"\" if no time is stated"
+        },
+        "end_time": {
+         "type": "string",
+         "description": "End or arrival time as 24-hour HH:MM if stated; \"\" otherwise (do not compute it from a duration)"
+        },
+        "location": {
+         "type": "string",
+         "description": "Place as written (for travel: the departure place); \"\" if none is stated or the event is online only (a video platform or website is not a location)"
+        },
+        "online": {
+         "type": "boolean",
+         "description": "true only if the event takes place online (video call, stream or website)"
+        },
+        "attendees": {
+         "type": "array",
+         "description": "Names of people explicitly listed as attendees, invitees, guests, players or participants, as written; [] if none",
+         "items": {
+          "type": "string"
+         }
+        },
+        "category": {
+         "type": "string",
+         "enum": [
+          "meeting",
+          "appointment",
+          "social",
+          "class",
+          "sports",
+          "performance",
+          "travel",
+          "other"
+         ],
+         "description": "meeting = work or school meeting; appointment = personal booking with a professional (doctor, dentist, vet, hairdresser, mechanic); social = party, dinner, wedding, gala, club gathering; class = lesson, course, workshop, lecture, talk, webinar; sports = match, race, training; performance = concert, play, film screening; travel = flight, train, ferry, bus trip; other = anything else"
+        }
+       },
+       "required": [
+        "title",
+        "date",
+        "start_time",
+        "end_time",
+        "location",
+        "online",
+        "attendees",
+        "category"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-event-017",
+     "dataset": "structured-output",
+     "text": "Extract the event from the text below as JSON.\n\nText:\nFootball: \"Eastvale Rovers vs Kingsmoor United\", Saturday 16 October 2027, kick-off 15:00, Eastvale Community Stadium.",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One calendar event. Every field is required; write \"\" for a text field the text does not state.",
+       "properties": {
+        "title": {
+         "type": "string",
+         "description": "Event name as written (the quoted or headed name), without quotes"
+        },
+        "date": {
+         "type": "string",
+         "description": "Date the event takes place (start date) as YYYY-MM-DD"
+        },
+        "start_time": {
+         "type": "string",
+         "description": "When the event itself starts, 24-hour HH:MM, or \"\" if no time is stated"
+        },
+        "end_time": {
+         "type": "string",
+         "description": "End or arrival time as 24-hour HH:MM if stated; \"\" otherwise (do not compute it from a duration)"
+        },
+        "location": {
+         "type": "string",
+         "description": "Place as written (for travel: the departure place); \"\" if none is stated or the event is online only (a video platform or website is not a location)"
+        },
+        "online": {
+         "type": "boolean",
+         "description": "true only if the event takes place online (video call, stream or website)"
+        },
+        "attendees": {
+         "type": "array",
+         "description": "Names of people explicitly listed as attendees, invitees, guests, players or participants, as written; [] if none",
+         "items": {
+          "type": "string"
+         }
+        },
+        "category": {
+         "type": "string",
+         "enum": [
+          "meeting",
+          "appointment",
+          "social",
+          "class",
+          "sports",
+          "performance",
+          "travel",
+          "other"
+         ],
+         "description": "meeting = work or school meeting; appointment = personal booking with a professional (doctor, dentist, vet, hairdresser, mechanic); social = party, dinner, wedding, gala, club gathering; class = lesson, course, workshop, lecture, talk, webinar; sports = match, race, training; performance = concert, play, film screening; travel = flight, train, ferry, bus trip; other = anything else"
+        }
+       },
+       "required": [
+        "title",
+        "date",
+        "start_time",
+        "end_time",
+        "location",
+        "online",
+        "attendees",
+        "category"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-event-018",
+     "dataset": "structured-output",
+     "text": "Extract the event from the text below as JSON.\n\nText:\nEvent: Train to Seawick\nCoastal Express 1124, Brackenford Central to Seawick\n2027-08-02, dep 07:58, arr 10:41\nCoach C, seat 42",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One calendar event. Every field is required; write \"\" for a text field the text does not state.",
+       "properties": {
+        "title": {
+         "type": "string",
+         "description": "Event name as written (the quoted or headed name), without quotes"
+        },
+        "date": {
+         "type": "string",
+         "description": "Date the event takes place (start date) as YYYY-MM-DD"
+        },
+        "start_time": {
+         "type": "string",
+         "description": "When the event itself starts, 24-hour HH:MM, or \"\" if no time is stated"
+        },
+        "end_time": {
+         "type": "string",
+         "description": "End or arrival time as 24-hour HH:MM if stated; \"\" otherwise (do not compute it from a duration)"
+        },
+        "location": {
+         "type": "string",
+         "description": "Place as written (for travel: the departure place); \"\" if none is stated or the event is online only (a video platform or website is not a location)"
+        },
+        "online": {
+         "type": "boolean",
+         "description": "true only if the event takes place online (video call, stream or website)"
+        },
+        "attendees": {
+         "type": "array",
+         "description": "Names of people explicitly listed as attendees, invitees, guests, players or participants, as written; [] if none",
+         "items": {
+          "type": "string"
+         }
+        },
+        "category": {
+         "type": "string",
+         "enum": [
+          "meeting",
+          "appointment",
+          "social",
+          "class",
+          "sports",
+          "performance",
+          "travel",
+          "other"
+         ],
+         "description": "meeting = work or school meeting; appointment = personal booking with a professional (doctor, dentist, vet, hairdresser, mechanic); social = party, dinner, wedding, gala, club gathering; class = lesson, course, workshop, lecture, talk, webinar; sports = match, race, training; performance = concert, play, film screening; travel = flight, train, ferry, bus trip; other = anything else"
+        }
+       },
+       "required": [
+        "title",
+        "date",
+        "start_time",
+        "end_time",
+        "location",
+        "online",
+        "attendees",
+        "category"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-event-019",
+     "dataset": "structured-output",
+     "text": "Extract the event from the text below as JSON.\n\nText:\n\"The Lighthouse Keeper\", a play at the Old Mill Theatre, 23 April 2027, 7.30pm.",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One calendar event. Every field is required; write \"\" for a text field the text does not state.",
+       "properties": {
+        "title": {
+         "type": "string",
+         "description": "Event name as written (the quoted or headed name), without quotes"
+        },
+        "date": {
+         "type": "string",
+         "description": "Date the event takes place (start date) as YYYY-MM-DD"
+        },
+        "start_time": {
+         "type": "string",
+         "description": "When the event itself starts, 24-hour HH:MM, or \"\" if no time is stated"
+        },
+        "end_time": {
+         "type": "string",
+         "description": "End or arrival time as 24-hour HH:MM if stated; \"\" otherwise (do not compute it from a duration)"
+        },
+        "location": {
+         "type": "string",
+         "description": "Place as written (for travel: the departure place); \"\" if none is stated or the event is online only (a video platform or website is not a location)"
+        },
+        "online": {
+         "type": "boolean",
+         "description": "true only if the event takes place online (video call, stream or website)"
+        },
+        "attendees": {
+         "type": "array",
+         "description": "Names of people explicitly listed as attendees, invitees, guests, players or participants, as written; [] if none",
+         "items": {
+          "type": "string"
+         }
+        },
+        "category": {
+         "type": "string",
+         "enum": [
+          "meeting",
+          "appointment",
+          "social",
+          "class",
+          "sports",
+          "performance",
+          "travel",
+          "other"
+         ],
+         "description": "meeting = work or school meeting; appointment = personal booking with a professional (doctor, dentist, vet, hairdresser, mechanic); social = party, dinner, wedding, gala, club gathering; class = lesson, course, workshop, lecture, talk, webinar; sports = match, race, training; performance = concert, play, film screening; travel = flight, train, ferry, bus trip; other = anything else"
+        }
+       },
+       "required": [
+        "title",
+        "date",
+        "start_time",
+        "end_time",
+        "location",
+        "online",
+        "attendees",
+        "category"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

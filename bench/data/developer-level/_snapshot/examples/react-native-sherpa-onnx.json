@@ -1,0 +1,64 @@
+{
+  "tool": "react-native-sherpa-onnx",
+  "pinnedVersion": "0.4.4",
+  "repo": "https://github.com/XDcobra/react-native-sherpa-onnx",
+  "ref": "v0.4.4 (67ca2e5122ecb3972bbb58f4bd1fdc510496e692)",
+  "examplePath": "example/ (VoiceLabOfflineTools)",
+  "projectType": "bare React Native 0.83.0 CLI app (committed ios/ + android/, New Architecture, Hermes), Yarn 4.11 workspace",
+  "libraryVersionInExample": "0.4.4 from source: example/react-native.config.js autolinks the repo root (package.json version 0.4.4); Podfile.lock after pod install lists SherpaOnnx (0.4.4). Native prebuilts downloaded at build time: sherpa_onnx.xcframework sherpa-onnx-ios-v1.12.35-1, libarchive 3.8.5-2, FFmpeg 8.0.1-1 (iOS); com.xdcobra.sherpa AARs (Android).",
+  "documentedSteps": "yes: CONTRIBUTING.md (yarn at root, yarn example start / android / ios) and example/README.md (bundle install, yarn ios, yarn build:ios). Docs drift: CONTRIBUTING names example/ios/SherpaOnnxExample.xcworkspace, the real one is VoiceLabOfflineTools.xcworkspace.",
+  "date": "2026-11-23",
+  "machine": "macOS 26.7.3 (25G342); Xcode 27.2 (27B52), iOS SDK 27.2; JDK zulu 17.0.20.1 (JAVA_HOME for Gradle); Node 22.23.2 (.nvmrc says 22.20.0); Yarn 4.11.0 (vendored); CocoaPods 1.15.2 via example Gemfile/bundler; NDK 29.0.14206865 auto-installed by AGP",
+  "ios": {
+    "value": "after-fixes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "ok",
+    "launched": true,
+    "ranOn": "iOS simulator iPhone 16 Pro, iOS 18.6 (22G86). The same build crashes at launch on the iOS 27.0 simulator (iPhone 17 Pro)",
+    "fixes": [
+      "IPHONEOS_DEPLOYMENT_TARGET=15.1 passed to xcodebuild (yarn build:ios --extra-params): Xcode 27 rejects pod targets with deployment targets 9.0-13.0 (first error: 'The iOS Simulator deployment target IPHONEOS_DEPLOYMENT_TARGET is set to 13.0, but the range of supported deployment target versions is 15.0 to 27.2.x' in MMKV-MMKV_Privacy)",
+      "example/ios/Podfile post_install: CLANG_CXX_LANGUAGE_STANDARD = c++17 for the fmt pod target (fmt 11.0.2 'call to consteval function fmt::basic_format_string ... is not a constant expression' with the Xcode 27 clang), then pod install again",
+      "Ran on an iOS 18.6 simulator: on iOS 27.0 the app (no UIScene lifecycle, RN 0.83 template AppDelegate) aborts at launch with EXC_BREAKPOINT in _UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption"
+    ],
+    "undocumentedSteps": [
+      "yarn ios failed in its own pod install ('No podspec found for ReactAppDependencyProvider in build/generated/ios/ReactAppDependencyProvider'); ran bundle exec pod install manually in example/ios, which ran codegen and succeeded (the README says not to call pod install directly)",
+      "yarn ios cannot open the simulator with Xcode 27 ('open .../Xcode.app/Contents/Developer/Applications/Simulator.app' fails: Simulator.app no longer at that path); used the documented build-only path yarn build:ios, then xcrun simctl install + launch",
+      "Metro on port 8091 (yarn start --port 8091, RCT_METRO_PORT=8091 at build) because the machine was shared with other agents; environment choice, not a code change"
+    ],
+    "blocker": null,
+    "inferenceTried": null,
+    "screenshot": "bench/docs/data/d4-examples/react-native-sherpa-onnx.ios.png",
+    "commands": [
+      "git clone --depth 1 --branch v0.4.4 https://github.com/XDcobra/react-native-sherpa-onnx repo",
+      "yarn   (repo root)",
+      "cd example && bundle install",
+      "yarn ios --udid <sim> --port 8091 --no-packager   (failed: pod install, then Simulator.app path)",
+      "cd example/ios && bundle exec pod install",
+      "RCT_METRO_PORT=8091 yarn build:ios --extra-params \"IPHONEOS_DEPLOYMENT_TARGET=15.1\"   (after the Podfile fmt fix + bundle exec pod install)",
+      "yarn start --port 8091",
+      "xcrun simctl install <iOS 18.6 sim> .../Debug-iphonesimulator/VoiceLabOfflineTools.app; argent launch-app com.xdcobra.voiceexample",
+      "xcodebuild -workspace VoiceLabOfflineTools.xcworkspace -scheme VoiceLabOfflineTools -configuration Debug -sdk iphoneos -destination generic/platform=iOS IPHONEOS_DEPLOYMENT_TARGET=15.1 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build"
+    ],
+    "notes": "pod install downloads the sherpa / libarchive / FFmpeg xcframeworks from GitHub releases (worked). Home screen rendered (STT, TTS, timestamps, download showcase, enhancement; VAD/diarization/separation 'Coming Soon') and stayed up > 30 s. The assigned simulator (iPhone 17 Pro BA6EC756..., iOS 26.5) was unusable: its runtime is no longer installed ('runtime profile not found'), so a new iPhone 17 Pro on iOS 27.0 and an iPhone 16 Pro on iOS 18.6 were created. The iOS 27 UIScene crash is an SDK-27 runtime rule (apps without scene lifecycle are killed); it would equally hit an iOS 27 phone. Microphone STT quality can only be judged on a phone."
+  },
+  "android": {
+    "value": "yes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "not-tried",
+    "launched": true,
+    "ranOn": "Android emulator Pixel_9_Pro_XL arm64 API 36",
+    "fixes": [],
+    "undocumentedSteps": [
+      "Ran the documented yarn android with CLI flags for the shared machine: --deviceId emulator-5554 --active-arch-only --port 8091 --no-packager, Metro started separately with yarn start --port 8091; ANDROID_SERIAL=emulator-5554 and JAVA_HOME=JDK 17 (RN environment setup requirement; default java 25 is not supported by Gradle 8.13)"
+    ],
+    "blocker": null,
+    "inferenceTried": null,
+    "screenshot": "bench/docs/data/d4-examples/react-native-sherpa-onnx.android.jpg",
+    "commands": [
+      "ANDROID_SERIAL=emulator-5554 JAVA_HOME=zulu-17 yarn android --deviceId emulator-5554 --active-arch-only --port 8091 --no-packager   (cd example; = yarn example android)",
+      "yarn start --port 8091",
+      "adb -s emulator-5554 shell am start -n com.xdcobra.voicelab/com.xdcobra.voiceexample.MainActivity"
+    ],
+    "notes": "Debug build (app:installDebug, arm64-v8a only) succeeded in 4 min 53 s; AGP auto-installed the missing NDK 29.0.14206865 (build.gradle default) through the SDK manager, no change needed. preBuild ran downloadSherpaModels (models go into the :sherpa_models Play Asset Delivery pack, which a plain installDebug does not deliver). Two earlier attempts failed for environment reasons only: Gradle distribution download timeout (10 s) and the shared emulator being offline. App asks for microphone permission at first launch; home screen rendered and stayed up > 30 s. The emulator was heavily loaded by other agents (system ANR dialogs), so first-launch timing is not meaningful."
+  }
+}

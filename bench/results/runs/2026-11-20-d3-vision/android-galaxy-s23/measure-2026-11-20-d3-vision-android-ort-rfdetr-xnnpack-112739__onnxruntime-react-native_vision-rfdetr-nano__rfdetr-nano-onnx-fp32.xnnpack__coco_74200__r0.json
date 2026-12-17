@@ -1,0 +1,1193 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-20-d3-vision-android-ort-rfdetr-xnnpack-112739__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.xnnpack__coco_74200__r0",
+  "planId": "measure-2026-11-20-d3-vision-android-ort-rfdetr-xnnpack-112739",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "xnnpack",
+    "requested": "xnnpack",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"xnnpack\"}, cpu]; registered EPs [cpu, xnnpack, nnapi]; intraOpNumThreads 4; ORT profiler (probe run 596 ms): CPUExecutionProvider 676 kernels 13% time, XnnpackExecutionProvider 127 kernels 87% time; CPU ops: Reshapex238 Transposex79 Mulx75 Addx51 LayerNormalizationx29 MatMulx26 ReduceMeanx18 Slicex17 Unsqueezex16 Divx15 Concatx13 Gelux12"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:74200",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "xnnpack"
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider",
+        "XnnpackExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 676,
+          "XnnpackExecutionProvider": 127
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 73355,
+          "XnnpackExecutionProvider": 513304
+        },
+        "cpuOps": {
+          "Transpose": 79,
+          "Reshape": 238,
+          "Concat": 13,
+          "Add": 51,
+          "Split": 7,
+          "Tile": 2,
+          "LayerNormalization": 29,
+          "Mul": 75,
+          "Squeeze": 5,
+          "MatMul": 26,
+          "Gelu": 12,
+          "SkipLayerNormalization": 7,
+          "Slice": 17,
+          "ReduceMean": 18,
+          "Sub": 11,
+          "Pow": 9,
+          "Sqrt": 9,
+          "Div": 15,
+          "QuickGelu": 8,
+          "Where": 1,
+          "Relu": 7,
+          "Exp": 2,
+          "ReduceMax": 1,
+          "TopK": 1,
+          "Unsqueeze": 16,
+          "GatherElements": 1,
+          "Cos": 4,
+          "Sin": 4,
+          "FusedMatMul": 2,
+          "Gather": 2,
+          "GridSample": 2,
+          "ReduceSum": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "xnnpack"
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 640,
+      "inputH": 480,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 350,
+      "preprocessMs": 36,
+      "sessionRunMs": 802,
+      "postprocessMs": 54
+    }
+  },
+  "timing": {
+    "e2eMs": 892.2886979877949,
+    "clock": "performance.now",
+    "loadColdMs": 661.6317180097103,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-20T11:36:51.428Z",
+  "memory": {
+    "baselineMb": 106.064453125,
+    "loadedMb": 356.5107421875,
+    "peakMb": 623.02734375,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1053.9873046875,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "surfboard",
+        "score": 0.9614,
+        "box": [
+          0.6688,
+          0.0026,
+          0.9991,
+          0.8999
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.9562,
+        "box": [
+          0.4006,
+          0.003,
+          0.6373,
+          0.6339
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.9102,
+        "box": [
+          0.0716,
+          0.1722,
+          0.2226,
+          0.6947
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.3874,
+        "box": [
+          0.0006,
+          0.0002,
+          0.0731,
+          0.232
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2608,
+        "box": [
+          0.6947,
+          0.7949,
+          0.7218,
+          0.8837
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2357,
+        "box": [
+          0.7444,
+          0.8026,
+          0.7691,
+          0.8847
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.2342,
+        "box": [
+          0.0959,
+          0.7119,
+          0.1426,
+          0.8896
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.2183,
+        "box": [
+          0.1348,
+          0.7132,
+          0.1729,
+          0.8948
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.2141,
+        "box": [
+          0.059,
+          0.5778,
+          0.2206,
+          0.8977
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.2004,
+        "box": [
+          0.4014,
+          0.0065,
+          0.6411,
+          0.6353
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.191,
+        "box": [
+          0.2541,
+          0.5482,
+          0.408,
+          0.697
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.1747,
+        "box": [
+          0.1748,
+          0.625,
+          0.2739,
+          0.8927
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.163,
+        "box": [
+          0.6235,
+          0.7184,
+          0.6445,
+          0.7793
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1582,
+        "box": [
+          0.643,
+          0.7136,
+          0.6634,
+          0.7783
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.1579,
+        "box": [
+          0.076,
+          0.5866,
+          0.1543,
+          0.8914
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1485,
+        "box": [
+          0.6028,
+          0.728,
+          0.6183,
+          0.7826
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.1402,
+        "box": [
+          0.0973,
+          0.7142,
+          0.1252,
+          0.8856
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.1393,
+        "box": [
+          0.7082,
+          0.5549,
+          0.8036,
+          0.7252
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1373,
+        "box": [
+          0.6105,
+          0.7168,
+          0.6317,
+          0.7825
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1319,
+        "box": [
+          0.6291,
+          0.7924,
+          0.6467,
+          0.8412
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.1287,
+        "box": [
+          0.0754,
+          0.7094,
+          0.1913,
+          0.8999
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.1275,
+        "box": [
+          0.7802,
+          0.1134,
+          1,
+          0.5584
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.106,
+        "box": [
+          0.7751,
+          0.7726,
+          0.7903,
+          0.8082
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.1041,
+        "box": [
+          0.1812,
+          0.6258,
+          0.2693,
+          0.8348
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.1023,
+        "box": [
+          0.7553,
+          0.1175,
+          0.9994,
+          0.8971
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.0998,
+        "box": [
+          0.1411,
+          0.7149,
+          0.167,
+          0.8928
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.0986,
+        "box": [
+          0.1746,
+          0.7789,
+          0.2237,
+          0.8954
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0978,
+        "box": [
+          0.1395,
+          0.6393,
+          0.2244,
+          0.7584
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.089,
+        "box": [
+          0.4021,
+          0.0025,
+          0.6399,
+          0.6333
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0878,
+        "box": [
+          0.6128,
+          0.7936,
+          0.6305,
+          0.8415
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0841,
+        "box": [
+          0.6688,
+          0.0026,
+          0.9991,
+          0.8999
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0837,
+        "box": [
+          0.5035,
+          0.0057,
+          0.6455,
+          0.608
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0801,
+        "box": [
+          0.082,
+          0.5921,
+          0.1436,
+          0.7228
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0789,
+        "box": [
+          0.6274,
+          0.7921,
+          0.6412,
+          0.8385
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0786,
+        "box": [
+          0.5962,
+          0.2908,
+          0.6692,
+          0.6158
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0769,
+        "box": [
+          0.4507,
+          0.0031,
+          0.6425,
+          0.6264
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0753,
+        "box": [
+          0.2541,
+          0.5482,
+          0.408,
+          0.697
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0753,
+        "box": [
+          0.3348,
+          0.5364,
+          0.3744,
+          0.5829
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.0752,
+        "box": [
+          0.0319,
+          0.7714,
+          0.0915,
+          0.8986
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0744,
+        "box": [
+          0.6724,
+          0.0046,
+          1,
+          0.8932
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0742,
+        "box": [
+          0.8258,
+          0.1136,
+          0.9998,
+          0.3353
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0731,
+        "box": [
+          0.0689,
+          0.1699,
+          0.2243,
+          0.8938
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0722,
+        "box": [
+          0.6095,
+          0.3336,
+          0.6527,
+          0.4945
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0719,
+        "box": [
+          0.6228,
+          0.7225,
+          0.64,
+          0.7834
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0671,
+        "box": [
+          0.2541,
+          0.5482,
+          0.408,
+          0.697
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0664,
+        "box": [
+          0,
+          0.0007,
+          0.0744,
+          0.897
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0661,
+        "box": [
+          0.592,
+          0.4199,
+          0.6555,
+          0.6006
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0659,
+        "box": [
+          0.7005,
+          0.4208,
+          0.7626,
+          0.5913
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0655,
+        "box": [
+          0.0166,
+          0.6974,
+          0.109,
+          0.9006
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.0648,
+        "box": [
+          0.0685,
+          0.7147,
+          0.1161,
+          0.8936
+        ]
+      },
+      {
+        "label": "kite",
+        "score": 0.0646,
+        "box": [
+          0.2541,
+          0.5482,
+          0.408,
+          0.697
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0642,
+        "box": [
+          0.0548,
+          0.6247,
+          0.2537,
+          0.8981
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0631,
+        "box": [
+          0.2541,
+          0.5482,
+          0.408,
+          0.697
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.063,
+        "box": [
+          0.717,
+          0.7581,
+          0.7509,
+          0.7934
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0615,
+        "box": [
+          0.0595,
+          0.6647,
+          0.0962,
+          0.767
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0602,
+        "box": [
+          0.6983,
+          0.4234,
+          0.8033,
+          0.7311
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.06,
+        "box": [
+          0.1984,
+          0.5488,
+          0.4074,
+          0.849
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0592,
+        "box": [
+          0.0001,
+          0.0082,
+          0.0739,
+          0.5708
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0584,
+        "box": [
+          0.0319,
+          0.7714,
+          0.0915,
+          0.8986
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0566,
+        "box": [
+          0.4062,
+          0.0034,
+          0.6391,
+          0.627
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.0563,
+        "box": [
+          0.1559,
+          0.7696,
+          0.1953,
+          0.894
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0562,
+        "box": [
+          0.2887,
+          0.5495,
+          0.4066,
+          0.6397
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0561,
+        "box": [
+          0.2145,
+          0.4764,
+          0.2795,
+          0.6308
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0552,
+        "box": [
+          0.0148,
+          0.5813,
+          0.1897,
+          0.9025
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.055,
+        "box": [
+          0.6976,
+          0.432,
+          0.7532,
+          0.5901
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0543,
+        "box": [
+          0.4022,
+          0.0006,
+          0.6399,
+          0.6347
+        ]
+      },
+      {
+        "label": "snowboard",
+        "score": 0.0542,
+        "box": [
+          0.2541,
+          0.5482,
+          0.408,
+          0.697
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.054,
+        "box": [
+          0.2737,
+          0.6299,
+          0.5074,
+          0.8943
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0533,
+        "box": [
+          0.3452,
+          0.5316,
+          0.3805,
+          0.575
+        ]
+      },
+      {
+        "label": "umbrella",
+        "score": 0.0531,
+        "box": [
+          0.2541,
+          0.5482,
+          0.408,
+          0.697
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0531,
+        "box": [
+          0.6065,
+          0.4176,
+          0.651,
+          0.4964
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0526,
+        "box": [
+          0.1984,
+          0.5488,
+          0.4074,
+          0.849
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0526,
+        "box": [
+          0.2086,
+          0.7312,
+          0.2728,
+          0.8949
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0524,
+        "box": [
+          0.201,
+          0.7302,
+          0.2569,
+          0.8389
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0523,
+        "box": [
+          0.6913,
+          0.799,
+          0.7703,
+          0.8852
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0514,
+        "box": [
+          0.8127,
+          0.1128,
+          1,
+          0.3419
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0514,
+        "box": [
+          0.6728,
+          0.0082,
+          0.9432,
+          0.5448
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0505,
+        "box": [
+          0.2188,
+          0.5167,
+          0.2713,
+          0.6287
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.0505,
+        "box": [
+          0.217,
+          0.8069,
+          0.2525,
+          0.8827
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.0499,
+        "box": [
+          0.2541,
+          0.5482,
+          0.408,
+          0.697
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0498,
+        "box": [
+          0.7142,
+          0.6444,
+          0.801,
+          0.7247
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0494,
+        "box": [
+          0.1746,
+          0.7789,
+          0.2237,
+          0.8954
+        ]
+      },
+      {
+        "label": "umbrella",
+        "score": 0.0494,
+        "box": [
+          0.5853,
+          0.5503,
+          0.6494,
+          0.5967
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0482,
+        "box": [
+          0.0583,
+          0.5898,
+          0.114,
+          0.7533
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.0481,
+        "box": [
+          0.0148,
+          0.7712,
+          0.0864,
+          0.9018
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0481,
+        "box": [
+          0.7038,
+          0.7973,
+          0.7204,
+          0.8809
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.047,
+        "box": [
+          0.2495,
+          0.5272,
+          0.6472,
+          0.6965
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0468,
+        "box": [
+          0.7785,
+          0.4435,
+          0.9995,
+          0.8989
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0466,
+        "box": [
+          0.5516,
+          0.7456,
+          0.5804,
+          0.8056
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0464,
+        "box": [
+          0.7048,
+          0.8459,
+          0.7401,
+          0.8874
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0454,
+        "box": [
+          0.2207,
+          0.7028,
+          0.2789,
+          0.8362
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.0444,
+        "box": [
+          0.5725,
+          0.6452,
+          0.679,
+          0.8878
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.0443,
+        "box": [
+          0.064,
+          0.7004,
+          0.0945,
+          0.7698
+        ]
+      },
+      {
+        "label": "kite",
+        "score": 0.044,
+        "box": [
+          0.6688,
+          0.0026,
+          0.9991,
+          0.8999
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0436,
+        "box": [
+          0.0716,
+          0.1722,
+          0.2226,
+          0.6947
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0435,
+        "box": [
+          0.717,
+          0.7581,
+          0.7509,
+          0.7934
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0431,
+        "box": [
+          0.748,
+          0.803,
+          0.7685,
+          0.8841
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0423,
+        "box": [
+          0.0308,
+          0.5904,
+          0.1167,
+          0.8937
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0415,
+        "box": [
+          0.7508,
+          0.6532,
+          0.8128,
+          0.8131
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0413,
+        "box": [
+          0.2887,
+          0.5495,
+          0.4066,
+          0.6397
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 25
+  }
+}

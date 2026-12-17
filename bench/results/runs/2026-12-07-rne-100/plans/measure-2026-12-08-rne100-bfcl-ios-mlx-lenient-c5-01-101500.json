@@ -1,0 +1,183 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-08-rne100-bfcl-ios-mlx-lenient-c5-01-101500",
+ "mode": "measure",
+ "description": "RNE 1.0.0, Qwen3 MLX in chunks of 5 cases with an app restart between them (memory grows per new input length, the full plan is killed): cases 1-5 of measure-2026-12-07-rne100-bfcl-ios-mlx-lenient-231500",
+ "createdAt": "2026-12-01T09:30:00Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-executorch/tools-lenient",
+   "modelId": "qwen3-1.7b-rne-mlx-int4-v100",
+   "inputs": [
+    {
+     "id": "bfcl:simple_0",
+     "dataset": "bfcl",
+     "text": "Find the area of a triangle with a base of 10 units and height of 5 units.",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_triangle_area",
+        "description": "Calculate the area of a triangle given its base and height.",
+        "parameters": {
+         "properties": {
+          "base": {
+           "description": "The base of the triangle.",
+           "type": "integer"
+          },
+          "height": {
+           "description": "The height of the triangle.",
+           "type": "integer"
+          },
+          "unit": {
+           "description": "The unit of measure (defaults to 'units' if not specified)",
+           "type": "string"
+          }
+         },
+         "required": [
+          "base",
+          "height"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_1",
+     "dataset": "bfcl",
+     "text": "Calculate the factorial of 5 using math functions.",
+     "payload": {
+      "tools": [
+       {
+        "name": "math.factorial",
+        "description": "Calculate the factorial of a given number.",
+        "parameters": {
+         "properties": {
+          "number": {
+           "description": "The number for which factorial needs to be calculated.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "number"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_12",
+     "dataset": "bfcl",
+     "text": "Calculate the circumference of a circle with radius 3",
+     "payload": {
+      "tools": [
+       {
+        "name": "geometry.circumference",
+        "description": "Calculate the circumference of a circle given the radius.",
+        "parameters": {
+         "properties": {
+          "radius": {
+           "description": "The radius of the circle.",
+           "type": "integer"
+          },
+          "units": {
+           "description": "Units for the output circumference measurement. Default is 'cm'.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "radius"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_26",
+     "dataset": "bfcl",
+     "text": "Calculate the velocity of a car that travels a distance of 50 kilometers for a duration of 2 hours?",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_velocity",
+        "description": "Calculate the velocity for a certain distance travelled within a specific duration.",
+        "parameters": {
+         "properties": {
+          "distance": {
+           "description": "The distance travelled by the object, typically in kilometers.",
+           "type": "integer"
+          },
+          "duration": {
+           "description": "The duration of the journey, typically in hours.",
+           "type": "integer"
+          },
+          "unit": {
+           "description": "Optional parameter. The unit to return the velocity in. If not provided, the default is km/h.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "distance",
+          "duration"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_32",
+     "dataset": "bfcl",
+     "text": "Calculate the final speed of an object dropped from 100 m without air resistance.",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_final_speed",
+        "description": "Calculate the final speed of an object dropped from a certain height without air resistance.",
+        "parameters": {
+         "properties": {
+          "gravity": {
+           "description": "The gravitational acceleration. Default is 9.8 m/s^2.",
+           "type": "number"
+          },
+          "height": {
+           "description": "The height from which the object is dropped.",
+           "type": "integer"
+          },
+          "initial_velocity": {
+           "description": "The initial velocity of the object.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "initial_velocity",
+          "height"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

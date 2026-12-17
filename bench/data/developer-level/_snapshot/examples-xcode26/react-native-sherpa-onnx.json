@@ -1,0 +1,90 @@
+{
+  "tool": "react-native-sherpa-onnx",
+  "pinnedVersion": "0.4.4",
+  "repo": "https://github.com/XDcobra/react-native-sherpa-onnx",
+  "ref": "v0.4.4 (67ca2e5122ecb3972bbb58f4bd1fdc510496e692)",
+  "examplePath": "example/ (VoiceLabOfflineTools)",
+  "date": "2026-12-08",
+  "machine": "macOS 26.7.3 (25G342); Xcode 26.2 (17C52) at /Applications/Xcode-26.2.app selected with DEVELOPER_DIR, iOS SDK 26.2; CocoaPods 1.15.2 via the example Gemfile / bundler (Ruby 3.4.2); Node 22.23.2; Yarn 4.11.0 (vendored). Installed simulator runtimes: iOS 18.4, 18.6, 26.3 (26.3.1, 23D8133), 27.0.",
+  "ios": {
+    "value": "after-fixes",
+    "valueCaveat": "No change to the checkout and no build-setting override was needed under Xcode 26.2. The value stays after-fixes only because of one undocumented step that is not related to Xcode: the documented `yarn ios` fails in its own pod install, so `bundle exec pod install` has to be run by hand (the README says not to). With that step the unmodified project builds with the normal scheme command and launches on iOS 18.6 and iOS 27.0.",
+    "normalSchemeBuildWorks": true,
+    "simulatorBuild": "ok (normal scheme build `xcodebuild -workspace ... -scheme ... -destination id=<18.6 sim>`, Debug, arm64, BUILD SUCCEEDED; Info.plist DTXcode 2620, DTSDKName iphonesimulator26.2, MinimumOSVersion 15.1; log uses only iPhoneSimulator26.2.sdk)",
+    "deviceBuildUnsigned": "ok (normal scheme build, Debug, -sdk iphoneos -destination generic/platform=iOS, CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO, BUILD SUCCEEDED; binary arm64, platform IOS, sdk 26.2, minos 15.1)",
+    "launchedOn": {
+      "iOS 18.6": {
+        "launched": true,
+        "note": "iPhone 16 Pro 18.6 D4-B (672EB0A4-6F7B-435B-A88C-50580F9D5E2C): JS loaded from Metro on port 8094, home screen 'Sherpa ONNX Example' rendered (Speech-to-Text, Text-to-Speech, Generate timestamp, Download showcase, Speech Enhancement; VAD / diarization / separation 'Coming Soon')."
+      },
+      "iOS 27.0": {
+        "launched": true,
+        "note": "iPhone 17 Pro D4-B (0FE6B4D0-011C-4786-8DBF-3B9A52A43F82): the same .app, same home screen rendered, process still listed by launchd after the screen was up. No UIScene change; the Xcode 27.2 build of the same sources aborted at launch on this runtime."
+      }
+    },
+    "fixes": [],
+    "undocumentedSteps": [
+      "`yarn ios --udid <sim> --port 8094 --no-packager --buildFolder <dir>` failed in its own pod install step ('error Something went wrong while installing CocoaPods. Please run pod install manually.'; the CLI hides the underlying error without --verbose, the earlier run saw 'No podspec found for ReactAppDependencyProvider' at this point). `bundle exec pod install` in example/ios then succeeded (exit 0, 89 pods). The README says not to call pod install directly.",
+      "Metro on port 8094 (yarn start --port 8094, RCT_METRO_PORT=8094 at build) because the Mac is shared; environment choice, not a code change."
+    ],
+    "environmentWorkarounds": [
+      "Disk: the Mac had 4 to 5 GB free and the brief sets a 3 GB floor. A Debug DerivedData of this app is about 2.9 GB, so two simulator builds on the system disk were stopped by my own disk watchdog (no compile error in either; 794 and 911 files compiled). The build output was then put on a 5 GB RAM disk mounted inside the work directory (hdiutil ram://, HFS+), also the model cache the build downloads (example/.model-cache, about 1 GB, moved there and symlinked). Not a package issue.",
+      "COMPILER_INDEX_STORE_ENABLE=NO on the xcodebuild command line, only to save disk.",
+      "The app (489 MB, 375 MB of it bundled models) was installed on one simulator at a time and uninstalled in between, for the same disk reason."
+    ],
+    "blocker": null,
+    "inferenceTried": null,
+    "screenshot": "bench/docs/data/d4-examples/react-native-sherpa-onnx.ios.xcode26.png (iOS 18.6 simulator)",
+    "commands": [
+      "export DEVELOPER_DIR=/Applications/Xcode-26.2.app/Contents/Developer; export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH (all commands below)",
+      "git clone --depth 1 --branch v0.4.4 https://github.com/XDcobra/react-native-sherpa-onnx repo",
+      "YARN_CACHE_FOLDER=<private> YARN_ENABLE_GLOBAL_CACHE=false yarn   (repo root, exit 0)",
+      "cd example && bundle install   (gems go to example/vendor/bundle per the repo's .bundle/config)",
+      "RCT_METRO_PORT=8094 yarn ios --udid 672EB0A4-... --port 8094 --no-packager --buildFolder <dir>   (exit 1 in its pod install step)",
+      "cd example/ios && CP_HOME_DIR=<private> bundle exec pod install   (exit 0)",
+      "xcodebuild -workspace VoiceLabOfflineTools.xcworkspace -scheme VoiceLabOfflineTools -showdestinations   (lists all simulators, iOS 18.6 and 27.0, and 'Any iOS Device')",
+      "RCT_METRO_PORT=8094 RCT_NO_LAUNCH_PACKAGER=1 xcodebuild -workspace VoiceLabOfflineTools.xcworkspace -scheme VoiceLabOfflineTools -configuration Debug -sdk iphonesimulator -destination id=672EB0A4-6F7B-435B-A88C-50580F9D5E2C -derivedDataPath <ramdisk>/sim COMPILER_INDEX_STORE_ENABLE=NO build   -> BUILD SUCCEEDED",
+      "yarn start --port 8094   (example/)",
+      "argent reinstall-app + launch-app com.xdcobra.voiceexample on 672EB0A4-... (iOS 18.6), then on 0FE6B4D0-... (iOS 27.0) -> home screen on both",
+      "xcodebuild -workspace VoiceLabOfflineTools.xcworkspace -scheme VoiceLabOfflineTools -configuration Debug -sdk iphoneos -destination generic/platform=iOS -derivedDataPath <ramdisk>/dev COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build   -> BUILD SUCCEEDED"
+    ],
+    "notes": "Debug configuration with Metro, as in the earlier run. No IPHONEOS_DEPLOYMENT_TARGET override, no Podfile edit, no source edit; `git status` showed only example/ios/Podfile.lock rewritten by pod install. A second simulator build with GCC_GENERATE_DEBUGGING_SYMBOLS=NO DEBUG_INFORMATION_FORMAT=dwarf was a disk-saving attempt that was also stopped by the watchdog and is not the build that was launched. The first (stopped) build had already produced libfmt.a, and the full build compiled fmt and MMKV with no error. pod install downloads the sherpa-onnx 1.12.35-1, libarchive 3.8.5-2 and FFmpeg 8.0.1-1 xcframeworks; the Xcode build itself downloads models into example/.model-cache and bundles 375 MB of them into the app. Not checked: inference (skipped, disk too tight to keep the app installed), `yarn build:ios`, a second `yarn ios` after the manual pod install (so its build / simulator-open / install part was not exercised under Xcode 26.2), signed phone build, microphone."
+  },
+  "comparedWithXcode27": [
+    {
+      "earlierFix": "IPHONEOS_DEPLOYMENT_TARGET=15.1 passed to xcodebuild, because Xcode 27 rejects pod targets with deployment targets 9.0-13.0 (first error in MMKV-MMKV_Privacy)",
+      "stillNeeded": false,
+      "evidence": "built and launched without it: simulator and device scheme builds succeeded with no deployment-target override and no deployment-target error or warning in the log"
+    },
+    {
+      "earlierFix": "example/ios/Podfile post_install: CLANG_CXX_LANGUAGE_STANDARD = c++17 for the fmt pod target (fmt 11.0.2 consteval error with the Xcode 27 clang)",
+      "stillNeeded": false,
+      "evidence": "built and launched without it: unmodified Podfile, fmt compiled with the Xcode 26.2 clang (libfmt.a produced), no 'consteval' error in either build log"
+    },
+    {
+      "earlierFix": "Run on an iOS 18.6 simulator, because on iOS 27.0 the app (no UIScene life cycle) aborted at launch in _UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption",
+      "stillNeeded": false,
+      "evidence": "the same unmodified app (no UIApplicationSceneManifest in Info.plist), built with Xcode 26.2 against the iOS 26.2 SDK, launched and rendered its home screen on the iOS 27.0 simulator. So the abort depends on linking against the iOS 27 SDK, not on the 27.0 runtime alone (observed on the simulator; inferred for iOS 27 phones)."
+    },
+    {
+      "earlierFix": "undocumented step: yarn ios failed in its own pod install; bundle exec pod install run manually in example/ios",
+      "stillNeeded": true,
+      "evidence": "`yarn ios` exit 1: 'error Something went wrong while installing CocoaPods. Please run pod install manually.'; manual `bundle exec pod install` exit 0. Same under Xcode 26.2, so not caused by Xcode 27."
+    },
+    {
+      "earlierFix": "undocumented step: yarn ios cannot open the simulator with Xcode 27 (Simulator.app no longer under Xcode.app/Contents/Developer/Applications); used build-only path plus simctl install + launch",
+      "stillNeeded": false,
+      "evidence": "inferred, not run: /Applications/Xcode-26.2.app/Contents/Developer/Applications/Simulator.app exists (it does not under Xcode 27.2's Xcode.app), so the path the CLI opens is present. `yarn ios` was not run a second time after the manual pod install, so this part of the command was not exercised."
+    },
+    {
+      "earlierFix": "undocumented step: Metro on a non-default port (8091 then, 8094 now) because the machine is shared",
+      "stillNeeded": true,
+      "evidence": "environment choice of this benchmark, unrelated to the Xcode version"
+    }
+  ],
+  "newIssues": [
+    "No new package-level issue under Xcode 26.2: no compile, link or launch error.",
+    "The platform-component problem reported by the two earlier agents is gone: after the iOS 26.3.1 simulator runtime (23D8133) was installed, Xcode 26.2 accepts the normal scheme build for simulator and device destinations; no per-target build, no ibtool workaround, no re-signing was needed.",
+    "Observation, not a failure: the Xcode build downloads about 1 GB into example/.model-cache and produces a 489 MB Debug app; together with about 2.9 GB of DerivedData this did not fit on the nearly full system disk."
+  ]
+}

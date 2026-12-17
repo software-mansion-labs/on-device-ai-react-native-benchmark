@@ -1,0 +1,1171 @@
+{
+ "schema": "bench-index/1",
+ "files": {
+  "summary.csv": "one row per run x system x dataset x subset",
+  "plans.csv": "one row per run x device x plan"
+ },
+ "counts": {
+  "runs": 56,
+  "summaryRows": 965,
+  "planRows": 1100,
+  "timedResults": 126109
+ },
+ "inferenceRuns": {
+  "definition": "One inference run is one result file: one input through one system (library and version, model, backend, phone). timedRuns leaves out the warm-up runs. onePassPerSystem (article runs only) counts every system x dataset once, by its latest run; the difference to timedRuns are repeats of the same system: reruns on a cool phone, re-exported model files, the first pass.",
+  "allRuns": {
+   "resultFiles": 127857,
+   "warmups": 1748,
+   "timedRuns": 126109,
+   "withError": 3512
+  },
+  "articleRuns": {
+   "resultFiles": 115295,
+   "warmups": 1450,
+   "timedRuns": 113845,
+   "withError": 2750,
+   "onePassPerSystem": 75148
+  }
+ },
+ "summaryColumns": {
+  "run": "Run directory under runs/",
+  "runKind": "measure, checks (smoke and pilot plans before a run), failed (plans that did not complete or were replaced)",
+  "inArticle": "True when the run is listed in article-runs.json (the runs the article takes its numbers from)",
+  "phone": "Phone model and platform as recorded in the results",
+  "platform": "ios or android",
+  "task": "Report task (gsm8k, stt, retrieval, ...)",
+  "dataset": "Dataset of the inputs",
+  "subset": "Subset the quality score refers to; empty when the row has no quality score",
+  "tool": "Library",
+  "toolVersion": "Version of the library the result was measured on",
+  "adapterId": "Adapter of the bench app (library/task family)",
+  "variant": "Build variant of the app (main, onnx, native, ra)",
+  "family": "Task family of the adapter",
+  "modelId": "Model id, key of bench/data/models/manifest.json",
+  "modelName": "Model name",
+  "quant": "Quantization of the model file",
+  "sizeClass": "Size class of the model (S, M, L, unknown)",
+  "backend": "Backend that actually ran (recorded by the adapter)",
+  "backendRequested": "Backend the plan asked for, when it differs or was explicit",
+  "items": "Distinct inputs with at least one timed run",
+  "attempts": "Timed runs (warm-ups excluded)",
+  "failed": "Timed runs with an error or a failed sanity check",
+  "failuresPct": "failed / attempts in percent",
+  "<metric>": "Median over the timed runs without an error. Times in ms; wps = words per second; prefillTokPerS / decodeTokPerS = tokens per second; rtf = real-time factor; mem*Mb = memory above the baseline of the app with no model, in MB (memMetric names the OS metric)",
+  "memMetric": "phys_footprint (iOS) or pss (Android)",
+  "qualityMetric": "Primary quality metric of the task",
+  "quality": "Value of the quality metric from scores.json; empty when the run has no score for this row",
+  "quality_ci95_lo": "Lower bound of the bootstrap 95 % CI",
+  "quality_ci95_hi": "Upper bound of the bootstrap 95 % CI",
+  "qualityHigherIsBetter": "Direction of the quality metric",
+  "qualityN": "Items scored",
+  "qualitySource": "scores.json; scores-by-plan.json for a row that is a single plan in a run scored per plan; `per plan: plans.csv` when the row pools plans with different options (no pooled score is given)",
+  "flagsFailing": "Quality bars of bench/docs/PLAN.md section 6 the row fails",
+  "plans": "Number of plans the row pools",
+  "planVariants": "Number of distinct step settings (backend, load and run options) among those plans, read from the plan files. Above 1 the row pools plans measured with different options: read plans.csv for each",
+  "resultsDir": "Directory of the result files, relative to the results directory"
+ },
+ "metricColumns": [
+  "e2eMs",
+  "ttftMs",
+  "loadColdMs",
+  "loadWarmMs",
+  "engineMs",
+  "prefillMs",
+  "decodeMs",
+  "firstAudioMs",
+  "rtf",
+  "tailLatencyMs",
+  "wps",
+  "prefillTokPerS",
+  "decodeTokPerS",
+  "tokensIn",
+  "tokensOut",
+  "memLoadedMb",
+  "memPeakMb",
+  "memPeakRawMb",
+  "memDisposedMb"
+ ],
+ "planColumns": {
+  "run": "Run directory under runs/",
+  "runKind": "measure, checks, failed (see summary.csv)",
+  "inArticle": "True when the run is listed in article-runs.json",
+  "device": "Device directory inside the run",
+  "subdir": "Sub-directory for results kept apart (for example the reason of a failed plan); empty otherwise",
+  "planId": "Plan id; plans/<planId>.json in the run holds the plan when it was kept",
+  "mode": "measure or smoke",
+  "adapterId": "Adapter(s) the plan ran",
+  "tool": "Library",
+  "toolVersion": "Version of the library",
+  "modelId": "Model id(s)",
+  "backend": "Backend(s) that actually ran",
+  "datasets": "Datasets of the inputs",
+  "results": "Result files of the plan, warm-ups included",
+  "warmups": "Warm-up runs among them",
+  "errors": "Results with an error",
+  "e2eMs": "Median end-to-end time of the timed runs without an error, ms",
+  "ttftMs": "Median time to first token, ms",
+  "loadColdMs": "Median cold load time, ms",
+  "memPeakMb": "Median of max(peak, loaded) minus the app baseline, MB (the memPeakMb of summary.csv)",
+  "thermalStart": "Thermal state the driver read before the plan",
+  "thermalEnd": "Thermal state after the plan",
+  "firstTs": "Timestamp of the first result",
+  "lastTs": "Timestamp of the last result",
+  "scores": "Scores of this plan from scores-by-plan.json: dataset/subset metric=value [ci95]; empty when the run has none",
+  "description": "Description written into the plan file",
+  "settings": "Plan settings (warm-ups, repeats) and its steps without the inputs (adapter, model, backend, load and run options), as JSON; empty when the plan file was not kept"
+ },
+ "runs": [
+  {
+   "run": "2026-11-10-d1-pilot",
+   "kind": "measure",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 322,
+    "ios-iphone-17": 323
+   },
+   "plans": 11,
+   "summaryRows": 16,
+   "tools": [
+    "llama.rn@0.13.0-rc.9",
+    "llama.rn@0.13.0-rc.9;0.8.2",
+    "react-native-litert-lm@0.13.0-rc.9;0.8.2",
+    "react-native-litert-lm@0.8.2"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": true,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-11-10-genplan",
+   "kind": "measure",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "android-emulator": 2,
+    "ios-simulator": 22
+   },
+   "plans": 10,
+   "summaryRows": 12,
+   "tools": [
+    "@react-native-ai/llama@0.12.0",
+    "@react-native-ai/llama@0.12.0;0.13.0-rc.9;0.8.2",
+    "llama.rn@0.12.0;0.13.0-rc.9;0.8.2",
+    "llama.rn@0.13.0-rc.9",
+    "onnxruntime-react-native@1.24.3",
+    "react-native-litert-lm@0.12.0;0.13.0-rc.9;0.8.2",
+    "react-native-litert-lm@0.8.2",
+    "runanywhere@0.20.27",
+    "whisper.rn@0.7.4"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-11-10-premeasure",
+   "kind": "measure",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "ios-simulator": 21
+   },
+   "plans": 4,
+   "summaryRows": 14,
+   "tools": [
+    "@react-native-ai/llama@0.12.0;0.13.0-rc.9;0.8.2",
+    "llama.rn@0.12.0;0.13.0-rc.9;0.8.2",
+    "llama.rn@0.13.0-rc.9",
+    "onnxruntime-react-native@1.24.3;3.0.1",
+    "react-native-fast-tflite@1.24.3;3.0.1",
+    "react-native-litert-lm@0.12.0;0.13.0-rc.9;0.8.2",
+    "react-native-litert-lm@0.8.2"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-11-12-d2-engine",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 440,
+    "ios-iphone-17": 400
+   },
+   "plans": 14,
+   "summaryRows": 21,
+   "tools": [
+    "@react-native-ai/llama@0.12.0",
+    "llama.rn@0.13.0-rc.9",
+    "react-native-litert-lm@0.8.2",
+    "runanywhere@0.20.27"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": false,
+   "hasReport": true,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-11-16-d3-llm",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 1450,
+    "ios-iphone-17": 2320
+   },
+   "plans": 36,
+   "summaryRows": 39,
+   "tools": [
+    "@react-native-ai/apple@0.12.0",
+    "@react-native-ai/llama@0.12.0",
+    "expo-ai-kit@0.18.2",
+    "expo-ai@0.1.2",
+    "expo-local-llm@0.8.1",
+    "llama.rn@0.13.0-rc.9",
+    "react-native-litert-lm@0.8.2",
+    "runanywhere@0.20.27"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": true,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-11-17-d3-structured-tools",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 800,
+    "ios-iphone-17": 1100
+   },
+   "plans": 24,
+   "summaryRows": 19,
+   "tools": [
+    "@react-native-ai/apple@0.12.0",
+    "@react-native-ai/llama@0.12.0",
+    "expo-ai-kit@0.18.2",
+    "expo-ai@0.1.2",
+    "expo-local-llm@0.8.1",
+    "llama.rn@0.13.0-rc.9",
+    "react-native-litert-lm@0.8.2",
+    "runanywhere@0.20.27"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": true,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-11-18-d3-stt",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 3680,
+    "ios-iphone-17": 4290
+   },
+   "plans": 43,
+   "summaryRows": 56,
+   "tools": [
+    "@react-native-ai/apple@0.12.0",
+    "expo-ai-kit@0.18.2",
+    "mediapipe@1.2.2",
+    "react-native-sherpa-onnx@0.4.4",
+    "runanywhere@0.20.27",
+    "whisper.rn@0.7.4"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": true,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-11-19-d3-embed",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 688,
+    "ios-iphone-17": 1032
+   },
+   "plans": 10,
+   "summaryRows": 10,
+   "tools": [
+    "@react-native-ai/apple@0.12.0",
+    "expo-ai-kit@0.18.2",
+    "llama.rn@0.13.0-rc.9",
+    "react-native-litert-lm@0.8.2"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": true,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-11-19-d3-tts",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 480,
+    "ios-iphone-17": 480
+   },
+   "plans": 8,
+   "summaryRows": 16,
+   "tools": [
+    "@react-native-ai/apple@0.12.0",
+    "mediapipe@1.2.2",
+    "react-native-sherpa-onnx@0.4.4",
+    "runanywhere@0.20.27"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": true,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-11-19-d3-vlm",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 400,
+    "ios-iphone-17": 400
+   },
+   "plans": 4,
+   "summaryRows": 4,
+   "tools": [
+    "react-native-litert-lm@0.8.2"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": true,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-11-20-d3-vision",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 6700,
+    "ios-iphone-17": 8200
+   },
+   "plans": 33,
+   "summaryRows": 33,
+   "tools": [
+    "expo-ai-kit@0.18.2",
+    "mediapipe@1.2.2",
+    "onnxruntime-react-native@1.24.3",
+    "react-native-fast-tflite@3.0.1"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": true,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-11-24-accel-llama-hexagon",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 1112
+   },
+   "plans": 11,
+   "summaryRows": 13,
+   "tools": [
+    "@react-native-ai/llama@0.12.0",
+    "llama.rn@0.13.0-rc.9"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-11-24-accel-mediapipe-stt",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 610,
+    "ios-iphone-17": 1220
+   },
+   "plans": 10,
+   "summaryRows": 12,
+   "tools": [
+    "mediapipe@1.2.2"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-11-24-accel-ort-qnn",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 1000
+   },
+   "plans": 2,
+   "summaryRows": 2,
+   "tools": [
+    "onnxruntime-react-native@1.24.3"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-11-24-thermal-d3",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 16827,
+    "ios-iphone-17": 17822
+   },
+   "plans": 181,
+   "summaryRows": 194,
+   "tools": [
+    "@react-native-ai/apple@0.12.0",
+    "@react-native-ai/llama@0.12.0",
+    "expo-ai-kit@0.18.2",
+    "expo-ai@0.1.2",
+    "expo-local-llm@0.8.1",
+    "llama.rn@0.13.0-rc.9",
+    "mediapipe@1.2.2",
+    "onnxruntime-react-native@1.24.3",
+    "react-native-fast-tflite@3.0.1",
+    "react-native-litert-lm@0.8.2",
+    "react-native-sherpa-onnx@0.4.4",
+    "runanywhere@0.20.27",
+    "whisper.rn@0.7.4"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-11-24-thermal-engine",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 520,
+    "ios-iphone-17": 400
+   },
+   "plans": 92,
+   "summaryRows": 21,
+   "tools": [
+    "@react-native-ai/llama@0.12.0",
+    "llama.rn@0.13.0-rc.9",
+    "react-native-litert-lm@0.8.2",
+    "runanywhere@0.20.27"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-11-30-stt-decoding",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 620,
+    "ios-iphone-17": 1230
+   },
+   "plans": 11,
+   "summaryRows": 14,
+   "tools": [
+    "whisper.rn@0.7.4"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-03-loci-ui",
+   "kind": "measure",
+   "inArticle": false,
+   "resultsPerDevice": {},
+   "plans": 0,
+   "summaryRows": 0,
+   "tools": [],
+   "hasScores": false,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": true
+  },
+  {
+   "run": "2026-12-07-rne-100",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 8956,
+    "ios-iphone-17": 8632
+   },
+   "plans": 238,
+   "summaryRows": 157,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-07-rne-100-failed",
+   "kind": "failed",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "": 435
+   },
+   "plans": 5,
+   "summaryRows": 5,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-08-mlx-memory-probe",
+   "kind": "measure",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "ios-iphone-17": 80
+   },
+   "plans": 2,
+   "summaryRows": 2,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": true
+  },
+  {
+   "run": "2026-12-09-cool-rest",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 100,
+    "ios-iphone-17": 800
+   },
+   "plans": 12,
+   "summaryRows": 5,
+   "tools": [
+    "expo-ai-kit@0.18.2",
+    "mediapipe@1.2.2"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-09-rne-cool-s23",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 530
+   },
+   "plans": 25,
+   "summaryRows": 6,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-09-rne-mlxbase",
+   "kind": "measure",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "ios-iphone-17": 310
+   },
+   "plans": 3,
+   "summaryRows": 3,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-09-rne-mlxfix",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "ios-iphone-17": 1630
+   },
+   "plans": 17,
+   "summaryRows": 18,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-09-rne-mlxfix-failed",
+   "kind": "failed",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "": 199
+   },
+   "plans": 3,
+   "summaryRows": 3,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-09-rne-whisper-dev",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 3100,
+    "ios-iphone-17": 3080
+   },
+   "plans": 38,
+   "summaryRows": 48,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-09-rne-whisper-vulkan-check",
+   "kind": "measure",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 5200
+   },
+   "plans": 17,
+   "summaryRows": 14,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-10-rne-mlx-prefill",
+   "kind": "measure",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "ios-iphone-17": 30
+   },
+   "plans": 3,
+   "summaryRows": 3,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-11-mediapipe-embed",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 172,
+    "ios-iphone-17": 172
+   },
+   "plans": 2,
+   "summaryRows": 2,
+   "tools": [
+    "mediapipe@1.2.2"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-11-mediapipe-embed-checks",
+   "kind": "checks",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "android-emulator": 9,
+    "android-galaxy-s23": 5,
+    "ios-iphone-17": 5,
+    "ios-simulator": 9
+   },
+   "plans": 16,
+   "summaryRows": 12,
+   "tools": [
+    "mediapipe@1.2.2"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-11-rne-whisper-vulkan",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 620
+   },
+   "plans": 4,
+   "summaryRows": 5,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-11-rne-whisper-vulkan-recheck",
+   "kind": "measure",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 4800
+   },
+   "plans": 16,
+   "summaryRows": 12,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-11-rne-whisper-vulkan-smoke",
+   "kind": "checks",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 6
+   },
+   "plans": 2,
+   "summaryRows": 2,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-11-wrapper-tools",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "ios-iphone-17": 800
+   },
+   "plans": 8,
+   "summaryRows": 3,
+   "tools": [
+    "@react-native-ai/apple@0.12.0",
+    "expo-ai@0.1.2",
+    "expo-local-llm@0.8.1"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": true,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-11-wrapper-tools-checks",
+   "kind": "checks",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "ios-iphone-17": 49
+   },
+   "plans": 14,
+   "summaryRows": 6,
+   "tools": [
+    "@react-native-ai/apple@0.12.0",
+    "expo-ai@0.1.2",
+    "expo-local-llm@0.8.1"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-14-llama-embed",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 344,
+    "ios-iphone-17": 344
+   },
+   "plans": 4,
+   "summaryRows": 4,
+   "tools": [
+    "@react-native-ai/llama@0.12.0"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-14-llama-embed-checks",
+   "kind": "checks",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 8,
+    "ios-iphone-17": 8
+   },
+   "plans": 8,
+   "summaryRows": 8,
+   "tools": [
+    "@react-native-ai/llama@0.12.0"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-14-llama-tts",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 480,
+    "ios-iphone-17": 480
+   },
+   "plans": 8,
+   "summaryRows": 16,
+   "tools": [
+    "@react-native-ai/llama@0.12.0",
+    "llama.rn@0.13.0-rc.9"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": true,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-14-llama-tts-checks",
+   "kind": "checks",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 30,
+    "ios-iphone-17": 20
+   },
+   "plans": 20,
+   "summaryRows": 24,
+   "tools": [
+    "@react-native-ai/llama@0.12.0",
+    "llama.rn@0.13.0-rc.9"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-14-mediapipe-detect",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 2000,
+    "ios-iphone-17": 2000
+   },
+   "plans": 8,
+   "summaryRows": 8,
+   "tools": [
+    "mediapipe@1.2.2"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": true,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-14-mediapipe-detect-checks",
+   "kind": "checks",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 44,
+    "ios-iphone-17": 44
+   },
+   "plans": 16,
+   "summaryRows": 16,
+   "tools": [
+    "mediapipe@1.2.2"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-14-rne-mlx-1711",
+   "kind": "measure",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "ios-iphone-17": 139
+   },
+   "plans": 3,
+   "summaryRows": 2,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-14-runanywhere-gaps",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 1372,
+    "ios-iphone-17": 572
+   },
+   "plans": 12,
+   "summaryRows": 6,
+   "tools": [
+    "runanywhere@0.20.27"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": true,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-14-runanywhere-gaps-checks",
+   "kind": "checks",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 18,
+    "ios-iphone-17": 22
+   },
+   "plans": 18,
+   "summaryRows": 12,
+   "tools": [
+    "runanywhere@0.20.27"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-14-runanywhere-ios",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "ios-iphone-17": 1160
+   },
+   "plans": 12,
+   "summaryRows": 11,
+   "tools": [
+    "runanywhere@0.20.27"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": true,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-14-runanywhere-ios-checks",
+   "kind": "checks",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "ios-iphone-17": 44
+   },
+   "plans": 17,
+   "summaryRows": 15,
+   "tools": [
+    "runanywhere@0.20.27"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-15-aikit018-tools",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 100,
+    "ios-iphone-17": 200
+   },
+   "plans": 3,
+   "summaryRows": 3,
+   "tools": [
+    "expo-ai-kit@0.18.2"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": true,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-15-aikit018-tools-checks",
+   "kind": "checks",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 7,
+    "ios-iphone-17": 14
+   },
+   "plans": 6,
+   "summaryRows": 6,
+   "tools": [
+    "expo-ai-kit@0.18.2"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-15-reverb-accel-a16-checks",
+   "kind": "checks",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "android-galaxy-a16": 10
+   },
+   "plans": 4,
+   "summaryRows": 6,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-15-reverb-accel-s23",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 360
+   },
+   "plans": 6,
+   "summaryRows": 6,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": true,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-15-reverb-accel-s23-checks",
+   "kind": "checks",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 15
+   },
+   "plans": 6,
+   "summaryRows": 9,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-16-rne-yolo-qnn-s23",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 1500
+   },
+   "plans": 3,
+   "summaryRows": 3,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": true,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-16-rne-yolo-qnn-s23-checks",
+   "kind": "checks",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 11
+   },
+   "plans": 2,
+   "summaryRows": 2,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-17-rne-engine-n20",
+   "kind": "measure",
+   "inArticle": true,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 40,
+    "ios-iphone-17": 80
+   },
+   "plans": 12,
+   "summaryRows": 3,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": true,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  },
+  {
+   "run": "2026-12-17-rne-engine-n20-checks",
+   "kind": "checks",
+   "inArticle": false,
+   "resultsPerDevice": {
+    "android-galaxy-s23": 1,
+    "ios-iphone-17": 2
+   },
+   "plans": 3,
+   "summaryRows": 3,
+   "tools": [
+    "react-native-executorch@1.0.0"
+   ],
+   "hasScores": false,
+   "hasScoresByPlan": false,
+   "hasReport": false,
+   "hasReadme": false
+  }
+ ]
+}

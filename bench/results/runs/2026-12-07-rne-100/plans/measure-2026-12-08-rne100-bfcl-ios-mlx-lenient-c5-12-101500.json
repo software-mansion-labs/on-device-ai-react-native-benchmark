@@ -1,0 +1,403 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-08-rne100-bfcl-ios-mlx-lenient-c5-12-101500",
+ "mode": "measure",
+ "description": "RNE 1.0.0, Qwen3 MLX in chunks of 5 cases with an app restart between them (memory grows per new input length, the full plan is killed): cases 56-60 of measure-2026-12-07-rne100-bfcl-ios-mlx-lenient-231500",
+ "createdAt": "2026-12-01T09:30:00Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-executorch/tools-lenient",
+   "modelId": "qwen3-1.7b-rne-mlx-int4-v100",
+   "inputs": [
+    {
+     "id": "bfcl:multiple_15",
+     "dataset": "bfcl",
+     "text": "How much is the potential of the Solar farm at location with coordinates [43.653225, -79.383186] in December, given that it has a total solar panel area of 80000 sq ft?",
+     "payload": {
+      "tools": [
+       {
+        "name": "solarFarm.potential",
+        "description": "Estimate the energy output of a solar farm given its location and panel area for a particular month.",
+        "parameters": {
+         "properties": {
+          "coordinates": {
+           "description": "The geographic coordinates of the location of the solar farm.",
+           "items": {
+            "type": "number"
+           },
+           "type": "array"
+          },
+          "month": {
+           "description": "The month for which to calculate the potential energy output. Default to January",
+           "optional": true,
+           "type": "string"
+          },
+          "panelArea": {
+           "description": "The total solar panel area in square feet at the location.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "coordinates",
+          "panelArea"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "windFarm.potential",
+        "description": "Estimate the energy output of a wind farm given its location and turbine count for a particular month.",
+        "parameters": {
+         "properties": {
+          "coordinates": {
+           "description": "The geographic coordinates of the location of the wind farm.",
+           "items": {
+            "type": "number"
+           },
+           "type": "array"
+          },
+          "month": {
+           "description": "The month for which to calculate the potential energy output. Default to January",
+           "optional": true,
+           "type": "string"
+          },
+          "turbineCount": {
+           "description": "The total number of wind turbines at the location.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "coordinates",
+          "turbineCount"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_17",
+     "dataset": "bfcl",
+     "text": "Find the conversion rate from Euro to Dollar at January 1, 2022",
+     "payload": {
+      "tools": [
+       {
+        "name": "currency_conversion.convert",
+        "description": "Converts a specified amount of money from one currency to another at the latest rate.",
+        "parameters": {
+         "properties": {
+          "amount": {
+           "description": "The amount of money that you want to convert.",
+           "type": "number"
+          },
+          "from_currency": {
+           "description": "The currency that you want to convert from.",
+           "type": "string"
+          },
+          "to_currency": {
+           "description": "The currency that you want to convert to.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "from_currency",
+          "to_currency",
+          "amount"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "currency_conversion.get_latest_rate",
+        "description": "Get the latest currency conversion rate from one currency to another.",
+        "parameters": {
+         "properties": {
+          "from_currency": {
+           "description": "The currency that you want to convert from.",
+           "type": "string"
+          },
+          "to_currency": {
+           "description": "The currency that you want to convert to.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "from_currency",
+          "to_currency"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "currency_conversion.get_rate",
+        "description": "Get the currency conversion rate from one currency to another at a specified date.",
+        "parameters": {
+         "properties": {
+          "date": {
+           "default": "today",
+           "description": "The date at which the conversion rate applies. Default is the current date.",
+           "type": "string"
+          },
+          "from_currency": {
+           "description": "The currency that you want to convert from.",
+           "type": "string"
+          },
+          "to_currency": {
+           "description": "The currency that you want to convert to.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "from_currency",
+          "to_currency"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_19",
+     "dataset": "bfcl",
+     "text": "What are the three great Schism in Christianity history?",
+     "payload": {
+      "tools": [
+       {
+        "name": "religion_history.get_councils",
+        "description": "Retrieves a list of major councils in a specified religion.",
+        "parameters": {
+         "properties": {
+          "count": {
+           "default": 3,
+           "description": "Number of top councils to retrieve.",
+           "type": "integer"
+          },
+          "religion": {
+           "description": "Name of the religion for which to retrieve the councils.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "religion",
+          "count"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "religion_history.get_reformations",
+        "description": "Retrieves a list of major reformations in a specified religion.",
+        "parameters": {
+         "properties": {
+          "count": {
+           "default": 3,
+           "description": "Number of top reformations to retrieve.",
+           "type": "integer"
+          },
+          "religion": {
+           "description": "Name of the religion for which to retrieve the reformations.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "religion",
+          "count"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "religion_history.get_schisms",
+        "description": "Retrieves a list of major schisms in a specified religion.",
+        "parameters": {
+         "properties": {
+          "count": {
+           "description": "Number of top schisms to retrieve.",
+           "type": "integer"
+          },
+          "religion": {
+           "description": "Name of the religion for which to retrieve the schisms.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "religion",
+          "count"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_24",
+     "dataset": "bfcl",
+     "text": "What is the fastest route from London to Edinburgh for playing a chess championship? Also provide an estimate of the distance.",
+     "payload": {
+      "tools": [
+       {
+        "name": "route_planner.calculate_route",
+        "description": "Determines the best route between two points.",
+        "parameters": {
+         "properties": {
+          "destination": {
+           "description": "The destination of the journey.",
+           "type": "string"
+          },
+          "method": {
+           "default": "fastest",
+           "description": "The method to use when calculating the route (default is 'fastest').",
+           "enum": [
+            "fastest",
+            "shortest",
+            "balanced"
+           ],
+           "type": "string"
+          },
+          "start": {
+           "description": "The starting point of the journey.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "start",
+          "destination"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "chess_club_details.find",
+        "description": "Provides details about a chess club, including location.",
+        "parameters": {
+         "properties": {
+          "city": {
+           "description": "The city in which the chess club is located.",
+           "type": "string"
+          },
+          "event": {
+           "default": "null",
+           "description": "The event hosted by the club.",
+           "type": "string"
+          },
+          "name": {
+           "description": "The name of the chess club.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "name",
+          "city"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_26",
+     "dataset": "bfcl",
+     "text": "Find out the rewards for playing Fortnite on Playstation platform with different missions and trophies",
+     "payload": {
+      "tools": [
+       {
+        "name": "game_scores.get",
+        "description": "Retrieve scores and rankings based on player\u2019s performance in a certain game.",
+        "parameters": {
+         "properties": {
+          "game": {
+           "description": "The name of the game.",
+           "type": "string"
+          },
+          "level": {
+           "description": "The level of the game for which you want to retrieve the scores.",
+           "type": "integer"
+          },
+          "platform": {
+           "description": "The gaming platform e.g. Xbox, Playstation, PC",
+           "type": "string"
+          },
+          "player": {
+           "description": "The name of the player for whom you want to retrieve scores. Default ''",
+           "optional": true,
+           "type": "string"
+          }
+         },
+         "required": [
+          "game",
+          "platform",
+          "level"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "game_rewards.get",
+        "description": "Retrieve information about different types of rewards that you can receive when playing a certain game.",
+        "parameters": {
+         "properties": {
+          "game": {
+           "description": "The name of the game.",
+           "type": "string"
+          },
+          "mission": {
+           "description": "The mission for which you want to know the rewards. Default to ''",
+           "optional": true,
+           "type": "string"
+          },
+          "platform": {
+           "description": "The gaming platform e.g. Xbox, Playstation, PC",
+           "type": "string"
+          },
+          "trophy": {
+           "description": "The trophy level for which you want to know the rewards. Default to ''",
+           "optional": true,
+           "type": "string"
+          }
+         },
+         "required": [
+          "game",
+          "platform"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "game_missions.list",
+        "description": "List all missions for a certain game.",
+        "parameters": {
+         "properties": {
+          "game": {
+           "description": "The name of the game.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "game"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

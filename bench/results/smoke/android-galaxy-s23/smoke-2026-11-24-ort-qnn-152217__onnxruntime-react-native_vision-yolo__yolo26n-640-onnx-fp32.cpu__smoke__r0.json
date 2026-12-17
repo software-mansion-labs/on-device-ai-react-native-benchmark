@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "smoke-2026-11-24-ort-qnn-152217__onnxruntime-react-native_vision-yolo__yolo26n-640-onnx-fp32.cpu__smoke__r0",
+  "planId": "smoke-2026-11-24-ort-qnn-152217",
+  "adapterId": "onnxruntime-react-native/vision-yolo",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "yolo26n-640-onnx-fp32",
+    "name": "YOLO26n (640)",
+    "file": "yolo26n.onnx",
+    "sha256": "2e947b787d9e787b93a16772a5f55b1d4d8c4d86f53146149c5d6a642442d6f7",
+    "bytes": 9941957,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "yolo26n.onnx",
+        "sha256": "2e947b787d9e787b93a16772a5f55b1d4d8c4d86f53146149c5d6a642442d6f7",
+        "bytes": 9941957
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "cpu",
+    "requested": "cpu",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [cpu]; registered EPs [cpu, xnnpack, qnn]; intraOpNumThreads 4; ORT profiler (probe run 68 ms): CPUExecutionProvider 284 kernels 100% time; CPU ops: Convx96 QuickGelux87 Concatx24 Addx15 Splitx13 Reshapex12 FusedConvx6 FusedMatMulx4 MaxPoolx3 Unsqueezex3 Softmaxx2 Resizex2"
+  },
+  "mode": "smoke",
+  "input": {
+    "id": "smoke",
+    "params": {
+      "inputSize": [
+        640,
+        640
+      ],
+      "resizeMode": "letterbox",
+      "padValue": 114,
+      "normalisation": "/255",
+      "mean": null,
+      "std": null,
+      "tensor": "float32 1x3x640x640 NCHW RGB",
+      "head": "YOLO26 end2end output0 [1,300,6] = x1,y1,x2,y2,score,class (letterbox px)",
+      "labels": "COCO80",
+      "postprocess": "@bench/vision-pre-post decodeYoloEnd2End (JS)",
+      "confidenceThreshold": 0.25,
+      "maxDetections": 300,
+      "detectionPolicy": "smoke",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 284
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 65907
+        },
+        "cpuOps": {
+          "Conv": 96,
+          "QuickGelu": 87,
+          "Split": 13,
+          "Add": 15,
+          "Concat": 24,
+          "MaxPool": 3,
+          "Reshape": 12,
+          "FusedMatMul": 4,
+          "Softmax": 2,
+          "FusedConv": 6,
+          "Resize": 2,
+          "Sigmoid": 1,
+          "Sub": 1,
+          "Mul": 1,
+          "Transpose": 1,
+          "ReduceMax": 1,
+          "TopK": 2,
+          "Unsqueeze": 3,
+          "Tile": 2,
+          "GatherElements": 2,
+          "Flatten": 2,
+          "Div": 1,
+          "Gather": 1,
+          "Mod": 1,
+          "Cast": 1
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4
+      },
+      "inputW": 1024,
+      "inputH": 685,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 404,
+      "preprocessMs": 57,
+      "sessionRunMs": 71,
+      "postprocessMs": 0
+    }
+  },
+  "timing": {
+    "e2eMs": 128.6169270016253,
+    "clock": "performance.now",
+    "loadWarmMs": 68.84525999799371,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "pass",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-24T14:22:21.863Z",
+  "output": {
+    "detections": [
+      {
+        "label": "person",
+        "score": 0.9193,
+        "box": [
+          0.5307,
+          0.1934,
+          0.8652,
+          0.9916
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.908,
+        "box": [
+          0.2905,
+          0.3974,
+          0.6672,
+          0.994
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.8783,
+        "box": [
+          0.1501,
+          0.2648,
+          0.453,
+          0.8369
+        ]
+      }
+    ],
+    "count": 3,
+    "persons": 3
+  },
+  "sanityNote": "3 person / 3 boxes: person 0.92, person 0.91, person 0.88"
+}

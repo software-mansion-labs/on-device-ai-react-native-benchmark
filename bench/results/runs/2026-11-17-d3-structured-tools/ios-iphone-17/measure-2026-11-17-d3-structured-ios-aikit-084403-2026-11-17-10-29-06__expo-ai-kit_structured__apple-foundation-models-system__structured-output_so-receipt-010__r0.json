@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-17-d3-structured-ios-aikit-084403-2026-11-17-10-29-06__expo-ai-kit_structured__apple-foundation-models-system__structured-output_so-receipt-010__r0",
+  "planId": "measure-2026-11-17-d3-structured-ios-aikit-084403-2026-11-17-10-29-06",
+  "adapterId": "expo-ai-kit/structured",
+  "tool": "expo-ai-kit",
+  "toolVersion": "0.18.2",
+  "variant": "native",
+  "family": "structured",
+  "model": {
+    "id": "apple-foundation-models-system",
+    "name": "Apple Foundation Models (on-device, ~3B)",
+    "file": "",
+    "sha256": "unverified",
+    "bytes": 0,
+    "quant": null,
+    "files": []
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "system",
+    "threads": null,
+    "evidence": "config",
+    "detail": "FoundationModels SystemLanguageModel.default (OS-managed; compute unit not exposed by expo-ai-kit 0.18.2)"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "structured-output:so-receipt-010",
+    "dataset": "structured-output",
+    "params": {
+      "method": "expo-ai-kit generateObject: schema instruction in system prompt + JSON extract + package validator + repair re-prompts (not constrained decoding); jsonschema re-validate",
+      "maxRepairAttempts": 2,
+      "reasoningChars": 0,
+      "packageModelId": "apple-fm",
+      "generation": {
+        "temperature": 0,
+        "maxTokens": 512
+      },
+      "schema": {
+        "type": "object",
+        "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+        "properties": {
+          "merchant": {
+            "type": "string",
+            "description": "Store or business name as printed"
+          },
+          "date": {
+            "type": "string",
+            "description": "Purchase date as YYYY-MM-DD"
+          },
+          "time": {
+            "type": "string",
+            "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "EUR",
+              "GBP",
+              "PLN",
+              "CHF",
+              "CAD",
+              "AUD",
+              "JPY",
+              "SEK"
+            ],
+            "description": "ISO 4217 code of the amounts; a bare $ means USD"
+          },
+          "items": {
+            "type": "array",
+            "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Item name as printed, without quantity or price"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "description": "Number of units bought; 1 if not shown"
+                },
+                "price": {
+                  "type": "number",
+                  "description": "Line total for this item as printed (all units)"
+                }
+              },
+              "required": [
+                "name",
+                "quantity",
+                "price"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Final amount paid as printed, after tax, discounts and tip"
+          },
+          "payment_method": {
+            "type": "string",
+            "enum": [
+              "cash",
+              "card",
+              "mobile",
+              "unknown"
+            ],
+            "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+          }
+        },
+        "required": [
+          "merchant",
+          "date",
+          "time",
+          "currency",
+          "items",
+          "total",
+          "payment_method"
+        ],
+        "additionalProperties": false
+      },
+      "maxNewTokens": 512,
+      "maxNewTokensHonoured": true,
+      "thinking": "n/a",
+      "thinkingDetail": "system model / not Qwen3",
+      "ttftBasis": "none",
+      "ttftNote": "generateObject has no streaming callback (prompt + extract + repair loop)"
+    }
+  },
+  "timing": {
+    "e2eMs": 2251.6970829963684,
+    "clock": "performance.now",
+    "loadColdMs": 4.40625,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+native",
+  "ts": "2026-11-17T10:50:00.302Z",
+  "output": {
+    "raw": "{\"merchant\":\"Wattle & Co Hardware\",\"date\":\"2027-01-09\",\"time\":\"11:26\",\"currency\":\"AUD\",\"items\":[{\"name\":\"Paint roller\",\"quantity\":1,\"price\":18.95},{\"name\":\"Masking tape x3\",\"quantity\":3,\"price\":11.85},{\"name\":\"Drop sheet\",\"quantity\":1,\"price\":9.20}],\"total\":40.00,\"payment_method\":\"card\"}",
+    "json": {
+      "merchant": "Wattle & Co Hardware",
+      "date": "2027-01-09",
+      "time": "11:26",
+      "currency": "AUD",
+      "items": [
+        {
+          "name": "Paint roller",
+          "quantity": 1,
+          "price": 18.95
+        },
+        {
+          "name": "Masking tape x3",
+          "quantity": 3,
+          "price": 11.85
+        },
+        {
+          "name": "Drop sheet",
+          "quantity": 1,
+          "price": 9.2
+        }
+      ],
+      "total": 40,
+      "payment_method": "card"
+    },
+    "parse": "prompted",
+    "valid": true,
+    "validationErrors": [],
+    "finishReason": "stop"
+  },
+  "memory": {
+    "baselineMb": 27.1727294921875,
+    "loadedMb": 1427.783432006836,
+    "peakMb": 65.90735626220703,
+    "metric": "phys_footprint"
+  }
+}

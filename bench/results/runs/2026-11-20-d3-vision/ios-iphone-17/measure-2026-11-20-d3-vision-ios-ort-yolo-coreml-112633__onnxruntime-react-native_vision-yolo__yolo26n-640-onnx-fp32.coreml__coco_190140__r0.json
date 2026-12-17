@@ -1,0 +1,461 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-20-d3-vision-ios-ort-yolo-coreml-112633__onnxruntime-react-native_vision-yolo__yolo26n-640-onnx-fp32.coreml__coco_190140__r0",
+  "planId": "measure-2026-11-20-d3-vision-ios-ort-yolo-coreml-112633",
+  "adapterId": "onnxruntime-react-native/vision-yolo",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "yolo26n-640-onnx-fp32",
+    "name": "YOLO26n (640)",
+    "file": "yolo26n.onnx",
+    "sha256": "2e947b787d9e787b93a16772a5f55b1d4d8c4d86f53146149c5d6a642442d6f7",
+    "bytes": 9941957,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "yolo26n.onnx",
+        "sha256": "2e947b787d9e787b93a16772a5f55b1d4d8c4d86f53146149c5d6a642442d6f7",
+        "bytes": 9941957
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "coreml",
+    "requested": "coreml",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.2); requested [{\"name\":\"coreml\",\"coreMlFlags\":16}, cpu]; registered EPs [cpu, xnnpack, coreml]; intraOpNumThreads 4; ORT profiler (probe run 53 ms): CoreMLExecutionProvider 4 kernels 99% time, CPUExecutionProvider 9 kernels 1% time; CPU ops: TopKx2 Tilex2 GatherElementsx2 Flattenx2 Modx1"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:190140",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        640,
+        640
+      ],
+      "resizeMode": "letterbox",
+      "padValue": 114,
+      "normalisation": "/255",
+      "mean": null,
+      "std": null,
+      "tensor": "float32 1x3x640x640 NCHW RGB",
+      "head": "YOLO26 end2end output0 [1,300,6] = x1,y1,x2,y2,score,class (letterbox px)",
+      "labels": "COCO80",
+      "postprocess": "@bench/vision-pre-post decodeYoloEnd2End (JS)",
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "coreml",
+          "coreMlFlags": 16
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CoreMLExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CoreMLExecutionProvider": 4,
+          "CPUExecutionProvider": 9
+        },
+        "kernelUs": {
+          "CoreMLExecutionProvider": 52485,
+          "CPUExecutionProvider": 307
+        },
+        "cpuOps": {
+          "TopK": 2,
+          "Tile": 2,
+          "GatherElements": 2,
+          "Flatten": 2,
+          "Mod": 1
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "coreml",
+            "coreMlFlags": 16
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4
+      },
+      "inputW": 640,
+      "inputH": 428,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 215,
+      "preprocessMs": 47,
+      "sessionRunMs": 16,
+      "postprocessMs": 0
+    }
+  },
+  "timing": {
+    "e2eMs": 63.442582964897156,
+    "clock": "performance.now",
+    "loadColdMs": 343.8352909088135,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-20T11:10:20.064Z",
+  "memory": {
+    "baselineMb": 25.328933715820312,
+    "loadedMb": 64.8758773803711,
+    "peakMb": 329.1730728149414,
+    "metric": "phys_footprint",
+    "peakSamples": 4,
+    "disposedMb": 622.1734848022461,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "dog",
+        "score": 0.9071,
+        "box": [
+          0.5584,
+          0.362,
+          0.6738,
+          0.7075
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.7985,
+        "box": [
+          0,
+          0.3365,
+          0.8506,
+          0.8829
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.7449,
+        "box": [
+          0.2465,
+          0.3301,
+          0.46,
+          0.7155
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.5377,
+        "box": [
+          0,
+          0,
+          0.9955,
+          0.3593
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0108,
+        "box": [
+          0,
+          0,
+          0.9432,
+          0.8737
+        ]
+      },
+      {
+        "label": "dog",
+        "score": 0.0052,
+        "box": [
+          0.2727,
+          0.5928,
+          0.3257,
+          0.7132
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.005,
+        "box": [
+          0,
+          0,
+          0.9781,
+          0.8762
+        ]
+      },
+      {
+        "label": "cat",
+        "score": 0.0041,
+        "box": [
+          0.5584,
+          0.362,
+          0.6738,
+          0.7075
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.004,
+        "box": [
+          0.0039,
+          0,
+          0.9782,
+          0.617
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0039,
+        "box": [
+          0.3918,
+          0.5749,
+          0.4684,
+          0.6611
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0033,
+        "box": [
+          0.0018,
+          0,
+          0.9827,
+          0.3472
+        ]
+      },
+      {
+        "label": "dog",
+        "score": 0.0032,
+        "box": [
+          0.3918,
+          0.5749,
+          0.4684,
+          0.6611
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0028,
+        "box": [
+          0.005,
+          0.3919,
+          0.8522,
+          0.8812
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0025,
+        "box": [
+          0.0006,
+          0.0015,
+          0.3759,
+          0.3399
+        ]
+      },
+      {
+        "label": "dog",
+        "score": 0.0024,
+        "box": [
+          0.2469,
+          0.4932,
+          0.4902,
+          0.7123
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0023,
+        "box": [
+          0,
+          0,
+          0.9955,
+          0.3593
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0022,
+        "box": [
+          0.2511,
+          0.3304,
+          0.4381,
+          0.5447
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0021,
+        "box": [
+          0.1641,
+          0.6391,
+          0.8477,
+          0.8878
+        ]
+      },
+      {
+        "label": "dog",
+        "score": 0.0019,
+        "box": [
+          0.2468,
+          0.4668,
+          0.3411,
+          0.7128
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0018,
+        "box": [
+          0.0007,
+          0.0021,
+          0.3819,
+          0.3354
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0018,
+        "box": [
+          0.2126,
+          0.6394,
+          0.8466,
+          0.884
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0018,
+        "box": [
+          0,
+          0.495,
+          0.8456,
+          0.8831
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0016,
+        "box": [
+          0,
+          0.3365,
+          0.8506,
+          0.8829
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.0015,
+        "box": [
+          0.5584,
+          0.362,
+          0.6738,
+          0.7075
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0015,
+        "box": [
+          0.3918,
+          0.5749,
+          0.4684,
+          0.6611
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0015,
+        "box": [
+          0,
+          0,
+          0.9877,
+          0.9003
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0012,
+        "box": [
+          0,
+          0.3365,
+          0.8506,
+          0.8829
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0012,
+        "box": [
+          0.0015,
+          0.324,
+          0.6312,
+          0.736
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0012,
+        "box": [
+          0.0336,
+          0.6395,
+          0.8469,
+          0.8881
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.001,
+        "box": [
+          0.3091,
+          0.6448,
+          0.8468,
+          0.886
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.001,
+        "box": [
+          0,
+          0.0035,
+          0.9285,
+          0.3832
+        ]
+      }
+    ],
+    "count": 31,
+    "persons": 3
+  }
+}

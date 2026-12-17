@@ -1,0 +1,1173 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-26-thermal-d3-coco-android-ort-rfdetr-qnn-131500__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.qnn__coco_297343__r0",
+  "planId": "measure-2026-11-26-thermal-d3-coco-android-ort-rfdetr-qnn-131500",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "qnn",
+    "requested": "qnn",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"qnn\",\"backendType\":\"htp\",\"enableFp16Precision\":true}, cpu]; registered EPs [cpu, xnnpack, qnn]; intraOpNumThreads 4; ORT profiler (probe run 85 ms): QNNExecutionProvider 3 kernels 91% time, CPUExecutionProvider 18 kernels 9% time; CPU ops: Mulx6 Reshapex2 Divx2 Addx2 Subx2 Gatherx2 Unsqueezex1 Splitx1"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:297343",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "qnn",
+          "backendType": "htp",
+          "enableFp16Precision": true
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "QNNExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "QNNExecutionProvider": 3,
+          "CPUExecutionProvider": 18
+        },
+        "kernelUs": {
+          "QNNExecutionProvider": 73258,
+          "CPUExecutionProvider": 7672
+        },
+        "cpuOps": {
+          "Unsqueeze": 1,
+          "Split": 1,
+          "Reshape": 2,
+          "Div": 2,
+          "Mul": 6,
+          "Add": 2,
+          "Sub": 2,
+          "Gather": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "qnn",
+            "backendType": "htp",
+            "enableFp16Precision": true
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 640,
+      "inputH": 432,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 210,
+      "preprocessMs": 24,
+      "sessionRunMs": 80,
+      "postprocessMs": 19
+    }
+  },
+  "timing": {
+    "e2eMs": 123.49161398410797,
+    "clock": "performance.now",
+    "loadColdMs": 6314.828123003244,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-27T21:17:10.174Z",
+  "memory": {
+    "baselineMb": 100.408203125,
+    "loadedMb": 571.9716796875,
+    "peakMb": 976.7353515625,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1072.013671875,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "stop sign",
+        "score": 0.9513,
+        "box": [
+          0.097,
+          0.3605,
+          0.3871,
+          0.8007
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0459,
+        "box": [
+          0.093,
+          0.0007,
+          0.9998,
+          0.9856
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0434,
+        "box": [
+          0.093,
+          0.0007,
+          0.9998,
+          0.9856
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "score": 0.0337,
+        "box": [
+          0.093,
+          0.0007,
+          0.9998,
+          0.9856
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0281,
+        "box": [
+          0.0994,
+          0.3589,
+          0.3853,
+          0.7983
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0262,
+        "box": [
+          0.2148,
+          0.6322,
+          0.2925,
+          0.736
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0219,
+        "box": [
+          0.098,
+          0.3574,
+          0.3849,
+          0.8008
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0199,
+        "box": [
+          0.0003,
+          0.0005,
+          0.2482,
+          0.9878
+        ]
+      },
+      {
+        "label": "fire hydrant",
+        "score": 0.0194,
+        "box": [
+          0.097,
+          0.3605,
+          0.3871,
+          0.8007
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0191,
+        "box": [
+          0.0142,
+          0.001,
+          1,
+          0.9902
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0188,
+        "box": [
+          0.0009,
+          0.002,
+          0.2296,
+          0.9849
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0184,
+        "box": [
+          0.0003,
+          0.0005,
+          0.2482,
+          0.9878
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0183,
+        "box": [
+          0.0009,
+          0.002,
+          0.2296,
+          0.9849
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0183,
+        "box": [
+          0.093,
+          0.0007,
+          0.9998,
+          0.9856
+        ]
+      },
+      {
+        "label": "parking meter",
+        "score": 0.0176,
+        "box": [
+          0.097,
+          0.3605,
+          0.3871,
+          0.8007
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0176,
+        "box": [
+          0.0003,
+          0.0005,
+          0.2482,
+          0.9878
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.0175,
+        "box": [
+          0.093,
+          0.0007,
+          0.9998,
+          0.9856
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.016,
+        "box": [
+          0.0009,
+          0.002,
+          0.2296,
+          0.9849
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.016,
+        "box": [
+          0.0615,
+          0,
+          0.999,
+          0.8223
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0148,
+        "box": [
+          0.1806,
+          0.4636,
+          0.2855,
+          0.5852
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0148,
+        "box": [
+          0.0496,
+          0.002,
+          0.9993,
+          0.4851
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0143,
+        "box": [
+          0,
+          0,
+          0.3633,
+          0.9883
+        ]
+      },
+      {
+        "label": "train",
+        "score": 0.0142,
+        "box": [
+          0.093,
+          0.0007,
+          0.9998,
+          0.9856
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "score": 0.0141,
+        "box": [
+          0.0142,
+          0.001,
+          1,
+          0.9902
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0139,
+        "box": [
+          0.093,
+          0.0007,
+          0.9998,
+          0.9856
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0135,
+        "box": [
+          0.0994,
+          0.3589,
+          0.3853,
+          0.7983
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0133,
+        "box": [
+          0.098,
+          0.3574,
+          0.3849,
+          0.8008
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0133,
+        "box": [
+          0.1584,
+          0.3668,
+          0.3509,
+          0.5092
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.013,
+        "box": [
+          0.248,
+          0.0032,
+          0.9951,
+          0.5764
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0129,
+        "box": [
+          0.097,
+          0.3605,
+          0.3871,
+          0.8007
+        ]
+      },
+      {
+        "label": "parking meter",
+        "score": 0.0128,
+        "box": [
+          0.2148,
+          0.6322,
+          0.2925,
+          0.736
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0126,
+        "box": [
+          0.1678,
+          0.4332,
+          0.2196,
+          0.5145
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0125,
+        "box": [
+          0.2043,
+          0.4871,
+          0.2757,
+          0.5862
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0125,
+        "box": [
+          0.21,
+          0.6364,
+          0.2776,
+          0.7268
+        ]
+      },
+      {
+        "label": "umbrella",
+        "score": 0.0122,
+        "box": [
+          0.0003,
+          0.0005,
+          0.2482,
+          0.9878
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0122,
+        "box": [
+          0.3598,
+          0.0007,
+          0.5201,
+          0.1205
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0121,
+        "box": [
+          0.097,
+          0.3605,
+          0.3871,
+          0.8007
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.012,
+        "box": [
+          0.093,
+          0.0007,
+          0.9998,
+          0.9856
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0119,
+        "box": [
+          0.3598,
+          0.0007,
+          0.5201,
+          0.1205
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0119,
+        "box": [
+          0.0012,
+          0.2527,
+          0.2445,
+          0.9915
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0119,
+        "box": [
+          0.0005,
+          0.2769,
+          0.2303,
+          0.9868
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "score": 0.0119,
+        "box": [
+          0.3598,
+          0.0007,
+          0.5201,
+          0.1205
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0118,
+        "box": [
+          0,
+          0.4468,
+          0.2357,
+          0.9888
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0118,
+        "box": [
+          0.1572,
+          0.5807,
+          0.2966,
+          0.761
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0117,
+        "box": [
+          0.3598,
+          0.0007,
+          0.5201,
+          0.1205
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0116,
+        "box": [
+          0.3598,
+          0.0007,
+          0.5201,
+          0.1205
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0115,
+        "box": [
+          0.0013,
+          0.2085,
+          0.2455,
+          0.9888
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0112,
+        "box": [
+          0.0115,
+          0.0061,
+          0.9963,
+          0.9851
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0112,
+        "box": [
+          0,
+          0.4945,
+          0.2354,
+          0.9918
+        ]
+      },
+      {
+        "label": "clock",
+        "score": 0.0112,
+        "box": [
+          0.3598,
+          0.0007,
+          0.5201,
+          0.1205
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0112,
+        "box": [
+          0.0003,
+          0.0005,
+          0.2482,
+          0.9878
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0111,
+        "box": [
+          0.2701,
+          0.0018,
+          0.5228,
+          0.1606
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.011,
+        "box": [
+          0.0005,
+          0.2769,
+          0.2303,
+          0.9868
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.011,
+        "box": [
+          0,
+          0,
+          0.3633,
+          0.9883
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.011,
+        "box": [
+          0.0154,
+          0.0032,
+          0.9993,
+          0.9929
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0109,
+        "box": [
+          0.0008,
+          0.0579,
+          0.2391,
+          0.988
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0108,
+        "box": [
+          0.0008,
+          0.5828,
+          0.2358,
+          0.9915
+        ]
+      },
+      {
+        "label": "umbrella",
+        "score": 0.0108,
+        "box": [
+          0.0009,
+          0.002,
+          0.2296,
+          0.9849
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0107,
+        "box": [
+          0.2701,
+          0.0018,
+          0.5228,
+          0.1606
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.0106,
+        "box": [
+          0.0003,
+          0.0005,
+          0.2482,
+          0.9878
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0105,
+        "box": [
+          0.0012,
+          0.2527,
+          0.2445,
+          0.9915
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0104,
+        "box": [
+          0.0003,
+          0.0005,
+          0.2482,
+          0.9878
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "score": 0.0103,
+        "box": [
+          0.0615,
+          0,
+          0.999,
+          0.8223
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0103,
+        "box": [
+          0.003,
+          0.7469,
+          0.2349,
+          0.9962
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "score": 0.0103,
+        "box": [
+          0.0496,
+          0.002,
+          0.9993,
+          0.4851
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0102,
+        "box": [
+          0.0009,
+          0.002,
+          0.2296,
+          0.9849
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.0102,
+        "box": [
+          0.0009,
+          0.002,
+          0.2296,
+          0.9849
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0102,
+        "box": [
+          0,
+          0,
+          0.3633,
+          0.9883
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0101,
+        "box": [
+          0.2385,
+          0.0024,
+          1,
+          0.9834
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "score": 0.0101,
+        "box": [
+          0.2701,
+          0.0018,
+          0.5228,
+          0.1606
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.01,
+        "box": [
+          0.093,
+          0.0007,
+          0.9998,
+          0.9856
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.01,
+        "box": [
+          0.2273,
+          0.0007,
+          0.9944,
+          0.499
+        ]
+      },
+      {
+        "label": "cake",
+        "score": 0.0099,
+        "box": [
+          0.093,
+          0.0007,
+          0.9998,
+          0.9856
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0099,
+        "box": [
+          0.6835,
+          0.7124,
+          0.9991,
+          0.9946
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0098,
+        "box": [
+          0.0003,
+          0.0005,
+          0.2482,
+          0.9878
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0097,
+        "box": [
+          0.0615,
+          0,
+          0.999,
+          0.8223
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0097,
+        "box": [
+          0.0009,
+          0.002,
+          0.2296,
+          0.9849
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0096,
+        "box": [
+          0.0009,
+          0.002,
+          0.2296,
+          0.9849
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0096,
+        "box": [
+          0.0009,
+          0.002,
+          0.2296,
+          0.9849
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0096,
+        "box": [
+          0.1883,
+          0.6142,
+          0.2607,
+          0.7334
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0096,
+        "box": [
+          0.041,
+          0,
+          1,
+          0.5063
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0095,
+        "box": [
+          0.2578,
+          0.0059,
+          0.9961,
+          0.9844
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0095,
+        "box": [
+          0.0003,
+          0.0005,
+          0.2482,
+          0.9878
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0095,
+        "box": [
+          0.2148,
+          0.6322,
+          0.2925,
+          0.736
+        ]
+      },
+      {
+        "label": "cake",
+        "score": 0.0094,
+        "box": [
+          0.097,
+          0.3605,
+          0.3871,
+          0.8007
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0093,
+        "box": [
+          0.3598,
+          0.0007,
+          0.5201,
+          0.1205
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0093,
+        "box": [
+          0.1353,
+          0.4128,
+          0.3362,
+          0.571
+        ]
+      },
+      {
+        "label": "umbrella",
+        "score": 0.0093,
+        "box": [
+          0.093,
+          0.0007,
+          0.9998,
+          0.9856
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0093,
+        "box": [
+          0.0009,
+          0.002,
+          0.2296,
+          0.9849
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0092,
+        "box": [
+          0.0011,
+          0.6718,
+          0.2345,
+          0.9943
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0091,
+        "box": [
+          0,
+          0,
+          0.3633,
+          0.9883
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0091,
+        "box": [
+          0,
+          0.4468,
+          0.2357,
+          0.9888
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "score": 0.0091,
+        "box": [
+          0.262,
+          0.7098,
+          0.9978,
+          0.9913
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.009,
+        "box": [
+          0.1709,
+          0.623,
+          0.2632,
+          0.7589
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.009,
+        "box": [
+          0.0657,
+          0.0037,
+          1,
+          0.5564
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.009,
+        "box": [
+          0.0005,
+          0.2769,
+          0.2303,
+          0.9868
+        ]
+      },
+      {
+        "label": "baseball bat",
+        "score": 0.0088,
+        "box": [
+          0.093,
+          0.0007,
+          0.9998,
+          0.9856
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0088,
+        "box": [
+          0.2751,
+          0.0016,
+          0.5095,
+          0.1608
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0088,
+        "box": [
+          0.6835,
+          0.7124,
+          0.9991,
+          0.9946
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0087,
+        "box": [
+          0.0013,
+          0.2085,
+          0.2455,
+          0.9888
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 7
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "tool": "mediapipe",
+  "rows": [
+    {
+      "element": "B13 (one subagent)",
+      "date": "2026-11-10",
+      "wallHours": 1.25,
+      "toolCalls": 150,
+      "nativeBuilds": 14,
+      "docsLookups": 8,
+      "sourceLookups": 10,
+      "nonExistentApiCalls": 1,
+      "humanInterventions": 0,
+      "note": "Wall clock about 1 h 15 min (10:03-11:20). toolCalls and sourceLookups approximate (\"~150\", \"~10\"). nativeBuilds 14: iOS simulator 10 (3 link failures, 1 module-scan failure, 1 build with audio dead-stripped, 1 OK, 2 link failures and 1 launch crash from a stale RN prebuilt flavour, 1 final OK), iPhone Release 1, Android debug 1, Android release 2; plus 2 prebuilds and 5 standalone pod installs. docsLookups 8: 5 MediaPipe solution pages, 3 Hugging Face model cards. nonExistentApiCalls 1: TextToSpeech.close() on iOS, caught by reading the interface before the first build. The orchestrator corrected the brief once (iPhone was connected); not counted as a human intervention."
+    }
+  ],
+  "totals": {
+    "wallHours": 1.25,
+    "toolCalls": 150,
+    "nativeBuilds": 14,
+    "docsLookups": 8,
+    "sourceLookups": 10,
+    "nonExistentApiCalls": 1,
+    "humanInterventions": 0,
+    "rowsWithMissingData": 0
+  },
+  "frictionSummary": "Android built first time from plain Maven dependencies; nearly all the time went into iOS linking. MediaPipe ships iOS 1.2.x only as a SwiftPM package that links with -all_load, so the bench vendored the seven xcframeworks through a podspec and needed four iterations: a static archive without the lib prefix, 1004 duplicate symbols from vendored plus force-loaded frameworks, audio model registrars dead-stripped (seen as 'unknown ASR model'), and a Swift module-scan failure fixed with @_implementationOnly. One more failure came from a stale RN prebuilt flavour, unrelated to MediaPipe."
+}

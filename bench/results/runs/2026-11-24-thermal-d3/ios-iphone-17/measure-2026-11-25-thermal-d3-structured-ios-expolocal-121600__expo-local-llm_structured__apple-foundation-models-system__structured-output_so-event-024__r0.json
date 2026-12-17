@@ -1,0 +1,224 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-25-thermal-d3-structured-ios-expolocal-121600__expo-local-llm_structured__apple-foundation-models-system__structured-output_so-event-024__r0",
+  "planId": "measure-2026-11-25-thermal-d3-structured-ios-expolocal-121600",
+  "adapterId": "expo-local-llm/structured",
+  "tool": "expo-local-llm",
+  "toolVersion": "0.8.1",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "apple-foundation-models-system",
+    "name": "Apple Foundation Models (on-device, ~3B)",
+    "file": "",
+    "sha256": "unverified",
+    "bytes": 0,
+    "quant": null,
+    "files": []
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "system",
+    "threads": null,
+    "evidence": "config",
+    "detail": "FoundationModels SystemLanguageModel.default, guided generation (DynamicGenerationSchema) (OS-managed; compute unit not exposed by expo-local-llm 0.8.1)"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "structured-output:so-event-024",
+    "dataset": "structured-output",
+    "params": {
+      "method": "createLLMSession({ responseFormat: 'json', schema }) + streamResponse -> native generation schema (constrained); JSON.parse + validateStructuredOutput + jsonschema re-validate",
+      "options": {
+        "temperature": 0,
+        "maxTokens": 512
+      },
+      "includeSchemaInPrompt": true,
+      "partialEvents": 9,
+      "packageSchema": {
+        "title": {
+          "type": "string",
+          "description": "Event name as written (the quoted or headed name), without quotes"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date the event takes place (start date) as YYYY-MM-DD"
+        },
+        "start_time": {
+          "type": "string",
+          "description": "When the event itself starts, 24-hour HH:MM, or \"\" if no time is stated"
+        },
+        "end_time": {
+          "type": "string",
+          "description": "End or arrival time as 24-hour HH:MM if stated; \"\" otherwise (do not compute it from a duration)"
+        },
+        "location": {
+          "type": "string",
+          "description": "Place as written (for travel: the departure place); \"\" if none is stated or the event is online only (a video platform or website is not a location)"
+        },
+        "online": {
+          "type": "boolean",
+          "description": "true only if the event takes place online (video call, stream or website)"
+        },
+        "attendees": {
+          "type": "array",
+          "description": "Names of people explicitly listed as attendees, invitees, guests, players or participants, as written; [] if none",
+          "items": {
+            "type": "string"
+          }
+        },
+        "category": {
+          "type": "string",
+          "description": "meeting = work or school meeting; appointment = personal booking with a professional (doctor, dentist, vet, hairdresser, mechanic); social = party, dinner, wedding, gala, club gathering; class = lesson, course, workshop, lecture, talk, webinar; sports = match, race, training; performance = concert, play, film screening; travel = flight, train, ferry, bus trip; other = anything else",
+          "enum": [
+            "meeting",
+            "appointment",
+            "social",
+            "class",
+            "sports",
+            "performance",
+            "travel",
+            "other"
+          ]
+        }
+      },
+      "schema": {
+        "type": "object",
+        "description": "One calendar event. Every field is required; write \"\" for a text field the text does not state.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Event name as written (the quoted or headed name), without quotes"
+          },
+          "date": {
+            "type": "string",
+            "description": "Date the event takes place (start date) as YYYY-MM-DD"
+          },
+          "start_time": {
+            "type": "string",
+            "description": "When the event itself starts, 24-hour HH:MM, or \"\" if no time is stated"
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End or arrival time as 24-hour HH:MM if stated; \"\" otherwise (do not compute it from a duration)"
+          },
+          "location": {
+            "type": "string",
+            "description": "Place as written (for travel: the departure place); \"\" if none is stated or the event is online only (a video platform or website is not a location)"
+          },
+          "online": {
+            "type": "boolean",
+            "description": "true only if the event takes place online (video call, stream or website)"
+          },
+          "attendees": {
+            "type": "array",
+            "description": "Names of people explicitly listed as attendees, invitees, guests, players or participants, as written; [] if none",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "meeting",
+              "appointment",
+              "social",
+              "class",
+              "sports",
+              "performance",
+              "travel",
+              "other"
+            ],
+            "description": "meeting = work or school meeting; appointment = personal booking with a professional (doctor, dentist, vet, hairdresser, mechanic); social = party, dinner, wedding, gala, club gathering; class = lesson, course, workshop, lecture, talk, webinar; sports = match, race, training; performance = concert, play, film screening; travel = flight, train, ferry, bus trip; other = anything else"
+          }
+        },
+        "required": [
+          "title",
+          "date",
+          "start_time",
+          "end_time",
+          "location",
+          "online",
+          "attendees",
+          "category"
+        ],
+        "additionalProperties": false
+      },
+      "capabilities": {
+        "platform": "ios",
+        "backend": "appleFoundationModels",
+        "status": "available",
+        "text": true,
+        "streaming": true,
+        "tools": true,
+        "structuredOutput": true,
+        "structuredOutputMode": "constrained",
+        "experimental": false
+      },
+      "maxNewTokens": 512,
+      "thinking": "n/a",
+      "thinkingDetail": "system model (Apple Foundation Models / Gemini Nano), no thinking mode",
+      "ttftBasis": "stream",
+      "ttftNote": "first partial JSON / token event"
+    }
+  },
+  "timing": {
+    "e2eMs": 1569.9205420017242,
+    "clock": "performance.now",
+    "loadColdMs": 5.8837080001831055,
+    "loadWarmMs": 1.6005419492721558,
+    "ttftMs": 643.8789169788361,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-25T15:05:15.307Z",
+  "memory": {
+    "baselineMb": 88.51657104492188,
+    "loadedMb": 88.50094604492188,
+    "peakMb": 88.51657104492188,
+    "metric": "phys_footprint",
+    "peakSamples": 9,
+    "disposedMb": 93.59471893310547,
+    "disposeWaitMs": 0
+  },
+  "output": {
+    "raw": "{\"online\": false, \"start_time\": \"16:00\", \"title\": \"Guest lecture \\\"Coral Reefs in a Warming Ocean\\\"\", \"attendees\": [\"\", \"\"], \"category\": \"class\", \"location\": \"Lecture Theatre 2, Northfield University\", \"date\": \"2027-03-25\", \"end_time\": \"17:30\"}",
+    "json": {
+      "online": false,
+      "start_time": "16:00",
+      "title": "Guest lecture \"Coral Reefs in a Warming Ocean\"",
+      "attendees": [
+        "",
+        ""
+      ],
+      "category": "class",
+      "location": "Lecture Theatre 2, Northfield University",
+      "date": "2027-03-25",
+      "end_time": "17:30"
+    },
+    "parse": "native",
+    "valid": true,
+    "validationErrors": [],
+    "finishReason": "stop"
+  }
+}

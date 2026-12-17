@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "smoke-2026-11-09-b5-tflite-iphone17-coreml-q__react-native-fast-tflite_vision-yolo__smoke-textvqa-09633b5033c39b07__r0",
+  "planId": "smoke-2026-11-09-b5-tflite-iphone17-coreml-q",
+  "adapterId": "react-native-fast-tflite/vision-yolo",
+  "tool": "react-native-fast-tflite",
+  "toolVersion": "3.0.1",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "yolo26n-640-litert-int8",
+    "name": "YOLO26n (640)",
+    "file": "yolo26n_int8.tflite",
+    "sha256": "f239f199d5b671150bc43b6d874d04683c0f625629e132ce4aebb22a2fa84554",
+    "bytes": 3251946,
+    "quant": "int8 (dynamic range)",
+    "files": [
+      {
+        "name": "yolo26n_int8.tflite",
+        "sha256": "f239f199d5b671150bc43b6d874d04683c0f625629e132ce4aebb22a2fa84554",
+        "bytes": 3251946
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false
+  },
+  "backend": {
+    "kind": "coreml",
+    "requested": "coreml",
+    "threads": null,
+    "evidence": "config",
+    "detail": "react-native-fast-tflite 3.0.1, TensorFlowLiteC 2.17.0 (CocoaPods); loadTensorflowModel delegates [core-ml], model.delegates [core-ml] (echo of the request, not a partition report); delegate accepted at interpreter creation; unsupported nodes stay on the CPU kernels (node split only in the native log)"
+  },
+  "mode": "smoke",
+  "input": {
+    "id": "smoke-textvqa-09633b5033c39b07",
+    "params": {
+      "inputSize": [
+        640,
+        640
+      ],
+      "resizeMode": "letterbox",
+      "padValue": 114,
+      "normalisation": "/255",
+      "mean": null,
+      "std": null,
+      "tensor": "float32 1x640x640x3 NHWC RGB",
+      "head": "YOLO26 end2end Identity [1,300,6] = x1,y1,x2,y2 (normalised 0..1 of the 640 letterbox),score,class",
+      "labels": "COCO80",
+      "postprocess": "@bench/vision-pre-post decodeYoloEnd2End normalizedBoxes (JS)",
+      "confidenceThreshold": 0.25,
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "delegatesRequested": [
+        "core-ml"
+      ],
+      "delegatesReported": [
+        "core-ml"
+      ],
+      "modelInputs": [
+        {
+          "name": "images",
+          "dataType": "float32",
+          "shape": [
+            1,
+            640,
+            640,
+            3
+          ]
+        }
+      ],
+      "modelOutputs": [
+        {
+          "name": "Identity",
+          "dataType": "float32",
+          "shape": [
+            1,
+            300,
+            6
+          ]
+        }
+      ],
+      "inputW": 1024,
+      "inputH": 685,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 325,
+      "preprocessMs": 45,
+      "modelRunMs": 113,
+      "postprocessMs": 0
+    }
+  },
+  "timing": {
+    "e2eMs": 158.34470796585083,
+    "clock": "performance.now",
+    "loadWarmMs": 2254.447750031948,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "pass",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-09T07:50:25.245Z",
+  "output": {
+    "detections": [
+      {
+        "label": "person",
+        "score": 0.9395,
+        "box": [
+          0.2913,
+          0.4009,
+          0.665,
+          0.9926
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.9341,
+        "box": [
+          0.5332,
+          0.1929,
+          0.8638,
+          0.9926
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.9043,
+        "box": [
+          0.1503,
+          0.2666,
+          0.4504,
+          0.8385
+        ]
+      }
+    ],
+    "count": 3,
+    "persons": 3
+  },
+  "sanityNote": "3 person / 3 boxes: person 0.94, person 0.93, person 0.90"
+}

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-08-rne100-structured-ios-mlx-builtin-c5-18-101500__react-native-executorch_structured-builtin__qwen3-1.7b-rne-mlx-int4-v100__structured-output_so-event-021__r0",
+  "planId": "measure-2026-12-08-rne100-structured-ios-mlx-builtin-c5-18-101500",
+  "adapterId": "react-native-executorch/structured-builtin",
+  "tool": "react-native-executorch",
+  "toolVersion": "1.0.0",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "qwen3-1.7b-rne-mlx-int4-v100",
+    "name": "Qwen3 1.7B",
+    "file": "qwen_3_1_7b_mlx_int4.pte",
+    "sha256": "35f250d4821bba47f5cd1c4fb1742e4101393746ce157bc532b4184ddf07c531",
+    "bytes": 1548251048,
+    "quant": "int4",
+    "files": [
+      {
+        "name": "qwen_3_1_7b_mlx_int4.pte",
+        "sha256": "35f250d4821bba47f5cd1c4fb1742e4101393746ce157bc532b4184ddf07c531",
+        "bytes": 1536819968
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "bytes": 11422654
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "40baaad5ff41e28668add0a761c0e004fc7d79ff4b3c37e83762363f1cabae03",
+        "bytes": 8426
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "mlx",
+    "threads": null,
+    "evidence": "config",
+    "detail": "pte exported for mlx; linked backends: [XnnpackBackend, CoreMLBackend, MLXBackend]"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "structured-output:so-event-021",
+    "dataset": "structured-output",
+    "params": {
+      "temperature": 0,
+      "topK": 1,
+      "enableThinking": false,
+      "maxNewTokens": 512,
+      "freshSessionPerRun": true,
+      "method": "prompt (same as react-native-executorch/structured) + constrained decoding: the library's llm.compileJsonSchemaConstraints(schema).forGeneration() on SamplingConfig.constraints (RNE 1.0.0); then the same strip / JSON.parse / jsonschema validate",
+      "constrainedDecoding": true,
+      "grammar": {
+        "builtin": true,
+        "applied": true,
+        "cached": true,
+        "compileMs": 0
+      },
+      "schema": {
+        "type": "object",
+        "description": "One calendar event. Every field is required; write \"\" for a text field the text does not state.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Event name as written (the quoted or headed name), without quotes"
+          },
+          "date": {
+            "type": "string",
+            "description": "Date the event takes place (start date) as YYYY-MM-DD"
+          },
+          "start_time": {
+            "type": "string",
+            "description": "When the event itself starts, 24-hour HH:MM, or \"\" if no time is stated"
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End or arrival time as 24-hour HH:MM if stated; \"\" otherwise (do not compute it from a duration)"
+          },
+          "location": {
+            "type": "string",
+            "description": "Place as written (for travel: the departure place); \"\" if none is stated or the event is online only (a video platform or website is not a location)"
+          },
+          "online": {
+            "type": "boolean",
+            "description": "true only if the event takes place online (video call, stream or website)"
+          },
+          "attendees": {
+            "type": "array",
+            "description": "Names of people explicitly listed as attendees, invitees, guests, players or participants, as written; [] if none",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "meeting",
+              "appointment",
+              "social",
+              "class",
+              "sports",
+              "performance",
+              "travel",
+              "other"
+            ],
+            "description": "meeting = work or school meeting; appointment = personal booking with a professional (doctor, dentist, vet, hairdresser, mechanic); social = party, dinner, wedding, gala, club gathering; class = lesson, course, workshop, lecture, talk, webinar; sports = match, race, training; performance = concert, play, film screening; travel = flight, train, ferry, bus trip; other = anything else"
+          }
+        },
+        "required": [
+          "title",
+          "date",
+          "start_time",
+          "end_time",
+          "location",
+          "online",
+          "attendees",
+          "category"
+        ],
+        "additionalProperties": false
+      },
+      "rawCleanup": {
+        "chatPrefix": false,
+        "thinkBlocks": 0
+      },
+      "thinking": "off:api",
+      "thinkingDetail": "RNE generationConfig enableThinking: false (chat template)",
+      "ttftBasis": "stream"
+    }
+  },
+  "timing": {
+    "e2eMs": 3716.2747910022736,
+    "clock": "performance.now",
+    "loadColdMs": 405.5100419521332,
+    "loadWarmMs": null,
+    "ttftMs": 1127.2809159755707,
+    "engineMs": 3485,
+    "prefillMs": 1089,
+    "decodeMs": 2396,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-08T21:19:30.237Z",
+  "memory": {
+    "baselineMb": 39.71965026855469,
+    "loadedMb": 1047.5949020385742,
+    "peakMb": 1876.1264953613281,
+    "metric": "phys_footprint",
+    "peakSamples": 18,
+    "disposedMb": 2601.563949584961,
+    "disposeWaitMs": 3000
+  },
+  "tokens": {
+    "in": 555,
+    "out": 73,
+    "source": "library"
+  },
+  "output": {
+    "raw": "{\n\"title\": \"Company holiday 'Founders Day' on 1 July 2027\",\n\"date\": \"2027-07-01\",\n\"start_time\": \"08:00\",\n\"end_time\": \"\",\n\"location\": \"\",\n\"online\": false,\n\"attendees\": [],\n\"category\": \"other\"\n}",
+    "json": {
+      "title": "Company holiday 'Founders Day' on 1 July 2027",
+      "date": "2027-07-01",
+      "start_time": "08:00",
+      "end_time": "",
+      "location": "",
+      "online": false,
+      "attendees": [],
+      "category": "other"
+    },
+    "parse": "direct",
+    "valid": true,
+    "validationErrors": [],
+    "finishReason": "stop"
+  }
+}

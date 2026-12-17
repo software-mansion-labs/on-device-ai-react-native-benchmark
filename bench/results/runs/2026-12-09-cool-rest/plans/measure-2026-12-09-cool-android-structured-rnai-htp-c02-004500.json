@@ -1,0 +1,1735 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-09-cool-android-structured-rnai-htp-c02-004500",
+ "mode": "measure",
+ "description": "Cool repeat 2026-12-09, chunk 2 (inputs 25-49) of measure-2026-11-25-thermal-accel-d3-structured-android-rnai-htp-121700 | Thermal rerun (session 40, cool phone) of measure-2026-11-24-accel-d3-structured-android-rnai-htp-153725 | Accelerator rerun C of measure-2026-11-17-d3-structured-android-rnai-084405 on Hexagon NPU (devices HTP0, llama.rn prebuilt libs), session 39 | D3 task level 3.2 (structured), android rnai, session 30 | selection: all 100 in manifest order | 100 inputs x 1 steps",
+ "createdAt": "2026-11-17T07:44:05Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "@react-native-ai/llama/structured",
+   "modelId": "qwen3-1.7b-gguf-q4_0",
+   "backend": "gpu",
+   "inputs": [
+    {
+     "id": "structured-output:so-receipt-026",
+     "dataset": "structured-output",
+     "text": "Extract the receipt from the text below as JSON.\n\nText:\nLakeside Diner\nGuest check #5521\nAug 7 2027  1:30 PM\nPancake stack    9.50\nBacon side       4.00\nOrange juice     3.25\nSubtotal        16.75\nSales tax        1.38\nTOTAL           18.13\nAll amounts in $\nPaid cash",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+       "properties": {
+        "merchant": {
+         "type": "string",
+         "description": "Store or business name as printed"
+        },
+        "date": {
+         "type": "string",
+         "description": "Purchase date as YYYY-MM-DD"
+        },
+        "time": {
+         "type": "string",
+         "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+        },
+        "currency": {
+         "type": "string",
+         "enum": [
+          "USD",
+          "EUR",
+          "GBP",
+          "PLN",
+          "CHF",
+          "CAD",
+          "AUD",
+          "JPY",
+          "SEK"
+         ],
+         "description": "ISO 4217 code of the amounts; a bare $ means USD"
+        },
+        "items": {
+         "type": "array",
+         "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string",
+            "description": "Item name as printed, without quantity or price"
+           },
+           "quantity": {
+            "type": "integer",
+            "description": "Number of units bought; 1 if not shown"
+           },
+           "price": {
+            "type": "number",
+            "description": "Line total for this item as printed (all units)"
+           }
+          },
+          "required": [
+           "name",
+           "quantity",
+           "price"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "total": {
+         "type": "number",
+         "description": "Final amount paid as printed, after tax, discounts and tip"
+        },
+        "payment_method": {
+         "type": "string",
+         "enum": [
+          "cash",
+          "card",
+          "mobile",
+          "unknown"
+         ],
+         "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+        }
+       },
+       "required": [
+        "merchant",
+        "date",
+        "time",
+        "currency",
+        "items",
+        "total",
+        "payment_method"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-receipt-027",
+     "dataset": "structured-output",
+     "text": "Extract the receipt from the text below as JSON.\n\nText:\nFjallstuga Outdoor\n2027-09-09 16:40\nWool hat         249,00\nThermos 1 l      399,00\nTotal SEK 648,00\nCard",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+       "properties": {
+        "merchant": {
+         "type": "string",
+         "description": "Store or business name as printed"
+        },
+        "date": {
+         "type": "string",
+         "description": "Purchase date as YYYY-MM-DD"
+        },
+        "time": {
+         "type": "string",
+         "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+        },
+        "currency": {
+         "type": "string",
+         "enum": [
+          "USD",
+          "EUR",
+          "GBP",
+          "PLN",
+          "CHF",
+          "CAD",
+          "AUD",
+          "JPY",
+          "SEK"
+         ],
+         "description": "ISO 4217 code of the amounts; a bare $ means USD"
+        },
+        "items": {
+         "type": "array",
+         "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string",
+            "description": "Item name as printed, without quantity or price"
+           },
+           "quantity": {
+            "type": "integer",
+            "description": "Number of units bought; 1 if not shown"
+           },
+           "price": {
+            "type": "number",
+            "description": "Line total for this item as printed (all units)"
+           }
+          },
+          "required": [
+           "name",
+           "quantity",
+           "price"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "total": {
+         "type": "number",
+         "description": "Final amount paid as printed, after tax, discounts and tip"
+        },
+        "payment_method": {
+         "type": "string",
+         "enum": [
+          "cash",
+          "card",
+          "mobile",
+          "unknown"
+         ],
+         "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+        }
+       },
+       "required": [
+        "merchant",
+        "date",
+        "time",
+        "currency",
+        "items",
+        "total",
+        "payment_method"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-receipt-028",
+     "dataset": "structured-output",
+     "text": "Extract the receipt from the text below as JSON.\n\nText:\nBirchwood Cafe\nDec 2, 2027 3:15 PM\nHot chocolate     4.75\nButter tart x3    8.25\nTotal CAD 13.00\nDebit card",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+       "properties": {
+        "merchant": {
+         "type": "string",
+         "description": "Store or business name as printed"
+        },
+        "date": {
+         "type": "string",
+         "description": "Purchase date as YYYY-MM-DD"
+        },
+        "time": {
+         "type": "string",
+         "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+        },
+        "currency": {
+         "type": "string",
+         "enum": [
+          "USD",
+          "EUR",
+          "GBP",
+          "PLN",
+          "CHF",
+          "CAD",
+          "AUD",
+          "JPY",
+          "SEK"
+         ],
+         "description": "ISO 4217 code of the amounts; a bare $ means USD"
+        },
+        "items": {
+         "type": "array",
+         "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string",
+            "description": "Item name as printed, without quantity or price"
+           },
+           "quantity": {
+            "type": "integer",
+            "description": "Number of units bought; 1 if not shown"
+           },
+           "price": {
+            "type": "number",
+            "description": "Line total for this item as printed (all units)"
+           }
+          },
+          "required": [
+           "name",
+           "quantity",
+           "price"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "total": {
+         "type": "number",
+         "description": "Final amount paid as printed, after tax, discounts and tip"
+        },
+        "payment_method": {
+         "type": "string",
+         "enum": [
+          "cash",
+          "card",
+          "mobile",
+          "unknown"
+         ],
+         "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+        }
+       },
+       "required": [
+        "merchant",
+        "date",
+        "time",
+        "currency",
+        "items",
+        "total",
+        "payment_method"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-receipt-029",
+     "dataset": "structured-output",
+     "text": "Extract the receipt from the text below as JSON.\n\nText:\nMOSSBANK STATIONERY\n*** COPY - reprinted 2027-01-07 09:00 ***\nOriginal sale: 2027-01-05 16:22\nGel pens pack     5.60\nSticky notes x2   4.40\nTOTAL GBP 10.00\nCard",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+       "properties": {
+        "merchant": {
+         "type": "string",
+         "description": "Store or business name as printed"
+        },
+        "date": {
+         "type": "string",
+         "description": "Purchase date as YYYY-MM-DD"
+        },
+        "time": {
+         "type": "string",
+         "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+        },
+        "currency": {
+         "type": "string",
+         "enum": [
+          "USD",
+          "EUR",
+          "GBP",
+          "PLN",
+          "CHF",
+          "CAD",
+          "AUD",
+          "JPY",
+          "SEK"
+         ],
+         "description": "ISO 4217 code of the amounts; a bare $ means USD"
+        },
+        "items": {
+         "type": "array",
+         "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string",
+            "description": "Item name as printed, without quantity or price"
+           },
+           "quantity": {
+            "type": "integer",
+            "description": "Number of units bought; 1 if not shown"
+           },
+           "price": {
+            "type": "number",
+            "description": "Line total for this item as printed (all units)"
+           }
+          },
+          "required": [
+           "name",
+           "quantity",
+           "price"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "total": {
+         "type": "number",
+         "description": "Final amount paid as printed, after tax, discounts and tip"
+        },
+        "payment_method": {
+         "type": "string",
+         "enum": [
+          "cash",
+          "card",
+          "mobile",
+          "unknown"
+         ],
+         "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+        }
+       },
+       "required": [
+        "merchant",
+        "date",
+        "time",
+        "currency",
+        "items",
+        "total",
+        "payment_method"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-receipt-030",
+     "dataset": "structured-output",
+     "text": "Extract the receipt from the text below as JSON.\n\nText:\nTidewater Fish Bar\n13/02/2027 18:07:33\nFish and chips x2   AUD 32.00\nCalamari            AUD 12.50\nTOTAL AUD 44.50\nCASH",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+       "properties": {
+        "merchant": {
+         "type": "string",
+         "description": "Store or business name as printed"
+        },
+        "date": {
+         "type": "string",
+         "description": "Purchase date as YYYY-MM-DD"
+        },
+        "time": {
+         "type": "string",
+         "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+        },
+        "currency": {
+         "type": "string",
+         "enum": [
+          "USD",
+          "EUR",
+          "GBP",
+          "PLN",
+          "CHF",
+          "CAD",
+          "AUD",
+          "JPY",
+          "SEK"
+         ],
+         "description": "ISO 4217 code of the amounts; a bare $ means USD"
+        },
+        "items": {
+         "type": "array",
+         "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string",
+            "description": "Item name as printed, without quantity or price"
+           },
+           "quantity": {
+            "type": "integer",
+            "description": "Number of units bought; 1 if not shown"
+           },
+           "price": {
+            "type": "number",
+            "description": "Line total for this item as printed (all units)"
+           }
+          },
+          "required": [
+           "name",
+           "quantity",
+           "price"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "total": {
+         "type": "number",
+         "description": "Final amount paid as printed, after tax, discounts and tip"
+        },
+        "payment_method": {
+         "type": "string",
+         "enum": [
+          "cash",
+          "card",
+          "mobile",
+          "unknown"
+         ],
+         "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+        }
+       },
+       "required": [
+        "merchant",
+        "date",
+        "time",
+        "currency",
+        "items",
+        "total",
+        "payment_method"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-receipt-031",
+     "dataset": "structured-output",
+     "text": "Extract the receipt from the text below as JSON.\n\nText:\nPeakform Gym\nMonthly membership   39.00\nTowel rental          2.00\nTotal charged: $41.00\nCharged on 1 October 2027 via mobile wallet",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+       "properties": {
+        "merchant": {
+         "type": "string",
+         "description": "Store or business name as printed"
+        },
+        "date": {
+         "type": "string",
+         "description": "Purchase date as YYYY-MM-DD"
+        },
+        "time": {
+         "type": "string",
+         "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+        },
+        "currency": {
+         "type": "string",
+         "enum": [
+          "USD",
+          "EUR",
+          "GBP",
+          "PLN",
+          "CHF",
+          "CAD",
+          "AUD",
+          "JPY",
+          "SEK"
+         ],
+         "description": "ISO 4217 code of the amounts; a bare $ means USD"
+        },
+        "items": {
+         "type": "array",
+         "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string",
+            "description": "Item name as printed, without quantity or price"
+           },
+           "quantity": {
+            "type": "integer",
+            "description": "Number of units bought; 1 if not shown"
+           },
+           "price": {
+            "type": "number",
+            "description": "Line total for this item as printed (all units)"
+           }
+          },
+          "required": [
+           "name",
+           "quantity",
+           "price"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "total": {
+         "type": "number",
+         "description": "Final amount paid as printed, after tax, discounts and tip"
+        },
+        "payment_method": {
+         "type": "string",
+         "enum": [
+          "cash",
+          "card",
+          "mobile",
+          "unknown"
+         ],
+         "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+        }
+       },
+       "required": [
+        "merchant",
+        "date",
+        "time",
+        "currency",
+        "items",
+        "total",
+        "payment_method"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-receipt-032",
+     "dataset": "structured-output",
+     "text": "Extract the receipt from the text below as JSON.\n\nText:\nSKYMART DUTY FREE\nGate 14\n2027-07-21 06:55\nChocolate box     18.00\nTravel adapter    12.00\nTOTAL EUR 30.00\n(approx. GBP 25.70, for information only)\nCard",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+       "properties": {
+        "merchant": {
+         "type": "string",
+         "description": "Store or business name as printed"
+        },
+        "date": {
+         "type": "string",
+         "description": "Purchase date as YYYY-MM-DD"
+        },
+        "time": {
+         "type": "string",
+         "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+        },
+        "currency": {
+         "type": "string",
+         "enum": [
+          "USD",
+          "EUR",
+          "GBP",
+          "PLN",
+          "CHF",
+          "CAD",
+          "AUD",
+          "JPY",
+          "SEK"
+         ],
+         "description": "ISO 4217 code of the amounts; a bare $ means USD"
+        },
+        "items": {
+         "type": "array",
+         "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string",
+            "description": "Item name as printed, without quantity or price"
+           },
+           "quantity": {
+            "type": "integer",
+            "description": "Number of units bought; 1 if not shown"
+           },
+           "price": {
+            "type": "number",
+            "description": "Line total for this item as printed (all units)"
+           }
+          },
+          "required": [
+           "name",
+           "quantity",
+           "price"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "total": {
+         "type": "number",
+         "description": "Final amount paid as printed, after tax, discounts and tip"
+        },
+        "payment_method": {
+         "type": "string",
+         "enum": [
+          "cash",
+          "card",
+          "mobile",
+          "unknown"
+         ],
+         "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+        }
+       },
+       "required": [
+        "merchant",
+        "date",
+        "time",
+        "currency",
+        "items",
+        "total",
+        "payment_method"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-receipt-033",
+     "dataset": "structured-output",
+     "text": "Extract the receipt from the text below as JSON.\n\nText:\nPine & Pebble Toys\n29 November 2027 12:02\nWooden puzzle   2 x 15.00 = 30.00\nBouncy ball     1 x 2.50  =  2.50\nItems: 3\nTotal PLN 32.50\nPayment: cash",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+       "properties": {
+        "merchant": {
+         "type": "string",
+         "description": "Store or business name as printed"
+        },
+        "date": {
+         "type": "string",
+         "description": "Purchase date as YYYY-MM-DD"
+        },
+        "time": {
+         "type": "string",
+         "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+        },
+        "currency": {
+         "type": "string",
+         "enum": [
+          "USD",
+          "EUR",
+          "GBP",
+          "PLN",
+          "CHF",
+          "CAD",
+          "AUD",
+          "JPY",
+          "SEK"
+         ],
+         "description": "ISO 4217 code of the amounts; a bare $ means USD"
+        },
+        "items": {
+         "type": "array",
+         "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string",
+            "description": "Item name as printed, without quantity or price"
+           },
+           "quantity": {
+            "type": "integer",
+            "description": "Number of units bought; 1 if not shown"
+           },
+           "price": {
+            "type": "number",
+            "description": "Line total for this item as printed (all units)"
+           }
+          },
+          "required": [
+           "name",
+           "quantity",
+           "price"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "total": {
+         "type": "number",
+         "description": "Final amount paid as printed, after tax, discounts and tip"
+        },
+        "payment_method": {
+         "type": "string",
+         "enum": [
+          "cash",
+          "card",
+          "mobile",
+          "unknown"
+         ],
+         "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+        }
+       },
+       "required": [
+        "merchant",
+        "date",
+        "time",
+        "currency",
+        "items",
+        "total",
+        "payment_method"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-contact-001",
+     "dataset": "structured-output",
+     "text": "Extract the contact from the text below as JSON.\n\nText:\nHi, I'm Maya Lindqvist, product designer at Brightfern Studio. Reach me at maya.lindqvist@brightfern.example or +46 70 123 45 67. I'm based in Malmvik, Sweden.",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+        },
+        "nickname": {
+         "type": "string",
+         "description": "Nickname or short name the person goes by, or \"\""
+        },
+        "organization": {
+         "type": "string",
+         "description": "Current employer or organization name, or \"\""
+        },
+        "job_title": {
+         "type": "string",
+         "description": "Current job title or role, or \"\""
+        },
+        "email": {
+         "type": "string",
+         "description": "Email address, or \"\""
+        },
+        "phone": {
+         "type": "string",
+         "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+        },
+        "city": {
+         "type": "string",
+         "description": "City or town as written, or \"\""
+        },
+        "country": {
+         "type": "string",
+         "description": "Country as written, or \"\""
+        }
+       },
+       "required": [
+        "name",
+        "nickname",
+        "organization",
+        "job_title",
+        "email",
+        "phone",
+        "city",
+        "country"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-contact-002",
+     "dataset": "structured-output",
+     "text": "Extract the contact from the text below as JSON.\n\nText:\nDR. OWEN PRICE\nSenior Veterinarian\nHollyoak Animal Hospital\nT: (555) 014-2290\nE: o.price@hollyoak-vets.example\nRivermouth",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+        },
+        "nickname": {
+         "type": "string",
+         "description": "Nickname or short name the person goes by, or \"\""
+        },
+        "organization": {
+         "type": "string",
+         "description": "Current employer or organization name, or \"\""
+        },
+        "job_title": {
+         "type": "string",
+         "description": "Current job title or role, or \"\""
+        },
+        "email": {
+         "type": "string",
+         "description": "Email address, or \"\""
+        },
+        "phone": {
+         "type": "string",
+         "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+        },
+        "city": {
+         "type": "string",
+         "description": "City or town as written, or \"\""
+        },
+        "country": {
+         "type": "string",
+         "description": "Country as written, or \"\""
+        }
+       },
+       "required": [
+        "name",
+        "nickname",
+        "organization",
+        "job_title",
+        "email",
+        "phone",
+        "city",
+        "country"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-contact-003",
+     "dataset": "structured-output",
+     "text": "Extract the contact from the text below as JSON.\n\nText:\nPlease add Katarzyna Nowicka to the contacts; she goes by Kasia. She is the head of logistics at Vistula Freight, phone +48 512 345 678, email kasia.nowicka@vistulafreight.example.",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+        },
+        "nickname": {
+         "type": "string",
+         "description": "Nickname or short name the person goes by, or \"\""
+        },
+        "organization": {
+         "type": "string",
+         "description": "Current employer or organization name, or \"\""
+        },
+        "job_title": {
+         "type": "string",
+         "description": "Current job title or role, or \"\""
+        },
+        "email": {
+         "type": "string",
+         "description": "Email address, or \"\""
+        },
+        "phone": {
+         "type": "string",
+         "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+        },
+        "city": {
+         "type": "string",
+         "description": "City or town as written, or \"\""
+        },
+        "country": {
+         "type": "string",
+         "description": "Country as written, or \"\""
+        }
+       },
+       "required": [
+        "name",
+        "nickname",
+        "organization",
+        "job_title",
+        "email",
+        "phone",
+        "city",
+        "country"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-contact-004",
+     "dataset": "structured-output",
+     "text": "Extract the contact from the text below as JSON.\n\nText:\nBest regards,\nTomás Ferreira\nAccount Manager | Solmar Imports\nPorto Areia, Portugal\nMobile: +351 912 345 678\ntomas@solmar.example",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+        },
+        "nickname": {
+         "type": "string",
+         "description": "Nickname or short name the person goes by, or \"\""
+        },
+        "organization": {
+         "type": "string",
+         "description": "Current employer or organization name, or \"\""
+        },
+        "job_title": {
+         "type": "string",
+         "description": "Current job title or role, or \"\""
+        },
+        "email": {
+         "type": "string",
+         "description": "Email address, or \"\""
+        },
+        "phone": {
+         "type": "string",
+         "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+        },
+        "city": {
+         "type": "string",
+         "description": "City or town as written, or \"\""
+        },
+        "country": {
+         "type": "string",
+         "description": "Country as written, or \"\""
+        }
+       },
+       "required": [
+        "name",
+        "nickname",
+        "organization",
+        "job_title",
+        "email",
+        "phone",
+        "city",
+        "country"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-contact-005",
+     "dataset": "structured-output",
+     "text": "Extract the contact from the text below as JSON.\n\nText:\nNew contact: Ben Okafor, 07700 900461.",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+        },
+        "nickname": {
+         "type": "string",
+         "description": "Nickname or short name the person goes by, or \"\""
+        },
+        "organization": {
+         "type": "string",
+         "description": "Current employer or organization name, or \"\""
+        },
+        "job_title": {
+         "type": "string",
+         "description": "Current job title or role, or \"\""
+        },
+        "email": {
+         "type": "string",
+         "description": "Email address, or \"\""
+        },
+        "phone": {
+         "type": "string",
+         "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+        },
+        "city": {
+         "type": "string",
+         "description": "City or town as written, or \"\""
+        },
+        "country": {
+         "type": "string",
+         "description": "Country as written, or \"\""
+        }
+       },
+       "required": [
+        "name",
+        "nickname",
+        "organization",
+        "job_title",
+        "email",
+        "phone",
+        "city",
+        "country"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-contact-006",
+     "dataset": "structured-output",
+     "text": "Extract the contact from the text below as JSON.\n\nText:\nContact for orders: Helena Brandt, purchasing manager, Nordlicht Textiles GmbH. Phone +49 30 5550 1234, fax +49 30 5550 1299. Email h.brandt@nordlicht.example. Office in Kesselbach, Germany.",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+        },
+        "nickname": {
+         "type": "string",
+         "description": "Nickname or short name the person goes by, or \"\""
+        },
+        "organization": {
+         "type": "string",
+         "description": "Current employer or organization name, or \"\""
+        },
+        "job_title": {
+         "type": "string",
+         "description": "Current job title or role, or \"\""
+        },
+        "email": {
+         "type": "string",
+         "description": "Email address, or \"\""
+        },
+        "phone": {
+         "type": "string",
+         "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+        },
+        "city": {
+         "type": "string",
+         "description": "City or town as written, or \"\""
+        },
+        "country": {
+         "type": "string",
+         "description": "Country as written, or \"\""
+        }
+       },
+       "required": [
+        "name",
+        "nickname",
+        "organization",
+        "job_title",
+        "email",
+        "phone",
+        "city",
+        "country"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-contact-007",
+     "dataset": "structured-output",
+     "text": "Extract the contact from the text below as JSON.\n\nText:\nRobert Chen (everyone calls him Bobby) is the front desk manager at Lantern Hostel. His number is 555-0187.",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+        },
+        "nickname": {
+         "type": "string",
+         "description": "Nickname or short name the person goes by, or \"\""
+        },
+        "organization": {
+         "type": "string",
+         "description": "Current employer or organization name, or \"\""
+        },
+        "job_title": {
+         "type": "string",
+         "description": "Current job title or role, or \"\""
+        },
+        "email": {
+         "type": "string",
+         "description": "Email address, or \"\""
+        },
+        "phone": {
+         "type": "string",
+         "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+        },
+        "city": {
+         "type": "string",
+         "description": "City or town as written, or \"\""
+        },
+        "country": {
+         "type": "string",
+         "description": "Country as written, or \"\""
+        }
+       },
+       "required": [
+        "name",
+        "nickname",
+        "organization",
+        "job_title",
+        "email",
+        "phone",
+        "city",
+        "country"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-contact-008",
+     "dataset": "structured-output",
+     "text": "Extract the contact from the text below as JSON.\n\nText:\nAiko Tanaka, data engineer at Kumo Works, lives in Minato Bay, Japan. Mobile +81 90-1234-5678, email aiko.tanaka@kumoworks.example.",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+        },
+        "nickname": {
+         "type": "string",
+         "description": "Nickname or short name the person goes by, or \"\""
+        },
+        "organization": {
+         "type": "string",
+         "description": "Current employer or organization name, or \"\""
+        },
+        "job_title": {
+         "type": "string",
+         "description": "Current job title or role, or \"\""
+        },
+        "email": {
+         "type": "string",
+         "description": "Email address, or \"\""
+        },
+        "phone": {
+         "type": "string",
+         "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+        },
+        "city": {
+         "type": "string",
+         "description": "City or town as written, or \"\""
+        },
+        "country": {
+         "type": "string",
+         "description": "Country as written, or \"\""
+        }
+       },
+       "required": [
+        "name",
+        "nickname",
+        "organization",
+        "job_title",
+        "email",
+        "phone",
+        "city",
+        "country"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-contact-009",
+     "dataset": "structured-output",
+     "text": "Extract the contact from the text below as JSON.\n\nText:\nIngrid Solberg is the editor-in-chief of the Fjordline Gazette. Email: ingrid@fjordline-gazette.example.",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+        },
+        "nickname": {
+         "type": "string",
+         "description": "Nickname or short name the person goes by, or \"\""
+        },
+        "organization": {
+         "type": "string",
+         "description": "Current employer or organization name, or \"\""
+        },
+        "job_title": {
+         "type": "string",
+         "description": "Current job title or role, or \"\""
+        },
+        "email": {
+         "type": "string",
+         "description": "Email address, or \"\""
+        },
+        "phone": {
+         "type": "string",
+         "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+        },
+        "city": {
+         "type": "string",
+         "description": "City or town as written, or \"\""
+        },
+        "country": {
+         "type": "string",
+         "description": "Country as written, or \"\""
+        }
+       },
+       "required": [
+        "name",
+        "nickname",
+        "organization",
+        "job_title",
+        "email",
+        "phone",
+        "city",
+        "country"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-contact-010",
+     "dataset": "structured-output",
+     "text": "Extract the contact from the text below as JSON.\n\nText:\nCONTACT CARD\nName: Samuel Adeyemi\nCompany: Greenpath Solar Ltd\nTitle: Installation Lead\nTel: +234 803 555 0142\nCity: Okeland\nCountry: Nigeria",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+        },
+        "nickname": {
+         "type": "string",
+         "description": "Nickname or short name the person goes by, or \"\""
+        },
+        "organization": {
+         "type": "string",
+         "description": "Current employer or organization name, or \"\""
+        },
+        "job_title": {
+         "type": "string",
+         "description": "Current job title or role, or \"\""
+        },
+        "email": {
+         "type": "string",
+         "description": "Email address, or \"\""
+        },
+        "phone": {
+         "type": "string",
+         "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+        },
+        "city": {
+         "type": "string",
+         "description": "City or town as written, or \"\""
+        },
+        "country": {
+         "type": "string",
+         "description": "Country as written, or \"\""
+        }
+       },
+       "required": [
+        "name",
+        "nickname",
+        "organization",
+        "job_title",
+        "email",
+        "phone",
+        "city",
+        "country"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-contact-011",
+     "dataset": "structured-output",
+     "text": "Extract the contact from the text below as JSON.\n\nText:\nProf. Elena Marquez-Ruiz teaches at the Calarena Institute of Oceanography, where her title is Professor of Marine Biology. Office phone: +34 955 012 345. Email: emarquez@calarena.example. Based in Calarena, Spain.",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+        },
+        "nickname": {
+         "type": "string",
+         "description": "Nickname or short name the person goes by, or \"\""
+        },
+        "organization": {
+         "type": "string",
+         "description": "Current employer or organization name, or \"\""
+        },
+        "job_title": {
+         "type": "string",
+         "description": "Current job title or role, or \"\""
+        },
+        "email": {
+         "type": "string",
+         "description": "Email address, or \"\""
+        },
+        "phone": {
+         "type": "string",
+         "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+        },
+        "city": {
+         "type": "string",
+         "description": "City or town as written, or \"\""
+        },
+        "country": {
+         "type": "string",
+         "description": "Country as written, or \"\""
+        }
+       },
+       "required": [
+        "name",
+        "nickname",
+        "organization",
+        "job_title",
+        "email",
+        "phone",
+        "city",
+        "country"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-contact-012",
+     "dataset": "structured-output",
+     "text": "Extract the contact from the text below as JSON.\n\nText:\nhey it's jamie from the climbing gym :) jamie.ross@mailbox.example, text me on 555-0123 anytime",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+        },
+        "nickname": {
+         "type": "string",
+         "description": "Nickname or short name the person goes by, or \"\""
+        },
+        "organization": {
+         "type": "string",
+         "description": "Current employer or organization name, or \"\""
+        },
+        "job_title": {
+         "type": "string",
+         "description": "Current job title or role, or \"\""
+        },
+        "email": {
+         "type": "string",
+         "description": "Email address, or \"\""
+        },
+        "phone": {
+         "type": "string",
+         "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+        },
+        "city": {
+         "type": "string",
+         "description": "City or town as written, or \"\""
+        },
+        "country": {
+         "type": "string",
+         "description": "Country as written, or \"\""
+        }
+       },
+       "required": [
+        "name",
+        "nickname",
+        "organization",
+        "job_title",
+        "email",
+        "phone",
+        "city",
+        "country"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-contact-013",
+     "dataset": "structured-output",
+     "text": "Extract the contact from the text below as JSON.\n\nText:\nForwarding the details you asked for: the person to contact is Priya Raman, not me (I'm Daniel, her assistant). Priya is the Operations Director at Tealeaf Logistics; direct line +44 161 496 0177, priya.raman@tealeaf.example.",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+        },
+        "nickname": {
+         "type": "string",
+         "description": "Nickname or short name the person goes by, or \"\""
+        },
+        "organization": {
+         "type": "string",
+         "description": "Current employer or organization name, or \"\""
+        },
+        "job_title": {
+         "type": "string",
+         "description": "Current job title or role, or \"\""
+        },
+        "email": {
+         "type": "string",
+         "description": "Email address, or \"\""
+        },
+        "phone": {
+         "type": "string",
+         "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+        },
+        "city": {
+         "type": "string",
+         "description": "City or town as written, or \"\""
+        },
+        "country": {
+         "type": "string",
+         "description": "Country as written, or \"\""
+        }
+       },
+       "required": [
+        "name",
+        "nickname",
+        "organization",
+        "job_title",
+        "email",
+        "phone",
+        "city",
+        "country"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-contact-014",
+     "dataset": "structured-output",
+     "text": "Extract the contact from the text below as JSON.\n\nText:\nLukas Weber\nFreelance photographer\nGartenweg 12, 6020 Altbrück, Austria\nlukas@weberphoto.example\n+43 660 555 2211",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+        },
+        "nickname": {
+         "type": "string",
+         "description": "Nickname or short name the person goes by, or \"\""
+        },
+        "organization": {
+         "type": "string",
+         "description": "Current employer or organization name, or \"\""
+        },
+        "job_title": {
+         "type": "string",
+         "description": "Current job title or role, or \"\""
+        },
+        "email": {
+         "type": "string",
+         "description": "Email address, or \"\""
+        },
+        "phone": {
+         "type": "string",
+         "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+        },
+        "city": {
+         "type": "string",
+         "description": "City or town as written, or \"\""
+        },
+        "country": {
+         "type": "string",
+         "description": "Country as written, or \"\""
+        }
+       },
+       "required": [
+        "name",
+        "nickname",
+        "organization",
+        "job_title",
+        "email",
+        "phone",
+        "city",
+        "country"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-contact-015",
+     "dataset": "structured-output",
+     "text": "Extract the contact from the text below as JSON.\n\nText:\nMeet Chloé Dubois, our new sommelier at Le Petit Verger in Saint-Aubrac, France. She prefers email: chloe.dubois@petitverger.example.",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+        },
+        "nickname": {
+         "type": "string",
+         "description": "Nickname or short name the person goes by, or \"\""
+        },
+        "organization": {
+         "type": "string",
+         "description": "Current employer or organization name, or \"\""
+        },
+        "job_title": {
+         "type": "string",
+         "description": "Current job title or role, or \"\""
+        },
+        "email": {
+         "type": "string",
+         "description": "Email address, or \"\""
+        },
+        "phone": {
+         "type": "string",
+         "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+        },
+        "city": {
+         "type": "string",
+         "description": "City or town as written, or \"\""
+        },
+        "country": {
+         "type": "string",
+         "description": "Country as written, or \"\""
+        }
+       },
+       "required": [
+        "name",
+        "nickname",
+        "organization",
+        "job_title",
+        "email",
+        "phone",
+        "city",
+        "country"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-contact-016",
+     "dataset": "structured-output",
+     "text": "Extract the contact from the text below as JSON.\n\nText:\nMarcus Johnson, known as Mack. Fleet Supervisor, Ironbridge Transit. Cell: 555-0144. Office: 555-0100 ext. 12. mjohnson@ironbridge.example. Based in Ironbridge Falls.",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+        },
+        "nickname": {
+         "type": "string",
+         "description": "Nickname or short name the person goes by, or \"\""
+        },
+        "organization": {
+         "type": "string",
+         "description": "Current employer or organization name, or \"\""
+        },
+        "job_title": {
+         "type": "string",
+         "description": "Current job title or role, or \"\""
+        },
+        "email": {
+         "type": "string",
+         "description": "Email address, or \"\""
+        },
+        "phone": {
+         "type": "string",
+         "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+        },
+        "city": {
+         "type": "string",
+         "description": "City or town as written, or \"\""
+        },
+        "country": {
+         "type": "string",
+         "description": "Country as written, or \"\""
+        }
+       },
+       "required": [
+        "name",
+        "nickname",
+        "organization",
+        "job_title",
+        "email",
+        "phone",
+        "city",
+        "country"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-contact-017",
+     "dataset": "structured-output",
+     "text": "Extract the contact from the text below as JSON.\n\nText:\nWei Zhang\nSoftware Engineer, Quillsoft\nwei.zhang@quillsoft.example",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+        },
+        "nickname": {
+         "type": "string",
+         "description": "Nickname or short name the person goes by, or \"\""
+        },
+        "organization": {
+         "type": "string",
+         "description": "Current employer or organization name, or \"\""
+        },
+        "job_title": {
+         "type": "string",
+         "description": "Current job title or role, or \"\""
+        },
+        "email": {
+         "type": "string",
+         "description": "Email address, or \"\""
+        },
+        "phone": {
+         "type": "string",
+         "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+        },
+        "city": {
+         "type": "string",
+         "description": "City or town as written, or \"\""
+        },
+        "country": {
+         "type": "string",
+         "description": "Country as written, or \"\""
+        }
+       },
+       "required": [
+        "name",
+        "nickname",
+        "organization",
+        "job_title",
+        "email",
+        "phone",
+        "city",
+        "country"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    }
+   ],
+   "loadOpts": {
+    "contextParams": {
+     "devices": [
+      "HTP0"
+     ]
+    }
+   }
+  }
+ ]
+}

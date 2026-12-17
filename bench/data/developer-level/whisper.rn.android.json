@@ -1,0 +1,321 @@
+{
+  "schemaVersion": "1.0.0",
+  "tool": "whisper.rn",
+  "toolVersion": "0.7.4",
+  "platform": "android",
+  "snapshotDate": "2026-11-20",
+  "assessor": "the benchmark authors during adapter work (AI assisted)",
+  "secondChecker": null,
+  "notes": [
+    "Snapshot 2026-11-20 from the B2/B3 adapter work and D3 3.3 runs; Android = Galaxy S23 (Android 16/17) release build (R8), CPU only.",
+    "Catalogue and licences counted from the HF repositories the README points to (URLs in evidence)."
+  ],
+  "readiness": {
+    "readyModels": {
+      "value": {
+        "llm": {
+          "count": 0,
+          "observed": []
+        },
+        "vlm": {
+          "count": 0,
+          "observed": []
+        },
+        "stt": {
+          "count": 13,
+          "observed": [
+            "whisper-base.en-ggml-f16 (ggerganov/whisper.cpp ggml-base.en.bin)"
+          ]
+        },
+        "tts": {
+          "count": 0,
+          "observed": []
+        },
+        "embed": {
+          "count": 0,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "No catalogue in the package code. The README points to two ready-file repositories: ggerganov/whisper.cpp (12 Whisper models: tiny, tiny.en, base, base.en, small, small.en, medium, medium.en, large-v1, large-v2, large-v3, large-v3-turbo; its q5_x / q8_0 files and Core ML encoder zips are variants, not counted) and ggml-org/parakeet-GGUF (Parakeet TDT 0.6B v3, 5 quantizations = 1). Silero VAD (README) is not an STT model. Counted from the HF file listings on 2026-11-20.",
+      "evidence": [
+        "node_modules/whisper.rn/README.md (Core ML support; NVIDIA Parakeet TDT; Voice Activity Detection)",
+        "https://huggingface.co/api/models/ggerganov/whisper.cpp",
+        "https://huggingface.co/api/models/ggml-org/parakeet-GGUF"
+      ]
+    },
+    "readyModelsCommercial": {
+      "value": {
+        "llm": {
+          "count": 0,
+          "observed": []
+        },
+        "vlm": {
+          "count": 0,
+          "observed": []
+        },
+        "stt": {
+          "count": 13,
+          "observed": [
+            "whisper-base.en-ggml-f16 (MIT)"
+          ]
+        },
+        "tts": {
+          "count": 0,
+          "observed": []
+        },
+        "embed": {
+          "count": 0,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "All 13 count: whisper.cpp repo card says MIT (OpenAI Whisper weights MIT); parakeet-GGUF card says MIT while the upstream nvidia/parakeet-tdt-0.6b-v3 card says CC-BY-4.0, both allow commercial use. Observed licences from the manifest.",
+      "evidence": [
+        "https://huggingface.co/api/models/ggerganov/whisper.cpp",
+        "https://huggingface.co/api/models/ggml-org/parakeet-GGUF",
+        "https://huggingface.co/api/models/nvidia/parakeet-tdt-0.6b-v3",
+        "bench/data/models/manifest.json (whisper-base.en-ggml-f16*)"
+      ]
+    },
+    "bringYourOwnModel": {
+      "value": "generic-format",
+      "note": "Loads whisper.cpp GGML/GGUF files (and an optional Core ML encoder next to the .bin on iOS). whisper.rn's README has no conversion guide; conversion of a Hugging Face fine-tune is documented by whisper.cpp (models/README.md, convert-h5-to-ggml.py).",
+      "evidence": [
+        "node_modules/whisper.rn/README.md",
+        "https://raw.githubusercontent.com/ggml-org/whisper.cpp/master/models/README.md (Fine-tuned models)"
+      ]
+    },
+    "conversionEffort": {
+      "value": {
+        "stt": {
+          "referenceModel": "Whisper small fine-tune (Hugging Face safetensors)",
+          "possible": true,
+          "toolchain": "whisper.cpp models/convert-h5-to-ggml.py (Python, needs the openai/whisper repo)",
+          "steps": 4
+        }
+      },
+      "note": "Documented path: clone openai/whisper, clone whisper.cpp, get the HF fine-tune, run convert-h5-to-ggml.py (4 steps; quantization optional). Not executed.",
+      "evidence": [
+        "https://raw.githubusercontent.com/ggml-org/whisper.cpp/master/models/README.md (Fine-tuned models)"
+      ]
+    },
+    "featuresOutOfTheBox": {
+      "value": {
+        "streaming": "not-available",
+        "cancellation": "works",
+        "structuredOutput": "not-available",
+        "toolCalling": "not-available",
+        "imageInput": "not-available",
+        "sttFile": "works",
+        "liveStt": "extra-code",
+        "tts": "not-available",
+        "ttsStreaming": "not-available",
+        "embeddings": "not-available",
+        "batchEmbeddings": "not-available",
+        "rag": "not-available",
+        "modelDownload": "not-available",
+        "imageDecoding": "not-available",
+        "visionTaskApi": "not-available",
+        "unload": "works"
+      },
+      "note": "STT-only tool (no llm/tts/embed/vision). sttFile: bench used transcribeData with PCM16 (file-path transcribe() exists, not exercised). liveStt: RealtimeTranscriber works but needs an injected filesystem module (react-native-blob-util here; mic needs @fugood/react-native-audio-pcm-stream); on the CPU without VAD it queues partials (S23 tail 80 s, finding 5). cancellation: transcribe*() return stop(), not exercised. modelDownload: remote paths throw 'please download it first'. unload: release() used by the adapters. Features present in the package API but not exercised by the bench are scored from the API (D4 protocol).",
+      "evidence": [
+        "bench/docs/tools/whisper-rn.md API used per family, findings 5 and 9",
+        "node_modules/whisper.rn/src/index.ts (resolveLocalInputPath, transcribe, release)",
+        "node_modules/whisper.rn/README.md (Realtime Transcription)"
+      ]
+    },
+    "backendsReady": {
+      "value": {
+        "cpu": true
+      },
+      "note": "Android is CPU only in 0.7.4 (jni.cpp sets use_gpu=false, reasonNoGPU 'Currently not supported'); README marks useGpu as iOS only. CPU produced 620 results on the S23.",
+      "evidence": [
+        "bench/docs/tools/whisper-rn.md finding 1",
+        "node_modules/whisper.rn/README.md (VAD: useGpu iOS only)",
+        "bench/data/developer-level/_snapshot/backends-observed.json (whisper.rn android)"
+      ]
+    },
+    "installSteps": {
+      "value": {
+        "total": 4,
+        "outsideAppCode": 1
+      },
+      "note": "README: npm install, pod-install (iOS), ProGuard keep rule if minify is on, Expo prebuild. Outside app code: -keep class com.rnwhisper.** via expo-build-properties extraProguardRules (R8 release). Also buffer@6.0.3 and tsconfig paths (blockers 1-2, app side). NDK >= 24 note for Apple Silicon not needed.",
+      "evidence": [
+        "bench/docs/tools/whisper-rn.md Install log rows 5 and 7, blockers 1-2"
+      ]
+    },
+    "expoCompatibility": {
+      "value": "needs-prebuild",
+      "note": "No config plugin in the tarball; README: prebuild required. Worked in a development/release build after expo prebuild with no manual native edits except the ProGuard rule through expo-build-properties.",
+      "evidence": [
+        "bench/docs/tools/whisper-rn.md Install log",
+        "node_modules/whisper.rn/README.md (Expo)"
+      ]
+    },
+    "exampleAppRuns": {
+      "value": "yes",
+      "note": "Package's own example app (https://github.com/mybigday/whisper.rn at v0.7.4 (4d750cb7917973c2528a46cd3902dfe4ebbcbe7f), example/; bare React Native app (RN 0.84.1, New Arch, Hermes, yarn 1), whisper.cpp built from source on both platforms), built on 2026-11-23. Checked on Android emulator Pixel_9_Pro_XL arm64 API 36 (arm64 APK), not on the phone (deviation from the plan: a free Apple team cannot sign a dozen extra apps). Built and launched with no changes to the checkout. Inference in the example: yes (debug build + Metro): 'Initialize (Use Asset base.bin)' loaded the model in 508 ms, 'Transcribe File' gave the correct JFK sentence in 1671 ms (debug mode). An earlier attempt froze when the emulator's hang detector killed qemu under ~300 host load (environment). Library version the example built against: 0.7.4: example imports ../../src and react-native.config.js links whisper.rn root '..'; pod install resolved whisper-rn (0.7.4) from ../.. (committed Podfile.lock said 0.6.0); the app shows 'whisper.cpp version: 1.9.3' (submodule pinned at 978113305b2e) Notes: Equivalent of the documented `yarn example android` (debug + Metro); arm64-v8a only and a non-default Metro port (to avoid clashing with other agents on the shared emulator) are build-command choices, not changes to the project. Asked for RECORD_AUDIO at start (granted).",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/examples/whisper.rn.json",
+        "bench/docs/data/d4-examples/whisper.rn.android.png",
+        "bench/docs/data/D4-examples-research.md"
+      ]
+    },
+    "modelManagement": {
+      "value": "developer-handles-files",
+      "note": "No downloader; http(s) model or audio paths throw 'please download it first'. Files pre-seeded by the bench; the Core ML encoder ships as a zip that the app must unpack (README suggests react-native-zip-archive).",
+      "evidence": [
+        "node_modules/whisper.rn/src/index.ts (resolveLocalInputPath)",
+        "node_modules/whisper.rn/README.md (Core ML support)",
+        "bench/docs/tools/whisper-rn.md Manifest"
+      ]
+    },
+    "buildTimeClean": {
+      "value": 70.1,
+      "note": "Clean Release build of a probe app = the bench app with only whisper.rn linked (2026-11-20/23; gradlew assembleRelease, arm64-v8a only, no build cache, daemon stopped, library build dirs cleared; warm global Gradle / CocoaPods caches, prebuilt React Native core). 70.1 s against 75.05 s for the same app with no AI library (2 runs, stdev 1.9 s): the library adds -5.0 s; differences within about 5 s are noise. One build per library.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/whisper.rn.android.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md"
+      ]
+    },
+    "appSizeDelta": {
+      "value": 5.21,
+      "note": "arm64-v8a release APK (not an AAB) of the probe app with only whisper.rn linked, minus the same app with no AI library (26.48 MB): +5.21 MB. Native libraries inside the APK, uncompressed: +5.19 MB. Models are not included (downloaded at runtime). Size repeats to a few bytes. Earlier observation: debug APK with all four ABIs 335 MB (whole variant); whisper.cpp built from source per ABI, arm64 in three CPU-feature variants (librnwhisper, _v8, _v8fp16_va_2).",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/whisper.rn.android.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md",
+        "bench/docs/tools/whisper-rn.md Install log row 5"
+      ]
+    },
+    "platformParity": {
+      "value": {
+        "onlyOnThisPlatform": [],
+        "missingOnThisPlatform": [
+          "gpu-metal",
+          "coreml (encoder)",
+          "any GPU path"
+        ]
+      },
+      "note": "Same JS API; Android has CPU only, so live mode falls behind real time without VAD on the phone CPU.",
+      "evidence": [
+        "bench/docs/tools/whisper-rn.md findings 1 and 5"
+      ]
+    },
+    "maintenance": {
+      "value": {
+        "releasesLast12Months": 9,
+        "issuesOpened90d": 3,
+        "issuesClosed90d": 7,
+        "medianFirstResponseHours": 11.2,
+        "newArchitecture": true,
+        "minOs": "Android minSdk 23 (android/gradle.properties default)"
+      },
+      "note": "From _snapshot/maintenance-2026-11-20.json (scope repo mybigday/whisper.rn): 9 stable + 8 pre-releases (0.8.0-rc.x) in 12 months, 2 of the 3 new issues unanswered. newArchitecture: TurboModule codegenConfig, ran on Expo 58 / RN 0.88 (new architecture only).",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json (whisper.rn)",
+        "node_modules/whisper.rn/package.json (codegenConfig)",
+        "node_modules/whisper.rn/android/gradle.properties",
+        "newArchEnabled is not a key in Expo 58"
+      ]
+    },
+    "licenceClarity": {
+      "value": "partly",
+      "note": "Package MIT (LICENSE in tarball). No default model; the referenced repos state MIT, but the parakeet-GGUF card (MIT) differs from upstream nvidia/parakeet-tdt-0.6b-v3 (CC-BY-4.0).",
+      "evidence": [
+        "node_modules/whisper.rn/LICENSE",
+        "https://huggingface.co/api/models/ggerganov/whisper.cpp",
+        "https://huggingface.co/api/models/ggml-org/parakeet-GGUF"
+      ]
+    }
+  },
+  "rubric": {
+    "docs": {
+      "score": 1,
+      "note": "README covers install, transcribe, Parakeet, VAD, realtime and Core ML with examples; docs/ (API, TIPS, TROUBLESHOOTING) is on GitHub but not in the tarball. Gaps: buffer dependency not mentioned; transcribeData JSDoc says float32 but native reads PCM16 (finding 6); README says VAD detectSpeech accepts HTTP URLs, the code throws 'VAD remote file is not supported'; realtime/Core ML only by example (14 source lookups).",
+      "evidence": [
+        "bench/docs/tools/whisper-rn.md findings 6 and 9, Adaptation log notes",
+        "node_modules/whisper.rn/README.md (Voice Activity Detection)",
+        "node_modules/whisper.rn/src/index.ts (detectSpeech, transcribeData JSDoc)",
+        "https://github.com/mybigday/whisper.rn/tree/v0.7.4/docs"
+      ]
+    },
+    "types": {
+      "score": 1,
+      "note": "Types ship (lib/typescript), but package.json exports has no '.' entry, so TypeScript (moduleResolution bundler) fails with TS2307 for 'whisper.rn' and resolving src/*.ts type-checks failing package sources; RealtimeStatsEvent.data has audioStats/vadStats/sliceStats typed any.",
+      "evidence": [
+        "bench/docs/tools/whisper-rn.md blocker 2",
+        "node_modules/whisper.rn/package.json (exports)",
+        "node_modules/whisper.rn/lib/typescript/realtime-transcription/types.d.ts (RealtimeStatsEvent)"
+      ]
+    },
+    "errors": {
+      "score": 1,
+      "note": "Good: Metal refusal is reported with a reason (reasonNoGPU), remote paths fail with 'please download it first'. Silent: a missing or broken .mlmodelc falls back to CPU (WHISPER_COREML_ALLOW_FALLBACK, only the native log shows it); float32 data passed as documented yields noise without an error.",
+      "evidence": [
+        "bench/docs/tools/whisper-rn.md findings 2 and 6",
+        "node_modules/whisper.rn/whisper-rn.podspec",
+        "node_modules/whisper.rn/src/index.ts"
+      ]
+    },
+    "apiShape": {
+      "score": 2,
+      "note": "Live STT (RealtimeTranscriber, with a simulated-file adapter) and unload (release, releaseAllWhisper) exist and worked in the bench; cancellation exists as stop() on every transcribe call (not exercised). Promise/class API, no hooks. Without VAD the realtime queue does not drop stale partials (S23 CPU tail 80 s).",
+      "evidence": [
+        "bench/docs/tools/whisper-rn.md API used per family, finding 5",
+        "node_modules/whisper.rn/lib/typescript/index.d.ts (WhisperContext.transcribe stop, release)"
+      ]
+    }
+  },
+  "devTime": {
+    "assistant": null,
+    "priorExperience": null,
+    "features": {
+      "llmChatStreaming": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run in this snapshot; adaptation-log times are bench adapter work (see _adaptation).",
+        "blockers": []
+      },
+      "sttFromFile": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run in this snapshot; adaptation-log times are bench adapter work (see _adaptation).",
+        "blockers": []
+      },
+      "visionFromPhoto": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run in this snapshot; adaptation-log times are bench adapter work (see _adaptation).",
+        "blockers": []
+      }
+    }
+  },
+  "evidence": [
+    {
+      "label": "whisper.rn install and adaptation log",
+      "href": "bench/docs/tools/whisper-rn.md"
+    },
+    {
+      "label": "Installed package 0.7.4",
+      "href": "node_modules/whisper.rn"
+    },
+    {
+      "label": "D3 3.3 STT results",
+      "href": "bench/results/runs/2026-11-18-d3-stt/"
+    }
+  ]
+}

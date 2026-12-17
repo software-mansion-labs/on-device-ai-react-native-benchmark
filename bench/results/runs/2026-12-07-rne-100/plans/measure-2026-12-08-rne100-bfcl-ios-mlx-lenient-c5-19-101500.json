@@ -1,0 +1,554 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-08-rne100-bfcl-ios-mlx-lenient-c5-19-101500",
+ "mode": "measure",
+ "description": "RNE 1.0.0, Qwen3 MLX in chunks of 5 cases with an app restart between them (memory grows per new input length, the full plan is killed): cases 91-95 of measure-2026-12-07-rne100-bfcl-ios-mlx-lenient-231500",
+ "createdAt": "2026-12-01T09:30:00Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-executorch/tools-lenient",
+   "modelId": "qwen3-1.7b-rne-mlx-int4-v100",
+   "inputs": [
+    {
+     "id": "bfcl:multiple_145",
+     "dataset": "bfcl",
+     "text": "How much CO2 is produced annually by a gas-fueled car that travels 12,000 miles per year with fuel efficiency 20 mpg?",
+     "payload": {
+      "tools": [
+       {
+        "name": "grocery_store.find_best",
+        "description": "Find the closest high-rated grocery stores based on certain product availability.",
+        "parameters": {
+         "properties": {
+          "my_location": {
+           "description": "The current location of the user.",
+           "type": "string"
+          },
+          "products": {
+           "description": "Required products in a list.",
+           "items": {
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "rating": {
+           "description": "The minimum required store rating. Default is 0.0.",
+           "type": "number"
+          }
+         },
+         "required": [
+          "my_location",
+          "products"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "calculate_emissions",
+        "description": "Calculates the annual carbon dioxide emissions produced by a vehicle based on the distance traveled, the fuel type and the fuel efficiency of the vehicle.",
+        "parameters": {
+         "properties": {
+          "distance": {
+           "description": "The distance travelled in miles.",
+           "type": "integer"
+          },
+          "efficiency_reduction": {
+           "description": "The percentage decrease in fuel efficiency per year (optional). Default is 0",
+           "type": "number"
+          },
+          "fuel_efficiency": {
+           "description": "The vehicle's fuel efficiency in miles per gallon.",
+           "type": "integer"
+          },
+          "fuel_type": {
+           "description": "Type of fuel used by the vehicle.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "distance",
+          "fuel_type",
+          "fuel_efficiency"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "sculpture.get_details",
+        "description": "Retrieve details of a sculpture based on the artist and the title of the sculpture.",
+        "parameters": {
+         "properties": {
+          "artist": {
+           "description": "The artist who made the sculpture.",
+           "type": "string"
+          },
+          "detail": {
+           "description": "The specific detail wanted about the sculpture. Default is 'general information'.",
+           "type": "string"
+          },
+          "title": {
+           "description": "The title of the sculpture.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "artist",
+          "title"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_165",
+     "dataset": "bfcl",
+     "text": "Find the price of a used Gibson Les Paul guitar in excellent condition in the Chicago area.",
+     "payload": {
+      "tools": [
+       {
+        "name": "identify_color_rgb",
+        "description": "This function identifies the RGB values of a named color.",
+        "parameters": {
+         "properties": {
+          "color_name": {
+           "description": "Name of the color.",
+           "type": "string"
+          },
+          "standard": {
+           "description": "The color standard (e.g. basic, pantone). Default is 'basic'",
+           "type": "string"
+          }
+         },
+         "required": [
+          "color_name"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "board_game.chess.get_top_players",
+        "description": "Find top chess players in a location based on rating.",
+        "parameters": {
+         "properties": {
+          "location": {
+           "description": "The city you want to find the players from.",
+           "type": "string"
+          },
+          "minimum_rating": {
+           "description": "Minimum rating to filter the players.",
+           "type": "integer"
+          },
+          "number_of_players": {
+           "default": 10,
+           "description": "Number of players you want to retrieve, default value is 10",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "location",
+          "minimum_rating"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "guitar_price.find",
+        "description": "Retrieve the price of a specific used guitar model based on its condition and location.",
+        "parameters": {
+         "properties": {
+          "condition": {
+           "description": "The condition of the guitar.",
+           "enum": [
+            "Poor",
+            "Good",
+            "Excellent"
+           ],
+           "type": "string"
+          },
+          "location": {
+           "description": "The location where the guitar is being sold.",
+           "type": "string"
+          },
+          "model": {
+           "description": "The model of the guitar.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "model",
+          "condition",
+          "location"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_170",
+     "dataset": "bfcl",
+     "text": "Get the player stats of Cristiano Ronaldo in the 2019-2020 season",
+     "payload": {
+      "tools": [
+       {
+        "name": "park_information",
+        "description": "Retrieve the basic information such as elevation and area of a national park.",
+        "parameters": {
+         "properties": {
+          "information": {
+           "description": "The type of information you want about the park.",
+           "items": {
+            "enum": [
+             "Elevation",
+             "Area",
+             "Location",
+             "Established Year"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "park_name": {
+           "description": "The name of the national park.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "park_name",
+          "information"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "us_history.get_president",
+        "description": "Retrieve the U.S. president during a specific event in American history.",
+        "parameters": {
+         "properties": {
+          "event": {
+           "description": "The event in U.S. history.",
+           "type": "string"
+          },
+          "year": {
+           "description": "The specific year of the event.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "event",
+          "year"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "monopoly_odds_calculator",
+        "description": "Calculates the probability of rolling a certain sum with two dice, commonly used in board game like Monopoly.",
+        "parameters": {
+         "properties": {
+          "dice_faces": {
+           "description": "The number of faces on a single die. Default is 6 for standard six-faced die.",
+           "type": "integer"
+          },
+          "dice_number": {
+           "description": "The number of dice involved in the roll.",
+           "type": "integer"
+          },
+          "number": {
+           "description": "The number for which the odds are calculated.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "number",
+          "dice_number"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "soccer_stat.get_player_stats",
+        "description": "Retrieve soccer player statistics for a given season.",
+        "parameters": {
+         "properties": {
+          "league": {
+           "description": "Optional - the soccer league, defaults to all leagues. Default 'all'",
+           "type": "string"
+          },
+          "player_name": {
+           "description": "Name of the player.",
+           "type": "string"
+          },
+          "season": {
+           "description": "Soccer season, usually specified by two years.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "player_name",
+          "season"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_180",
+     "dataset": "bfcl",
+     "text": "Fetch player statistics of 'Zelda' on Switch for user 'Sam'.",
+     "payload": {
+      "tools": [
+       {
+        "name": "flight.book",
+        "description": "Book a direct flight for a specific date and time from departure location to destination location.",
+        "parameters": {
+         "properties": {
+          "date": {
+           "description": "The date of the flight. Accepts standard date format e.g., 2022-04-28.",
+           "type": "string"
+          },
+          "departure_location": {
+           "description": "The location you are departing from.",
+           "type": "string"
+          },
+          "destination_location": {
+           "description": "The location you are flying to.",
+           "type": "string"
+          },
+          "direct_flight": {
+           "description": "If set to true, only direct flights will be searched. Default is false",
+           "type": "boolean"
+          },
+          "time": {
+           "description": "Preferred time of flight. Default is ''",
+           "type": "string"
+          }
+         },
+         "required": [
+          "departure_location",
+          "destination_location",
+          "date"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "event_finder.find_upcoming",
+        "description": "Find upcoming events of a specific genre in a given location.",
+        "parameters": {
+         "properties": {
+          "days_ahead": {
+           "default": 7,
+           "description": "The number of days from now to include in the search.",
+           "type": "integer"
+          },
+          "genre": {
+           "description": "The genre of events.",
+           "type": "string"
+          },
+          "location": {
+           "description": "The city and state where the search will take place, e.g. New York, NY.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "location",
+          "genre"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "get_scientist_for_discovery",
+        "description": "Retrieve the scientist's name who is credited for a specific scientific discovery or theory.",
+        "parameters": {
+         "properties": {
+          "discovery": {
+           "description": "The scientific discovery or theory.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "discovery"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "game_stats.fetch_player_statistics",
+        "description": "Fetch player statistics for a specific video game for a given user.",
+        "parameters": {
+         "properties": {
+          "game": {
+           "description": "The name of the video game.",
+           "type": "string"
+          },
+          "platform": {
+           "default": "PC",
+           "description": "The platform user is playing on.",
+           "type": "string"
+          },
+          "username": {
+           "description": "The username of the player.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "game",
+          "username"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_182",
+     "dataset": "bfcl",
+     "text": "Find me a multiplayer game with rating above 4.5 and compatible with Windows 10.",
+     "payload": {
+      "tools": [
+       {
+        "name": "geo_distance.calculate",
+        "description": "Calculate the geographic distance between two given locations.",
+        "parameters": {
+         "properties": {
+          "end_location": {
+           "description": "The destination location for the distance calculation.",
+           "type": "string"
+          },
+          "start_location": {
+           "description": "The starting location for the distance calculation.",
+           "type": "string"
+          },
+          "units": {
+           "description": "Optional. The desired units for the resulting distance ('miles' or 'kilometers'). Defaults to 'miles'.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "start_location",
+          "end_location"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "multiplayer_game_finder",
+        "description": "Locate multiplayer games that match specific criteria such as rating, platform compatibility, genre, etc.",
+        "parameters": {
+         "properties": {
+          "genre": {
+           "description": "Desired game genre, e.g. Action, Adventure, Racing. Default is ''.",
+           "enum": [
+            "Action",
+            "Adventure",
+            "Racing",
+            "Strategy",
+            "Simulation"
+           ],
+           "type": "string"
+          },
+          "platform": {
+           "description": "The platform you want the game to be compatible with, e.g. Windows 10, PS5.",
+           "type": "string"
+          },
+          "rating": {
+           "description": "Desired minimum game rating on a 5.0 scale.",
+           "type": "number"
+          }
+         },
+         "required": [
+          "platform",
+          "rating"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "send_email",
+        "description": "Send an email to the specified email address.",
+        "parameters": {
+         "properties": {
+          "bcc": {
+           "description": "The email address to blind carbon copy. Default is ''.",
+           "type": "string"
+          },
+          "body": {
+           "description": "The body content of the email.",
+           "type": "string"
+          },
+          "cc": {
+           "description": "The email address to carbon copy. Default is ''.",
+           "type": "string"
+          },
+          "subject": {
+           "description": "The subject of the email.",
+           "type": "string"
+          },
+          "to": {
+           "description": "The email address to send to.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "to",
+          "subject",
+          "body"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "calculate_area_under_curve",
+        "description": "Calculate the area under a mathematical function within a given interval.",
+        "parameters": {
+         "properties": {
+          "function": {
+           "description": "The mathematical function as a string.",
+           "type": "string"
+          },
+          "interval": {
+           "description": "An array that defines the interval to calculate the area under the curve from the start to the end point.",
+           "items": {
+            "type": "number"
+           },
+           "type": "array"
+          },
+          "method": {
+           "description": "The numerical method to approximate the area under the curve. The default value is 'trapezoidal'.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "function",
+          "interval"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

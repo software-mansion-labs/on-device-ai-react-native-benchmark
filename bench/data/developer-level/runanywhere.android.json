@@ -1,0 +1,380 @@
+{
+  "schemaVersion": "1.0.0",
+  "tool": "runanywhere",
+  "toolVersion": "0.20.27",
+  "platform": "android",
+  "snapshotDate": "2026-11-20",
+  "assessor": "the benchmark authors during adapter work (AI assisted)",
+  "secondChecker": null,
+  "notes": [
+    "Snapshot 2026-11-20 from B12 and D2/D3 runs. Android = Galaxy S23 release build (R8) and the arm64 emulator; vlm on the emulator only (S23 storage).",
+    "@runanywhere/core + @runanywhere/llamacpp + @runanywhere/onnx 0.20.27, patched with patch-package (bench/apps/rn/patches/@runanywhere+core+0.20.27.patch)."
+  ],
+  "readiness": {
+    "readyModels": {
+      "value": {
+        "llm": {
+          "count": 17,
+          "observed": [
+            "qwen3-1.7b-gguf-q4_0 (unsloth/Qwen3-1.7B-GGUF)"
+          ]
+        },
+        "vlm": {
+          "count": 4,
+          "observed": [
+            "gemma-4-e2b-it-qat-gguf-q4_0 (GGUF + mmproj; emulator only)"
+          ]
+        },
+        "stt": {
+          "count": 1,
+          "observed": [
+            "whisper-base.en-sherpa-int8 (sherpa-onnx Whisper export)"
+          ]
+        },
+        "tts": {
+          "count": 3,
+          "observed": [
+            "piper-en_US-lessac-medium-sherpa (sherpa-onnx vits-piper asset)"
+          ]
+        },
+        "embed": {
+          "count": 4,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "The npm packages ship no catalogue (models.list() returns what the app registers; a remote 'model assignment' catalogue needs an API key and was not seen in keyless mode). Counted the vendor's curated catalogue in the RN example app at tag v0.20.27, rows for the installed llama.cpp and ONNX/Sherpa backends: llm 17 GGUF (SmolLM2, Qwen2.5 x2, Qwen3 x3, LFM2/2.5 x4, Llama 3.2 3B, Llama 2 7B, Mistral 7B, Gemma 4 E2B/E4B, Granite 4.1 3B, Bonsai 27B), vlm 4 (SmolVLM 500M, Qwen2-VL 2B, LFM2-VL 450M, Fara1.5 4B), stt 1 (sherpa Whisper tiny.en), tts 3 (Piper lessac, Piper alba, Supertonic 3), embed 4 (3 Nemotron GGUF + all-MiniLM-L6-v2 ONNX). Not counted: 7 MLX rows (iOS, @runanywhere/mlx not installed), QHexRT NPU bundles (Android, @runanywhere/qhexrt not installed), Silero VAD, LoRA, Core ML diffusion. The SDK downloads its own copy of every model over https (finding 4).",
+      "evidence": [
+        "https://github.com/RunanywhereAI/runanywhere-sdks/blob/v0.20.27/bindings/react-native/example/src/services/ModelCatalogBootstrap.ts",
+        "https://github.com/RunanywhereAI/runanywhere-sdks/blob/v0.20.27/bindings/react-native/example/src/services/EmbeddingCatalogPolicy.ts",
+        "node_modules/@runanywhere/core/src/Public/Api/Models.ts (list, register)",
+        "node_modules/@runanywhere/core/src/specs/RunAnywhereCore.nitro.ts (refreshModelRegistry includeRemoteCatalog)",
+        "https://docs.runanywhere.ai/react-native/models.md",
+        "bench/docs/tools/runanywhere.md finding 4"
+      ]
+    },
+    "readyModelsCommercial": {
+      "value": {
+        "llm": {
+          "count": null,
+          "observed": [
+            "qwen3-1.7b-gguf-q4_0 (Apache-2.0)"
+          ]
+        },
+        "vlm": {
+          "count": null,
+          "observed": [
+            "gemma-4-e2b-it-qat-gguf-q4_0 (Apache-2.0 per HF card)"
+          ]
+        },
+        "stt": {
+          "count": null,
+          "observed": [
+            "whisper-base.en-sherpa-int8 (MIT)"
+          ]
+        },
+        "tts": {
+          "count": null,
+          "observed": [
+            "piper-en_US-lessac-medium-sherpa (MIT; espeak-ng-data GPL-3.0 data)"
+          ]
+        },
+        "embed": {
+          "count": null,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "Catalogue licences not checked model by model (the catalogue states none; it mixes Apache-2.0, LFM Open License with a revenue cap, Llama community licences and others). Observed licences from the manifest. The SDK itself is under the RunAnywhere License 1.0, which requires a commercial licence for organisations above 1 M USD funding or revenue.",
+      "evidence": [
+        "bench/data/models/manifest.json",
+        "node_modules/@runanywhere/core/LICENSE",
+        "https://github.com/RunanywhereAI/runanywhere-sdks/blob/v0.20.27/bindings/react-native/example/src/services/ModelCatalogBootstrap.ts"
+      ]
+    },
+    "bringYourOwnModel": {
+      "value": "generic-format",
+      "note": "models.register takes https URLs of GGUF files, multi-file sets or archives (sherpa/ONNX layouts); file:// is rejected and the RN surface exposes no local import (importModel exists in an internal module but not in RunAnywhere.models or the package exports), so own models must be hosted. No conversion guide in the RunAnywhere docs.",
+      "evidence": [
+        "bench/docs/tools/runanywhere.md finding 4",
+        "node_modules/@runanywhere/core/src/Public/Api/Models.ts",
+        "node_modules/@runanywhere/core/src/Public/Extensions/Models/RunAnywhere+ModelRegistry.ts (importModel)",
+        "https://docs.runanywhere.ai/react-native/models.md (Registering your own model)"
+      ]
+    },
+    "conversionEffort": {
+      "value": {
+        "llm": {
+          "referenceModel": "Qwen3 1.7B fine-tune (Hugging Face safetensors)",
+          "possible": true,
+          "toolchain": "llama.cpp convert_hf_to_gguf.py + llama-quantize, then https hosting",
+          "steps": 5
+        },
+        "vlm": {
+          "referenceModel": "Gemma 4 E2B fine-tune (safetensors)",
+          "possible": true,
+          "toolchain": "llama.cpp convert_hf_to_gguf.py (+ --mmproj) + llama-quantize, then https hosting",
+          "steps": 6
+        },
+        "stt": {
+          "referenceModel": "Whisper small fine-tune (safetensors)",
+          "possible": null,
+          "toolchain": "sherpa-onnx scripts/whisper/export-onnx.py",
+          "steps": null
+        },
+        "tts": {
+          "referenceModel": "Piper voice trained by the developer",
+          "possible": true,
+          "toolchain": "sherpa-onnx Piper metadata script, packaged as an archive on https",
+          "steps": null
+        },
+        "embed": {
+          "referenceModel": "BAAI/bge-small-en-v1.5 fine-tune (PyTorch)",
+          "possible": null,
+          "toolchain": null,
+          "steps": null
+        }
+      },
+      "note": "Paths come from the engines' docs, not RunAnywhere's. llm: build llama.cpp, install its requirements, convert, quantize (llama.cpp quantize README), host over https (SDK rule) = 5; vlm adds the mmproj conversion = 6. stt: sherpa-onnx's export script takes openai-whisper names only, a HF fine-tune path is undocumented. tts: sherpa-onnx Piper conversion is documented (4 steps) but the archive layout RunAnywhere expects is not, so steps null. embed: no documented path. Not executed.",
+      "evidence": [
+        "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/tools/quantize/README.md",
+        "https://k2-fsa.github.io/sherpa/onnx/pretrained_models/whisper/export-onnx.html",
+        "https://k2-fsa.github.io/sherpa/onnx/tts/piper.html",
+        "bench/docs/tools/runanywhere.md finding 4"
+      ]
+    },
+    "featuresOutOfTheBox": {
+      "value": {
+        "streaming": "works",
+        "cancellation": "works",
+        "structuredOutput": "extra-code",
+        "toolCalling": "works",
+        "imageInput": "works",
+        "sttFile": "extra-code",
+        "liveStt": "works",
+        "tts": "works",
+        "ttsStreaming": "works",
+        "embeddings": "works",
+        "batchEmbeddings": "works",
+        "rag": "works",
+        "modelDownload": "works",
+        "imageDecoding": "works",
+        "visionTaskApi": null,
+        "unload": "works"
+      },
+      "note": "streaming: llm/vlm generateStream token events. structuredOutput: 'constrained' throws (documented), validationOnly/repair = generate then validate. toolCalling: SDK-owned loop works but executes the model's call itself and throws on a wrong call (finding 13). imageInput/imageDecoding: vlm with ImageInputs.file(path). sttFile: AudioInputs.file fails on Android ('requires a platform adapter'), the app passes WAV bytes. tts: Piper only in the bench (Kokoro killed the process), returns PCM when WAV is asked. modelDownload: SDK downloads, resumes and stores every model. unload: models.unload. Present in the API, not exercised: cancellation (stream return -> llmCancelProto), liveStt (stt.transcribeStream), ttsStreaming (tts.synthesizeStream), embeddings/batchEmbeddings (embeddings.embed(string[])), rag (rag.open), visionTaskApi (segmentation docs). Features present in the package API but not exercised by the bench are scored from the API (D4 protocol). visionTaskApi stays null: only mentioned in the docs, not found as a callable task API in the installed packages.",
+      "evidence": [
+        "bench/docs/tools/runanywhere.md API used per family, findings 7, 12, 13",
+        "node_modules/@runanywhere/core/src/Public/Api/Llm.ts",
+        "node_modules/@runanywhere/core/src/Public/Api/Stt.ts",
+        "node_modules/@runanywhere/core/src/Public/Api/Tts.ts",
+        "node_modules/@runanywhere/core/src/Public/Api/Embeddings.ts",
+        "node_modules/@runanywhere/core/src/Public/Api/Rag.ts",
+        "https://docs.runanywhere.ai/react-native/structured-output.md"
+      ]
+    },
+    "backendsReady": {
+      "value": {
+        "cpu": true,
+        "npu": null
+      },
+      "note": "CPU only: the Android llama.cpp backend is a CPU-only build ('CPU-only build: ignoring user gpu_layers'), ONNX/sherpa on CPU; accelerator/useGpu/threads throw at models.load. Results: llm 366, stt 610, tools 100 (2 errors), tts 120 (evidence: config). NPU via the separate @runanywhere/qhexrt package, not installed.",
+      "evidence": [
+        "bench/docs/tools/runanywhere.md findings 9, 13",
+        "node_modules/@runanywhere/core/src/Public/Api/LoadOptionsSupport.ts",
+        "bench/data/developer-level/_snapshot/backends-observed.json (runanywhere android)",
+        "https://docs.runanywhere.ai/react-native/models.md (MLX and QHexRT)"
+      ]
+    },
+    "installSteps": {
+      "value": {
+        "total": 6,
+        "outsideAppCode": 3
+      },
+      "note": "Official guide: 6 steps (npm install core + backends, nitro-modules, pod install / iOS 17.5, mic usage string, Android minSdk 24 + permissions, register backends). Outside app code on Android: patch-package postinstall, nitrogen 0.37.2 regeneration of 52 generated files (nitro 0.33 ABI vs 0.37 in the app), ProGuard keep com.margelo.nitro.runanywhere.** (consumer-rules.pro incomplete). Also a tsconfig path + d.ts shim (TS only) and a hand-merged lockfile.",
+      "evidence": [
+        "bench/docs/tools/runanywhere.md Install log rows 1, 5, 6, 12, 13, findings 1 and 6",
+        "bench/apps/rn/patches/@runanywhere+core+0.20.27.patch",
+        "https://docs.runanywhere.ai/react-native/installation.md"
+      ]
+    },
+    "expoCompatibility": {
+      "value": "needs-prebuild",
+      "note": "No config plugin; runs only in a development/release build after expo prebuild, and at 0.20.27 only with a package patch.",
+      "evidence": [
+        "bench/docs/tools/runanywhere.md Install log",
+        "node_modules/@runanywhere/core/package.json"
+      ]
+    },
+    "exampleAppRuns": {
+      "value": "after-fixes",
+      "note": "Package's own example app (https://github.com/RunanywhereAI/runanywhere-sdks at v0.20.27 (0b95af9ae12cadfe9df5c9445dec1b083ab62f87), bindings/react-native/example (runanywhere-ai-example, 'RunAnywhereAI'); bare React Native 0.85.3 app (committed ios/ + android/, Nitro modules), Yarn 3.6.1 workspaces (bindings/react-native), native C++ core built from source with CMake), built on 2026-11-23. Checked on Android emulator Pixel_9_Pro_XL arm64 API 36 (arm64 APK), not on the phone (deviation from the plan: a free Apple team cannot sign a dozen extra apps). Built and launched only after changes. Fixes: (1) yarn install --mode=skip-build instead of the documented yarn install --ignore-scripts (unsupported by Yarn 3); (2) core/CMakeLists.txt: bzip2 1.0.8 FetchContent URL changed from https://github.com/Siddhesh2377/runanywhere-build-mirrors/releases/download/bzip2-1.0.8/bzip2-1.0.8.tar.gz (404, 8 attempts) to https://sourceware.org/pub/bzip2/bzip2…; (3) Ran core/scripts/android/download-sherpa-onnx.sh (undocumented; build-core-android.sh fails without it: 'Sherpa-ONNX not found. Please run ... download-sherpa-onnx.sh'). Its ONNX Runtime 1.28.0 header download from raw.githubuser…; (4) android/gradle.properties created from gradle.properties.example (gitignored, not mentioned in the README); without it Gradle fails: 'Configuration :app:debugRuntimeClasspath contains AndroidX dependencies, but the android.useAnd…; (5) react-native-worklets bumped to ~0.10.0 in example/package.json (yarn up; 0.10.4): the committed yarn.lock pairs react-native-reanimated 4.5.3 with worklets 0.9.3 and :react-native-reanimated:assertWorkletsVersionTask fails ('You…; (6) Symlink <repo root>/node_modules -> bindings/react-native/node_modules: example/metro.config.js resolves react, react-native and @bufbuild/protobuf from the repo root ('Unable to locate @bufbuild/protobuf wire runtime under <repo…; (7) Generated the gitignored proto TypeScript: ./idl/codegen/ensure_generated.sh --only ts --with-ts-dist after installing ts-proto@2.11.8 into bindings/proto-ts/node_modules (needs protoc; the script asks for a global npm install).…. Undocumented steps: (1) NDK 27.3.13750724 installed with sdkmanager (the README only says 'NDK'; build.gradle pins 27.3); (2) corepack yarn postinstall (README: optional, 'after reviewing local patches'; generated android/app/debug.keystore; no patch files; its iOS pod-install step failed); (3) -PreactNativeArchitectures=arm64-v8a -PreactNativeDevServerPort=8094 on the Gradle line, Metro with yarn start --port 8094, adb reverse tcp:8094 (shared machine). Blocker: Without fixes: scripts/build/build-core-android.sh stops in CMake configure: 'error: downloading https://github.com/Siddhesh2377/runanywhere-build-mirrors/releases/download/bzip2-1.0.8/bzip2-1.0.8.tar.gz failed ... The requested URL returned error: 404' Library version the example built against: 0.20.27 from source: @runanywhere/{core,llamacpp,onnx,mlx,qhexrt} are workspace:* packages at 0.20.27; the Android JNI libraries (librac_commons, rac_backend_llamacpp/onnx/sherpa) were built from core/ at the tag by scripts/build/build-core-android.sh and use… Notes: Over the time box (7 fixes), kept going because each step was short. After the fixes the app starts, logs 'SDK initialized in DEVELOPMENT mode (keyless)' (MLX and QHexRT register false: iOS-only / Snapdragon NPU only), renders the Chat screen ('No language model selected', Select a model) and stayed up > 30 s. The APK carries librac_commons, rac_backend_llamacpp/onnx/sherpa and libonnxruntime built or staged from the tag. The emulator was restarted by another agent mid-check; results are from t…",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/examples/runanywhere.json",
+        "bench/docs/data/d4-examples/runanywhere.android.jpg",
+        "bench/docs/data/D4-examples-research.md"
+      ]
+    },
+    "modelManagement": {
+      "value": "download-cache-progress",
+      "note": "models.download yields progress events (bytes, fraction, ETA, retries), files are stored in the SDK's own directory and partial files resume; exercised on the emulator and the S23 (the SDK cannot use pre-seeded files).",
+      "evidence": [
+        "node_modules/@runanywhere/core/src/Public/Api/Models.ts (download)",
+        "https://docs.runanywhere.ai/react-native/models.md",
+        "bench/docs/tools/runanywhere.md finding 4, Status per family"
+      ]
+    },
+    "buildTimeClean": {
+      "value": 74.0,
+      "note": "Clean Release build of a probe app = the bench app with only @runanywhere/core, @runanywhere/llamacpp, @runanywhere/onnx, react-native-nitro-modules linked (2026-11-20/23; gradlew assembleRelease, arm64-v8a only, no build cache, daemon stopped, library build dirs cleared; warm global Gradle / CocoaPods caches, prebuilt React Native core). 74.0 s against 75.05 s for the same app with no AI library (2 runs, stdev 1.9 s): the library adds -1.0 s; differences within about 5 s are noise. One build per library.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/runanywhere.android.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md"
+      ]
+    },
+    "appSizeDelta": {
+      "value": 58.332,
+      "note": "arm64-v8a release APK (not an AAB) of the probe app with only @runanywhere/core, @runanywhere/llamacpp, @runanywhere/onnx, react-native-nitro-modules linked, minus the same app with no AI library (26.48 MB): +58.332 MB. Against a base that already links react-native-nitro-modules: +57.316 MB. Native libraries inside the APK, uncompressed: +58.145 MB. Models are not included (downloaded at runtime). Size repeats to a few bytes. Earlier observation: debug APK 255 -> 322 MB and release APK 188 -> 247 MB when RunAnywhere was added to variant main; librac_commons.so 124 MB, its libonnxruntime.so 28.6 MB.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/runanywhere.android.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md",
+        "bench/docs/tools/runanywhere.md header, Install log rows 11-12"
+      ]
+    },
+    "platformParity": {
+      "value": {
+        "onlyOnThisPlatform": [
+          "llm",
+          "tools",
+          "vlm",
+          "stt",
+          "tts (ran on Android only in this bench)"
+        ],
+        "missingOnThisPlatform": [
+          "mlx",
+          "gpu (llama.cpp Android build is CPU-only)"
+        ]
+      },
+      "note": "Android is the only platform where RunAnywhere ran in the bench.",
+      "evidence": [
+        "bench/docs/tools/runanywhere.md findings 3 and 9"
+      ]
+    },
+    "maintenance": {
+      "value": {
+        "releasesLast12Months": 30,
+        "issuesOpened90d": 42,
+        "issuesClosed90d": 13,
+        "medianFirstResponseHours": 3.8,
+        "newArchitecture": true,
+        "minOs": "Android minSdk 24 (build.gradle)"
+      },
+      "note": "Copied from _snapshot/maintenance-2026-11-20.json: monorepo RunanywhereAI/runanywhere-sdks, issues filtered by the regex react[- ]native|\\bRN\\b (rough lower bound); releases = @runanywhere/core stable versions (30, 0 pre-releases, latest 2026-08-24); 32 of the 42 issues unanswered. newArchitecture: Nitro modules, ran on RN 0.88.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json (runanywhere)",
+        "node_modules/@runanywhere/core/android/build.gradle"
+      ]
+    },
+    "licenceClarity": {
+      "value": "partly",
+      "note": "Licence file present (RunAnywhere License 1.0): Apache-2.0 terms only for individuals, organisations under 1 M USD funding and revenue, education, non-profits, government and OSI projects; others must buy a commercial licence. Catalogue entries state no licences. Telemetry is on in every environment (finding 8).",
+      "evidence": [
+        "node_modules/@runanywhere/core/LICENSE",
+        "https://github.com/RunanywhereAI/runanywhere-sdks/blob/v0.20.27/bindings/react-native/example/src/services/ModelCatalogBootstrap.ts",
+        "bench/docs/tools/runanywhere.md finding 8"
+      ]
+    }
+  },
+  "rubric": {
+    "docs": {
+      "score": 1,
+      "note": "Docs site covers every family with examples, but at 0.20.27 they differ from the code: ModelCategory imported from core (not exported), ToolDefinition.parameters shown as an array (code: one JSON Schema string), stream events 'textDelta' (code: 'token'), for-await loops while the core README says Hermes needs manual iterators, load options (contextLength, threads) shown that throw, core README pins 0.20.11, 'no arm64 libraries for the emulator' is wrong.",
+      "evidence": [
+        "bench/docs/tools/runanywhere.md finding 11",
+        "https://docs.runanywhere.ai/react-native/llm/stream.md",
+        "https://docs.runanywhere.ai/react-native/models.md (Loading)",
+        "node_modules/@runanywhere/core/README.md",
+        "node_modules/@runanywhere/core/src/Public/Api/LoadOptionsSupport.ts"
+      ]
+    },
+    "types": {
+      "score": 1,
+      "note": "Types are the shipped TS sources (types: src/index.ts), no any found on the public surface, but enums the public API needs (ModelCategory, InferenceFramework) are not exported from @runanywhere/core, and core's sources import a nitro-modules 0.33 internal path (TS2307 with nitro 0.37).",
+      "evidence": [
+        "bench/docs/tools/runanywhere.md Install log row 13, API used per family",
+        "node_modules/@runanywhere/core/src/index.ts",
+        "node_modules/@runanywhere/core/src/native/NitroModulesGlobalInit.ts",
+        "node_modules/@runanywhere/core/package.json (types)"
+      ]
+    },
+    "errors": {
+      "score": 1,
+      "note": "Cause named but no fix in most errors (file:// 'must be an http(s) URL', 'requires a platform adapter', load options throw by name, tool errors 'Unknown tool: point1'). Crashes or silent: Kokoro TTS directory kills the process with no JS error, release APK aborts at start without the keep rule, reasoning.mode 'off' is ignored, format 'wav' silently returns PCM.",
+      "evidence": [
+        "bench/docs/tools/runanywhere.md Status per family (first iterations), findings 5, 6, 7, 12, 13"
+      ]
+    },
+    "apiShape": {
+      "score": 1,
+      "note": "Streaming (generateStream), cancellation (iterator return -> llmCancelProto, not exercised) and unload (models.unload/unloadAll) exist; namespaced async-iterable API, no hooks. Not as documented: the stream event is 'token', not the documented 'textDelta', and the documented for-await loop is not usable under Hermes; tool calling has no streaming and the SDK executes calls itself.",
+      "evidence": [
+        "bench/docs/tools/runanywhere.md API used per family, findings 10, 11, 13",
+        "node_modules/@runanywhere/core/src/Public/Api/Llm.ts (generateStream)",
+        "https://docs.runanywhere.ai/react-native/llm/stream.md"
+      ]
+    }
+  },
+  "devTime": {
+    "assistant": null,
+    "priorExperience": null,
+    "features": {
+      "llmChatStreaming": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run in this snapshot; adaptation-log times are bench adapter work (see _adaptation).",
+        "blockers": []
+      },
+      "sttFromFile": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run in this snapshot; adaptation-log times are bench adapter work (see _adaptation).",
+        "blockers": []
+      },
+      "visionFromPhoto": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run in this snapshot; adaptation-log times are bench adapter work (see _adaptation).",
+        "blockers": []
+      }
+    }
+  },
+  "evidence": [
+    {
+      "label": "RunAnywhere install and adaptation log",
+      "href": "bench/docs/tools/runanywhere.md"
+    },
+    {
+      "label": "Installed package @runanywhere/core 0.20.27",
+      "href": "node_modules/@runanywhere/core"
+    },
+    {
+      "label": "Bench patch",
+      "href": "bench/apps/rn/patches/@runanywhere+core+0.20.27.patch"
+    },
+    {
+      "label": "Example catalogue at v0.20.27",
+      "href": "https://github.com/RunanywhereAI/runanywhere-sdks/blob/v0.20.27/bindings/react-native/example/src/services/ModelCatalogBootstrap.ts"
+    }
+  ]
+}

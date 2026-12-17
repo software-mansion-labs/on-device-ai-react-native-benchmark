@@ -1,0 +1,51 @@
+{
+  "tool": "expo-local-llm",
+  "pinnedVersion": "0.8.1",
+  "repo": "https://github.com/GijungKim/expo-local-llm",
+  "ref": "v0.8.1 (ee78a5f93a54a97df576d9f555cf87b7b11383e6)",
+  "examplePath": "example/",
+  "projectType": "Expo prebuild (CNG) app, Expo ~58.0.11, RN 0.88.0, New Architecture, bun",
+  "libraryVersionInExample": "0.8.1: example/package.json has \"expo-local-llm\": \"file:..\" and the root was built from the v0.8.1 checkout (root package.json version 0.8.1); tools/native-check/assert-autolinking.sh printed 'Verified expo-local-llm autolinking' for both platforms",
+  "documentedSteps": "yes: CONTRIBUTING.md (root `bun install --frozen-lockfile && bun run build`, then example deps; 'npx expo run:ios|android --device') plus the CI compile scripts tools/native-check/prepare-example.sh, ios.sh, android.sh",
+  "date": "2026-11-23",
+  "machine": "macOS 26.7.3 (25G342), Xcode 27.2 (27B52), Swift 6.4.2, CocoaPods 1.17.0; Node v24.22.3 + bun 1.4.2 (both in /tmp/d4-toolchain, the versions CONTRIBUTING requires); Java: zulu 17 (CONTRIBUTING says JDK 17)",
+  "ios": {
+    "value": "yes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "ok",
+    "launched": true,
+    "ranOn": "iOS simulator iPhone 17 Pro Max (D4-C, created for this run) iOS 27.0 (24A434)",
+    "fixes": [],
+    "undocumentedSteps": [],
+    "blocker": null,
+    "inferenceTried": "Chat screen shows 'Status: available'. Prompt 'What is the capital of France?' -> red error 'Calling the streamResponse function has failed -> The operation couldn't be completed. (FoundationModels.LanguageModelError error -1.)' (same as bench finding 1: Apple FM does not generate on the iOS 27 simulator, contrary to the README claim). An earlier prompt mangled by the simulator keyboard ('Say hell five words.') returned 'The model's safety guardrails were triggered.' Real generation needs an Apple Intelligence iPhone.",
+    "screenshot": "bench/docs/data/d4-examples/expo-local-llm.ios.png",
+    "commands": [
+      "git clone --depth 1 --branch v0.8.1 https://github.com/GijungKim/expo-local-llm.git",
+      "PATH=/tmp/d4-toolchain/bun142/node_modules/.bin:/tmp/d4-toolchain/node-v24.22.3-darwin-arm64/bin:$PATH bash tools/native-check/prepare-example.sh ios   # bun install --frozen-lockfile, bun run build, example bun install --frozen-lockfile, CI=1 bunx expo prebuild --clean --no-install --platform ios, pod install",
+      "xcodebuild -workspace ios/expolocalllmexample.xcworkspace -scheme expolocalllmexample -configuration Release -sdk iphonesimulator -destination id=<sim> -derivedDataPath /tmp/d4-examples/expo-local-llm/dd/sim build",
+      "xcodebuild ... -configuration Release -sdk iphoneos -destination generic/platform=iOS CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build",
+      "xcrun simctl install <sim> expolocalllmexample.app; argent launch-app com.example.expolocalllm"
+    ],
+    "notes": "Both frozen-lockfile installs passed (the research's lockfile worry did not materialise). Release configuration was used for the simulator instead of the Debug + Metro of `expo run:ios`, so that no Metro server (port 8081, shared with other agents) was needed; this is a configuration choice, not a change. The documented `expo run:ios --device` needs a signed phone build (free team); the unsigned iphoneos build compiles. The assigned simulator 46F896EA (iPhone 17 Pro Max) was unusable (its iOS 26.5 runtime is missing), so a new iPhone 17 Pro Max on iOS 27.0 was created. Generation itself only works on Apple Intelligence hardware."
+  },
+  "android": {
+    "value": "yes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "not-tried",
+    "launched": true,
+    "ranOn": "Android emulator Pixel_9_Pro_XL arm64 API 36",
+    "fixes": [],
+    "undocumentedSteps": [],
+    "blocker": null,
+    "inferenceTried": "Not possible: the app shows 'Status: notEligible' (Gemini Nano / AICore not available on the emulator); no generation attempted.",
+    "screenshot": "bench/docs/data/d4-examples/expo-local-llm.android.png",
+    "commands": [
+      "JAVA_HOME=zulu-17 bash tools/native-check/prepare-example.sh android   # bun installs + CI=1 bunx expo prebuild --clean --no-install --platform android",
+      "cd example/android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon",
+      "adb -s emulator-5554 install -r app/build/outputs/apk/release/app-release.apk",
+      "adb -s emulator-5554 shell am start -W -n com.example.expolocalllm/.MainActivity"
+    ],
+    "notes": "Release APK (debug-keystore signed by the Expo template, JS bundled) built in about 2 min with JDK 17; launched, first screen rendered, process still alive after 30 s. 'simulatorBuild' here means the arm64 APK build. CI's android.sh builds assembleDebug for x86_64; the arm64 release variant was used for the arm64 emulator without Metro. Generation needs a Gemini Nano device (none available: emulator and Galaxy S23 are notEligible). The emulator was badly overloaded at the time (system 'isn't responding' dialogs from other agents' load), so argent could not attach and screenshots were taken with adb screencap."
+  }
+}

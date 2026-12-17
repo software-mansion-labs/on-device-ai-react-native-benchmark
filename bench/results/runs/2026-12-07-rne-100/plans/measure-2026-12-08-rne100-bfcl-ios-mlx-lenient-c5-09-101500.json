@@ -1,0 +1,205 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-08-rne100-bfcl-ios-mlx-lenient-c5-09-101500",
+ "mode": "measure",
+ "description": "RNE 1.0.0, Qwen3 MLX in chunks of 5 cases with an app restart between them (memory grows per new input length, the full plan is killed): cases 41-45 of measure-2026-12-07-rne100-bfcl-ios-mlx-lenient-231500",
+ "createdAt": "2026-12-01T09:30:00Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-executorch/tools-lenient",
+   "modelId": "qwen3-1.7b-rne-mlx-int4-v100",
+   "inputs": [
+    {
+     "id": "bfcl:simple_339",
+     "dataset": "bfcl",
+     "text": "What is the probability of getting a full house in poker?",
+     "payload": {
+      "tools": [
+       {
+        "name": "poker_probability.full_house",
+        "description": "Calculate the probability of getting a full house in a poker game.",
+        "parameters": {
+         "properties": {
+          "deck_size": {
+           "description": "The size of the deck. Default is 52.",
+           "type": "integer"
+          },
+          "hand_size": {
+           "description": "The size of the hand. Default is 5.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "deck_size",
+          "hand_size"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_340",
+     "dataset": "bfcl",
+     "text": "Determine the winner in a Poker game with John having a Hand of 8\u2665, 10\u2665, J\u2665, Q\u2665, K\u2665 and Mike having 9\u2660, J\u2660, 10\u2660, Q\u2660, K\u2660.",
+     "payload": {
+      "tools": [
+       {
+        "name": "card_games.poker_determine_winner",
+        "description": "Determines the winner in a game of Poker based on the cards in each players' hands.",
+        "parameters": {
+         "properties": {
+          "hand1": {
+           "description": "The list of cards (as strings) in first player's hand. E.g ['10\u2660', 'J\u2660']",
+           "items": {
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "hand2": {
+           "description": "The list of cards (as strings) in second player's hand. E.g ['9\u2665', '10\u2665']",
+           "items": {
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "player1": {
+           "description": "The first player's name.",
+           "type": "string"
+          },
+          "player2": {
+           "description": "The second player's name.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "player1",
+          "hand1",
+          "player2",
+          "hand2"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_343",
+     "dataset": "bfcl",
+     "text": "Fetch player statistics of 'Zelda' on Switch for user 'Sam'.",
+     "payload": {
+      "tools": [
+       {
+        "name": "game_stats.fetch_player_statistics",
+        "description": "Fetch player statistics for a specific video game for a given user.",
+        "parameters": {
+         "properties": {
+          "game": {
+           "description": "The name of the video game.",
+           "type": "string"
+          },
+          "platform": {
+           "default": "PC",
+           "description": "The platform user is playing on.",
+           "type": "string"
+          },
+          "username": {
+           "description": "The username of the player.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "game",
+          "username"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_349",
+     "dataset": "bfcl",
+     "text": "Find the highest score achieved by any player in the online game 'Overwatch' on PC globally.",
+     "payload": {
+      "tools": [
+       {
+        "name": "game_score.highest",
+        "description": "Retrieve the highest score achieved by any player in a specific game.",
+        "parameters": {
+         "properties": {
+          "game": {
+           "description": "The name of the online game.",
+           "type": "string"
+          },
+          "platform": {
+           "description": "The platform where the game is played, e.g. PC, Xbox, Playstation",
+           "type": "string"
+          },
+          "region": {
+           "description": "The geographic region of the player. Defaults to 'Global'",
+           "type": "string"
+          }
+         },
+         "required": [
+          "game",
+          "platform"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_372",
+     "dataset": "bfcl",
+     "text": "Find the top five organic bananas brands on the basis of rating from Whole Foods store.",
+     "payload": {
+      "tools": [
+       {
+        "name": "whole_foods.find_top_brands",
+        "description": "Get top brands based on a specific product from Whole Foods",
+        "parameters": {
+         "properties": {
+          "number": {
+           "description": "Number of top brands to be fetched. Default is 5",
+           "type": "integer"
+          },
+          "organic": {
+           "description": "If the product should be organic. Default is false",
+           "type": "boolean"
+          },
+          "product": {
+           "description": "The product for which the top brands should be fetched.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "product"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1188 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-25-thermal-d3-coco-ios-ort-rfdetr-cpu-013500__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.cpu__coco_479126__r0",
+  "planId": "measure-2026-11-25-thermal-d3-coco-ios-ort-rfdetr-cpu-013500",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "cpu",
+    "requested": "cpu",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.2); requested [cpu]; registered EPs [cpu, xnnpack, coreml]; intraOpNumThreads 4; ORT profiler (probe run 176 ms): CPUExecutionProvider 775 kernels 100% time; CPU ops: Reshapex238 Gemmx102 Transposex76 Addx51 Mulx51 LayerNormalizationx29 ReduceMeanx18 Slicex17 Softmaxx16 Unsqueezex16 Divx15 FusedMatMulx14"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:479126",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 775
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 172775
+        },
+        "cpuOps": {
+          "Conv": 9,
+          "Reshape": 238,
+          "Transpose": 76,
+          "Concat": 13,
+          "Add": 51,
+          "Split": 7,
+          "Tile": 2,
+          "LayerNormalization": 29,
+          "Gemm": 102,
+          "FusedMatMul": 14,
+          "Softmax": 16,
+          "MatMul": 14,
+          "Mul": 51,
+          "Gelu": 12,
+          "SkipLayerNormalization": 7,
+          "Slice": 17,
+          "ReduceMean": 18,
+          "Sub": 11,
+          "Pow": 9,
+          "Sqrt": 9,
+          "Div": 15,
+          "QuickGelu": 8,
+          "Where": 1,
+          "Relu": 7,
+          "Exp": 2,
+          "ReduceMax": 1,
+          "TopK": 1,
+          "Unsqueeze": 16,
+          "GatherElements": 1,
+          "Squeeze": 4,
+          "Cos": 4,
+          "Sin": 4,
+          "Gather": 2,
+          "GridSample": 2,
+          "ReduceSum": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 640,
+      "inputH": 427,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 230,
+      "preprocessMs": 25,
+      "sessionRunMs": 169,
+      "postprocessMs": 21
+    }
+  },
+  "timing": {
+    "e2eMs": 215.65379106998444,
+    "clock": "performance.now",
+    "loadColdMs": 182.10437500476837,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-25T01:17:47.442Z",
+  "memory": {
+    "baselineMb": 23.203933715820312,
+    "loadedMb": 158.64157104492188,
+    "peakMb": 582.3609161376953,
+    "metric": "phys_footprint",
+    "peakSamples": 3,
+    "disposedMb": 503.3609848022461,
+    "disposeWaitMs": 500
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "person",
+        "score": 0.9368,
+        "box": [
+          0.4358,
+          0.3716,
+          0.8963,
+          0.9941
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.9341,
+        "box": [
+          0.1672,
+          0.3414,
+          0.3353,
+          0.9778
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.9084,
+        "box": [
+          0.7965,
+          0.6147,
+          0.9996,
+          0.9958
+        ]
+      },
+      {
+        "label": "laptop",
+        "score": 0.8962,
+        "box": [
+          0.4079,
+          0.7042,
+          0.6634,
+          0.9894
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.6588,
+        "box": [
+          0.0907,
+          0.4734,
+          0.3196,
+          0.9296
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.5083,
+        "box": [
+          0.7696,
+          0.5129,
+          0.9115,
+          0.709
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.4453,
+        "box": [
+          0.5246,
+          0.521,
+          0.6733,
+          0.8756
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.3391,
+        "box": [
+          0.3127,
+          0.6056,
+          0.34,
+          0.6238
+        ]
+      },
+      {
+        "label": "remote",
+        "score": 0.2968,
+        "box": [
+          0.3127,
+          0.6056,
+          0.34,
+          0.6238
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.2643,
+        "box": [
+          0.0003,
+          0.5875,
+          0.2288,
+          0.9854
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.2537,
+        "box": [
+          0.5257,
+          0.7659,
+          0.5495,
+          0.7896
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.2283,
+        "box": [
+          0.5543,
+          0.5202,
+          0.6728,
+          0.7301
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.2274,
+        "box": [
+          0.5304,
+          0.5203,
+          0.6747,
+          0.7882
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.2269,
+        "box": [
+          0.5556,
+          0.5101,
+          0.9103,
+          0.7531
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.2245,
+        "box": [
+          0.526,
+          0.5131,
+          0.9095,
+          0.8797
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.2228,
+        "box": [
+          0.559,
+          0.5217,
+          0.6708,
+          0.7104
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.2171,
+        "box": [
+          0.5235,
+          0.5129,
+          0.9058,
+          0.8669
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.2162,
+        "box": [
+          0.0949,
+          0.4773,
+          0.1817,
+          0.6871
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.2086,
+        "box": [
+          0.0907,
+          0.4734,
+          0.3196,
+          0.9296
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.1858,
+        "box": [
+          0.4926,
+          0.8674,
+          0.6611,
+          0.9907
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.1443,
+        "box": [
+          0.5223,
+          0.6911,
+          0.6671,
+          0.8762
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.1378,
+        "box": [
+          0.2374,
+          0.6092,
+          0.2506,
+          0.6356
+        ]
+      },
+      {
+        "label": "remote",
+        "score": 0.1305,
+        "box": [
+          0.5257,
+          0.7659,
+          0.5495,
+          0.7896
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.1304,
+        "box": [
+          0.5257,
+          0.7659,
+          0.5495,
+          0.7896
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.128,
+        "box": [
+          0.1847,
+          0.7092,
+          0.3156,
+          0.9751
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.1218,
+        "box": [
+          0.5953,
+          0.8793,
+          0.6492,
+          0.933
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.1217,
+        "box": [
+          0.095,
+          0.4754,
+          0.3152,
+          0.798
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.1175,
+        "box": [
+          0.659,
+          0.5117,
+          0.9053,
+          0.7665
+        ]
+      },
+      {
+        "label": "couch",
+        "score": 0.1175,
+        "box": [
+          0.7959,
+          0.6146,
+          0.9983,
+          0.9957
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.117,
+        "box": [
+          0.0967,
+          0.479,
+          0.2379,
+          0.817
+        ]
+      },
+      {
+        "label": "laptop",
+        "score": 0.1159,
+        "box": [
+          0.4857,
+          0.7705,
+          0.6633,
+          0.9933
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.1111,
+        "box": [
+          0.6623,
+          0.5109,
+          0.91,
+          0.9713
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.1106,
+        "box": [
+          0.5214,
+          0.5099,
+          0.9141,
+          0.9856
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.1097,
+        "box": [
+          0.521,
+          0.5489,
+          0.6801,
+          0.8792
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.1083,
+        "box": [
+          0.526,
+          0.5131,
+          0.9095,
+          0.8797
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.1061,
+        "box": [
+          0.6374,
+          0.5086,
+          0.9087,
+          0.8264
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.1045,
+        "box": [
+          0.0938,
+          0.4734,
+          0.3164,
+          0.8678
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.1036,
+        "box": [
+          0.881,
+          0.5151,
+          0.9148,
+          0.6301
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.1036,
+        "box": [
+          0.5035,
+          0.6129,
+          0.867,
+          0.9909
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.1023,
+        "box": [
+          0.5556,
+          0.5101,
+          0.9103,
+          0.7531
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.1011,
+        "box": [
+          0.0944,
+          0.476,
+          0.1742,
+          0.5027
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0986,
+        "box": [
+          0.1879,
+          0.7024,
+          0.3136,
+          0.9418
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0983,
+        "box": [
+          0.665,
+          0.6118,
+          0.7076,
+          0.7782
+        ]
+      },
+      {
+        "label": "couch",
+        "score": 0.0948,
+        "box": [
+          0.526,
+          0.5131,
+          0.9095,
+          0.8797
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.092,
+        "box": [
+          0.7698,
+          0.5127,
+          0.9119,
+          0.6445
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.0916,
+        "box": [
+          0.5869,
+          0.85,
+          0.6795,
+          0.8987
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0885,
+        "box": [
+          0.5235,
+          0.5129,
+          0.9058,
+          0.8669
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0883,
+        "box": [
+          0.4974,
+          0.4637,
+          0.9082,
+          0.9941
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0817,
+        "box": [
+          0.3079,
+          0.6051,
+          0.3409,
+          0.6279
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0794,
+        "box": [
+          0,
+          0.5006,
+          0.0195,
+          0.5688
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.0792,
+        "box": [
+          0.5953,
+          0.8793,
+          0.6492,
+          0.933
+        ]
+      },
+      {
+        "label": "remote",
+        "score": 0.0781,
+        "box": [
+          0.3079,
+          0.6051,
+          0.3409,
+          0.6279
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0768,
+        "box": [
+          0.7959,
+          0.6146,
+          0.9983,
+          0.9957
+        ]
+      },
+      {
+        "label": "remote",
+        "score": 0.0767,
+        "box": [
+          0.6593,
+          0.9273,
+          0.7016,
+          0.9744
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0759,
+        "box": [
+          0.1847,
+          0.7092,
+          0.3156,
+          0.9751
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0756,
+        "box": [
+          0.7959,
+          0.6146,
+          0.9983,
+          0.9957
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.0749,
+        "box": [
+          0.5845,
+          0.8568,
+          0.6656,
+          0.9255
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0743,
+        "box": [
+          0.5953,
+          0.8793,
+          0.6492,
+          0.933
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0743,
+        "box": [
+          0.7877,
+          0.5112,
+          0.9091,
+          0.7131
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0736,
+        "box": [
+          0.7966,
+          0.8698,
+          1,
+          0.9976
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0735,
+        "box": [
+          0.0934,
+          0.4735,
+          0.2639,
+          0.7198
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0729,
+        "box": [
+          0.5262,
+          0.7645,
+          0.5569,
+          0.7867
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.0726,
+        "box": [
+          0.4857,
+          0.7705,
+          0.6633,
+          0.9933
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0724,
+        "box": [
+          0.6593,
+          0.9273,
+          0.7016,
+          0.9744
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0706,
+        "box": [
+          0.0901,
+          0.4729,
+          0.322,
+          0.9654
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0703,
+        "box": [
+          0.7696,
+          0.5129,
+          0.9115,
+          0.709
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0701,
+        "box": [
+          0.5218,
+          0.6856,
+          0.6655,
+          0.7822
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0695,
+        "box": [
+          0.4086,
+          0.703,
+          0.4968,
+          0.937
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0695,
+        "box": [
+          0.5262,
+          0.6151,
+          0.8703,
+          0.9888
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0691,
+        "box": [
+          0.6716,
+          0.86,
+          0.7086,
+          0.8906
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0683,
+        "box": [
+          0.5244,
+          0.7672,
+          0.5495,
+          0.8733
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.068,
+        "box": [
+          0.1562,
+          0.4521,
+          0.1792,
+          0.49
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0677,
+        "box": [
+          0.6455,
+          0.5775,
+          0.679,
+          0.7685
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0664,
+        "box": [
+          0.0961,
+          0.4769,
+          0.1767,
+          0.6496
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0664,
+        "box": [
+          0.4516,
+          0.6103,
+          0.9636,
+          0.9969
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0663,
+        "box": [
+          0.4784,
+          0.5236,
+          0.9107,
+          0.9915
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.066,
+        "box": [
+          0.7955,
+          0.936,
+          1,
+          0.9989
+        ]
+      },
+      {
+        "label": "couch",
+        "score": 0.0658,
+        "box": [
+          0.5304,
+          0.5203,
+          0.6747,
+          0.7882
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0656,
+        "box": [
+          0.4404,
+          0.8318,
+          0.7036,
+          0.9953
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.0654,
+        "box": [
+          0.4926,
+          0.8674,
+          0.6611,
+          0.9907
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0644,
+        "box": [
+          0.6792,
+          0.2235,
+          1,
+          0.6253
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0641,
+        "box": [
+          0,
+          0.5765,
+          0.3267,
+          0.9886
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.064,
+        "box": [
+          0.5227,
+          0.7202,
+          0.6754,
+          0.8823
+        ]
+      },
+      {
+        "label": "laptop",
+        "score": 0.0637,
+        "box": [
+          0.4926,
+          0.8674,
+          0.6611,
+          0.9907
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0635,
+        "box": [
+          0.3089,
+          0.5904,
+          0.3399,
+          0.6236
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0634,
+        "box": [
+          0.0901,
+          0.4729,
+          0.322,
+          0.9654
+        ]
+      },
+      {
+        "label": "train",
+        "score": 0.0627,
+        "box": [
+          0.0028,
+          0.3477,
+          0.1796,
+          0.4315
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0623,
+        "box": [
+          0.5196,
+          0.6816,
+          0.6735,
+          0.8833
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.062,
+        "box": [
+          0.7689,
+          0.5138,
+          0.914,
+          0.7067
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0616,
+        "box": [
+          0.1791,
+          0.7023,
+          0.2485,
+          0.9782
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0615,
+        "box": [
+          0.2082,
+          0.7213,
+          0.3135,
+          0.9084
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0614,
+        "box": [
+          0.5253,
+          0.5077,
+          0.9143,
+          0.7443
+        ]
+      },
+      {
+        "label": "laptop",
+        "score": 0.0612,
+        "box": [
+          0.4086,
+          0.703,
+          0.4968,
+          0.937
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.061,
+        "box": [
+          0.2955,
+          0.7128,
+          0.3171,
+          0.908
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0609,
+        "box": [
+          0.4646,
+          0.8704,
+          0.5062,
+          0.9605
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0604,
+        "box": [
+          0.094,
+          0.4766,
+          0.187,
+          0.7158
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.06,
+        "box": [
+          0.7959,
+          0.6146,
+          0.9983,
+          0.9957
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.0599,
+        "box": [
+          0.3127,
+          0.6056,
+          0.34,
+          0.6238
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0599,
+        "box": [
+          0.7593,
+          0.5149,
+          0.999,
+          0.9937
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0598,
+        "box": [
+          0.6392,
+          0.9066,
+          0.6746,
+          0.9803
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 2
+  }
+}

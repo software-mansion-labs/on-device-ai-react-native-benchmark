@@ -1,0 +1,1173 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.qnn__coco_503755__r0",
+  "planId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "qnn",
+    "requested": "qnn",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"qnn\",\"backendType\":\"htp\",\"enableFp16Precision\":true}, cpu]; registered EPs [cpu, xnnpack, qnn]; intraOpNumThreads 4; ORT profiler (probe run 82 ms): QNNExecutionProvider 3 kernels 93% time, CPUExecutionProvider 18 kernels 7% time; CPU ops: Mulx6 Reshapex2 Divx2 Addx2 Subx2 Gatherx2 Unsqueezex1 Splitx1"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:503755",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "qnn",
+          "backendType": "htp",
+          "enableFp16Precision": true
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "QNNExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "QNNExecutionProvider": 3,
+          "CPUExecutionProvider": 18
+        },
+        "kernelUs": {
+          "QNNExecutionProvider": 73817,
+          "CPUExecutionProvider": 5651
+        },
+        "cpuOps": {
+          "Unsqueeze": 1,
+          "Split": 1,
+          "Reshape": 2,
+          "Div": 2,
+          "Mul": 6,
+          "Add": 2,
+          "Sub": 2,
+          "Gather": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "qnn",
+            "backendType": "htp",
+            "enableFp16Precision": true
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 480,
+      "inputH": 640,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 285,
+      "preprocessMs": 31,
+      "sessionRunMs": 79,
+      "postprocessMs": 22
+    }
+  },
+  "timing": {
+    "e2eMs": 132.54833300039172,
+    "clock": "performance.now",
+    "loadColdMs": 5996.1023419983685,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-24T14:29:34.919Z",
+  "memory": {
+    "baselineMb": 107.0908203125,
+    "loadedMb": 578.984375,
+    "peakMb": 1149.87890625,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1055.2373046875,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "person",
+        "score": 0.9682,
+        "box": [
+          0.0364,
+          0.1138,
+          1,
+          0.9897
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.8834,
+        "box": [
+          0,
+          0.5957,
+          0.1066,
+          0.9951
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0824,
+        "box": [
+          0.0477,
+          0.7086,
+          0.1159,
+          0.9027
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0808,
+        "box": [
+          0.074,
+          0.6919,
+          0.1137,
+          0.811
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0775,
+        "box": [
+          0.0001,
+          0.5936,
+          0.0833,
+          0.6633
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.077,
+        "box": [
+          0.05,
+          0.6948,
+          0.1167,
+          0.9614
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0749,
+        "box": [
+          0.8648,
+          0.252,
+          0.8862,
+          0.267
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0722,
+        "box": [
+          0,
+          0.596,
+          0.0992,
+          0.7995
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.07,
+        "box": [
+          0.0199,
+          0.7075,
+          0.1101,
+          0.9858
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0624,
+        "box": [
+          0.0003,
+          0.5982,
+          0.1107,
+          0.8354
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0544,
+        "box": [
+          0,
+          0.5957,
+          0.1066,
+          0.9951
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0541,
+        "box": [
+          0,
+          0.5962,
+          0.1205,
+          0.896
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0521,
+        "box": [
+          0.3835,
+          0.6823,
+          0.4627,
+          0.7543
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0508,
+        "box": [
+          0.0004,
+          0.5992,
+          0.1025,
+          0.9662
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0493,
+        "box": [
+          0.0006,
+          0.7949,
+          0.1005,
+          0.9912
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0452,
+        "box": [
+          0.049,
+          0.6431,
+          0.1095,
+          0.9038
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0439,
+        "box": [
+          0.0006,
+          0.5961,
+          0.1065,
+          0.9948
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0432,
+        "box": [
+          0.8675,
+          0.7295,
+          0.9313,
+          0.7607
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0415,
+        "box": [
+          0.0429,
+          0.6116,
+          0.112,
+          0.8005
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0403,
+        "box": [
+          0.034,
+          0.8035,
+          0.1122,
+          0.9622
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.04,
+        "box": [
+          0.001,
+          0.7479,
+          0.0533,
+          0.8019
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0392,
+        "box": [
+          0.0114,
+          0.3134,
+          0.1713,
+          0.3746
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0388,
+        "box": [
+          0.1004,
+          0.3137,
+          0.1633,
+          0.3674
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0385,
+        "box": [
+          0.0825,
+          0.3094,
+          0.1539,
+          0.3718
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.038,
+        "box": [
+          0.0002,
+          0.6675,
+          0.0733,
+          0.8705
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0365,
+        "box": [
+          0.8336,
+          0.25,
+          0.8871,
+          0.27
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0359,
+        "box": [
+          0,
+          0.6039,
+          0.0773,
+          0.9938
+        ]
+      },
+      {
+        "label": "bicycle",
+        "score": 0.0333,
+        "box": [
+          0,
+          0.5957,
+          0.1066,
+          0.9951
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.033,
+        "box": [
+          0,
+          0.5945,
+          0.0869,
+          0.7063
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0322,
+        "box": [
+          0.0002,
+          0.7042,
+          0.0914,
+          0.9852
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0317,
+        "box": [
+          0.001,
+          0.7479,
+          0.0533,
+          0.8019
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0316,
+        "box": [
+          0,
+          0.6025,
+          0.0833,
+          0.8047
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0302,
+        "box": [
+          0,
+          0.596,
+          0.0992,
+          0.7995
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0299,
+        "box": [
+          0.69,
+          0.2988,
+          0.7143,
+          0.3189
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.029,
+        "box": [
+          0.0029,
+          0.611,
+          0.9971,
+          0.9896
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0287,
+        "box": [
+          0.05,
+          0.6948,
+          0.1167,
+          0.9614
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0285,
+        "box": [
+          0.8699,
+          0.2495,
+          0.8889,
+          0.2666
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0284,
+        "box": [
+          0.0006,
+          0.5961,
+          0.1065,
+          0.9948
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0282,
+        "box": [
+          0,
+          0.596,
+          0.0992,
+          0.7995
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0274,
+        "box": [
+          0.0001,
+          0.5936,
+          0.0833,
+          0.6633
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0274,
+        "box": [
+          0.0006,
+          0.5961,
+          0.1065,
+          0.9948
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0273,
+        "box": [
+          0.0199,
+          0.7075,
+          0.1101,
+          0.9858
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0264,
+        "box": [
+          0.8143,
+          0.3065,
+          0.8527,
+          0.3259
+        ]
+      },
+      {
+        "label": "umbrella",
+        "score": 0.0259,
+        "box": [
+          0.835,
+          0.3524,
+          1,
+          0.4171
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0257,
+        "box": [
+          0.0003,
+          0.5982,
+          0.1107,
+          0.8354
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0255,
+        "box": [
+          0.0706,
+          0.6126,
+          0.1232,
+          0.8034
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0255,
+        "box": [
+          0.0388,
+          0.9105,
+          0.1258,
+          0.9918
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0253,
+        "box": [
+          0.001,
+          0.7479,
+          0.0533,
+          0.8019
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0245,
+        "box": [
+          0.0005,
+          0.6062,
+          0.1405,
+          0.9924
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0244,
+        "box": [
+          0.0004,
+          0.5992,
+          0.1025,
+          0.9662
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0242,
+        "box": [
+          0.8944,
+          0.8734,
+          0.9991,
+          0.9967
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0241,
+        "box": [
+          0.012,
+          0.415,
+          0.6326,
+          0.9814
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0237,
+        "box": [
+          0.0114,
+          0.3134,
+          0.1713,
+          0.3746
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0233,
+        "box": [
+          0.0388,
+          0.9105,
+          0.1258,
+          0.9918
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0229,
+        "box": [
+          0.0004,
+          0.5992,
+          0.1025,
+          0.9662
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0229,
+        "box": [
+          0.7397,
+          0.7849,
+          0.9976,
+          0.9925
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0226,
+        "box": [
+          0.0429,
+          0.6116,
+          0.112,
+          0.8005
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0226,
+        "box": [
+          0.0029,
+          0.611,
+          0.9971,
+          0.9896
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0223,
+        "box": [
+          0.0369,
+          0.116,
+          1,
+          0.9895
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0219,
+        "box": [
+          0,
+          0.6039,
+          0.0773,
+          0.9938
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0217,
+        "box": [
+          0.0199,
+          0.7075,
+          0.1101,
+          0.9858
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0217,
+        "box": [
+          0.0008,
+          0.7585,
+          0.0673,
+          0.8773
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0213,
+        "box": [
+          0.074,
+          0.6919,
+          0.1137,
+          0.811
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0212,
+        "box": [
+          0.034,
+          0.8035,
+          0.1122,
+          0.9622
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0211,
+        "box": [
+          0.0477,
+          0.7086,
+          0.1159,
+          0.9027
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0211,
+        "box": [
+          0,
+          0.5907,
+          0.0273,
+          0.6329
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0209,
+        "box": [
+          0,
+          0.6013,
+          0.0367,
+          0.6535
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0209,
+        "box": [
+          0.8894,
+          0.7298,
+          0.9582,
+          0.7663
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0208,
+        "box": [
+          0,
+          0.9358,
+          0.0218,
+          0.9988
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0204,
+        "box": [
+          0,
+          0.5957,
+          0.1066,
+          0.9951
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0204,
+        "box": [
+          0.8371,
+          0.2507,
+          0.8855,
+          0.3255
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0203,
+        "box": [
+          0.0078,
+          0.3073,
+          0.0545,
+          0.3744
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0203,
+        "box": [
+          0,
+          0.9358,
+          0.0218,
+          0.9988
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0201,
+        "box": [
+          0,
+          0.6823,
+          0.0343,
+          0.7727
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.02,
+        "box": [
+          0.0003,
+          0.5982,
+          0.1107,
+          0.8354
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0197,
+        "box": [
+          0.3835,
+          0.6823,
+          0.4627,
+          0.7543
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0197,
+        "box": [
+          0,
+          0.6025,
+          0.0833,
+          0.8047
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.0197,
+        "box": [
+          0.3835,
+          0.6823,
+          0.4627,
+          0.7543
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0195,
+        "box": [
+          0.0002,
+          0.6675,
+          0.0733,
+          0.8705
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0194,
+        "box": [
+          0.0429,
+          0.6116,
+          0.112,
+          0.8005
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0193,
+        "box": [
+          0.034,
+          0.8035,
+          0.1122,
+          0.9622
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0191,
+        "box": [
+          0.7397,
+          0.7849,
+          0.9976,
+          0.9925
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.019,
+        "box": [
+          0.0129,
+          0.7069,
+          0.131,
+          0.9913
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.019,
+        "box": [
+          0.3835,
+          0.6823,
+          0.4627,
+          0.7543
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0189,
+        "box": [
+          0.0114,
+          0.3134,
+          0.1713,
+          0.3746
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0189,
+        "box": [
+          0,
+          0.6039,
+          0.0773,
+          0.9938
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0189,
+        "box": [
+          0,
+          0.9358,
+          0.0218,
+          0.9988
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0187,
+        "box": [
+          0.3835,
+          0.6823,
+          0.4627,
+          0.7543
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0183,
+        "box": [
+          0.0002,
+          0.7042,
+          0.0914,
+          0.9852
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0181,
+        "box": [
+          0.0477,
+          0.7086,
+          0.1159,
+          0.9027
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0181,
+        "box": [
+          0.0001,
+          0.5936,
+          0.0833,
+          0.6633
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0179,
+        "box": [
+          0.049,
+          0.6431,
+          0.1095,
+          0.9038
+        ]
+      },
+      {
+        "label": "bicycle",
+        "score": 0.0178,
+        "box": [
+          0.0029,
+          0.611,
+          0.9971,
+          0.9896
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0176,
+        "box": [
+          0.8675,
+          0.7295,
+          0.9313,
+          0.7607
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0176,
+        "box": [
+          0,
+          0.6013,
+          0.0367,
+          0.6535
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0175,
+        "box": [
+          0.074,
+          0.6919,
+          0.1137,
+          0.811
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0174,
+        "box": [
+          0,
+          0.5956,
+          0.0502,
+          0.9933
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0173,
+        "box": [
+          0.05,
+          0.6948,
+          0.1167,
+          0.9614
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0173,
+        "box": [
+          0.3835,
+          0.6823,
+          0.4627,
+          0.7543
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0172,
+        "box": [
+          0.0078,
+          0.3084,
+          0.2935,
+          0.3776
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 32
+  }
+}

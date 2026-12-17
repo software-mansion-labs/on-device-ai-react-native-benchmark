@@ -1,0 +1,271 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-11-25-thermal-d3-bfcl-ios-litert-chunk2b-171000",
+ "mode": "measure",
+ "description": "Rerun in two halves: first attempt died after 4 of 15 (known LiteRT-LM reload crash on iOS) | Thermal rerun (session 40, cool phone, shuffled order) of measure-2026-11-17-d3-bfcl-ios-litert-chunk2-103017 | D3 task level 3.2 (bfcl), ios litert, session 30, chunk 2/7 of 15 items (one app start per chunk: the app dies at the 18th engine reload) | selection: explicit ids (15) | 15 inputs x 1 steps",
+ "createdAt": "2026-11-17T09:30:17Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-litert-lm/tools",
+   "modelId": "qwen3-1.7b-litertlm-wi4b32-rt018",
+   "backend": "gpu",
+   "inputs": [
+    {
+     "id": "bfcl:simple_195",
+     "dataset": "bfcl",
+     "text": "Calculate the carbon footprint of my lifestyle, assuming I drive 20 miles a day, consume 3 meat meals a week, and produce 500 lbs of trash in a year.",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_carbon_footprint",
+        "description": "Calculate the estimated carbon footprint of a lifestyle based on factors such as daily driving distance, weekly meat consumption, and yearly trash production.",
+        "parameters": {
+         "properties": {
+          "annual_trash_weight": {
+           "description": "The yearly weight of trash production in pounds.",
+           "type": "integer"
+          },
+          "daily_miles": {
+           "description": "The daily driving distance in miles.",
+           "type": "integer"
+          },
+          "flights_per_year": {
+           "description": "The number of flights taken per year. Default is 0.",
+           "type": "integer"
+          },
+          "meat_meals_per_week": {
+           "description": "The number of meat-based meals consumed per week.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "daily_miles",
+          "meat_meals_per_week",
+          "annual_trash_weight"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_200",
+     "dataset": "bfcl",
+     "text": "How much CO2 is produced annually by a gas-fueled car that travels 12,000 miles per year, with fuel efficiency of 25 MPG ?",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_emissions",
+        "description": "Calculates the annual carbon dioxide emissions produced by a vehicle based on the distance traveled, the fuel type and the fuel efficiency of the vehicle.",
+        "parameters": {
+         "properties": {
+          "distance": {
+           "description": "The distance travelled in miles.",
+           "type": "integer"
+          },
+          "efficiency_reduction": {
+           "description": "The percentage decrease in fuel efficiency per year (optional). Default is 0",
+           "type": "integer"
+          },
+          "fuel_efficiency": {
+           "description": "The vehicle's fuel efficiency in miles per gallon.",
+           "type": "number"
+          },
+          "fuel_type": {
+           "description": "Type of fuel used by the vehicle.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "distance",
+          "fuel_type",
+          "fuel_efficiency"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_215",
+     "dataset": "bfcl",
+     "text": "Give me a brief on movie 'Interstellar'",
+     "payload": {
+      "tools": [
+       {
+        "name": "movie_details.brief",
+        "description": "This function retrieves a brief about a specified movie.",
+        "parameters": {
+         "properties": {
+          "extra_info": {
+           "default": "false",
+           "description": "Option to get additional information like Director, Cast, Awards etc.",
+           "type": "boolean"
+          },
+          "title": {
+           "description": "Title of the movie",
+           "type": "string"
+          }
+         },
+         "required": [
+          "title"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_227",
+     "dataset": "bfcl",
+     "text": "Get me strength and weakness traits for ENFJ personality type.",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_personality_traits",
+        "description": "Retrieve the personality traits for a specific personality type, including their strengths and weaknesses.",
+        "parameters": {
+         "properties": {
+          "traits": {
+           "description": "List of traits to be retrieved, default is ['strengths'].",
+           "items": {
+            "enum": [
+             "strengths",
+             "weaknesses"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "type": {
+           "description": "The personality type.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "type"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_228",
+     "dataset": "bfcl",
+     "text": "Find three personality traits of people who like jogging.",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_personality_traits",
+        "description": "Retrieve the common personality traits of people based on their hobbies or activities.",
+        "parameters": {
+         "properties": {
+          "hobby": {
+           "description": "The hobby or activity of interest.",
+           "type": "string"
+          },
+          "trait_count": {
+           "description": "The number of top traits to return, default is 5",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "hobby"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_229",
+     "dataset": "bfcl",
+     "text": "What's my Big Five Personality trait scores given that I am efficient, organized, easy going and compassionate?",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_bigfive_scores",
+        "description": "Retrieve Big Five Personality trait scores based on individual's behavioural characteristics.",
+        "parameters": {
+         "properties": {
+          "characteristics": {
+           "description": "List of user's behavioural characteristics.",
+           "items": {
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "scale": {
+           "description": "The scoring scale of traits (default is medium).",
+           "enum": [
+            "high",
+            "medium",
+            "low"
+           ],
+           "type": "string"
+          }
+         },
+         "required": [
+          "characteristics"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_248",
+     "dataset": "bfcl",
+     "text": "Who invented the theory of relativity and in which year?",
+     "payload": {
+      "tools": [
+       {
+        "name": "science_history.get_invention",
+        "description": "Retrieve the inventor and year of invention based on the invention's name.",
+        "parameters": {
+         "properties": {
+          "invention_name": {
+           "description": "The name of the invention.",
+           "type": "string"
+          },
+          "want_year": {
+           "default": false,
+           "description": "Return the year of invention if set to true.",
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "invention_name",
+          "want_year"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

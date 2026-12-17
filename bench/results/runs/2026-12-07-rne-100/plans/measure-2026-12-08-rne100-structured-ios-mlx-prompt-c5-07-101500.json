@@ -1,0 +1,412 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-08-rne100-structured-ios-mlx-prompt-c5-07-101500",
+ "mode": "measure",
+ "description": "RNE 1.0.0, Qwen3 MLX in chunks of 5 cases with an app restart between them (memory grows per new input length, the full plan is killed): cases 31-35 of measure-2026-12-07-rne100-structured-ios-mlx-prompt-231500",
+ "createdAt": "2026-11-17T07:44:03Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-executorch/structured",
+   "modelId": "qwen3-1.7b-rne-mlx-int4-v100",
+   "inputs": [
+    {
+     "id": "structured-output:so-receipt-031",
+     "dataset": "structured-output",
+     "text": "Extract the receipt from the text below as JSON.\n\nText:\nPeakform Gym\nMonthly membership   39.00\nTowel rental          2.00\nTotal charged: $41.00\nCharged on 1 October 2027 via mobile wallet",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+       "properties": {
+        "merchant": {
+         "type": "string",
+         "description": "Store or business name as printed"
+        },
+        "date": {
+         "type": "string",
+         "description": "Purchase date as YYYY-MM-DD"
+        },
+        "time": {
+         "type": "string",
+         "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+        },
+        "currency": {
+         "type": "string",
+         "enum": [
+          "USD",
+          "EUR",
+          "GBP",
+          "PLN",
+          "CHF",
+          "CAD",
+          "AUD",
+          "JPY",
+          "SEK"
+         ],
+         "description": "ISO 4217 code of the amounts; a bare $ means USD"
+        },
+        "items": {
+         "type": "array",
+         "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string",
+            "description": "Item name as printed, without quantity or price"
+           },
+           "quantity": {
+            "type": "integer",
+            "description": "Number of units bought; 1 if not shown"
+           },
+           "price": {
+            "type": "number",
+            "description": "Line total for this item as printed (all units)"
+           }
+          },
+          "required": [
+           "name",
+           "quantity",
+           "price"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "total": {
+         "type": "number",
+         "description": "Final amount paid as printed, after tax, discounts and tip"
+        },
+        "payment_method": {
+         "type": "string",
+         "enum": [
+          "cash",
+          "card",
+          "mobile",
+          "unknown"
+         ],
+         "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+        }
+       },
+       "required": [
+        "merchant",
+        "date",
+        "time",
+        "currency",
+        "items",
+        "total",
+        "payment_method"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-receipt-032",
+     "dataset": "structured-output",
+     "text": "Extract the receipt from the text below as JSON.\n\nText:\nSKYMART DUTY FREE\nGate 14\n2027-07-21 06:55\nChocolate box     18.00\nTravel adapter    12.00\nTOTAL EUR 30.00\n(approx. GBP 25.70, for information only)\nCard",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+       "properties": {
+        "merchant": {
+         "type": "string",
+         "description": "Store or business name as printed"
+        },
+        "date": {
+         "type": "string",
+         "description": "Purchase date as YYYY-MM-DD"
+        },
+        "time": {
+         "type": "string",
+         "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+        },
+        "currency": {
+         "type": "string",
+         "enum": [
+          "USD",
+          "EUR",
+          "GBP",
+          "PLN",
+          "CHF",
+          "CAD",
+          "AUD",
+          "JPY",
+          "SEK"
+         ],
+         "description": "ISO 4217 code of the amounts; a bare $ means USD"
+        },
+        "items": {
+         "type": "array",
+         "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string",
+            "description": "Item name as printed, without quantity or price"
+           },
+           "quantity": {
+            "type": "integer",
+            "description": "Number of units bought; 1 if not shown"
+           },
+           "price": {
+            "type": "number",
+            "description": "Line total for this item as printed (all units)"
+           }
+          },
+          "required": [
+           "name",
+           "quantity",
+           "price"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "total": {
+         "type": "number",
+         "description": "Final amount paid as printed, after tax, discounts and tip"
+        },
+        "payment_method": {
+         "type": "string",
+         "enum": [
+          "cash",
+          "card",
+          "mobile",
+          "unknown"
+         ],
+         "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+        }
+       },
+       "required": [
+        "merchant",
+        "date",
+        "time",
+        "currency",
+        "items",
+        "total",
+        "payment_method"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-receipt-033",
+     "dataset": "structured-output",
+     "text": "Extract the receipt from the text below as JSON.\n\nText:\nPine & Pebble Toys\n29 November 2027 12:02\nWooden puzzle   2 x 15.00 = 30.00\nBouncy ball     1 x 2.50  =  2.50\nItems: 3\nTotal PLN 32.50\nPayment: cash",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+       "properties": {
+        "merchant": {
+         "type": "string",
+         "description": "Store or business name as printed"
+        },
+        "date": {
+         "type": "string",
+         "description": "Purchase date as YYYY-MM-DD"
+        },
+        "time": {
+         "type": "string",
+         "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+        },
+        "currency": {
+         "type": "string",
+         "enum": [
+          "USD",
+          "EUR",
+          "GBP",
+          "PLN",
+          "CHF",
+          "CAD",
+          "AUD",
+          "JPY",
+          "SEK"
+         ],
+         "description": "ISO 4217 code of the amounts; a bare $ means USD"
+        },
+        "items": {
+         "type": "array",
+         "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string",
+            "description": "Item name as printed, without quantity or price"
+           },
+           "quantity": {
+            "type": "integer",
+            "description": "Number of units bought; 1 if not shown"
+           },
+           "price": {
+            "type": "number",
+            "description": "Line total for this item as printed (all units)"
+           }
+          },
+          "required": [
+           "name",
+           "quantity",
+           "price"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "total": {
+         "type": "number",
+         "description": "Final amount paid as printed, after tax, discounts and tip"
+        },
+        "payment_method": {
+         "type": "string",
+         "enum": [
+          "cash",
+          "card",
+          "mobile",
+          "unknown"
+         ],
+         "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+        }
+       },
+       "required": [
+        "merchant",
+        "date",
+        "time",
+        "currency",
+        "items",
+        "total",
+        "payment_method"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-contact-001",
+     "dataset": "structured-output",
+     "text": "Extract the contact from the text below as JSON.\n\nText:\nHi, I'm Maya Lindqvist, product designer at Brightfern Studio. Reach me at maya.lindqvist@brightfern.example or +46 70 123 45 67. I'm based in Malmvik, Sweden.",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+        },
+        "nickname": {
+         "type": "string",
+         "description": "Nickname or short name the person goes by, or \"\""
+        },
+        "organization": {
+         "type": "string",
+         "description": "Current employer or organization name, or \"\""
+        },
+        "job_title": {
+         "type": "string",
+         "description": "Current job title or role, or \"\""
+        },
+        "email": {
+         "type": "string",
+         "description": "Email address, or \"\""
+        },
+        "phone": {
+         "type": "string",
+         "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+        },
+        "city": {
+         "type": "string",
+         "description": "City or town as written, or \"\""
+        },
+        "country": {
+         "type": "string",
+         "description": "Country as written, or \"\""
+        }
+       },
+       "required": [
+        "name",
+        "nickname",
+        "organization",
+        "job_title",
+        "email",
+        "phone",
+        "city",
+        "country"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "structured-output:so-contact-002",
+     "dataset": "structured-output",
+     "text": "Extract the contact from the text below as JSON.\n\nText:\nDR. OWEN PRICE\nSenior Veterinarian\nHollyoak Animal Hospital\nT: (555) 014-2290\nE: o.price@hollyoak-vets.example\nRivermouth",
+     "payload": {
+      "schema": {
+       "type": "object",
+       "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+        },
+        "nickname": {
+         "type": "string",
+         "description": "Nickname or short name the person goes by, or \"\""
+        },
+        "organization": {
+         "type": "string",
+         "description": "Current employer or organization name, or \"\""
+        },
+        "job_title": {
+         "type": "string",
+         "description": "Current job title or role, or \"\""
+        },
+        "email": {
+         "type": "string",
+         "description": "Email address, or \"\""
+        },
+        "phone": {
+         "type": "string",
+         "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+        },
+        "city": {
+         "type": "string",
+         "description": "City or town as written, or \"\""
+        },
+        "country": {
+         "type": "string",
+         "description": "Country as written, or \"\""
+        }
+       },
+       "required": [
+        "name",
+        "nickname",
+        "organization",
+        "job_title",
+        "email",
+        "phone",
+        "city",
+        "country"
+       ],
+       "additionalProperties": false
+      },
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

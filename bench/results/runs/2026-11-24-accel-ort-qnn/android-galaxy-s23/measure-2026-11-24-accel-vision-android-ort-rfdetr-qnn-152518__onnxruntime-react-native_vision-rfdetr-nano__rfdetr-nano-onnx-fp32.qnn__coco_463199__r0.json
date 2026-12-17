@@ -1,0 +1,1173 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.qnn__coco_463199__r0",
+  "planId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "qnn",
+    "requested": "qnn",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"qnn\",\"backendType\":\"htp\",\"enableFp16Precision\":true}, cpu]; registered EPs [cpu, xnnpack, qnn]; intraOpNumThreads 4; ORT profiler (probe run 82 ms): QNNExecutionProvider 3 kernels 93% time, CPUExecutionProvider 18 kernels 7% time; CPU ops: Mulx6 Reshapex2 Divx2 Addx2 Subx2 Gatherx2 Unsqueezex1 Splitx1"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:463199",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "qnn",
+          "backendType": "htp",
+          "enableFp16Precision": true
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "QNNExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "QNNExecutionProvider": 3,
+          "CPUExecutionProvider": 18
+        },
+        "kernelUs": {
+          "QNNExecutionProvider": 73817,
+          "CPUExecutionProvider": 5651
+        },
+        "cpuOps": {
+          "Unsqueeze": 1,
+          "Split": 1,
+          "Reshape": 2,
+          "Div": 2,
+          "Mul": 6,
+          "Add": 2,
+          "Sub": 2,
+          "Gather": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "qnn",
+            "backendType": "htp",
+            "enableFp16Precision": true
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 640,
+      "inputH": 480,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 298,
+      "preprocessMs": 32,
+      "sessionRunMs": 79,
+      "postprocessMs": 48
+    }
+  },
+  "timing": {
+    "e2eMs": 159.03567700088024,
+    "clock": "performance.now",
+    "loadColdMs": 5996.1023419983685,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-24T14:29:20.909Z",
+  "memory": {
+    "baselineMb": 107.0908203125,
+    "loadedMb": 578.984375,
+    "peakMb": 1151.150390625,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1055.2373046875,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "person",
+        "score": 0.9483,
+        "box": [
+          0.0162,
+          0.1099,
+          0.382,
+          0.9907
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.9289,
+        "box": [
+          0.4532,
+          0.23,
+          0.7606,
+          0.9927
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.8856,
+        "box": [
+          0.5333,
+          0.1567,
+          1,
+          0.9907
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.8285,
+        "box": [
+          0.3756,
+          0.2397,
+          0.537,
+          0.9976
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.8151,
+        "box": [
+          0.2395,
+          0.2371,
+          0.428,
+          0.7229
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.7482,
+        "box": [
+          0.1922,
+          0.2965,
+          0.2549,
+          0.4003
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.7437,
+        "box": [
+          0.9033,
+          0.3049,
+          0.9619,
+          0.4041
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.6575,
+        "box": [
+          0.2661,
+          0.7299,
+          0.3853,
+          0.9899
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.6023,
+        "box": [
+          0.3396,
+          0.2774,
+          0.4187,
+          0.4745
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.5843,
+        "box": [
+          0.6539,
+          0.3537,
+          0.7172,
+          0.4383
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.5345,
+        "box": [
+          0.183,
+          0.345,
+          0.3868,
+          0.989
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.4789,
+        "box": [
+          0.5442,
+          0.7151,
+          0.5964,
+          0.7869
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.4482,
+        "box": [
+          0.8367,
+          0.3909,
+          1,
+          0.8933
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.4221,
+        "box": [
+          0.9524,
+          0.3047,
+          0.9998,
+          0.4131
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.4074,
+        "box": [
+          0.6156,
+          0.3245,
+          0.6627,
+          0.4099
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.375,
+        "box": [
+          0.5443,
+          0.7148,
+          0.6052,
+          0.8155
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.3708,
+        "box": [
+          0.731,
+          0.3848,
+          1,
+          0.8936
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.3447,
+        "box": [
+          0.6137,
+          0.3374,
+          0.65,
+          0.4107
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.3272,
+        "box": [
+          0.4483,
+          0.3187,
+          0.4731,
+          0.3536
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2725,
+        "box": [
+          0.4086,
+          0.3191,
+          0.4293,
+          0.3659
+        ]
+      },
+      {
+        "label": "suitcase",
+        "score": 0.2563,
+        "box": [
+          0.3457,
+          0.6426,
+          0.4053,
+          0.7724
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2152,
+        "box": [
+          0.4118,
+          0.3199,
+          0.4325,
+          0.3695
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2114,
+        "box": [
+          0.6923,
+          0.3939,
+          0.7647,
+          0.5104
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.2108,
+        "box": [
+          0.4457,
+          0.799,
+          0.507,
+          0.9979
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2066,
+        "box": [
+          0.8738,
+          0.3506,
+          0.8947,
+          0.3843
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2063,
+        "box": [
+          0.243,
+          0.2361,
+          0.424,
+          0.9944
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1879,
+        "box": [
+          0.3351,
+          0.2782,
+          0.4251,
+          0.7238
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1871,
+        "box": [
+          0.1817,
+          0.3438,
+          0.2611,
+          0.5469
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.1826,
+        "box": [
+          0.835,
+          0.3923,
+          0.9502,
+          0.6194
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.1826,
+        "box": [
+          0.7305,
+          0.3934,
+          0.9648,
+          0.7316
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1702,
+        "box": [
+          0.678,
+          0.385,
+          0.7732,
+          0.9929
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1645,
+        "box": [
+          0.3457,
+          0.6426,
+          0.4053,
+          0.7724
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.164,
+        "box": [
+          0.7328,
+          0.3912,
+          0.9557,
+          0.7006
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.162,
+        "box": [
+          0.1834,
+          0.3445,
+          0.3879,
+          0.9836
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.162,
+        "box": [
+          0.6713,
+          0.3543,
+          0.7067,
+          0.3811
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.155,
+        "box": [
+          0,
+          0.1682,
+          0.0371,
+          0.2468
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1494,
+        "box": [
+          0.7186,
+          0.7726,
+          0.7805,
+          0.9969
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1488,
+        "box": [
+          0.1841,
+          0.3424,
+          0.3084,
+          0.7123
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.1466,
+        "box": [
+          0.542,
+          0.7152,
+          0.6387,
+          0.8239
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1326,
+        "box": [
+          0.1912,
+          0.3299,
+          0.2531,
+          0.4064
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.1305,
+        "box": [
+          0.6538,
+          0.3794,
+          0.7085,
+          0.436
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1294,
+        "box": [
+          0.8367,
+          0.3909,
+          1,
+          0.8933
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1289,
+        "box": [
+          0.6155,
+          0.3237,
+          0.6521,
+          0.375
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1287,
+        "box": [
+          0.6538,
+          0.3794,
+          0.7085,
+          0.436
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1272,
+        "box": [
+          0.4691,
+          0.2443,
+          0.5304,
+          0.3533
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.124,
+        "box": [
+          0.2666,
+          0.7273,
+          0.3858,
+          0.9895
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1225,
+        "box": [
+          0.3331,
+          0.341,
+          0.3705,
+          0.4408
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1178,
+        "box": [
+          0.731,
+          0.3848,
+          1,
+          0.8936
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.1134,
+        "box": [
+          0.2671,
+          0.8232,
+          0.3086,
+          0.8712
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.1126,
+        "box": [
+          0.5443,
+          0.7158,
+          0.6003,
+          0.8096
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.1124,
+        "box": [
+          0.4976,
+          0.4104,
+          0.7173,
+          0.7283
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.1103,
+        "box": [
+          0.6175,
+          0.805,
+          0.6589,
+          0.8357
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1095,
+        "box": [
+          0.7105,
+          0.4019,
+          0.7905,
+          0.9937
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1084,
+        "box": [
+          0.7166,
+          0.6191,
+          0.7815,
+          0.9971
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.108,
+        "box": [
+          0.835,
+          0.3893,
+          0.9531,
+          0.7123
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.1071,
+        "box": [
+          0.6307,
+          0.809,
+          0.6877,
+          0.8521
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1065,
+        "box": [
+          0.2284,
+          0.395,
+          0.3873,
+          0.9849
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.1039,
+        "box": [
+          0.9083,
+          0.3731,
+          0.954,
+          0.4047
+        ]
+      },
+      {
+        "label": "suitcase",
+        "score": 0.1019,
+        "box": [
+          0.4457,
+          0.799,
+          0.507,
+          0.9979
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1012,
+        "box": [
+          0.7219,
+          0.4612,
+          0.7918,
+          0.9939
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1009,
+        "box": [
+          0.8767,
+          0.0002,
+          1,
+          0.1492
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0984,
+        "box": [
+          0.6538,
+          0.3794,
+          0.7085,
+          0.436
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0984,
+        "box": [
+          0.506,
+          0.3979,
+          0.6493,
+          0.5054
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.096,
+        "box": [
+          0.1882,
+          0.3142,
+          0.389,
+          0.9934
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0942,
+        "box": [
+          0.6372,
+          0.3625,
+          0.7632,
+          0.99
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.094,
+        "box": [
+          0.8767,
+          0.0002,
+          1,
+          0.1492
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0937,
+        "box": [
+          0.183,
+          0.345,
+          0.3868,
+          0.989
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0933,
+        "box": [
+          0.4384,
+          0.3186,
+          0.4639,
+          0.3596
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0932,
+        "box": [
+          0.2397,
+          0.24,
+          0.4268,
+          0.9954
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0924,
+        "box": [
+          0.6104,
+          0.321,
+          0.6367,
+          0.3821
+        ]
+      },
+      {
+        "label": "suitcase",
+        "score": 0.0914,
+        "box": [
+          0.8767,
+          0.0002,
+          1,
+          0.1492
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0896,
+        "box": [
+          0.836,
+          0.3932,
+          0.9658,
+          0.7845
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0896,
+        "box": [
+          0.4744,
+          0.172,
+          0.5666,
+          0.254
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.0895,
+        "box": [
+          0.835,
+          0.3923,
+          0.9502,
+          0.6194
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.089,
+        "box": [
+          0.7322,
+          0.4591,
+          0.7912,
+          0.7177
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0885,
+        "box": [
+          0.236,
+          0.3429,
+          0.2635,
+          0.4027
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0877,
+        "box": [
+          0.6557,
+          0.3579,
+          0.7486,
+          0.5146
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0871,
+        "box": [
+          0.6824,
+          0.3598,
+          0.718,
+          0.4405
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0863,
+        "box": [
+          0.4159,
+          0.2418,
+          0.5368,
+          0.5697
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0859,
+        "box": [
+          0.8566,
+          0.3149,
+          0.8895,
+          0.3799
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0854,
+        "box": [
+          0.6719,
+          0.3604,
+          0.7841,
+          0.9951
+        ]
+      },
+      {
+        "label": "suitcase",
+        "score": 0.0848,
+        "box": [
+          0.2666,
+          0.7273,
+          0.3858,
+          0.9895
+        ]
+      },
+      {
+        "label": "suitcase",
+        "score": 0.0848,
+        "box": [
+          0.183,
+          0.345,
+          0.3868,
+          0.989
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0837,
+        "box": [
+          0.5804,
+          0.7766,
+          0.6403,
+          0.824
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.0834,
+        "box": [
+          0.7322,
+          0.4591,
+          0.7912,
+          0.7177
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.0834,
+        "box": [
+          0.1827,
+          0.3386,
+          0.2904,
+          0.6926
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.083,
+        "box": [
+          0.1817,
+          0.3438,
+          0.2611,
+          0.5469
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0821,
+        "box": [
+          0.933,
+          0.2968,
+          1,
+          0.4957
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.082,
+        "box": [
+          0.3125,
+          0.3593,
+          0.3471,
+          0.4312
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0817,
+        "box": [
+          0.5123,
+          0.2628,
+          0.5414,
+          0.3593
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.0815,
+        "box": [
+          0.183,
+          0.3433,
+          0.38,
+          0.7329
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0814,
+        "box": [
+          0.6557,
+          0.3598,
+          0.6871,
+          0.4097
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.0812,
+        "box": [
+          0.1924,
+          0.3734,
+          0.2566,
+          0.5314
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0809,
+        "box": [
+          0.5062,
+          0.4086,
+          0.6608,
+          0.6285
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.0802,
+        "box": [
+          0.0568,
+          0.8021,
+          0.1567,
+          0.9059
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.0786,
+        "box": [
+          0.1826,
+          0.3418,
+          0.2891,
+          0.6787
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0781,
+        "box": [
+          0.4524,
+          0.2403,
+          0.5305,
+          0.3642
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0781,
+        "box": [
+          0.522,
+          0.7077,
+          0.5795,
+          0.7581
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0767,
+        "box": [
+          0.2666,
+          0.7273,
+          0.3858,
+          0.9895
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0765,
+        "box": [
+          0.0006,
+          0.1753,
+          0.0406,
+          0.9917
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 48
+  }
+}

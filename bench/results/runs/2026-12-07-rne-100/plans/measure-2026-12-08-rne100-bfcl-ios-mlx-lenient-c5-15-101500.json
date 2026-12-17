@@ -1,0 +1,400 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-08-rne100-bfcl-ios-mlx-lenient-c5-15-101500",
+ "mode": "measure",
+ "description": "RNE 1.0.0, Qwen3 MLX in chunks of 5 cases with an app restart between them (memory grows per new input length, the full plan is killed): cases 71-75 of measure-2026-12-07-rne100-bfcl-ios-mlx-lenient-231500",
+ "createdAt": "2026-12-01T09:30:00Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-executorch/tools-lenient",
+   "modelId": "qwen3-1.7b-rne-mlx-int4-v100",
+   "inputs": [
+    {
+     "id": "bfcl:multiple_71",
+     "dataset": "bfcl",
+     "text": "How many veterans were there in the United States in the year 1954?",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_bureau_statistics",
+        "description": "Retrieve statistical data for a specific year and statistical category",
+        "parameters": {
+         "properties": {
+          "category": {
+           "description": "The statistical category (e.g., employment, crime, health)",
+           "type": "string"
+          },
+          "year": {
+           "description": "The year for which to retrieve the statistical data",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "year",
+          "category"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "get_population",
+        "description": "Retrieve population data for a specific year and population category",
+        "parameters": {
+         "properties": {
+          "category": {
+           "description": "The population category (e.g., total, veterans, women)",
+           "type": "string"
+          },
+          "year": {
+           "description": "The year for which to retrieve the population data",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "year",
+          "category"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "get_demographics",
+        "description": "Retrieve demographic data for a specific year and demographic category",
+        "parameters": {
+         "properties": {
+          "category": {
+           "description": "The demographic category (e.g., gender, race, age)",
+           "type": "string"
+          },
+          "year": {
+           "description": "The year for which to retrieve the demographic data",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "year",
+          "category"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_75",
+     "dataset": "bfcl",
+     "text": "Which paint color is currently most popular for living rooms?",
+     "payload": {
+      "tools": [
+       {
+        "name": "weather_forecast",
+        "description": "Retrieve a weather forecast for a specific location and time frame.",
+        "parameters": {
+         "properties": {
+          "days": {
+           "description": "Number of days for the forecast.",
+           "type": "integer"
+          },
+          "location": {
+           "description": "The city that you want to get the weather for.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "location",
+          "days"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "paint_color.trends",
+        "description": "Find the most popular paint color for a specific area in the home.",
+        "parameters": {
+         "properties": {
+          "period": {
+           "description": "The period over which to check the paint color trend. Default 'Daily'",
+           "enum": [
+            "Daily",
+            "Weekly",
+            "Monthly",
+            "Yearly"
+           ],
+           "type": "string"
+          },
+          "room": {
+           "description": "Type of the room e.g. Living room, Bathroom etc.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "room"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "house_price_trends",
+        "description": "Find the average house price in a specific area.",
+        "parameters": {
+         "properties": {
+          "location": {
+           "description": "City and state, e.g. New York, NY.",
+           "type": "string"
+          },
+          "period": {
+           "description": "The period over which to check the price trend. Default 'Yearly'",
+           "enum": [
+            "Daily",
+            "Weekly",
+            "Monthly",
+            "Yearly"
+           ],
+           "type": "string"
+          }
+         },
+         "required": [
+          "location"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_78",
+     "dataset": "bfcl",
+     "text": "Get me information about Natural History Museum in London including timings, exhibitions, and accessibility.",
+     "payload": {
+      "tools": [
+       {
+        "name": "tourist_spot_info",
+        "description": "Retrieve information about a specific tourist spot.",
+        "parameters": {
+         "properties": {
+          "city": {
+           "description": "The city where the tourist spot is located.",
+           "type": "string"
+          },
+          "details": {
+           "default": "timing, attractions",
+           "description": "Details of the tourist spot to get information on. For multiple details, separate them by comma.",
+           "items": {
+            "enum": [
+             "timing",
+             "attractions",
+             "tickets",
+             "accessibility",
+             "history"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "spot": {
+           "description": "The name of the tourist spot you want to get information for.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "spot",
+          "city"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "museum_info",
+        "description": "Retrieve information about a specific museum.",
+        "parameters": {
+         "properties": {
+          "city": {
+           "description": "The city where the museum is located.",
+           "type": "string"
+          },
+          "features": {
+           "default": "timings, exhibitions",
+           "description": "Features of the museum to get information on. For multiple features, separate them by comma.",
+           "items": {
+            "enum": [
+             "timings",
+             "exhibitions",
+             "accessibility",
+             "events",
+             "history"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "museum": {
+           "description": "The name of the museum you want to get information for.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "museum",
+          "city"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_84",
+     "dataset": "bfcl",
+     "text": "Give me the top 10 goal scorers in the UEFA Champions League from Barcelona team.",
+     "payload": {
+      "tools": [
+       {
+        "name": "getTopGoalScorers",
+        "description": "Returns the top goal scorers for a specific competition and team",
+        "parameters": {
+         "properties": {
+          "competition": {
+           "description": "The name of the competition (for example, 'UEFA Champions League').",
+           "type": "string"
+          },
+          "number": {
+           "description": "The number of top goal scorers to retrieve.",
+           "type": "integer"
+          },
+          "team": {
+           "description": "The name of the team (for example, 'Barcelona').",
+           "type": "string"
+          }
+         },
+         "required": [
+          "competition",
+          "team",
+          "number"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "getTopAssists",
+        "description": "Returns the top assist makers for a specific competition and team",
+        "parameters": {
+         "properties": {
+          "competition": {
+           "description": "The name of the competition (for example, 'UEFA Champions League').",
+           "type": "string"
+          },
+          "number": {
+           "description": "The number of top assist makers to retrieve.",
+           "type": "integer"
+          },
+          "team": {
+           "description": "The name of the team (for example, 'Barcelona').",
+           "type": "string"
+          }
+         },
+         "required": [
+          "competition",
+          "team",
+          "number"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_90",
+     "dataset": "bfcl",
+     "text": "I want a seafood restaurant in Seattle that can accommodate a group of 5.",
+     "payload": {
+      "tools": [
+       {
+        "name": "events.find_event",
+        "description": "Find events suitable for groups based on specified criteria such as location and event type.",
+        "parameters": {
+         "properties": {
+          "event_type": {
+           "description": "Type of event. Default empty array",
+           "items": {
+            "enum": [
+             "Concert",
+             "Sports",
+             "Exhibition",
+             "Festival"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "group_size": {
+           "description": "Size of the group that the event should accommodate.",
+           "type": "integer"
+          },
+          "location": {
+           "description": "The city and state, e.g. Seattle, WA",
+           "type": "string"
+          }
+         },
+         "required": [
+          "location",
+          "group_size"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "restaurant.find_group",
+        "description": "Find restaurants suitable for groups based on specified criteria such as location and cuisine.",
+        "parameters": {
+         "properties": {
+          "cuisine": {
+           "description": "Preferred cuisine at the restaurant. Default empty array",
+           "items": {
+            "enum": [
+             "Seafood",
+             "Italian",
+             "Indian",
+             "Chinese"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "group_size": {
+           "description": "Size of the group that the restaurant should accommodate.",
+           "type": "integer"
+          },
+          "location": {
+           "description": "The city and state, e.g. Seattle, WA",
+           "type": "string"
+          }
+         },
+         "required": [
+          "location",
+          "group_size"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

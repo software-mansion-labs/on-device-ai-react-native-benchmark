@@ -1,0 +1,243 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "smoke-2026-11-10-premeasure-main-144945__react-native-litert-lm_tools__qwen3-1.7b-litertlm-wi4b32-rt018.cpu__smoke-weather-tool__r0",
+  "planId": "smoke-2026-11-10-premeasure-main-144945",
+  "adapterId": "react-native-litert-lm/tools",
+  "tool": "react-native-litert-lm",
+  "toolVersion": "0.8.2",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "qwen3-1.7b-litertlm-wi4b32-rt018",
+    "name": "Qwen3 1.7B",
+    "file": "Qwen3-1.7B_dynamic_wi4b32_afp32.litertlm",
+    "sha256": "2a72330b504a6596d53a2c00923c57173b10f1b83e6a541213ffec08d1fc5de8",
+    "bytes": 977184032,
+    "quant": "dynamic_wi4b32_afp32",
+    "files": [
+      {
+        "name": "Qwen3-1.7B_dynamic_wi4b32_afp32.litertlm",
+        "sha256": "2a72330b504a6596d53a2c00923c57173b10f1b83e6a541213ffec08d1fc5de8",
+        "bytes": 977184032
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "Simulator iOS",
+    "os": "iOS",
+    "osVersion": "27.0",
+    "isSimulator": true,
+    "marketingName": "iPhone 17",
+    "modelId": "arm64",
+    "manufacturer": "Apple",
+    "osBuild": "25G83"
+  },
+  "backend": {
+    "kind": "cpu",
+    "requested": "cpu",
+    "threads": 4,
+    "evidence": "config",
+    "detail": "react-native-litert-lm 0.8.2 on LiteRT-LM CLiteRTLM.xcframework 0.18.1; requested cpu, passed cpu; device gpuAvailable=true soc=n/a; bundle backends {\"text\":[\"cpu\",\"gpu\"],\"vision\":[],\"audio\":[],\"video\":[]}; recommendBackend -> cpu [cpu, gpu]: The bundle prefers cpu > gpu; cpu is the best this device can run.; engine-creation failure falls back to CPU silently (device log only), so this is the request: see the device-log check in docs/tools/react-native-litert-lm.md"
+  },
+  "mode": "smoke",
+  "input": {
+    "id": "smoke-weather-tool",
+    "params": {
+      "loop": "execute -> parseToolCalls -> toolResultPart -> execute (README \"Tool calling\"), max 3 executes",
+      "tools": [
+        {
+          "name": "get_weather",
+          "description": "Get the current weather in a given city.",
+          "parametersJson": "{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\",\"description\":\"City name, e.g. \\\"Warsaw\\\"\"},\"unit\":{\"type\":\"string\",\"enum\":[\"celsius\",\"fahrenheit\"],\"description\":\"Temperature unit\"}},\"required\":[\"city\",\"unit\"]}"
+        }
+      ],
+      "config": {
+        "temperature": 0,
+        "topK": 1,
+        "topP": 1,
+        "maxContextTokens": 4096,
+        "maxOutputTokens": 256,
+        "numThreads": 4,
+        "thinking": {
+          "enabled": false
+        },
+        "backend": "cpu",
+        "tools": [
+          "get_weather"
+        ]
+      },
+      "executeOptions": {
+        "maxOutputTokens": 256,
+        "thinking": {
+          "enabled": false
+        }
+      },
+      "perStep": [
+        {
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "arguments": {
+                "city": "Paris",
+                "unit": "celsius"
+              }
+            }
+          ],
+          "stats": {
+            "promptTokens": 9.75,
+            "completionTokens": 27,
+            "totalTokens": 36.75,
+            "timeToFirstToken": 1675.975113,
+            "totalTime": 3016.761898994446,
+            "tokensPerSecond": 19.402849746989748,
+            "contextTokens": 235,
+            "note": "promptTokens = chars/4 (both OS); completionTokens = chars/4 on Android, engine decode count on iOS"
+          }
+        },
+        {
+          "toolCalls": [],
+          "stats": {
+            "promptTokens": 17.75,
+            "completionTokens": 17,
+            "totalTokens": 34.75,
+            "timeToFirstToken": 1675.975113,
+            "totalTime": 1353.7800312042236,
+            "tokensPerSecond": 24.72993906433912,
+            "contextTokens": 294,
+            "note": "promptTokens = chars/4 (both OS); completionTokens = chars/4 on Android, engine decode count on iOS"
+          }
+        }
+      ],
+      "modelInfo": {
+        "type": "llm",
+        "modalities": {
+          "text": true,
+          "vision": false,
+          "audio": false,
+          "video": false
+        },
+        "maxContextTokens": 4096,
+        "minRuntimeVersion": null,
+        "backends": {
+          "text": [
+            "cpu",
+            "gpu"
+          ],
+          "vision": [],
+          "audio": [],
+          "video": []
+        },
+        "llm": {
+          "supportsThinking": false,
+          "supportsFunctionCalling": false,
+          "speculativeDecoding": false,
+          "samplerDefaults": {
+            "type": "topP",
+            "temperature": 0.6000000238418579,
+            "topK": 20,
+            "topP": 0.949999988079071
+          },
+          "maxVisionTokenBudget": null,
+          "visionTokenOptions": []
+        }
+      },
+      "device": {
+        "platform": "ios",
+        "osVersion": "27.0.0",
+        "model": "iPhone18,3",
+        "totalMemoryBytes": 51539607552,
+        "gpuAvailable": true,
+        "isEmulator": true
+      },
+      "recommendBackend": {
+        "backend": "cpu",
+        "candidates": [
+          "cpu",
+          "gpu"
+        ],
+        "compatible": true,
+        "reason": "The bundle prefers cpu > gpu; cpu is the best this device can run."
+      },
+      "runtime": "CLiteRTLM.xcframework 0.18.1",
+      "thinking": "off:api",
+      "thinkingDetail": "LiteRT-LM ExecuteOptions/LLMConfig thinking: { enabled } (bundle chat template enable_thinking)",
+      "thinkStrip": {
+        "blocks": 0,
+        "emptyBlocks": 0,
+        "chars": 0,
+        "inTokensOut": false
+      },
+      "ttftBasis": "stream",
+      "ttftNote": "first token of the first execute"
+    }
+  },
+  "timing": {
+    "e2eMs": 4372.762583971024,
+    "clock": "performance.now",
+    "loadWarmMs": 717.2029581069946,
+    "ttftMs": 3017.4859590530396,
+    "engineMs": 4370.541930198669,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "pass",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-10T13:50:20.896Z",
+  "tokens": {
+    "in": null,
+    "out": 44,
+    "source": "library"
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "get_weather",
+        "arguments": {
+          "city": "Paris",
+          "unit": "celsius"
+        },
+        "result": {
+          "temperature": 18,
+          "unit": "celsius",
+          "condition": "cloudy",
+          "city": "Paris"
+        }
+      }
+    ],
+    "text": "The current weather in Paris is cloudy with a temperature of 18°C.",
+    "toolTurns": 2,
+    "stepTexts": [
+      "<tool_call>{\"arguments\":{\"city\":\"Paris\",\"unit\":\"celsius\"},\"name\":\"get_weather\"}</tool_call>",
+      "The current weather in Paris is cloudy with a temperature of 18°C."
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "What's the weather in Paris in celsius?"
+      },
+      {
+        "role": "model",
+        "content": "",
+        "toolCalls": [
+          {
+            "name": "get_weather",
+            "argumentsJson": "{\"city\":\"Paris\",\"unit\":\"celsius\"}"
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"temperature\":18,\"unit\":\"celsius\",\"condition\":\"cloudy\",\"city\":\"Paris\"}",
+        "toolName": "get_weather"
+      },
+      {
+        "role": "model",
+        "content": "The current weather in Paris is cloudy with a temperature of 18°C."
+      }
+    ]
+  },
+  "sanityNote": "call={\"city\":\"Paris\",\"unit\":\"celsius\"}; answer mentions 18: true; text: The current weather in Paris is cloudy with a temperature of"
+}

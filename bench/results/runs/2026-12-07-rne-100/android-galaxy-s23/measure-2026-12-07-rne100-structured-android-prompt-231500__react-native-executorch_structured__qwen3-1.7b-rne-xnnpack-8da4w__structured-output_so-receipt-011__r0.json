@@ -1,0 +1,223 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-07-rne100-structured-android-prompt-231500__react-native-executorch_structured__qwen3-1.7b-rne-xnnpack-8da4w__structured-output_so-receipt-011__r0",
+  "planId": "measure-2026-12-07-rne100-structured-android-prompt-231500",
+  "adapterId": "react-native-executorch/structured",
+  "tool": "react-native-executorch",
+  "toolVersion": "1.0.0",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "qwen3-1.7b-rne-xnnpack-8da4w",
+    "name": "Qwen3 1.7B",
+    "file": "qwen_3_1_7b_xnnpack_8da4w.pte",
+    "sha256": "c2ae1a4ec67602badb0cfd4156177d7c4a619abd73b398a8e6653b041e1a314b",
+    "bytes": 1319364648,
+    "quant": "8da4w",
+    "files": [
+      {
+        "name": "qwen_3_1_7b_xnnpack_8da4w.pte",
+        "sha256": "c2ae1a4ec67602badb0cfd4156177d7c4a619abd73b398a8e6653b041e1a314b",
+        "bytes": 1307933568
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "bytes": 11422654
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "40baaad5ff41e28668add0a761c0e004fc7d79ff4b3c37e83762363f1cabae03",
+        "bytes": 8426
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "xnnpack",
+    "threads": null,
+    "evidence": "config",
+    "detail": "pte exported for xnnpack; linked backends: [XnnpackBackend, VulkanBackend, QnnBackend]"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "structured-output:so-receipt-011",
+    "dataset": "structured-output",
+    "params": {
+      "temperature": 0,
+      "topK": 1,
+      "enableThinking": false,
+      "maxNewTokens": 512,
+      "freshSessionPerRun": true,
+      "method": "prompt (RNE legacy DEFAULT_STRUCTURED_OUTPUT_PROMPT wording + schema) -> strip think/fences -> JSON.parse -> extract {..} -> jsonrepair -> jsonschema validate; no constrained decoding",
+      "schema": {
+        "type": "object",
+        "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+        "properties": {
+          "merchant": {
+            "type": "string",
+            "description": "Store or business name as printed"
+          },
+          "date": {
+            "type": "string",
+            "description": "Purchase date as YYYY-MM-DD"
+          },
+          "time": {
+            "type": "string",
+            "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "EUR",
+              "GBP",
+              "PLN",
+              "CHF",
+              "CAD",
+              "AUD",
+              "JPY",
+              "SEK"
+            ],
+            "description": "ISO 4217 code of the amounts; a bare $ means USD"
+          },
+          "items": {
+            "type": "array",
+            "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Item name as printed, without quantity or price"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "description": "Number of units bought; 1 if not shown"
+                },
+                "price": {
+                  "type": "number",
+                  "description": "Line total for this item as printed (all units)"
+                }
+              },
+              "required": [
+                "name",
+                "quantity",
+                "price"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Final amount paid as printed, after tax, discounts and tip"
+          },
+          "payment_method": {
+            "type": "string",
+            "enum": [
+              "cash",
+              "card",
+              "mobile",
+              "unknown"
+            ],
+            "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+          }
+        },
+        "required": [
+          "merchant",
+          "date",
+          "time",
+          "currency",
+          "items",
+          "total",
+          "payment_method"
+        ],
+        "additionalProperties": false
+      },
+      "rawCleanup": {
+        "chatPrefix": false,
+        "thinkBlocks": 0
+      },
+      "thinking": "off:api",
+      "thinkingDetail": "RNE generationConfig enableThinking: false (chat template)",
+      "ttftBasis": "stream"
+    }
+  },
+  "timing": {
+    "e2eMs": 16788.453221976757,
+    "clock": "performance.now",
+    "loadColdMs": 5387.638174980879,
+    "loadWarmMs": null,
+    "ttftMs": 5486.228955984116,
+    "engineMs": 15178,
+    "prefillMs": 5374,
+    "decodeMs": 9804,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-07T23:38:33.188Z",
+  "memory": {
+    "baselineMb": 141.5673828125,
+    "loadedMb": 2247.7802734375,
+    "peakMb": 2248.0947265625,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 160.5849609375,
+    "disposeWaitMs": 1250
+  },
+  "tokens": {
+    "in": 574,
+    "out": 170,
+    "source": "library"
+  },
+  "output": {
+    "raw": "{\n  \"merchant\": \"Olive Grove Trattoria\",\n  \"date\": \"07/18/2027\",\n  \"time\": \"8:55 PM\",\n  \"currency\": \"USD\",\n  \"items\": [\n    {\n      \"name\": \"Margherita pizza\",\n      \"quantity\": 1,\n      \"price\": 16.00\n    },\n    {\n      \"name\": \"Lasagna\",\n      \"quantity\": 1,\n      \"price\": 19.50\n    },\n    {\n      \"name\": \"Tiramisu x2\",\n      \"quantity\": 2,\n      \"price\": 15.00\n    }\n  ],\n  \"total\": 63.92,\n  \"payment_method\": \"credit card\"\n}",
+    "json": {
+      "merchant": "Olive Grove Trattoria",
+      "date": "07/18/2027",
+      "time": "8:55 PM",
+      "currency": "USD",
+      "items": [
+        {
+          "name": "Margherita pizza",
+          "quantity": 1,
+          "price": 16
+        },
+        {
+          "name": "Lasagna",
+          "quantity": 1,
+          "price": 19.5
+        },
+        {
+          "name": "Tiramisu x2",
+          "quantity": 2,
+          "price": 15
+        }
+      ],
+      "total": 63.92,
+      "payment_method": "credit card"
+    },
+    "parse": "direct",
+    "valid": false,
+    "validationErrors": [
+      "instance.payment_method is not one of enum values: cash,card,mobile,unknown"
+    ],
+    "finishReason": "stop"
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-17-d3-structured-android-llamarn-full-193527__llama.rn_structured__qwen3-1.7b-gguf-q4_0.cpu__structured-output_so-receipt-002__r0",
+  "planId": "measure-2026-11-17-d3-structured-android-llamarn-full-193527",
+  "adapterId": "llama.rn/structured",
+  "tool": "llama.rn",
+  "toolVersion": "0.13.0-rc.9",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "qwen3-1.7b-gguf-q4_0",
+    "name": "Qwen3 1.7B",
+    "file": "Qwen3-1.7B-Q4_0.gguf",
+    "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+    "bytes": 1056782912,
+    "quant": "Q4_0",
+    "files": [
+      {
+        "name": "Qwen3-1.7B-Q4_0.gguf",
+        "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+        "bytes": 1056782912
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "cpu",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "llama.rn 0.13.0-rc.9 (build 11960 8642541); n_threads 4; requested cpu; used devices [GPUOpenCL]; available [GPUOpenCL(OpenCL/gpu), CPU(CPU/cpu)]; androidLib rnllama_jni_v8_2_dotprod_i8mm_hexagon_opencl; context.gpu = true but 0 layers offloaded; native log: offloaded 0/29 layers to GPU",
+    "requested": "cpu"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "structured-output:so-receipt-002",
+    "dataset": "structured-output",
+    "params": {
+      "temperature": 0,
+      "top_k": 1,
+      "enable_thinking": false,
+      "jinja": true,
+      "n_predict": 512,
+      "mode": "cpu",
+      "contextOptions": {
+        "n_ctx": 2048,
+        "n_threads": 4,
+        "use_mlock": false,
+        "n_gpu_layers": 0,
+        "no_gpu_devices": true
+      },
+      "initLog": [
+        "llama_prepare_model_devices: using device GPUOpenCL (QUALCOMM Adreno(TM)) (unknown id) - 2512 MiB free",
+        "done_getting_tensors: tensor 'token_embd.weight' (q6_K) (and 116 others) cannot be used with preferred buffer type CPU_REPACK, using CPU instead",
+        "load_tensors: offloading 0 repeating layers to GPU",
+        "load_tensors: offloaded 0/29 layers to GPU",
+        "load_tensors:   CPU_REPACK model buffer size =   979.18 MiB",
+        "load_all_data: buffer type CPU_REPACK is not the default buffer type for device CPU for async uploads",
+        "load_all_data: no device found for buffer type CPU for async uploads",
+        "ggml_opencl: OpenCL device: QUALCOMM Adreno(TM)",
+        "ggml_opencl: OpenCL driver: OpenCL 3.0 QUALCOMM build: 0676.79.1 Compiler E031.41.03.67",
+        "ggml_opencl: vector subgroup broadcast support: false",
+        "ggml_opencl: subgroup shuffle support: true",
+        "ggml_opencl: device FP16 support: true",
+        "ggml_opencl: khr dot product support: true",
+        "ggml_opencl: mem base addr align: 128",
+        "ggml_opencl: global mem size: 3536 MB",
+        "ggml_opencl: max mem alloc size: 884 MB",
+        "ggml_opencl: device max image buffer size (pixels): 134217728",
+        "ggml_opencl: device max image2d size: 16384 x 16384",
+        "ggml_opencl: device max workgroup size: 1024",
+        "ggml_opencl: SVM coarse grain buffer support: true",
+        "ggml_opencl: SVM fine grain buffer support: true",
+        "ggml_opencl: SVM fine grain system support: false",
+        "ggml_opencl: SVM atomics support: true",
+        "ggml_opencl: cl_qcom_subgroup_shuffle support: true",
+        "ggml_opencl: flattening quantized weights representation as struct of arrays (GGML_OPENCL_SOA_Q)",
+        "ggml_opencl: using kernels optimized for Adreno (GGML_OPENCL_USE_ADRENO_KERNELS)",
+        "ggml_opencl: Adreno xmem F16xF32 GEMM enabled (temporary weight prepack)",
+        "llama_context: enumerating backends",
+        "llama_context: backend_ptrs.size() = 2"
+      ],
+      "availableDevices": [
+        {
+          "backend": "OpenCL",
+          "type": "gpu",
+          "deviceName": "GPUOpenCL"
+        },
+        {
+          "backend": "CPU",
+          "type": "cpu",
+          "deviceName": "CPU"
+        }
+      ],
+      "method": "native: response_format json_schema (strict) -> llama.rn JSON-schema-to-GBNF grammar sampling; then JSON.parse + jsonschema validate (same as RNE adapter)",
+      "schema": {
+        "type": "object",
+        "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+        "properties": {
+          "merchant": {
+            "type": "string",
+            "description": "Store or business name as printed"
+          },
+          "date": {
+            "type": "string",
+            "description": "Purchase date as YYYY-MM-DD"
+          },
+          "time": {
+            "type": "string",
+            "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "EUR",
+              "GBP",
+              "PLN",
+              "CHF",
+              "CAD",
+              "AUD",
+              "JPY",
+              "SEK"
+            ],
+            "description": "ISO 4217 code of the amounts; a bare $ means USD"
+          },
+          "items": {
+            "type": "array",
+            "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Item name as printed, without quantity or price"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "description": "Number of units bought; 1 if not shown"
+                },
+                "price": {
+                  "type": "number",
+                  "description": "Line total for this item as printed (all units)"
+                }
+              },
+              "required": [
+                "name",
+                "quantity",
+                "price"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Final amount paid as printed, after tax, discounts and tip"
+          },
+          "payment_method": {
+            "type": "string",
+            "enum": [
+              "cash",
+              "card",
+              "mobile",
+              "unknown"
+            ],
+            "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+          }
+        },
+        "required": [
+          "merchant",
+          "date",
+          "time",
+          "currency",
+          "items",
+          "total",
+          "payment_method"
+        ],
+        "additionalProperties": false
+      },
+      "maxNewTokens": 512,
+      "rawCleanup": {
+        "chatPrefix": true,
+        "thinkBlocks": 0
+      },
+      "thinking": "off:api",
+      "thinkingDetail": "llama.rn completion({ enable_thinking: false }) -> chat template kwarg",
+      "ttftBasis": "stream"
+    }
+  },
+  "timing": {
+    "e2eMs": 24142.047021999955,
+    "clock": "performance.now",
+    "loadColdMs": 8067.434841006994,
+    "loadWarmMs": null,
+    "ttftMs": 9289.158122003078,
+    "engineMs": 23906.183999999997,
+    "prefillMs": 9164.568,
+    "decodeMs": 14741.615999999998,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-17T18:35:58.564Z",
+  "memory": {
+    "baselineMb": 142.6982421875,
+    "loadedMb": 2023.6806640625,
+    "peakMb": 2060.2275390625,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 544.001953125,
+    "disposeWaitMs": 2750
+  },
+  "tokens": {
+    "in": 481,
+    "out": 159,
+    "source": "library"
+  },
+  "output": {
+    "raw": "{\"merchant\":\"Greenfield Market\",\"date\":\"2027-05-23\",\"time\":\"18:45\",\"currency\":\"USD\",\"items\":[{\"name\":\"Lemons\",\"quantity\":2,\"price\":1.25},{\"name\":\"Sourdough loaf\",\"quantity\":1,\"price\":4.99},{\"name\":\"Yogurt cup\",\"quantity\":3,\"price\":0.89},{\"name\":\"Lemons\",\"quantity\":2,\"price\":1.25},{\"name\":\"Sourdough loaf\",\"quantity\":1,\"price\":4.99},{\"name\":\"Yogurt cup\",\"quantity\":3,\"price\":0.89}],\"total\":10.97,\"payment_method\":\"cash\"}",
+    "rawUnstripped": "<|im_start|>assistant\n{\"merchant\":\"Greenfield Market\",\"date\":\"2027-05-23\",\"time\":\"18:45\",\"currency\":\"USD\",\"items\":[{\"name\":\"Lemons\",\"quantity\":2,\"price\":1.25},{\"name\":\"Sourdough loaf\",\"quantity\":1,\"price\":4.99},{\"name\":\"Yogurt cup\",\"quantity\":3,\"price\":0.89},{\"name\":\"Lemons\",\"quantity\":2,\"price\":1.25},{\"name\":\"Sourdough loaf\",\"quantity\":1,\"price\":4.99},{\"name\":\"Yogurt cup\",\"quantity\":3,\"price\":0.89}],\"total\":10.97,\"payment_method\":\"cash\"}",
+    "resultText": "<|im_start|>assistant\n{\"merchant\":\"Greenfield Market\",\"date\":\"2027-05-23\",\"time\":\"18:45\",\"currency\":\"USD\",\"items\":[{\"name\":\"Lemons\",\"quantity\":2,\"price\":1.25},{\"name\":\"Sourdough loaf\",\"quantity\":1,\"price\":4.99},{\"name\":\"Yogurt cup\",\"quantity\":3,\"price\":0.89},{\"name\":\"Lemons\",\"quantity\":2,\"price\":1.25},{\"name\":\"Sourdough loaf\",\"quantity\":1,\"price\":4.99},{\"name\":\"Yogurt cup\",\"quantity\":3,\"price\":0.89}],\"total\":10.97,\"payment_method\":\"cash\"}",
+    "json": {
+      "merchant": "Greenfield Market",
+      "date": "2027-05-23",
+      "time": "18:45",
+      "currency": "USD",
+      "items": [
+        {
+          "name": "Lemons",
+          "quantity": 2,
+          "price": 1.25
+        },
+        {
+          "name": "Sourdough loaf",
+          "quantity": 1,
+          "price": 4.99
+        },
+        {
+          "name": "Yogurt cup",
+          "quantity": 3,
+          "price": 0.89
+        },
+        {
+          "name": "Lemons",
+          "quantity": 2,
+          "price": 1.25
+        },
+        {
+          "name": "Sourdough loaf",
+          "quantity": 1,
+          "price": 4.99
+        },
+        {
+          "name": "Yogurt cup",
+          "quantity": 3,
+          "price": 0.89
+        }
+      ],
+      "total": 10.97,
+      "payment_method": "cash"
+    },
+    "parse": "direct",
+    "valid": true,
+    "validationErrors": [],
+    "finishReason": "eos"
+  }
+}

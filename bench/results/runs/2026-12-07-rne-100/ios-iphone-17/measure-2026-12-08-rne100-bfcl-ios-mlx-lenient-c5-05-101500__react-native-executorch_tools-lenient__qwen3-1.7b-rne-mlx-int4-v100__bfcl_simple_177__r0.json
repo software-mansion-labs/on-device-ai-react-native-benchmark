@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-08-rne100-bfcl-ios-mlx-lenient-c5-05-101500__react-native-executorch_tools-lenient__qwen3-1.7b-rne-mlx-int4-v100__bfcl_simple_177__r0",
+  "planId": "measure-2026-12-08-rne100-bfcl-ios-mlx-lenient-c5-05-101500",
+  "adapterId": "react-native-executorch/tools-lenient",
+  "tool": "react-native-executorch",
+  "toolVersion": "1.0.0",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "qwen3-1.7b-rne-mlx-int4-v100",
+    "name": "Qwen3 1.7B",
+    "file": "qwen_3_1_7b_mlx_int4.pte",
+    "sha256": "35f250d4821bba47f5cd1c4fb1742e4101393746ce157bc532b4184ddf07c531",
+    "bytes": 1548251048,
+    "quant": "int4",
+    "files": [
+      {
+        "name": "qwen_3_1_7b_mlx_int4.pte",
+        "sha256": "35f250d4821bba47f5cd1c4fb1742e4101393746ce157bc532b4184ddf07c531",
+        "bytes": 1536819968
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "bytes": 11422654
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "40baaad5ff41e28668add0a761c0e004fc7d79ff4b3c37e83762363f1cabae03",
+        "bytes": 8426
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "mlx",
+    "threads": null,
+    "evidence": "config",
+    "detail": "pte exported for mlx; linked backends: [XnnpackBackend, CoreMLBackend, MLXBackend]"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "bfcl:simple_177",
+    "dataset": "bfcl",
+    "params": {
+      "temperature": 0,
+      "topK": 1,
+      "enableThinking": false,
+      "maxNewTokens": 512,
+      "freshSessionPerRun": true,
+      "maxToolTurns": 1,
+      "tools": [
+        "get_lawsuit_cases"
+      ],
+      "toolSource": "payload.tools",
+      "singleTurn": true,
+      "toolExecution": "none (first model turn only, BFCL)",
+      "singleTurnNote": "maxToolTurns 1: RNE still runs execute() (stub) and prefills the assistant + tool messages at the end of the turn, inside the timed run",
+      "parser": "adapter: tolerant Qwen parser (call object with or without <tool_call> tags, trailing text ignored) + QWEN_TOOL_STOP_REGEX of the RNE example app",
+      "stopRegex": "/(?:<\\/tool_call>|<\\|im_end\\|>)/",
+      "statsSummedOverSteps": 1,
+      "thinking": "off:api",
+      "thinkingDetail": "RNE generationConfig enableThinking: false (chat template)",
+      "thinkStrip": {
+        "blocks": 0,
+        "emptyBlocks": 0,
+        "chars": 0,
+        "inTokensOut": false
+      },
+      "ttftBasis": "stream",
+      "ttftNote": "first token of the first turn",
+      "perStep": [
+        {
+          "prefillMs": 493,
+          "prefillTokens": 248,
+          "decodeMs": 559,
+          "outTokens": 32
+        }
+      ]
+    }
+  },
+  "timing": {
+    "e2eMs": 1221.4417910575867,
+    "clock": "performance.now",
+    "loadColdMs": 413.366082906723,
+    "loadWarmMs": null,
+    "ttftMs": 532.5808749198914,
+    "engineMs": 1052,
+    "prefillMs": 493,
+    "decodeMs": 559,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-08T21:38:52.231Z",
+  "memory": {
+    "baselineMb": 45.04777526855469,
+    "loadedMb": 1048.6574020385742,
+    "peakMb": 1664.8451309204102,
+    "metric": "phys_footprint",
+    "peakSamples": 8,
+    "disposedMb": 2356.7827911376953,
+    "disposeWaitMs": 3000
+  },
+  "tokens": {
+    "in": 248,
+    "out": 32,
+    "source": "library"
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "get_lawsuit_cases",
+        "arguments": {
+          "company_name": "Facebook",
+          "year": 2018
+        },
+        "result": null
+      }
+    ],
+    "text": "",
+    "finishReason": "maxToolTurns",
+    "toolTurns": 1,
+    "rawSteps": [
+      "<tool_call>\n{\"name\": \"get_lawsuit_cases\", \"arguments\": {\"company_name\": \"Facebook\", \"year\": 2018}}\n</tool_call>"
+    ],
+    "parseErrors": []
+  }
+}

@@ -1,0 +1,286 @@
+{
+ "schemaVersion": "1.0.0",
+ "tool": "react-native-executorch",
+ "toolVersion": "0.11.0",
+ "platform": "ios",
+ "snapshotDate": "2026-11-06",
+ "assessor": "the benchmark authors during adapter work (AI assisted)",
+ "secondChecker": null,
+ "notes": [
+  "synthetic test copy"
+ ],
+ "readiness": {
+  "readyModels": {
+   "value": {
+    "llm": {
+     "count": null,
+     "observed": [
+      "qwen3-1.7b-rne-xnnpack-8da4w (models.llm.QWEN3_1_7B.XNNPACK_8DA4W)"
+     ]
+    },
+    "vlm": {
+     "count": null,
+     "observed": [
+      "gemma-4-e2b-omni-rne-xnnpack-8da4w (models.llm.GEMMA4_OMNI_E2B.XNNPACK_8DA4W)"
+     ]
+    },
+    "stt": {
+     "count": null,
+     "observed": [
+      "whisper-base.en-rne-xnnpack-fp32 (models.speechToText.WHISPER_BASE_EN.XNNPACK_FP32)"
+     ]
+    },
+    "tts": {
+     "count": null,
+     "observed": [
+      "kokoro-en-us-rne-xnnpack-fp32 (models.textToSpeech.KOKORO.EN_US.XNNPACK_FP32)"
+     ]
+    },
+    "embed": {
+     "count": null,
+     "observed": [
+      "all-minilm-l6-v2-rne-xnnpack-int8 (models.textEmbeddings.ALL_MINILM_L6_V2.XNNPACK_INT8)"
+     ]
+    },
+    "vision": {
+     "count": null,
+     "observed": [
+      "yolo26n-640-rne-xnnpack-int8",
+      "rfdetr-nano-rne-xnnpack-int8",
+      "blazeface-rne-xnnpack-fp32",
+      "facemesh-rne-xnnpack-fp32",
+      "selfie-segmentation-rne-xnnpack-fp32",
+      "pp-ocrv6-small-rne-xnnpack-int8"
+     ]
+    }
+   },
+   "note": "Catalogue not counted. `observed` = models from the RNE registry (huggingface.co/software-mansion, tags v0.10.0 / v0.11.0) that this bench loaded on the S23 without any conversion; a lower bound, not the count.",
+   "evidence": [
+    "bench/docs/tools/react-native-executorch.md, section Model files (A11) and Status per family"
+   ]
+  },
+  "readyModelsCommercial": {
+   "value": {
+    "llm": {
+     "count": null,
+     "observed": [
+      "qwen3-1.7b-rne-xnnpack-8da4w (Apache-2.0)"
+     ]
+    },
+    "vlm": {
+     "count": null,
+     "observed": [
+      "gemma-4-e2b-omni-rne-xnnpack-8da4w (Gemma Terms of Use)"
+     ]
+    },
+    "stt": {
+     "count": null,
+     "observed": [
+      "whisper-base.en-rne-xnnpack-fp32 (MIT; VAD Apache-2.0)"
+     ]
+    },
+    "tts": {
+     "count": null,
+     "observed": [
+      "kokoro-en-us-rne-xnnpack-fp32 (Apache-2.0)"
+     ]
+    },
+    "embed": {
+     "count": null,
+     "observed": [
+      "all-minilm-l6-v2-rne-xnnpack-int8 (Apache-2.0)"
+     ]
+    },
+    "vision": {
+     "count": null,
+     "observed": [
+      "yolo26n-640-rne-xnnpack-int8 (AGPL-3.0)",
+      "rfdetr-nano-rne-xnnpack-int8 (Apache-2.0)",
+      "blazeface-rne-xnnpack-fp32 (Apache-2.0)",
+      "facemesh-rne-xnnpack-fp32 (Apache-2.0)",
+      "selfie-segmentation-rne-xnnpack-fp32 (Apache-2.0)",
+      "pp-ocrv6-small-rne-xnnpack-int8 (Apache-2.0)"
+     ]
+    }
+   },
+   "note": "Licences from bench/data/models/manifest.json, judged by the plan section 3 rule (Gemma and AGPL with the harness published count as commercial). EfficientNetV2-S was skipped (licence Q3, ImageNet).",
+   "evidence": [
+    "bench/data/models/manifest.json"
+   ]
+  },
+  "bringYourOwnModel": {
+   "value": null,
+   "note": "Not checked. Known: the backend is fixed at export time per .pte (XNNPACK, Core ML, MLX, Vulkan; finding 4).",
+   "evidence": [
+    "react-native-executorch.md finding 4"
+   ]
+  },
+  "conversionEffort": {
+   "value": null,
+   "note": "Not tried.",
+   "evidence": []
+  },
+  "featuresOutOfTheBox": {
+   "value": {
+    "streaming": "works",
+    "structuredOutput": "extra-code",
+    "toolCalling": "extra-code",
+    "liveStt": "works",
+    "rag": null,
+    "modelDownload": null,
+    "batchEmbeddings": "not-available",
+    "imageDecoding": "extra-code"
+   },
+   "note": "streaming: sendMessage onToken callback; structured output: no grammar / JSON-schema decoding in 0.11.0, only the per-token SamplingConfig.constraints hook, the app does prompt + jsonrepair + jsonschema (findings 3, 12); tool calling: the session runs the tool loop but ships no tool-call parser, the app writes one per model chat format (finding 9); live STT: stt.stream / streamInsert / streamStop; batch embeddings: embed() takes one text; image input: no image decoder, every vision API takes raw ImageBuffer pixels (finding 15); RAG and model download were not exercised (models pre-seeded as local paths).",
+   "evidence": [
+    "react-native-executorch.md findings 3, 9, 12, 15; API used per family; Known limitations"
+   ]
+  },
+  "backendsReady": {
+   "value": {
+    "xnnpack-cpu": true,
+    "vulkan": null
+   },
+   "note": "Linked on Android: [XnnpackBackend, VulkanBackend] (getRegisteredBackends()). Only XNNPACK exports were run; Vulkan not exercised.",
+   "evidence": [
+    "react-native-executorch.md finding 5 and the S23 build row"
+   ]
+  },
+  "installSteps": {
+   "value": {
+    "total": 5,
+    "outsideAppCode": 2
+   },
+   "note": "README Quickstart has 5 steps (npm install with 2 peers; worklets Babel plugin; New Architecture; iOS 17+ / minSdk 26; development build). Edits outside app code needed on Expo 58: babel.config.js plugin, expo-build-properties (minSdkVersion 26). Toolchain requirement Node >= 22.13 comes from Expo 58, not RNE. Stale docs: compatibility table stops at Expo 57 / RN 0.86, README worklets range <0.13.0 vs package.json <0.14.0.",
+   "evidence": [
+    "react-native-executorch.md, Install log (2026-11-05)"
+   ]
+  },
+  "expoCompatibility": {
+   "value": "needs-prebuild",
+   "note": "Development build required (no Expo Go); configured through expo-build-properties and expo prebuild. Whether RNE ships its own config plugin was not checked.",
+   "evidence": [
+    "react-native-executorch.md, Install log"
+   ]
+  },
+  "exampleAppRuns": {
+   "value": null,
+   "note": "RNE's own example app not built.",
+   "evidence": []
+  },
+  "modelManagement": {
+   "value": null,
+   "note": "Not exercised: the bench pre-seeds files and passes local paths (ResourceFetcher not used).",
+   "evidence": [
+    "react-native-executorch.md, Model files"
+   ]
+  },
+  "buildTimeClean": {
+   "value": null,
+   "note": "Not timed.",
+   "evidence": []
+  },
+  "appSizeDelta": {
+   "value": null,
+   "note": "Not measured as a delta. Known totals: release APK of variant main with RNE 146 MB (S23); arm64 libRnExecutorch.so 11.6 MB stripped; APK still ships armeabi-v7a / x86 worklets slices.",
+   "evidence": [
+    "react-native-executorch.md, Build results"
+   ]
+  },
+  "platformParity": {
+   "value": null,
+   "note": "Not counted from the feature matrix. Observed: MLX is linked on the iPhone only, Vulkan on Android only (finding 32); every adapter family passes on both phones.",
+   "evidence": [
+    "react-native-executorch.md findings 5, 32"
+   ]
+  },
+  "maintenance": {
+   "value": {
+    "releasesLast12Months": null,
+    "issuesOpened90d": null,
+    "issuesClosed90d": null,
+    "medianFirstResponseHours": null,
+    "newArchitecture": true,
+    "minOs": "Android minSdk 26"
+   },
+   "note": "newArchitecture and minOs from the README Quickstart (New Architecture on, minSdkVersion >= 26). Release and issue statistics not collected.",
+   "evidence": [
+    "react-native-executorch.md, Install log"
+   ]
+  },
+  "licenceClarity": {
+   "value": "partly",
+   "note": "Model licences are mostly stated on the Hugging Face cards, but the Gemma 4 E2B multimodal repo card says `license: gemma` while upstream google/gemma-4-E2B-it declares apache-2.0, and YOLO26 is AGPL-3.0 (harness must be published). Package licence itself not re-checked.",
+   "evidence": [
+    "react-native-executorch.md, Model files (A11) table"
+   ]
+  }
+ },
+ "rubric": {
+  "docs": {
+   "score": null,
+   "note": "Not scored. Evidence for the scorer: install guide does not match the pinned version (compatibility table has no 0.11.x row; README worklets range stale).",
+   "evidence": [
+    "react-native-executorch.md, header and Install log"
+   ]
+  },
+  "types": {
+   "score": null,
+   "note": "Not scored. Evidence: LLMGenerationConfig is not a root export in 0.11.0 (only via the `llm` namespace), finding 2.",
+   "evidence": [
+    "react-native-executorch.md finding 2"
+   ]
+  },
+  "errors": {
+   "score": null,
+   "note": "Not scored. Evidence: Gemma load on a 3 GB emulator was killed by the low-memory killer with no JS error (finding 16); unknown tool names return an error string as the tool message.",
+   "evidence": [
+    "react-native-executorch.md finding 16"
+   ]
+  },
+  "apiShape": {
+   "score": null,
+   "note": "Not scored. Evidence: streaming (onToken) and dispose() exist; resetOnTurn re-prefills history instead of starting fresh (finding 1); cancellation not exercised.",
+   "evidence": [
+    "react-native-executorch.md finding 1, API used per family"
+   ]
+  }
+ },
+ "devTime": {
+  "assistant": null,
+  "priorExperience": null,
+  "features": {
+   "llmChatStreaming": {
+    "status": "not-run",
+    "minutes": null,
+    "acceptanceCheck": null,
+    "note": "Plan 4.3 timed pass not done. Session times in the adaptation log (A4-A10) are bench adapter work, not the 4.3 protocol.",
+    "blockers": []
+   },
+   "sttFromFile": {
+    "status": "not-run",
+    "minutes": null,
+    "acceptanceCheck": null,
+    "note": null,
+    "blockers": []
+   },
+   "visionFromPhoto": {
+    "status": "not-run",
+    "minutes": null,
+    "acceptanceCheck": null,
+    "note": null,
+    "blockers": []
+   }
+  }
+ },
+ "evidence": [
+  {
+   "label": "RNE install and adaptation log",
+   "href": "bench/docs/tools/react-native-executorch.md"
+  },
+  {
+   "label": "S23 smoke results",
+   "href": "bench/results/smoke/android-galaxy-s23/"
+  }
+ ]
+}

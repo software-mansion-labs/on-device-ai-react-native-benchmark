@@ -1,0 +1,1034 @@
+{
+  "snapshotDate": "2026-11-20",
+  "metric": "exampleAppRuns",
+  "tools": [
+    {
+      "tool": "react-native-executorch",
+      "pinnedVersion": "0.11.0",
+      "repo": "https://github.com/software-mansion/react-native-executorch",
+      "ref": {
+        "tag": "v0.11.0",
+        "commit": "182f231651acee34a84d33d6f9965acdd10c0767"
+      },
+      "examplePath": "apps/nlp",
+      "otherExamples": [
+        "apps/speech",
+        "apps/computer-vision",
+        "apps/benchmarks",
+        "apps/legacy/llm",
+        "apps/legacy/speech",
+        "apps/legacy/computer-vision",
+        "apps/legacy/text-embeddings",
+        "apps/legacy/bare-rn"
+      ],
+      "type": "Expo prebuild (CNG, no native dirs committed), Expo Router",
+      "rnVersion": "0.86.3",
+      "expoVersion": "~57.0.28",
+      "packageManager": "yarn 4.1.1 (yarnPath committed, nodeLinker node-modules, yarn.lock present); .nvmrc v24",
+      "monorepoPrebuild": "git submodule update --init packages/react-native-executorch/third-party/common/phonemis; yarn install (postinstall scripts/download-libs.js downloads prebuilt native libs from GitHub release v0.11.0-libs); yarn workspace react-native-executorch prepare (bob build, likely required because Expo Metro does not use the 'source' export condition)",
+      "documentedSteps": false,
+      "iosBundleId": "com.anonymous.nlp",
+      "androidApplicationId": "com.anonymous.nlp",
+      "androidLaunchActivity": "com.anonymous.nlp/.MainActivity",
+      "needsModelDownload": "yes, at first use from Hugging Face (LLM_MODELS picker), network required",
+      "needsApiKey": false,
+      "needsPhysicalPhone": {
+        "value": false,
+        "reason": "XNNPACK CPU models run on the iOS simulator and the arm64 emulator (bench did it); Core ML/MLX/Vulkan backends and large-model memory (iOS memory entitlements) only meaningful on a phone"
+      },
+      "expectedIos": "likely",
+      "expectedAndroid": "likely",
+      "exampleUsesPinnedVersion": {
+        "value": true,
+        "how": "\"react-native-executorch\": \"workspace:*\" -> packages/react-native-executorch at tag v0.11.0 (version 0.11.0, nativeLibsVersion 0.11.0)"
+      },
+      "blockers": [
+        "phonemis git submodule must be initialised (not fetched by a shallow clone)",
+        "postinstall downloads native artifacts over the network (v0.11.0-libs release)",
+        ".nvmrc says Node 24; local Node 22 (probably fine)",
+        "Expo 57 / RN 0.86.3 with Xcode 27.2 not verified (bench uses Expo 58 / RN 0.88)",
+        "default java is 25; Gradle needs JDK 17 (zulu 17 available)",
+        "no README for the example; steps inferred from package.json scripts",
+        "full monorepo yarn install (docs, legacy apps, benchmarks) is heavy"
+      ],
+      "recipes": {
+        "setup": [
+          "export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH",
+          "export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home ANDROID_HOME=$HOME/Library/Android/sdk",
+          "cd /tmp/d4-examples/react-native-executorch/repo",
+          "git submodule update --init --depth 1 packages/react-native-executorch/third-party/common/phonemis",
+          "node .yarn/releases/yarn-4.1.1.cjs install",
+          "node .yarn/releases/yarn-4.1.1.cjs workspace react-native-executorch prepare",
+          "cd apps/nlp"
+        ],
+        "iosSim": [
+          "npx expo prebuild --platform ios --no-install && (cd ios && pod install)",
+          "xcodebuild -workspace ios/nlp.xcworkspace -scheme nlp -configuration Release -sdk iphonesimulator -destination 'id=IOS_SIMULATOR_UDID' -derivedDataPath /tmp/d4-dd/rne-ios-sim build",
+          "xcrun simctl install IOS_SIMULATOR_UDID /tmp/d4-dd/rne-ios-sim/Build/Products/Release-iphonesimulator/nlp.app",
+          "(launch with argent launch-app com.anonymous.nlp)"
+        ],
+        "iosDeviceUnsigned": [
+          "xcodebuild -workspace ios/nlp.xcworkspace -scheme nlp -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/d4-dd/rne-ios-dev CODE_SIGNING_ALLOWED=NO build"
+        ],
+        "androidApk": [
+          "npx expo prebuild --platform android --no-install",
+          "(cd android && RNET_NO_X86_64=1 ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a)",
+          "adb install -r android/app/build/outputs/apk/release/app-release.apk",
+          "adb shell am start -n com.anonymous.nlp/.MainActivity"
+        ]
+      },
+      "guesses": [
+        "Xcode workspace/scheme named nlp (derived from app name)",
+        "bob build (prepare) needed before Metro bundles the library",
+        "launch activity .MainActivity (Expo template)",
+        "Expo template signs release APK with debug.keystore so assembleRelease works without a keystore"
+      ]
+    },
+    {
+      "tool": "llama.rn",
+      "pinnedVersion": "0.13.0-rc.9",
+      "repo": "https://github.com/mybigday/llama.rn",
+      "ref": {
+        "tag": "v0.13.0-rc.9",
+        "commit": "27783c86cea93ac534fba303d9be5cf335d2e945"
+      },
+      "examplePath": "example",
+      "otherExamples": [],
+      "type": "bare React Native (ios/ and android/ committed), builds llama.cpp from source",
+      "rnVersion": "0.82.0",
+      "expoVersion": null,
+      "packageManager": "npm (package-lock.json in root and example), patch-package postinstall with 4 patches; node >=20",
+      "monorepoPrebuild": "npm install (root; native artifact download skipped in a git checkout) && npm run bootstrap (downloads Hexagon SDK 6.7.0.0 into ~/.hexagon-sdk unless present, example npm install, generates gitignored ggml-metal-embed-*.s, pod install, .xcode.env.local)",
+      "documentedSteps": true,
+      "iosBundleId": "org.reactjs.native.example.RNLlamaExample",
+      "androidApplicationId": "com.rnllamaexample",
+      "androidLaunchActivity": "com.rnllamaexample/.MainActivity",
+      "needsModelDownload": "yes, user picks a GGUF in-app (Hugging Face download) or a local file; network required",
+      "needsApiKey": false,
+      "needsPhysicalPhone": {
+        "value": false,
+        "reason": "small GGUF on CPU runs on simulator and arm64 emulator; Metal/OpenCL/Hexagon backends and the memory entitlements only on phones; device signing needs a paid team because of the extended-virtual-addressing entitlement"
+      },
+      "expectedIos": "likely",
+      "expectedAndroid": "likely (debug only; release blocked by missing keystore)",
+      "exampleUsesPinnedVersion": {
+        "value": true,
+        "how": "not an npm dependency: react-native.config.js root '..' (native) + babel module-resolver alias llama.rn -> ../src (JS); the checked-out tag is 0.13.0-rc.9. Committed example/ios/Podfile.lock says llama-rn 0.13.0-rc.3 (stale)"
+      },
+      "blockers": [
+        "DEVELOPMENT_TEAM 5427S6C58K hard-coded on the app target",
+        "app entitlements extended-virtual-addressing + increased-memory-limit: free Personal Team cannot sign a device build",
+        "Android ndkVersion 27.3.13750724 not installed locally (AGP auto-download or failure)",
+        "android release signingConfig uses rnllama-release.keystore which is not in the repo: assembleRelease fails",
+        "bootstrap downloads the multi-GB Hexagon SDK (amd64 Linux tarball) unless ~/.hexagon-sdk/6.7.0.0 exists",
+        "from-source llama.cpp build: long and disk-heavy (bench: 6.7 GB .cxx, 11 min)",
+        "RN 0.82.0 under Xcode 27.2 unverified",
+        "default java 25; use JDK 17",
+        "stale Podfile.lock (rc.3)"
+      ],
+      "recipes": {
+        "setup": [
+          "export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH",
+          "export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home ANDROID_HOME=$HOME/Library/Android/sdk",
+          "cd /tmp/d4-examples/llama.rn/repo",
+          "npm install",
+          "mkdir -p /tmp/d4-examples/llama.rn/hexagon/6.7.0.0",
+          "HEXAGON_INSTALL_DIR=/tmp/d4-examples/llama.rn/hexagon npm run bootstrap"
+        ],
+        "iosSim": [
+          "cd /tmp/d4-examples/llama.rn/repo/example/ios",
+          "xcodebuild -workspace RNLlamaExample.xcworkspace -scheme RNLlamaExample -configuration Release -sdk iphonesimulator -destination 'id=IOS_SIMULATOR_UDID' -derivedDataPath /tmp/d4-dd/llamarn-ios-sim build",
+          "xcrun simctl install IOS_SIMULATOR_UDID /tmp/d4-dd/llamarn-ios-sim/Build/Products/Release-iphonesimulator/RNLlamaExample.app",
+          "(launch with argent launch-app org.reactjs.native.example.RNLlamaExample)"
+        ],
+        "iosDeviceUnsigned": [
+          "cd /tmp/d4-examples/llama.rn/repo/example/ios",
+          "xcodebuild -workspace RNLlamaExample.xcworkspace -scheme RNLlamaExample -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/d4-dd/llamarn-ios-dev CODE_SIGNING_ALLOWED=NO build"
+        ],
+        "androidApk": [
+          "cd /tmp/d4-examples/llama.rn/repo/example/android",
+          "./gradlew assembleDebug -PreactNativeArchitectures=arm64-v8a",
+          "adb install -r app/build/outputs/apk/debug/app-debug.apk",
+          "adb reverse tcp:8081 tcp:8081",
+          "(cd .. && npx react-native start) &",
+          "adb shell am start -n com.rnllamaexample/.MainActivity"
+        ]
+      },
+      "guesses": [
+        "HEXAGON_INSTALL_DIR with an empty 6.7.0.0 dir skips the SDK download and Gradle falls back to CPU-only",
+        "AGP auto-installs NDK 27.3.13750724",
+        "RN 0.82.0 compiles with Xcode 27.2",
+        "Release iOS simulator build bundles JS (RN default for Release)"
+      ]
+    },
+    {
+      "tool": "react-native-litert-lm",
+      "pinnedVersion": "0.8.2",
+      "repo": "https://github.com/hung-yueh/react-native-litert-lm",
+      "ref": {
+        "tag": "v0.8.2",
+        "commit": "37ba9f727196391d8c6ae8f0aa3d93470079da37"
+      },
+      "examplePath": "example",
+      "otherExamples": [],
+      "type": "expo-prebuild",
+      "rnVersion": "0.88.0",
+      "expoVersion": "~58.0.14",
+      "packageManager": "npm (package-lock.json root + example), Node >= 22",
+      "monorepoPrebuild": "root npm install (postinstall downloads CLiteRTLM.xcframework engine v0.18.1 from google-ai-edge/LiteRT-LM releases), npx nitrogen (nitrogen/generated is gitignored, undocumented), npm run build (tsc), then example npm install + expo prebuild --clean",
+      "documentedSteps": true,
+      "iosBundleId": "com.hughchen.LLMTest",
+      "androidApplicationId": "com.hughchen.LLMTest",
+      "androidLaunchActivity": ".MainActivity",
+      "needsModelDownload": "yes, in-app from Hugging Face (LFM2.5 736 MB, EmbeddingGemma 165 MB, Gemma 4 E2B 2.58 GB), public",
+      "needsApiKey": false,
+      "needsPhysicalPhone": {
+        "value": false,
+        "reason": "README states Gemma 4 E2B / LFM2.5 verified on iOS sim and Android emulator; emulator GPU backend crashes (bench), CPU fine; phone signing of extended-virtual-addressing needs a paid team"
+      },
+      "expectedIos": "likely",
+      "expectedAndroid": "likely",
+      "exampleUsesPinnedVersion": {
+        "value": true,
+        "how": "file:.. symlink to repo root at tag v0.8.2 (lockfile records stale 0.8.0 for '..')"
+      },
+      "blockers": [
+        "nitrogen/generated not committed; podspec/Gradle/CMake reference it -> must run npx nitrogen (not in README example steps)",
+        "root npm install needed for iOS framework postinstall download (README says only npm run build)",
+        "Android AAR built for Java 21 -> use Android Studio JBR 21 for Gradle (default java is 25)",
+        "entitlements extended-virtual-addressing + increased-memory-limit in app.config.js: free Personal Team cannot sign them on a phone",
+        "author's bundle id com.hughchen.LLMTest; no team set"
+      ],
+      "recipes": {
+        "iosSim": [
+          "export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH",
+          "cd /tmp/d4-examples/react-native-litert-lm/repo && npm install && npx nitrogen && npm run build",
+          "cd example && npm install && npx expo prebuild --clean",
+          "cd ios && xcodebuild -workspace LLMTest.xcworkspace -scheme LLMTest -configuration Release -sdk iphonesimulator -destination 'id=IOS_SIMULATOR_UDID' -derivedDataPath /tmp/d4-dd/litert build",
+          "xcrun simctl install IOS_SIMULATOR_UDID /tmp/d4-dd/litert/Build/Products/Release-iphonesimulator/LLMTest.app",
+          "xcrun simctl launch IOS_SIMULATOR_UDID com.hughchen.LLMTest"
+        ],
+        "iosDeviceUnsigned": [
+          "cd /tmp/d4-examples/react-native-litert-lm/repo/example/ios && xcodebuild -workspace LLMTest.xcworkspace -scheme LLMTest -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/d4-dd/litert-dev CODE_SIGNING_ALLOWED=NO build"
+        ],
+        "androidApk": [
+          "cd /tmp/d4-examples/react-native-litert-lm/repo/example/android",
+          "JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home' ANDROID_HOME=$HOME/Library/Android/sdk ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a",
+          "adb -s emulator-5554 install -r app/build/outputs/apk/release/app-release.apk",
+          "adb -s emulator-5554 shell am start -n com.hughchen.LLMTest/.MainActivity"
+        ]
+      },
+      "guesses": [
+        "workspace/scheme name LLMTest (from Expo naming of name 'LLMTest')",
+        "release APK signed with debug key (Expo template default)",
+        "JDK 21 requirement for app build inferred from README Robolectric note and bench Kotlin 2.4 metadata note"
+      ]
+    },
+    {
+      "tool": "runanywhere",
+      "pinnedVersion": "0.20.27 (@runanywhere/core, @runanywhere/llamacpp, @runanywhere/onnx)",
+      "repo": "https://github.com/RunanywhereAI/runanywhere-sdks",
+      "ref": {
+        "tag": "v0.20.27",
+        "commit": "0b95af9ae12cadfe9df5c9445dec1b083ab62f87"
+      },
+      "examplePath": "bindings/react-native/example",
+      "otherExamples": [
+        "bindings/swift/example",
+        "bindings/kotlin/example",
+        "bindings/flutter/example",
+        "bindings/web/example",
+        "bindings/electron/example",
+        "bindings/python/example",
+        "core/examples",
+        "github.com/RunanywhereAI/runanywhere-ios",
+        "github.com/RunanywhereAI/runanywhere-android"
+      ],
+      "type": "bare React Native (committed ios/ + android/, CocoaPods, Nitro modules)",
+      "rnVersion": "0.85.3",
+      "expoVersion": null,
+      "packageManager": "yarn 3.6.1 via Corepack (nodeLinker node-modules), Node >= 22.12",
+      "monorepoPrebuild": "Build C++ core from source and stage natives: scripts/build/build-core-android.sh arm64-v8a (needs ANDROID_NDK_HOME, sherpa-onnx android libs) and bindings/swift/scripts/build-core-xcframework.sh (needs core/scripts/ios/download-onnx.sh, download-sherpa-onnx.sh, NeuRT slices via NEURUN_TOKEN or RAC_ALLOW_NEURT_STUB=1); CMake FetchContent downloads engines; yarn postinstall applies patch-package + pod-install",
+      "documentedSteps": true,
+      "iosBundleId": "com.runanywhere.runanywhereai",
+      "androidApplicationId": "com.runanywhereaI",
+      "androidLaunchActivity": "com.runanywhereaI/.MainActivity",
+      "needsModelDownload": "yes, in-app from Hugging Face (Model Management screen); nothing bundled",
+      "needsApiKey": "no (keyless DEVELOPMENT mode; HF token only for private QHexRT HNPU models)",
+      "needsPhysicalPhone": {
+        "value": false,
+        "reason": "CPU llama.cpp / sherpa run on simulator and arm64 emulator; only QHexRT NPU (Snapdragon) and ANE/NeuRT need hardware"
+      },
+      "expectedIos": "unlikely",
+      "expectedAndroid": "likely (after-fixes)",
+      "exampleUsesPinnedVersion": {
+        "value": true,
+        "how": "workspace:* links to bindings/react-native/packages/* which are 0.20.27 at the tag, but built from source (npm tarball ships prebuilt binaries, git does not); example also links @runanywhere/mlx and @runanywhere/qhexrt"
+      },
+      "blockers": [
+        "Native core must be built from source with CMake (long CPU build, FetchContent network downloads)",
+        "build-core-xcframework.sh needs undocumented prereqs: download-onnx.sh, download-sherpa-onnx.sh, NeuRT prebuilts (private NEURUN_TOKEN) or RAC_ALLOW_NEURT_STUB=1",
+        "android/gradle.properties missing (gitignored); must copy gradle.properties.example (useAndroidX, useLocalNatives=true) - only documented inside the example file",
+        "ndkVersion 27.3.13750724 not installed locally (26.1/27.0/27.1 present)",
+        "Gradle 9.0.0 wrapper does not run on default JDK 25; use zulu 17",
+        "Hard-coded DEVELOPMENT_TEAM L86FH3K93L (phone signing only)",
+        "Bench found Swift 6 / header compile errors of RunAnywhereCore pod under Xcode 27.1 (documented Xcode 26 / Swift 6.2)",
+        "README xcodebuild uses -project instead of -workspace; root 'example' script names wrong workspace"
+      ],
+      "recipes": {
+        "iosSim": [
+          "export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH",
+          "export ANDROID_HOME=$HOME/Library/Android/sdk",
+          "export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home",
+          "R=/tmp/d4-examples/runanywhere/repo; E=$R/bindings/react-native/example",
+          "cd $E && corepack enable && yarn install --ignore-scripts && yarn postinstall",
+          "cd $R && ./core/scripts/ios/download-onnx.sh && ./core/scripts/ios/download-sherpa-onnx.sh",
+          "cd $R && RAC_ALLOW_NEURT_STUB=1 ./bindings/swift/scripts/build-core-xcframework.sh",
+          "cd $E && yarn pod-install",
+          "cd $E && xcodebuild -workspace ios/RunAnywhereAI.xcworkspace -scheme RunAnywhereAI -configuration Debug -sdk iphonesimulator -destination 'platform=iOS Simulator,id=IOS_SIMULATOR_UDID' -derivedDataPath /tmp/d4-dd/runanywhere build",
+          "xcrun simctl install IOS_SIMULATOR_UDID /tmp/d4-dd/runanywhere/Build/Products/Debug-iphonesimulator/RunAnywhereAI.app",
+          "(cd $E && yarn start &) ; xcrun simctl launch IOS_SIMULATOR_UDID com.runanywhere.runanywhereai"
+        ],
+        "iosDeviceUnsigned": [
+          "cd /tmp/d4-examples/runanywhere/repo/bindings/react-native/example && xcodebuild -workspace ios/RunAnywhereAI.xcworkspace -scheme RunAnywhereAI -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/d4-dd/runanywhere-dev CODE_SIGNING_ALLOWED=NO build"
+        ],
+        "androidApk": [
+          "export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH",
+          "export ANDROID_HOME=$HOME/Library/Android/sdk",
+          "export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home",
+          "export ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.1.12297006",
+          "R=/tmp/d4-examples/runanywhere/repo; E=$R/bindings/react-native/example",
+          "cd $E && corepack enable && yarn install --ignore-scripts && yarn postinstall",
+          "cd $R && ./core/scripts/android/download-sherpa-onnx.sh && ./scripts/build/build-core-android.sh arm64-v8a",
+          "cd $E/android && cp gradle.properties.example gradle.properties && echo 'reactNativeArchitectures=arm64-v8a' >> gradle.properties",
+          "cd $E/android && ./gradlew :app:assembleDebug",
+          "adb -s emulator-5554 install -r $E/android/app/build/outputs/apk/debug/app-debug.apk",
+          "adb -s emulator-5554 shell am start -n com.runanywhereaI/.MainActivity"
+        ]
+      },
+      "guesses": [
+        "NDK 27.1 instead of required 27.3 works (else let AGP install 27.3)",
+        "download-sherpa-onnx.sh (android) needed before build-core-android.sh",
+        "NeuRT stub links into the RN app",
+        "DerivedData product name RunAnywhereAI.app, APK path app-debug.apk",
+        "iOS compile errors seen with the npm pod under Xcode 27.1 also apply to the source build"
+      ]
+    },
+    {
+      "repo": "https://github.com/callstackincubator/ai",
+      "ref": {
+        "tag": "v0.12.0",
+        "commit": "f3e484f27ac7539b18a2ca9282aed20cd771fe36"
+      },
+      "examplePath": "apps/expo-example",
+      "otherExamples": [
+        "none (single example app shared with @react-native-ai/apple)"
+      ],
+      "type": "Expo prebuild / CNG (no committed ios/ or android/; expo run:ios|android generates them)",
+      "rnVersion": "0.81.4",
+      "expoVersion": "~54 (expo ^54.0.8)",
+      "packageManager": "bun (packageManager bun@1.2.19, bun.lock; local bun 1.3.14)",
+      "monorepoPrebuild": "none required for the example's packages: llama and apple-llm resolve via 'react-native': 'src/index' (Metro reads source; bob build only for publishing). Example README demands an MLC runtime build (packages/mlc build:runtime:*) but the example does not depend on @react-native-ai/mlc at this tag (stale README)",
+      "documentedSteps": true,
+      "iosBundleId": "com.callstack.ai.example",
+      "androidApplicationId": "com.callstack.ai.example",
+      "androidLaunchActivity": "com.callstack.ai.example/.MainActivity (guess, Expo template default)",
+      "needsApiKey": "no",
+      "tool": "@react-native-ai/llama",
+      "pinnedVersion": "0.12.0",
+      "needsModelDownload": "yes, in-app from Hugging Face via react-native-blob-util: SmolLM3-3B Q4_K_M (~1.9 GB), Qwen2.5-3B-Instruct q3_k_m (~1.6 GB), OuteTTS 0.3 500M + WavTokenizer for speech",
+      "needsPhysicalPhone": {
+        "value": false,
+        "reason": "llama.rn runs on CPU on simulator and arm64 emulator (bench: CPU only there); Metal/OpenCL acceleration only on phones; 3B models need several GB RAM (emulator AVD has 8 GB)"
+      },
+      "expectedIos": "likely",
+      "expectedAndroid": "likely",
+      "exampleUsesPinnedVersion": {
+        "value": true,
+        "how": "workspace:* -> packages/llama 0.12.0 at the tag; BUT native engine is llama.rn 0.10.1 (bun.lock, peer ^0.10.1) while the bench runs llama.rn 0.13.0-rc.9"
+      },
+      "blockers": [
+        "Expo 54 / RN 0.81.4 with Xcode 27.2: not verified; RN 0.81 predates Xcode 27 (guess: possible C++/Swift compile warnings-as-errors)",
+        "Gradle of Expo 54 template does not run on default JDK 25; use zulu 17",
+        "Example README is stale: requires MLC runtime build (packages/mlc) although the example no longer depends on @react-native-ai/mlc; CONTRIBUTING mentions a non-existent 'bun run prestart'",
+        "Metro disableHierarchicalLookup with bun hoisting: unverified",
+        "llama.rn 0.10.1 (Sept 2025 era) is older than the Xcode 27 / NDK 27 toolchain (guess: may need fixes)"
+      ],
+      "recipes": {
+        "iosSim": [
+          "export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH",
+          "export ANDROID_HOME=$HOME/Library/Android/sdk",
+          "export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home",
+          "cd /tmp/d4-examples/react-native-ai/repo && bun install --frozen-lockfile",
+          "cd /tmp/d4-examples/react-native-ai/repo/apps/expo-example && npx expo prebuild --platform ios --no-install && (cd ios && pod install)",
+          "cd /tmp/d4-examples/react-native-ai/repo/apps/expo-example/ios && xcodebuild -workspace *.xcworkspace -scheme $(basename *.xcworkspace .xcworkspace) -configuration Debug -sdk iphonesimulator -destination 'platform=iOS Simulator,id=IOS_SIMULATOR_UDID' -derivedDataPath /tmp/d4-dd/rnai build",
+          "xcrun simctl install IOS_SIMULATOR_UDID /tmp/d4-dd/rnai/Build/Products/Debug-iphonesimulator/*.app",
+          "(cd /tmp/d4-examples/react-native-ai/repo/apps/expo-example && npx expo start &) ; xcrun simctl launch IOS_SIMULATOR_UDID com.callstack.ai.example",
+          "# alternative one-liner: cd /tmp/d4-examples/react-native-ai/repo/apps/expo-example && bun run ios -- --device IOS_SIMULATOR_UDID"
+        ],
+        "iosDeviceUnsigned": [
+          "cd /tmp/d4-examples/react-native-ai/repo/apps/expo-example/ios && xcodebuild -workspace *.xcworkspace -scheme $(basename *.xcworkspace .xcworkspace) -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/d4-dd/rnai-dev CODE_SIGNING_ALLOWED=NO build"
+        ],
+        "androidApk": [
+          "export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH",
+          "export ANDROID_HOME=$HOME/Library/Android/sdk",
+          "export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home",
+          "cd /tmp/d4-examples/react-native-ai/repo && bun install --frozen-lockfile",
+          "cd /tmp/d4-examples/react-native-ai/repo/apps/expo-example && npx expo prebuild --platform android --no-install",
+          "cd /tmp/d4-examples/react-native-ai/repo/apps/expo-example/android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a",
+          "adb -s emulator-5554 install -r /tmp/d4-examples/react-native-ai/repo/apps/expo-example/android/app/build/outputs/apk/release/app-release.apk",
+          "adb -s emulator-5554 shell am start -n com.callstack.ai.example/.MainActivity"
+        ]
+      },
+      "guesses": [
+        "workspace/scheme name produced by prebuild (slug rn-ai-example, name '@react-native-ai example')",
+        "MainActivity launch name (Expo default)",
+        "release APK signed with debug keystore by Expo template",
+        "builds with Xcode 27.2 unmodified"
+      ]
+    },
+    {
+      "repo": "https://github.com/callstackincubator/ai",
+      "ref": {
+        "tag": "v0.12.0",
+        "commit": "f3e484f27ac7539b18a2ca9282aed20cd771fe36"
+      },
+      "examplePath": "apps/expo-example",
+      "otherExamples": [
+        "none (single example app shared with @react-native-ai/llama)"
+      ],
+      "type": "Expo prebuild / CNG (no committed ios/ or android/; expo run:ios|android generates them)",
+      "rnVersion": "0.81.4",
+      "expoVersion": "~54 (expo ^54.0.8)",
+      "packageManager": "bun (packageManager bun@1.2.19, bun.lock; local bun 1.3.14)",
+      "monorepoPrebuild": "none required for the example's packages: llama and apple-llm resolve via 'react-native': 'src/index' (Metro reads source; bob build only for publishing). Example README demands an MLC runtime build (packages/mlc build:runtime:*) but the example does not depend on @react-native-ai/mlc at this tag (stale README)",
+      "documentedSteps": true,
+      "iosBundleId": "com.callstack.ai.example",
+      "androidApplicationId": "com.callstack.ai.example",
+      "androidLaunchActivity": "com.callstack.ai.example/.MainActivity (guess, Expo template default)",
+      "needsApiKey": "no",
+      "tool": "@react-native-ai/apple",
+      "pinnedVersion": "0.12.0",
+      "needsModelDownload": "no app download; Apple Intelligence system model must be enabled and downloaded in Settings (iOS 26+)",
+      "needsPhysicalPhone": {
+        "value": true,
+        "reason": "Foundation Models (LLM), SpeechTranscriber and NLContextualEmbedding assets fail on the iOS 27 simulator with this macOS 26.6.2 host (bench findings 1, 5: LanguageModelError -1 host inference mismatch); only AVSpeechSynthesizer TTS works on the simulator; iOS 18 sim runtimes lack FoundationModels. App launch/UI can be checked on the simulator"
+      },
+      "expectedIos": "likely (builds and launches; LLM features phone-only)",
+      "expectedAndroid": "n/a (package has no Android code; the shared example builds on Android but the Apple provider is unavailable there)",
+      "exampleUsesPinnedVersion": {
+        "value": true,
+        "how": "workspace:* -> packages/apple-llm (name @react-native-ai/apple) 0.12.0 at the tag; native module via codegen (AppleLLM pod)"
+      },
+      "blockers": [
+        "Expo 54 / RN 0.81.4 with Xcode 27.2: not verified; RN 0.81 predates Xcode 27 (guess: possible C++/Swift compile warnings-as-errors)",
+        "Gradle of Expo 54 template does not run on default JDK 25; use zulu 17",
+        "Example README is stale: requires MLC runtime build (packages/mlc) although the example no longer depends on @react-native-ai/mlc; CONTRIBUTING mentions a non-existent 'bun run prestart'",
+        "Metro disableHierarchicalLookup with bun hoisting: unverified",
+        "Apple Intelligence: needs iOS 26+ device with Apple Intelligence enabled and the model downloaded; simulator inference broken for iOS 27 runtime on macOS 26 host",
+        "AppleLLM.podspec s.source tag '#{s.version}' (no 'v'), irrelevant for local path pods"
+      ],
+      "recipes": {
+        "iosSim": [
+          "export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH",
+          "export ANDROID_HOME=$HOME/Library/Android/sdk",
+          "export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home",
+          "cd /tmp/d4-examples/react-native-ai/repo && bun install --frozen-lockfile",
+          "cd /tmp/d4-examples/react-native-ai/repo/apps/expo-example && npx expo prebuild --platform ios --no-install && (cd ios && pod install)",
+          "cd /tmp/d4-examples/react-native-ai/repo/apps/expo-example/ios && xcodebuild -workspace *.xcworkspace -scheme $(basename *.xcworkspace .xcworkspace) -configuration Debug -sdk iphonesimulator -destination 'platform=iOS Simulator,id=IOS_SIMULATOR_UDID' -derivedDataPath /tmp/d4-dd/rnai build",
+          "xcrun simctl install IOS_SIMULATOR_UDID /tmp/d4-dd/rnai/Build/Products/Debug-iphonesimulator/*.app",
+          "(cd /tmp/d4-examples/react-native-ai/repo/apps/expo-example && npx expo start &) ; xcrun simctl launch IOS_SIMULATOR_UDID com.callstack.ai.example",
+          "# alternative one-liner: cd /tmp/d4-examples/react-native-ai/repo/apps/expo-example && bun run ios -- --device IOS_SIMULATOR_UDID"
+        ],
+        "iosDeviceUnsigned": [
+          "cd /tmp/d4-examples/react-native-ai/repo/apps/expo-example/ios && xcodebuild -workspace *.xcworkspace -scheme $(basename *.xcworkspace .xcworkspace) -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/d4-dd/rnai-dev CODE_SIGNING_ALLOWED=NO build"
+        ],
+        "androidApk": [
+          "export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH",
+          "export ANDROID_HOME=$HOME/Library/Android/sdk",
+          "export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home",
+          "cd /tmp/d4-examples/react-native-ai/repo && bun install --frozen-lockfile",
+          "cd /tmp/d4-examples/react-native-ai/repo/apps/expo-example && npx expo prebuild --platform android --no-install",
+          "cd /tmp/d4-examples/react-native-ai/repo/apps/expo-example/android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a",
+          "adb -s emulator-5554 install -r /tmp/d4-examples/react-native-ai/repo/apps/expo-example/android/app/build/outputs/apk/release/app-release.apk",
+          "adb -s emulator-5554 shell am start -n com.callstack.ai.example/.MainActivity"
+        ]
+      },
+      "guesses": [
+        "workspace/scheme name produced by prebuild",
+        "builds with Xcode 27.2 unmodified (bench built the same pod under Expo 58 / Xcode 27.2 fine)"
+      ]
+    },
+    {
+      "tool": "onnxruntime-react-native",
+      "pinnedVersion": "1.24.3",
+      "repo": "https://github.com/microsoft/onnxruntime (404 since ~2026-11-15; archived copy: Software Heritage origin https://github.com/microsoft/onnxruntime, snapshot bb4b98ed9243ab978ad058879a237a24445f4a90 of 2026-11-14)",
+      "ref": {
+        "tag": "v1.24.3",
+        "commit": "3a728b75062256951b6e19ce718907cf1a1d4cf0",
+        "swhJsReactNativeDir": "swh:1:dir:e1bf6cdc72723dc9311b02c7ce084143b4dd966f",
+        "swhJsDir": "swh:1:dir:aa1edcc9deed176eb52c9977de0ccdd391baad43"
+      },
+      "examplePath": "js/react_native/e2e",
+      "otherExamples": [
+        "microsoft/onnxruntime-inference-examples mobile/examples/React_Native/ort-rn-basic-usage (Expo 49, RN 0.72.5, onnxruntime-react-native ^1.16.0; also 404 on GitHub, on SWH at main 16e32e87c81648773b8da2a80434a672e3b9dad6)",
+        "onnxruntime-inference-examples js/importing_onnxruntime-react-native (README only)"
+      ],
+      "type": "bare-rn-cli (Detox e2e test app)",
+      "rnVersion": "^0.73.11",
+      "expoVersion": null,
+      "packageManager": "npm (package-lock.json); js/README says yarn for js/react_native",
+      "monorepoPrebuild": "npm ci in js/ and js/common, npm run bootstrap in js/react_native (packs js/common and the RN package with --ort-js-pack-mode=e2e, installs tgz into e2e, pod install); debug.keystore must be generated with keytool; optional ORT native build from source (build_aar_package.py / build_apple_framework.py)",
+      "documentedSteps": true,
+      "iosBundleId": "com.reactnativeonnxruntimemodule",
+      "androidApplicationId": "com.reactnativeonnxruntimemodule",
+      "androidLaunchActivity": ".MainActivity",
+      "needsModelDownload": "no, MNIST / .ort test models bundled",
+      "needsApiKey": false,
+      "needsPhysicalPhone": {
+        "value": false,
+        "reason": "CPU inference on bundled tiny models; designed for simulator/emulator Detox"
+      },
+      "expectedIos": "unlikely",
+      "expectedAndroid": "likely",
+      "exampleUsesPinnedVersion": {
+        "value": "partly",
+        "how": "JS = packed from the tag (1.24.3); native ORT = unversioned onnxruntime-c pod and onnxruntime-android latest.integration -> latest published (1.30/1.31), not 1.24.3, unless built from source"
+      },
+      "blockers": [
+        "upstream GitHub repo 404; source only via Software Heritage vault (or nothing); npm tarball has no example and no js/common",
+        "RN 0.73 vs Xcode 27.2 (fmt/folly compile errors known for RN <= 0.76 on Xcode 16.3+)",
+        "AGP 7.4.2 / Gradle 8.3 need JDK 17 (not 21/25); RN 0.73 NDK 25.1 not installed",
+        "reactNativeArchitectures=x86_64 hard-coded in e2e gradle.properties",
+        "native runtime unpinned (latest.integration / unversioned pod)",
+        "debug.keystore must be generated manually (documented)",
+        "Detox device names (iPhone 15 iOS 17.4, AVD ort_android) not present locally"
+      ],
+      "recipes": {
+        "iosSim": [
+          "mkdir -p /tmp/d4-examples/onnxruntime-react-native/swh-js && cd /tmp/d4-examples/onnxruntime-react-native/swh-js",
+          "curl -L -o js.tar.gz https://archive.softwareheritage.org/api/1/vault/flat/swh:1:dir:aa1edcc9deed176eb52c9977de0ccdd391baad43/raw/ && tar xzf js.tar.gz",
+          "export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH",
+          "cd <extracted js dir> && npm ci && (cd common && npm ci) && cd react_native && npm ci",
+          "keytool -genkey -v -keystore e2e/android/debug.keystore -alias androiddebugkey -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 999999 -dname 'CN=Android Debug,O=Android,C=US'",
+          "npm run bootstrap",
+          "cd e2e && xcodebuild ARCHS=arm64 ONLY_ACTIVE_ARCH=NO -workspace ios/OnnxruntimeModuleExample.xcworkspace -scheme OnnxruntimeModuleExample -configuration Release -sdk iphonesimulator -derivedDataPath /tmp/d4-dd/ort",
+          "xcrun simctl install IOS_SIMULATOR_UDID /tmp/d4-dd/ort/Build/Products/Release-iphonesimulator/OnnxruntimeModuleExample.app",
+          "xcrun simctl launch IOS_SIMULATOR_UDID com.reactnativeonnxruntimemodule"
+        ],
+        "iosDeviceUnsigned": [
+          "cd <js>/react_native/e2e && xcodebuild -workspace ios/OnnxruntimeModuleExample.xcworkspace -scheme OnnxruntimeModuleExample -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/d4-dd/ort-dev CODE_SIGNING_ALLOWED=NO build"
+        ],
+        "androidApk": [
+          "cd <js>/react_native/e2e/android",
+          "JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home ANDROID_HOME=$HOME/Library/Android/sdk ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a",
+          "adb -s emulator-5554 install -r app/build/outputs/apk/release/app-release.apk",
+          "adb -s emulator-5554 shell am start -n com.reactnativeonnxruntimemodule/.MainActivity"
+        ]
+      },
+      "guesses": [
+        "SWH vault flat bundle is a tar.gz of the directory (vault cooking was still 'new' at writing time)",
+        "MainActivity name",
+        "release signing uses debug keystore (signingConfigs.debug present)",
+        "RN 0.73 iOS build failure on Xcode 27 is inferred from known RN <= 0.76 issues, not verified",
+        "-PreactNativeArchitectures overrides gradle.properties"
+      ]
+    },
+    {
+      "tool": "react-native-sherpa-onnx",
+      "pinnedVersion": "0.4.4",
+      "repo": "https://github.com/XDcobra/react-native-sherpa-onnx",
+      "ref": {
+        "tag": "v0.4.4",
+        "commit": "67ca2e5122ecb3972bbb58f4bd1fdc510496e692"
+      },
+      "examplePath": "example",
+      "otherExamples": [],
+      "type": "bare-rn-cli",
+      "rnVersion": "0.83.0",
+      "expoVersion": null,
+      "packageManager": "yarn 4.11.0 (vendored yarnPath, workspaces root + example, nodeLinker node-modules), Node 22.20 (.nvmrc)",
+      "monorepoPrebuild": "no JS build; native prebuilts downloaded at pod install (setup-ios-framework.sh from podspec: sherpa-onnx-ios-v1.12.35-1, FFmpeg, libarchive) and at Gradle build (AARs from xdcobra.github.io/maven); models downloaded by Gradle preBuild task and an Xcode Run Script phase; submodules not needed",
+      "documentedSteps": true,
+      "iosBundleId": "com.xdcobra.voiceexample",
+      "androidApplicationId": "com.xdcobra.voicelab",
+      "androidLaunchActivity": "com.xdcobra.voiceexample.MainActivity",
+      "needsModelDownload": "yes, at build time (download-models.js: piper TTS, whisper-tiny, silero VAD, diarization, gtcrn, spleeter) and in-app downloads; Android bundled models live in a PAD asset pack (needs bundletool installDebugWithPad)",
+      "needsApiKey": false,
+      "needsPhysicalPhone": {
+        "value": false,
+        "reason": "CPU ONNX; bench ran sherpa STT/TTS on simulator and arm64 emulator; phone only for live mic quality / NNAPI / QNN"
+      },
+      "expectedIos": "likely",
+      "expectedAndroid": "likely",
+      "exampleUsesPinnedVersion": {
+        "value": true,
+        "how": "yarn workspace; react-native.config.js autolinks root '..' and Metro monorepo config resolves the library source at tag v0.4.4"
+      },
+      "blockers": [
+        "example ndkVersion default 29.0.14206865 not installed (26.1/27.0/27.1 present); AGP auto-install or override",
+        "Gradle 8.13: JDK 17/21 not 25",
+        "release signing needs RELEASE_* props unless -PdisableReleaseSigning=true",
+        "Android plain APK lacks the PAD asset-pack models; installDebugWithPad needs bundletool",
+        "Xcode build phases download models via node (network, .xcode.env NODE_BINARY)",
+        "CONTRIBUTING names SherpaOnnxExample.xcworkspace; actual VoiceLabOfflineTools.xcworkspace",
+        "no DEVELOPMENT_TEAM for signed phone build"
+      ],
+      "recipes": {
+        "iosSim": [
+          "export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH",
+          "cd /tmp/d4-examples/react-native-sherpa-onnx/repo && corepack enable && yarn install",
+          "cd example/ios && pod install",
+          "xcodebuild -workspace VoiceLabOfflineTools.xcworkspace -scheme VoiceLabOfflineTools -configuration Release -sdk iphonesimulator -destination 'id=IOS_SIMULATOR_UDID' -derivedDataPath /tmp/d4-dd/sherpa build",
+          "xcrun simctl install IOS_SIMULATOR_UDID /tmp/d4-dd/sherpa/Build/Products/Release-iphonesimulator/VoiceLabOfflineTools.app",
+          "xcrun simctl launch IOS_SIMULATOR_UDID com.xdcobra.voiceexample"
+        ],
+        "iosDeviceUnsigned": [
+          "cd /tmp/d4-examples/react-native-sherpa-onnx/repo/example/ios && xcodebuild -workspace VoiceLabOfflineTools.xcworkspace -scheme VoiceLabOfflineTools -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/d4-dd/sherpa-dev CODE_SIGNING_ALLOWED=NO build"
+        ],
+        "androidApk": [
+          "cd /tmp/d4-examples/react-native-sherpa-onnx/repo/example/android",
+          "JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home ANDROID_HOME=$HOME/Library/Android/sdk ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a -PdisableReleaseSigning=true",
+          "adb -s emulator-5554 install -r app/build/outputs/apk/release/app-release.apk",
+          "adb -s emulator-5554 shell am start -n com.xdcobra.voicelab/com.xdcobra.voiceexample.MainActivity"
+        ]
+      },
+      "guesses": [
+        ".app product name VoiceLabOfflineTools (target name)",
+        "AGP auto-downloads NDK 29 if SDK licenses accepted",
+        "whether rootProject.ext ndkVersion can be overridden by -P property (it reads rootProject.ext only)"
+      ]
+    },
+    {
+      "tool": "whisper.rn",
+      "pinnedVersion": "0.7.4",
+      "repo": "https://github.com/mybigday/whisper.rn",
+      "ref": {
+        "tag": "v0.7.4",
+        "commit": "4d750cb7917973c2528a46cd3902dfe4ebbcbe7f",
+        "whisperCppSubmodule": "978113305b2ead22249b881deafa131dc8884911"
+      },
+      "examplePath": "example",
+      "otherExamples": [],
+      "type": "bare React Native (ios/ and android/ committed), whisper.cpp built from source",
+      "rnVersion": "0.84.1",
+      "expoVersion": null,
+      "packageManager": "yarn 1.22.22 (yarn.lock in root and example), patch-package postinstall in example",
+      "monorepoPrebuild": "yarn && yarn bootstrap (git submodule whisper.cpp, sync/prefix ggml sources into cpp/, patches, yarn example install, downloads ggml-base.bin + silero VAD + ggml-base-encoder.mlmodelc + jfk.wav into example/assets); yarn example pods",
+      "documentedSteps": true,
+      "iosBundleId": "org.reactjs.native.example.RNWhisperExample",
+      "androidApplicationId": "com.rnwhisperexample",
+      "androidLaunchActivity": "com.rnwhisperexample/.MainActivity",
+      "needsModelDownload": "at bootstrap (base model + VAD + Core ML encoder bundled as assets); Parakeet screen downloads 356 MB+ at runtime (optional)",
+      "needsApiKey": false,
+      "needsPhysicalPhone": {
+        "value": false,
+        "reason": "file transcription of the bundled jfk.wav runs on simulator and emulator; realtime mic and Metal/Core ML ANE performance only meaningful on a phone"
+      },
+      "expectedIos": "likely",
+      "expectedAndroid": "likely",
+      "exampleUsesPinnedVersion": {
+        "value": true,
+        "how": "imports '../../src' and react-native.config.js root '..' -> checked-out tag 0.7.4; committed example/ios/Podfile.lock says whisper-rn 0.6.0 (stale)"
+      },
+      "blockers": [
+        "DEVELOPMENT_TEAM 5427S6C58K hard-coded on the app target",
+        "bootstrap required (assets required by the JS are not committed); needs network for submodule and ~300 MB of models",
+        "4 Android ABIs compiled from source by default (override with -PreactNativeArchitectures=arm64-v8a)",
+        "RN 0.84.1 under Xcode 27.2 unverified",
+        "default java 25; use JDK 17",
+        "stale Podfile.lock (0.6.0)"
+      ],
+      "recipes": {
+        "setup": [
+          "export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH",
+          "export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home ANDROID_HOME=$HOME/Library/Android/sdk",
+          "cd /tmp/d4-examples/whisper.rn/repo",
+          "npx yarn@1.22.22 install",
+          "npx yarn@1.22.22 bootstrap",
+          "npx yarn@1.22.22 example pods"
+        ],
+        "iosSim": [
+          "cd /tmp/d4-examples/whisper.rn/repo/example/ios",
+          "xcodebuild -workspace RNWhisperExample.xcworkspace -scheme RNWhisperExample -configuration Release -sdk iphonesimulator -destination 'id=IOS_SIMULATOR_UDID' -derivedDataPath /tmp/d4-dd/whisperrn-ios-sim build",
+          "xcrun simctl install IOS_SIMULATOR_UDID /tmp/d4-dd/whisperrn-ios-sim/Build/Products/Release-iphonesimulator/RNWhisperExample.app",
+          "(launch with argent launch-app org.reactjs.native.example.RNWhisperExample)"
+        ],
+        "iosDeviceUnsigned": [
+          "cd /tmp/d4-examples/whisper.rn/repo/example/ios",
+          "xcodebuild -workspace RNWhisperExample.xcworkspace -scheme RNWhisperExample -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/d4-dd/whisperrn-ios-dev CODE_SIGNING_ALLOWED=NO build"
+        ],
+        "androidApk": [
+          "cd /tmp/d4-examples/whisper.rn/repo/example/android",
+          "./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a",
+          "adb install -r app/build/outputs/apk/release/app-release.apk",
+          "adb shell am start -n com.rnwhisperexample/.MainActivity"
+        ]
+      },
+      "guesses": [
+        "npx yarn@1.22.22 substitutes for a global yarn 1",
+        "RN 0.84.1 compiles with Xcode 27.2",
+        "release APK signed with committed debug.keystore installs on emulator and S23"
+      ]
+    },
+    {
+      "tool": "react-native-fast-tflite",
+      "pinnedVersion": "3.0.1",
+      "repo": "https://github.com/margelo/react-native-fast-tflite",
+      "ref": {
+        "tag": "v3.0.1",
+        "commit": "51fa54a0ca5358dfb63cb4578f753ec7e43cb951",
+        "npmGitHead": "0a530982a414dffb60ae3dfe038359ba537b9d66",
+        "note": "gitHead is the parent of the tag commit; the only diff is the package.json version bump 3.0.0 -> 3.0.1"
+      },
+      "examplePath": "example",
+      "otherExamples": [],
+      "type": "bare-rn-cli",
+      "rnVersion": "0.85.0-rc.5",
+      "expoVersion": null,
+      "packageManager": "yarn 1.22.19 (root packageManager); example has both yarn.lock and bun.lock; example installed via yarn --cwd example",
+      "monorepoPrebuild": "none beyond root yarn + example yarn + pod install; nitrogen/generated is committed",
+      "documentedSteps": true,
+      "iosBundleId": "com.margelo.nitro.tflite.example",
+      "androidApplicationId": "com.margelo.nitro.tflite.example",
+      "androidLaunchActivity": ".MainActivity",
+      "needsModelDownload": "no, EfficientDet bundled as asset",
+      "needsApiKey": false,
+      "needsPhysicalPhone": {
+        "value": "partly",
+        "reason": "camera demo: iOS simulator has no camera (shows 'No Camera available.', model still loads); Android emulator virtual camera can drive the frame processor; inference output only in logs"
+      },
+      "expectedIos": "likely",
+      "expectedAndroid": "likely",
+      "exampleUsesPinnedVersion": {
+        "value": true,
+        "how": "no dependency entry; react-native.config.js autolinks root '..' and Metro watches '..' (repo at tag = 3.0.1); Podfile.lock stale at 3.0.0"
+      },
+      "blockers": [
+        "RN 0.85.0-rc.5 (release candidate) on Xcode 27.2 - untested combination",
+        "hard-coded DEVELOPMENT_TEAM B3P8HDC2S6 (only for signed phone builds)",
+        "Gemfile pins CocoaPods 1.15.2 / xcodeproj < 1.26 (bundle exec path); system pod 1.17.0 likely fine",
+        "Gradle 9.3.1 wrapper: use JDK 17/21, not default 25",
+        "reactNativeArchitectures lists 4 ABIs (override to arm64-v8a)"
+      ],
+      "recipes": {
+        "iosSim": [
+          "export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH",
+          "cd /tmp/d4-examples/react-native-fast-tflite/repo && yarn && yarn --cwd example",
+          "cd example/ios && pod install",
+          "xcodebuild -workspace TfliteExample.xcworkspace -scheme TfliteExample -configuration Release -sdk iphonesimulator -destination 'id=IOS_SIMULATOR_UDID' -derivedDataPath /tmp/d4-dd/tflite build",
+          "xcrun simctl install IOS_SIMULATOR_UDID /tmp/d4-dd/tflite/Build/Products/Release-iphonesimulator/TfliteExample.app",
+          "xcrun simctl launch --console-pty IOS_SIMULATOR_UDID com.margelo.nitro.tflite.example"
+        ],
+        "iosDeviceUnsigned": [
+          "cd /tmp/d4-examples/react-native-fast-tflite/repo/example/ios && xcodebuild -workspace TfliteExample.xcworkspace -scheme TfliteExample -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/d4-dd/tflite-dev CODE_SIGNING_ALLOWED=NO build"
+        ],
+        "androidApk": [
+          "cd /tmp/d4-examples/react-native-fast-tflite/repo/example/android",
+          "JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home ANDROID_HOME=$HOME/Library/Android/sdk ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a",
+          "adb -s emulator-5554 install -r app/build/outputs/apk/release/app-release.apk",
+          "adb -s emulator-5554 shell am start -n com.margelo.nitro.tflite.example/.MainActivity"
+        ]
+      },
+      "guesses": [
+        "release build signed with debug keystore (RN template)",
+        "scheme name TfliteExample (from workspace name)",
+        "MainActivity class name (RN template)"
+      ]
+    },
+    {
+      "tool": "expo-ai-kit",
+      "pinnedVersion": "0.18.2",
+      "repo": "https://github.com/saidkaban/expo-ai-kit",
+      "ref": {
+        "tag": "v0.18.2",
+        "commit": "5567b82f97f0d2766e47f5662bf7e5fa447e10e1",
+        "matchesNpmGitHead": true
+      },
+      "examplePath": "example",
+      "otherExamples": [
+        "docs/app/examples (docs-site snippets, not an app)"
+      ],
+      "type": "Expo prebuild (CNG, no tracked ios/android)",
+      "rnVersion": "0.85.3",
+      "expoVersion": "~56.0.8",
+      "packageManager": "npm (lockfileVersion 3, root and example)",
+      "monorepoPrebuild": "root `npm ci && npm run build` (expo-module build -> build/, untracked) before `cd example && npm ci`; pod install prepare_command downloads CLiteRTLM.xcframework v0.12.0 (~122 MB) when llm is enabled",
+      "documentedSteps": false,
+      "documentedStepsNote": "README points to the docs site; exact steps only in .github/workflows/ci.yml",
+      "iosBundleId": "com.saidkaban.example",
+      "androidApplicationId": "com.saidkaban.example",
+      "androidLaunchActivity": "com.saidkaban.example/.MainActivity",
+      "needsModelDownload": "yes for the downloadable LLM (gemma-e2b, ~2.5 GB, in-app); Android embeddings model (EmbeddingGemma ~184 MB); built-in OS models otherwise",
+      "needsApiKey": false,
+      "needsPhysicalPhone": {
+        "value": true,
+        "reason": "built-in LLM: Apple Foundation Models need an Apple Intelligence iPhone (sim fails with LanguageModelError -1); Gemini Nano needs an AICore device (none available, S23 unsupported). App launch, LiteRT-LM CPU download/generation, OCR (iOS sim) and ML Kit vision/speech (emulator) can be checked without a phone"
+      },
+      "expectedIos": "likely",
+      "expectedAndroid": "likely",
+      "exampleUsesPinnedVersion": {
+        "value": true,
+        "how": "file:.. link to the tag checkout (0.18.2); example/package-lock.json metadata says 0.16.0 for '..' (stale)"
+      },
+      "blockers": [
+        "Expo SDK 56 / RN 0.85.3 with Xcode 27.2: iOS 27 SDK requires UIKit scene lifecycle; SDK 56 may not adopt it (possible launch crash on iOS 27 runtime; use iOS 18.x sim runtime if so) - guess",
+        "newArchEnabled false (legacy architecture) on RN 0.85",
+        "build/ not tracked: library must be built first",
+        "default java is 25; CI uses JDK 17",
+        "network download of LiteRT-LM xcframework at pod install",
+        "stale example lockfile entry for '..' (0.16.0) may break npm ci - guess"
+      ],
+      "recipes": {
+        "iosSim": [
+          "export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH",
+          "cd /tmp/d4-examples/expo-ai-kit/repo && npm ci && npm run build",
+          "cd example && npm ci",
+          "npx expo prebuild --platform ios --no-install",
+          "cd ios && pod install && cd ..",
+          "xcodebuild -workspace ios/example.xcworkspace -scheme example -configuration Debug -sdk iphonesimulator -destination 'id=IOS_SIMULATOR_UDID' -derivedDataPath /tmp/d4-dd/expo-ai-kit-sim build",
+          "xcrun simctl install IOS_SIMULATOR_UDID /tmp/d4-dd/expo-ai-kit-sim/Build/Products/Debug-iphonesimulator/example.app",
+          "npx expo start --dev-client & xcrun simctl launch IOS_SIMULATOR_UDID com.saidkaban.example"
+        ],
+        "iosDeviceUnsigned": [
+          "cd /tmp/d4-examples/expo-ai-kit/repo/example",
+          "xcodebuild -workspace ios/example.xcworkspace -scheme example -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/d4-dd/expo-ai-kit-dev CODE_SIGNING_ALLOWED=NO build"
+        ],
+        "androidApk": [
+          "export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH ANDROID_HOME=$HOME/Library/Android/sdk JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home",
+          "cd /tmp/d4-examples/expo-ai-kit/repo/example && npx expo prebuild --platform android --no-install",
+          "cd android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon",
+          "adb -s emulator-5554 install -r app/build/outputs/apk/release/app-release.apk",
+          "adb -s emulator-5554 shell am start -n com.saidkaban.example/.MainActivity"
+        ]
+      },
+      "guesses": [
+        "workspace/scheme/product name 'example' (from app slug/name)",
+        "release APK signed with the template debug keystore",
+        "launch activity .MainActivity (Expo template default)",
+        "Expo 56 + iOS 27 scene-lifecycle risk"
+      ]
+    },
+    {
+      "tool": "expo-ai",
+      "pinnedVersion": "0.1.2",
+      "repo": "https://github.com/expo/expo",
+      "ref": {
+        "tag": null,
+        "branch": "sdk-58",
+        "commit": "fdf7ef1fcd819ab0bdfabde5df15b47062138247",
+        "note": "merge commit of PR #52278 'Version packages (sdk-58)' that published 0.1.2; npm has no gitHead"
+      },
+      "examplePath": "apps/bare-expo (host) + apps/native-component-list/src/screens/AI (expo-ai demo screens)",
+      "otherExamples": [
+        "apps/expo-go (needs API tokens)",
+        "docs/pages/versions/unversioned/sdk/ai.mdx code snippets"
+      ],
+      "type": "bare RN app in Expo pnpm monorepo (tracked ios/ + android/)",
+      "rnVersion": "0.88.0",
+      "expoVersion": "workspace (SDK 58 line)",
+      "packageManager": "pnpm 12.2.1 (devEngines; not installed locally, corepack available)",
+      "monorepoPrebuild": "full clone; `pnpm install` at root (prepare = ./bin/expo-turbo build of all packages); direnv .envrc env (EXPO_USE_SOURCE=1, EXPO_ROOT_DIR); Android: `pnpm run setup:native` (git submodule react-native-lab/react-native over SSH, sdkmanager); pod install in apps/bare-expo/ios",
+      "documentedSteps": true,
+      "documentedStepsNote": "CONTRIBUTING.md + apps/bare-expo/README.md (`pnpm ios` / `pnpm android`); generic SDK workflow, not expo-ai specific",
+      "iosBundleId": "dev.expo.Payments",
+      "androidApplicationId": "dev.expo.payments",
+      "androidLaunchActivity": "dev.expo.payments/.MainActivity",
+      "needsModelDownload": "no (OS-managed)",
+      "needsApiKey": false,
+      "needsPhysicalPhone": {
+        "value": true,
+        "reason": "Apple FM generation fails on the iOS 27 simulator (bench); Gemini Nano unavailable on emulator and S23; sim/emulator only show the Availability screen"
+      },
+      "expectedIos": "unlikely",
+      "expectedAndroid": "unlikely",
+      "exampleUsesPinnedVersion": {
+        "value": true,
+        "how": "workspace:* -> packages/expo-ai at fdf7ef1 = 0.1.2"
+      },
+      "blockers": [
+        "huge monorepo: full clone, pnpm 12.2.1 + turbo build of every package",
+        "pnpm not installed; direnv not installed (.envrc env must be exported by hand)",
+        "hard-coded DEVELOPMENT_TEAM C8D8QTF339 and bundle id dev.expo.Payments (device signing needs override)",
+        "react-native-lab submodule uses git@github.com SSH URL (setup:native)",
+        "android gradle.properties builds 4 ABIs, -Xmx8g, configuration cache; JDK 17 recommended (default 25)",
+        "bare-expo links nearly all Expo SDK modules + Skia etc.: long build, many failure points unrelated to expo-ai",
+        "package README calls it 'unpublished private preview'"
+      ],
+      "recipes": {
+        "iosSim": [
+          "export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH",
+          "git clone --branch sdk-58 https://github.com/expo/expo.git /tmp/d4-examples/expo-ai/full && cd /tmp/d4-examples/expo-ai/full && git checkout fdf7ef1fcd819ab0bdfabde5df15b47062138247",
+          "export EXPO_ROOT_DIR=$PWD EXPO_USE_SOURCE=1 PATH=$PWD/bin:$PATH",
+          "corepack enable pnpm && corepack prepare pnpm@12.2.1 --activate",
+          "pnpm install",
+          "cd apps/bare-expo/ios && pod install && cd ..",
+          "xcodebuild -workspace ios/BareExpo.xcworkspace -scheme BareExpo -configuration Debug -sdk iphonesimulator -destination 'id=IOS_SIMULATOR_UDID' -derivedDataPath /tmp/d4-dd/expo-ai-sim build",
+          "xcrun simctl install IOS_SIMULATOR_UDID /tmp/d4-dd/expo-ai-sim/Build/Products/Debug-iphonesimulator/BareExpo.app",
+          "pnpm start & xcrun simctl launch IOS_SIMULATOR_UDID dev.expo.Payments  # then NCL -> AI"
+        ],
+        "iosDeviceUnsigned": [
+          "cd /tmp/d4-examples/expo-ai/full/apps/bare-expo",
+          "xcodebuild -workspace ios/BareExpo.xcworkspace -scheme BareExpo -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/d4-dd/expo-ai-dev CODE_SIGNING_ALLOWED=NO DEVELOPMENT_TEAM= build"
+        ],
+        "androidApk": [
+          "export ANDROID_HOME=$HOME/Library/Android/sdk ANDROID_SDK_ROOT=$HOME/Library/Android/sdk JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home",
+          "cd /tmp/d4-examples/expo-ai/full && git submodule update --init  # documented via `pnpm run setup:native`; SSH URL may need rewriting to https",
+          "cd apps/bare-expo/android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon",
+          "adb -s emulator-5554 install -r app/build/outputs/apk/release/app-release.apk",
+          "adb -s emulator-5554 shell am start -n dev.expo.payments/.MainActivity"
+        ]
+      },
+      "guesses": [
+        "scheme name BareExpo (workspace BareExpo.xcworkspace is from package.json edit:ios)",
+        "release APK signing config (may need debug variant: assembleDebug + Metro)",
+        "whether the submodule is needed for an Android build at this commit",
+        "app product name BareExpo.app"
+      ]
+    },
+    {
+      "tool": "expo-local-llm",
+      "pinnedVersion": "0.8.1",
+      "repo": "https://github.com/GijungKim/expo-local-llm",
+      "ref": {
+        "tag": "v0.8.1",
+        "commit": "ee78a5f93a54a97df576d9f555cf87b7b11383e6",
+        "matchesNpmGitHead": true
+      },
+      "examplePath": "example",
+      "otherExamples": [],
+      "type": "Expo prebuild (CNG, no tracked ios/android)",
+      "rnVersion": "0.88.0",
+      "expoVersion": "~58.0.11",
+      "packageManager": "bun (bun.lock root + example; CI bun 1.4.2, local 1.3.14)",
+      "monorepoPrebuild": "root `bun install --frozen-lockfile && bun run build` (build/ untracked) before `cd example && bun install --frozen-lockfile`; no native binary downloads",
+      "documentedSteps": true,
+      "documentedStepsNote": "CONTRIBUTING.md 'Testing on device' (expo run:ios/android --device) + tools/native-check/*.sh used by CI",
+      "iosBundleId": "com.example.expolocalllm",
+      "androidApplicationId": "com.example.expolocalllm",
+      "androidLaunchActivity": "com.example.expolocalllm/.MainActivity",
+      "needsModelDownload": "no (OS-managed Apple FM / Gemini Nano)",
+      "needsApiKey": false,
+      "needsPhysicalPhone": {
+        "value": true,
+        "reason": "generation needs Apple Intelligence on iOS 26+ hardware (sim reports available but fails, bench finding 1) or a Gemini Nano/AICore Android device (emulator and S23 report notEligible); sim/emulator only prove build + launch + availability screen"
+      },
+      "expectedIos": "yes",
+      "expectedAndroid": "yes",
+      "exampleUsesPinnedVersion": {
+        "value": true,
+        "how": "file:.. link to tag checkout (0.8.1)"
+      },
+      "blockers": [
+        "example/bun.lock snapshot of root devDeps is Expo 57 / RN 0.86.3 while root is Expo 58 / RN 0.88: --frozen-lockfile may fail - guess",
+        "local bun 1.3.14 vs CI 1.4.2",
+        "JDK 24+ needs JAVA_TOOL_OPTIONS=--enable-native-access=ALL-UNNAMED (documented in android.sh)",
+        "phone install needs signing of generic bundle id com.example.expolocalllm with a free Personal Team"
+      ],
+      "recipes": {
+        "iosSim": [
+          "export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$HOME/.bun/bin:$PATH",
+          "cd /tmp/d4-examples/expo-local-llm/repo && bun install --frozen-lockfile && bun run build",
+          "cd example && bun install --frozen-lockfile",
+          "CI=1 bunx expo prebuild --clean --no-install --platform ios",
+          "cd ios && pod install && cd ..",
+          "xcodebuild -workspace ios/expolocalllmexample.xcworkspace -scheme expolocalllmexample -configuration Debug -sdk iphonesimulator -destination 'id=IOS_SIMULATOR_UDID' -derivedDataPath /tmp/d4-dd/expo-local-llm-sim build",
+          "xcrun simctl install IOS_SIMULATOR_UDID /tmp/d4-dd/expo-local-llm-sim/Build/Products/Debug-iphonesimulator/expolocalllmexample.app",
+          "bunx expo start --dev-client & xcrun simctl launch IOS_SIMULATOR_UDID com.example.expolocalllm"
+        ],
+        "iosDeviceUnsigned": [
+          "cd /tmp/d4-examples/expo-local-llm/repo/example",
+          "xcodebuild -workspace ios/expolocalllmexample.xcworkspace -scheme expolocalllmexample -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/d4-dd/expo-local-llm-dev CODE_SIGNING_ALLOWED=NO build"
+        ],
+        "androidApk": [
+          "export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$HOME/.bun/bin:$PATH ANDROID_HOME=$HOME/Library/Android/sdk",
+          "cd /tmp/d4-examples/expo-local-llm/repo/example && CI=1 bunx expo prebuild --clean --no-install --platform android",
+          "cd android && JAVA_TOOL_OPTIONS=--enable-native-access=ALL-UNNAMED ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon",
+          "adb -s emulator-5554 install -r app/build/outputs/apk/release/app-release.apk",
+          "adb -s emulator-5554 shell am start -n com.example.expolocalllm/.MainActivity"
+        ]
+      },
+      "guesses": [
+        ".app product name expolocalllmexample",
+        "launch activity .MainActivity (Expo template)",
+        "release APK debug-signed by template",
+        "frozen-lockfile risk in example"
+      ]
+    },
+    {
+      "tool": "mediapipe",
+      "pinnedVersion": "1.2.2 (MediaPipe Tasks; Maven tasks-vision/tasks-audio, SwiftPM MediaPipeTasks v1.2.2)",
+      "repo": "https://github.com/google-ai-edge/mediapipe-samples",
+      "ref": {
+        "tag": null,
+        "branch": "main",
+        "commit": "964f6ba4b2ad7d08e38d897e7e5c1e76a37e948a",
+        "note": "tags v0.1.x are stale; samples are versioned only by main"
+      },
+      "examplePath": "examples/face_detector/android + examples/face_detector/ios",
+      "otherExamples": [
+        "examples/face_landmarker",
+        "examples/image_segmentation",
+        "examples/audio_transcriber",
+        "examples/text_to_speech",
+        "examples/object_detection",
+        "examples/llm_inference"
+      ],
+      "type": "native Gradle project (Kotlin/Compose) + native Xcode project (Swift/UIKit, SwiftPM)",
+      "rnVersion": null,
+      "expoVersion": null,
+      "packageManager": "Gradle 8.14.3 wrapper (AGP 8.13.2, Kotlin 2.2.20); SwiftPM",
+      "monorepoPrebuild": "none; Android needs ../../../android-common (whole repo); models downloaded during build (Gradle task / Xcode run-script download_models.sh)",
+      "documentedSteps": true,
+      "documentedStepsNote": "Android README only; iOS face_detector has no README (undocumented)",
+      "iosBundleId": "com.google.mediapipe.examples.facedetection",
+      "androidApplicationId": "com.google.mediapipe.examples.facedetection",
+      "androidLaunchActivity": "com.google.mediapipe.examples.facedetection/.MainActivity",
+      "needsModelDownload": "at build time (BlazeFace short/full range from Hugging Face), not at launch",
+      "needsApiKey": false,
+      "needsPhysicalPhone": {
+        "value": false,
+        "reason": "Gallery / media library tab runs on emulator (bundled sample_faces.jpg) and simulator; only the live camera tab needs a phone"
+      },
+      "expectedIos": "likely",
+      "expectedAndroid": "yes",
+      "exampleUsesPinnedVersion": {
+        "value": false,
+        "how": "Android pins tasks-vision 1.2.2 (= pinned); iOS uses SwiftPM branch master of google-ai-edge/mediapipe, which currently resolves MediaPipeTasks 1.2.3"
+      },
+      "blockers": [
+        "iOS SwiftPM dependency on branch master (unpinned, resolves 1.2.3 today)",
+        "iOS model download run-script needs network; Xcode user-script sandboxing could block it - guess",
+        "no shared Xcode scheme in repo (xcodebuild autocreates) - guess",
+        "DEVELOPMENT_TEAM empty: device install needs a team",
+        "Gradle 8.14.3 does not run on JDK 25: use JDK 17 or 21",
+        "no iOS README"
+      ],
+      "recipes": {
+        "iosSim": [
+          "cd /tmp/d4-examples/mediapipe/repo/examples/face_detector/ios",
+          "xcodebuild -project FaceDetector.xcodeproj -scheme FaceDetector -configuration Debug -sdk iphonesimulator -destination 'id=IOS_SIMULATOR_UDID' -derivedDataPath /tmp/d4-dd/mediapipe-sim build",
+          "xcrun simctl install IOS_SIMULATOR_UDID /tmp/d4-dd/mediapipe-sim/Build/Products/Debug-iphonesimulator/FaceDetector.app",
+          "xcrun simctl launch IOS_SIMULATOR_UDID com.google.mediapipe.examples.facedetection"
+        ],
+        "iosDeviceUnsigned": [
+          "cd /tmp/d4-examples/mediapipe/repo/examples/face_detector/ios",
+          "xcodebuild -project FaceDetector.xcodeproj -scheme FaceDetector -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/d4-dd/mediapipe-dev CODE_SIGNING_ALLOWED=NO build"
+        ],
+        "androidApk": [
+          "export ANDROID_HOME=$HOME/Library/Android/sdk JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home",
+          "cd /tmp/d4-examples/mediapipe/repo/examples/face_detector/android",
+          "./gradlew :app:verifyModels :app:assembleDebug --no-daemon",
+          "adb -s emulator-5554 install -r app/build/outputs/apk/debug/app-debug.apk",
+          "adb -s emulator-5554 shell am start -n com.google.mediapipe.examples.facedetection/.MainActivity"
+        ]
+      },
+      "guesses": [
+        "scheme FaceDetector autogenerated by xcodebuild",
+        "product FaceDetector.app",
+        "release APK unsigned, so debug APK used for install",
+        "user-script sandboxing not blocking model download"
+      ]
+    }
+  ]
+}

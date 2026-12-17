@@ -1,0 +1,154 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-11-wtools-bfcl-ios-expolocal-200000__expo-local-llm_tools__apple-foundation-models-system__bfcl_simple_260__r0",
+  "planId": "measure-2026-12-11-wtools-bfcl-ios-expolocal-200000",
+  "adapterId": "expo-local-llm/tools",
+  "tool": "expo-local-llm",
+  "toolVersion": "0.8.1",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "apple-foundation-models-system",
+    "name": "Apple Foundation Models (on-device, ~3B)",
+    "file": "",
+    "sha256": "unverified",
+    "bytes": 0,
+    "quant": null,
+    "files": []
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "system",
+    "threads": null,
+    "evidence": "config",
+    "detail": "FoundationModels SystemLanguageModel.default, tools (guided generation of arguments) (OS-managed; compute unit not exposed by expo-local-llm 0.8.1)"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "bfcl:simple_260",
+    "dataset": "bfcl",
+    "params": {
+      "api": "createLLMSession({ tools }) + toolCall event + resolveToolCall + respond; calls recorded in the event listener",
+      "options": {
+        "temperature": 0,
+        "maxTokens": 512
+      },
+      "toolNamesSentToModel": "original",
+      "declaredTools": [
+        "paint_requirement.calculate"
+      ],
+      "paramTypes": "documented",
+      "undeclarableParams": [
+        "paint_requirement.calculate.area:object",
+        "paint_requirement.calculate.exclusion:object"
+      ],
+      "allParametersRequired": true,
+      "packageTools": [
+        {
+          "name": "paint_requirement.calculate",
+          "parameters": {
+            "area": {
+              "type": "string",
+              "description": "The area to be painted."
+            },
+            "exclusion": {
+              "type": "string",
+              "description": "Area not to be painted. Default to not use any exclusion if not specified."
+            },
+            "paint_coverage": {
+              "type": "number",
+              "description": "Coverage area per gallon of the paint in square feet."
+            }
+          }
+        }
+      ],
+      "handlerErrors": [],
+      "capabilities": {
+        "platform": "ios",
+        "backend": "appleFoundationModels",
+        "status": "available",
+        "text": true,
+        "streaming": true,
+        "tools": true,
+        "structuredOutput": true,
+        "structuredOutputMode": "constrained",
+        "experimental": false
+      },
+      "stubDelayMs": 150,
+      "timeToFirstCallMs": 531,
+      "callsFirstTurn": 1,
+      "callsLaterTurns": 0,
+      "firstTurnRule": "calls handed to the app before the first stub returned (stub waits stubDelayMs)",
+      "loopStop": "a call of a later turn is refused, which ends the library loop",
+      "loopStopped": false,
+      "tools": [
+        "paint_requirement.calculate"
+      ],
+      "toolSource": "payload.tools",
+      "singleTurn": true,
+      "toolExecution": "stub result; the framework owns the loop",
+      "singleTurnNote": "framework-owned loop: the stub result is fed back and the model answers once more inside the timed run",
+      "thinking": "n/a",
+      "thinkingDetail": "system model (Apple Foundation Models), no thinking mode",
+      "ttftBasis": "none",
+      "ttftNote": "respond, no stream; see timeToFirstCallMs"
+    }
+  },
+  "timing": {
+    "e2eMs": 3296.263999938965,
+    "clock": "performance.now",
+    "loadColdMs": 6.17662501335144,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-11T19:13:01.487Z",
+  "memory": {
+    "baselineMb": 46.65715026855469,
+    "loadedMb": 51.39152526855469,
+    "peakMb": 84.62592315673828,
+    "metric": "phys_footprint",
+    "peakSamples": 15,
+    "disposedMb": 91.56344604492188,
+    "disposeWaitMs": 0
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "paint_requirement.calculate",
+        "arguments": {
+          "exclusion": "15 sq.ft",
+          "paint_coverage": 350,
+          "area": "20ft * 12ft"
+        },
+        "result": null,
+        "step": 0,
+        "atMs": 531
+      }
+    ],
+    "text": "To calculate the amount of paint required, we first need to determine the total area of the wall to be painted. The wall has a width of 20 feet and a height of 12 feet, so the total area is:\n\n\\[ 20 \\, \\text{ft} \\times 12 \\, \\text{ft} = 240 \\, \\text{sq.ft} \\]\n\nNext, we subtract the area of the window, which is 15 sq.ft. Therefore, the net area to be painted is:\n\n\\[ 240 \\, \\text{sq.ft} - 15 \\, \\text{sq.ft} = 225 \\, \\text{sq.ft} \\]\n\nGiven that 1 gallon of paint covers approximately 350 sq.ft, we can calculate the number of gallons required by dividing the net area by the coverage per gallon:\n\n\\[ \\frac{225 \\, \\text{sq.ft}}{350 \\, \\text{sq.ft/gallon}} \\approx 0.6429 \\]\n\nSince you cannot purchase a fraction of a gallon, you will need to round up to the nearest whole number. Therefore, you will need 1 gallon of paint to cover the wall.",
+    "loopError": null,
+    "libraryToolCalls": []
+  }
+}

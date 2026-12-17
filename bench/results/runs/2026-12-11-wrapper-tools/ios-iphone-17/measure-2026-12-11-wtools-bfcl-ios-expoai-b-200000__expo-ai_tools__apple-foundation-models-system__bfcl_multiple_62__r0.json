@@ -1,0 +1,211 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-11-wtools-bfcl-ios-expoai-b-200000__expo-ai_tools__apple-foundation-models-system__bfcl_multiple_62__r0",
+  "planId": "measure-2026-12-11-wtools-bfcl-ios-expoai-b-200000",
+  "adapterId": "expo-ai/tools",
+  "tool": "expo-ai",
+  "toolVersion": "0.1.2",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "apple-foundation-models-system",
+    "name": "Apple Foundation Models (on-device, ~3B)",
+    "file": "",
+    "sha256": "unverified",
+    "bytes": 0,
+    "quant": null,
+    "files": []
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "system",
+    "threads": null,
+    "evidence": "config",
+    "detail": "FoundationModels SystemLanguageModel.default, native tools (guided generation of arguments); provider apple-foundation-models, model null (OS-managed; compute unit not exposed by expo-ai 0.1.2)"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "bfcl:multiple_62",
+    "dataset": "bfcl",
+    "params": {
+      "api": "createSessionAsync({ tools }) + session.generateStream(prompt, { maximumToolCalls }); calls recorded in execute",
+      "request": {
+        "maximumOutputTokens": 512,
+        "maximumToolCalls": 4
+      },
+      "sampling": "package default (no sampling control in expo-ai 0.1.2)",
+      "toolNamesSentToModel": "underscore",
+      "declaredTools": [
+        "nature_park_find_nearby",
+        "restaurant_find_nearby"
+      ],
+      "packageSchemas": [
+        {
+          "type": "object",
+          "properties": {
+            "features": {
+              "type": "array",
+              "description": "Preferred features in nature park.",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Camping",
+                  "Scenic View",
+                  "Trails",
+                  "Picnic Areas"
+                ]
+              }
+            },
+            "location": {
+              "type": "string",
+              "description": "The city and state, e.g. Boston, MA."
+            }
+          },
+          "required": [
+            "location",
+            "features"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "amenities": {
+              "type": "array",
+              "description": "Preferred amenities in restaurant. Default empty array []",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Delivery",
+                  "Outdoor Seating",
+                  "Vegetarian Options"
+                ]
+              }
+            },
+            "location": {
+              "type": "string",
+              "description": "The city and state, e.g. Boston, MA."
+            }
+          },
+          "required": [
+            "location"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "capabilities": {
+        "provider": "apple-foundation-models",
+        "model": null,
+        "execution": "on-device",
+        "constrainedOutput": "supported",
+        "runtimeToolDeclarations": "supported",
+        "images": "unsupported",
+        "imageTools": "supported",
+        "contextTokens": 4096
+      },
+      "availability": [
+        "available"
+      ],
+      "stubDelayMs": 150,
+      "timeToFirstCallMs": 657,
+      "callsFirstTurn": 1,
+      "callsLaterTurns": 1,
+      "firstTurnRule": "calls handed to the app before the first stub returned (stub waits stubDelayMs)",
+      "loopStop": "a call of a later turn is refused, which ends the library loop",
+      "loopStopped": true,
+      "tools": [
+        "nature_park.find_nearby",
+        "restaurant.find_nearby"
+      ],
+      "toolSource": "payload.tools",
+      "singleTurn": true,
+      "toolExecution": "stub result; the framework owns the loop",
+      "singleTurnNote": "framework-owned loop: the stub result is fed back and the model answers once more inside the timed run",
+      "thinking": "n/a",
+      "thinkingDetail": "system model (Apple Foundation Models / Gemini Nano), no thinking mode",
+      "ttftBasis": "none",
+      "ttftNote": "text snapshots arrive only after the tool call; see timeToFirstCallMs"
+    }
+  },
+  "timing": {
+    "e2eMs": 1281.9681668281555,
+    "clock": "performance.now",
+    "loadColdMs": 1.4514169692993164,
+    "loadWarmMs": 0.7045841217041016,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-11T19:08:22.764Z",
+  "memory": {
+    "baselineMb": 81.87592315673828,
+    "loadedMb": 81.87592315673828,
+    "peakMb": 94.21969604492188,
+    "metric": "phys_footprint",
+    "peakSamples": 8,
+    "disposedMb": 90.51657104492188,
+    "disposeWaitMs": 0
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "nature_park.find_nearby",
+        "arguments": {
+          "location": "Boston, MA",
+          "features": [
+            "Camping",
+            "Scenic View"
+          ]
+        },
+        "result": null,
+        "step": 0,
+        "atMs": 657
+      },
+      {
+        "name": "restaurant.find_nearby",
+        "arguments": {
+          "location": "Boston, MA"
+        },
+        "result": null,
+        "step": 1,
+        "atMs": 1282
+      }
+    ],
+    "text": "",
+    "loopError": null,
+    "libraryToolCalls": [
+      {
+        "type": "tool-start",
+        "toolName": "nature_park_find_nearby"
+      },
+      {
+        "type": "tool-end",
+        "toolName": "nature_park_find_nearby"
+      },
+      {
+        "type": "tool-start",
+        "toolName": "restaurant_find_nearby"
+      }
+    ]
+  }
+}

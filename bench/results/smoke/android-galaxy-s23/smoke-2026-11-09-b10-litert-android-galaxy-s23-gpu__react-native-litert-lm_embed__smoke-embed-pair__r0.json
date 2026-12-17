@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "smoke-2026-11-09-b10-litert-android-galaxy-s23-gpu__react-native-litert-lm_embed__smoke-embed-pair__r0",
+  "planId": "smoke-2026-11-09-b10-litert-android-galaxy-s23-gpu",
+  "adapterId": "react-native-litert-lm/embed",
+  "tool": "react-native-litert-lm",
+  "toolVersion": "0.8.2",
+  "variant": "main",
+  "family": "embed",
+  "model": {
+    "id": "embeddinggemma-2-text-270m-litertlm",
+    "name": "EmbeddingGemma 2 text 270M (LiteRT-LM)",
+    "file": "embeddinggemma-2-text-270m.litertlm",
+    "sha256": "2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb",
+    "bytes": 164626432,
+    "quant": null,
+    "files": [
+      {
+        "name": "embeddinggemma-2-text-270m.litertlm",
+        "sha256": "2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb",
+        "bytes": 164626432
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false
+  },
+  "backend": {
+    "kind": "opencl",
+    "requested": "gpu",
+    "threads": null,
+    "evidence": "config",
+    "detail": "react-native-litert-lm 0.8.2 on LiteRT-LM litertlm-android 0.18.1; requested gpu, passed gpu; device gpuAvailable=true soc=SM8550; bundle backends {\"text\":[\"cpu\",\"gpu\"],\"vision\":[\"cpu\",\"gpu\"],\"audio\":[\"cpu\",\"gpu\"],\"video\":[]}; recommendBackend -> cpu [cpu, gpu]: The bundle prefers cpu > gpu; cpu is the best this device can run.; engine-creation failure falls back to CPU silently (device log only), so this is the request: see the device-log check in docs/tools/react-native-litert-lm.md"
+  },
+  "mode": "smoke",
+  "input": {
+    "id": "smoke-embed-pair",
+    "params": {
+      "api": "createEmbedder().loadModel(path, config) + embedBatch(texts, { normalize: true })",
+      "batch": 3,
+      "apiBatching": true,
+      "taskPrompt": "EmbeddingTask.sentenceSimilarity",
+      "config": {
+        "maxInputLength": 256,
+        "backend": "gpu"
+      },
+      "modelInfo": {
+        "type": "embedding",
+        "backends": {
+          "text": [
+            "cpu",
+            "gpu"
+          ],
+          "vision": [
+            "cpu",
+            "gpu"
+          ],
+          "audio": [
+            "cpu",
+            "gpu"
+          ],
+          "video": []
+        },
+        "embedding": {
+          "dimension": 768,
+          "inputLengthOptions": [
+            128,
+            256,
+            512,
+            1024,
+            2048,
+            8192
+          ],
+          "maxVisionTokenBudget": null,
+          "visionTokenOptions": []
+        },
+        "minRuntimeVersion": null
+      },
+      "device": {
+        "platform": "android",
+        "osVersion": "17",
+        "model": "samsung SM-S911B",
+        "socModel": "SM8550",
+        "socManufacturer": "QTI",
+        "totalMemoryBytes": 7416270848,
+        "gpuAvailable": true,
+        "isEmulator": false
+      },
+      "recommendBackend": {
+        "backend": "cpu",
+        "candidates": [
+          "cpu",
+          "gpu"
+        ],
+        "compatible": true,
+        "reason": "The bundle prefers cpu > gpu; cpu is the best this device can run."
+      }
+    }
+  },
+  "timing": {
+    "e2eMs": 194.2421869970858,
+    "clock": "performance.now",
+    "loadWarmMs": 4254.824269000441,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "pass",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-09T12:47:59.620Z",
+  "output": {
+    "dim": 768,
+    "count": 3,
+    "cosine01": 0.9332990126622999,
+    "cosine02": 0.7149204086028013,
+    "head": [
+      0.01459922082722187,
+      -0.04700421169400215,
+      -0.0033385816495865583,
+      -0.02444520778954029,
+      -0.030386751517653465,
+      0.04421262815594673,
+      0.017749182879924774,
+      -0.0018531957175582647
+    ]
+  },
+  "sanityNote": "dim 768, cos(para) 0.933 > cos(unrelated) 0.715"
+}

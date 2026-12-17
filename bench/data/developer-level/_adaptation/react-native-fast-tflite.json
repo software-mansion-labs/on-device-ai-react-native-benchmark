@@ -1,0 +1,28 @@
+{
+  "tool": "react-native-fast-tflite",
+  "rows": [
+    {
+      "element": "B5",
+      "date": "2026-11-09",
+      "wallHours": 1.75,
+      "toolCalls": 115,
+      "nativeBuilds": 6,
+      "docsLookups": 1,
+      "sourceLookups": 8,
+      "nonExistentApiCalls": 0,
+      "humanInterventions": 2,
+      "note": "Wall clock 08:40-10:25, of which about 40 min waiting for the S23 (locked, then unplugged), about 65 min active. toolCalls approximate (\"about 115\"), 1 task turn plus 2 coordinator messages. nativeBuilds 6, 0 failed, plus 3 prebuilds. sourceLookups 8 package files plus strings / nm on the two TFLite binaries. Interventions: the S23 was busy with B6 and then unplugged (coordinator extended the wait and released the phone); a UI run was started on the S23 by someone else."
+    }
+  ],
+  "totals": {
+    "wallHours": 1.75,
+    "toolCalls": 115,
+    "nativeBuilds": 6,
+    "docsLookups": 1,
+    "sourceLookups": 8,
+    "nonExistentApiCalls": 0,
+    "humanInterventions": 2,
+    "rowsWithMissingData": 0
+  },
+  "frictionSummary": "The build itself went through first time; the time went into explaining runtime behaviour from package source and native logs: no XNNPACK or thread setting on the CPU path, delegates that only echo the request, Core ML options left uninitialised, NaN outputs for fp16 RF-DETR on Core ML, and the Android Java-heap OOM for the 110 MB model (fixed with largeHeap). About 40 min was lost waiting for the S23. The model exports themselves were a separate step (C4)."
+}

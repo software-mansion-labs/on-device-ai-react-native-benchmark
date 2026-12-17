@@ -1,0 +1,294 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-17-d3-structured-android-litert-084405__react-native-litert-lm_structured__qwen3-1.7b-litertlm-wi4b32-rt018.gpu__structured-output_so-receipt-002__r0",
+  "planId": "measure-2026-11-17-d3-structured-android-litert-084405",
+  "adapterId": "react-native-litert-lm/structured",
+  "tool": "react-native-litert-lm",
+  "toolVersion": "0.8.2",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "qwen3-1.7b-litertlm-wi4b32-rt018",
+    "name": "Qwen3 1.7B",
+    "file": "Qwen3-1.7B_dynamic_wi4b32_afp32.litertlm",
+    "sha256": "2a72330b504a6596d53a2c00923c57173b10f1b83e6a541213ffec08d1fc5de8",
+    "bytes": 977184032,
+    "quant": "dynamic_wi4b32_afp32",
+    "files": [
+      {
+        "name": "Qwen3-1.7B_dynamic_wi4b32_afp32.litertlm",
+        "sha256": "2a72330b504a6596d53a2c00923c57173b10f1b83e6a541213ffec08d1fc5de8",
+        "bytes": 977184032
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "opencl",
+    "requested": "gpu",
+    "threads": null,
+    "evidence": "config",
+    "detail": "react-native-litert-lm 0.8.2 on LiteRT-LM litertlm-android 0.18.1; requested gpu, passed gpu; device gpuAvailable=true soc=SM8550; bundle backends {\"text\":[\"cpu\",\"gpu\"],\"vision\":[],\"audio\":[],\"video\":[]}; recommendBackend -> cpu [cpu, gpu]: The bundle prefers cpu > gpu; cpu is the best this device can run.; engine-creation failure falls back to CPU silently (device log only), so this is the request: see the device-log check in docs/tools/react-native-litert-lm.md"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "structured-output:so-receipt-002",
+    "dataset": "structured-output",
+    "params": {
+      "method": "LiteRT-LM constrained decoding (LLGuidance): enableStructuredOutput at load + ExecuteOptions.responseSchema; one generation, no repair",
+      "prompt": "task + \"Answer with a JSON object that conforms to this JSON schema: <schema>\" (B9 wording, without its /no_think suffix: thinking is off through the API)",
+      "config": {
+        "temperature": 0,
+        "topK": 1,
+        "topP": 1,
+        "maxContextTokens": 4096,
+        "maxOutputTokens": 256,
+        "numThreads": 4,
+        "thinking": {
+          "enabled": false
+        },
+        "backend": "gpu",
+        "enableStructuredOutput": true
+      },
+      "executeOptions": {
+        "maxOutputTokens": 512,
+        "responseSchema": {
+          "type": "object",
+          "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+          "properties": {
+            "merchant": {
+              "type": "string",
+              "description": "Store or business name as printed"
+            },
+            "date": {
+              "type": "string",
+              "description": "Purchase date as YYYY-MM-DD"
+            },
+            "time": {
+              "type": "string",
+              "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+            },
+            "currency": {
+              "type": "string",
+              "enum": [
+                "USD",
+                "EUR",
+                "GBP",
+                "PLN",
+                "CHF",
+                "CAD",
+                "AUD",
+                "JPY",
+                "SEK"
+              ],
+              "description": "ISO 4217 code of the amounts; a bare $ means USD"
+            },
+            "items": {
+              "type": "array",
+              "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Item name as printed, without quantity or price"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "description": "Number of units bought; 1 if not shown"
+                  },
+                  "price": {
+                    "type": "number",
+                    "description": "Line total for this item as printed (all units)"
+                  }
+                },
+                "required": [
+                  "name",
+                  "quantity",
+                  "price"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "total": {
+              "type": "number",
+              "description": "Final amount paid as printed, after tax, discounts and tip"
+            },
+            "payment_method": {
+              "type": "string",
+              "enum": [
+                "cash",
+                "card",
+                "mobile",
+                "unknown"
+              ],
+              "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+            }
+          },
+          "required": [
+            "merchant",
+            "date",
+            "time",
+            "currency",
+            "items",
+            "total",
+            "payment_method"
+          ],
+          "additionalProperties": false
+        },
+        "thinking": {
+          "enabled": false
+        }
+      },
+      "libraryStats": {
+        "promptTokens": 441.75,
+        "completionTokens": 69,
+        "totalTokens": 510.75,
+        "timeToFirstToken": 1762.292031,
+        "totalTime": 6984.79557,
+        "tokensPerSecond": 9.878599782699151,
+        "contextTokens": 582,
+        "tokenEvents": null,
+        "outBasis": "none",
+        "note": "promptTokens = chars/4 (both OS); completionTokens = chars/4 on Android, engine decode count on iOS; tokens.in = contextTokens - out"
+      },
+      "modelInfo": {
+        "type": "llm",
+        "modalities": {
+          "text": true,
+          "vision": false,
+          "audio": false,
+          "video": false
+        },
+        "maxContextTokens": 4096,
+        "minRuntimeVersion": null,
+        "backends": {
+          "text": [
+            "cpu",
+            "gpu"
+          ],
+          "vision": [],
+          "audio": [],
+          "video": []
+        },
+        "llm": {
+          "supportsThinking": false,
+          "supportsFunctionCalling": false,
+          "speculativeDecoding": false,
+          "samplerDefaults": {
+            "type": "topP",
+            "temperature": 0.6000000238418579,
+            "topK": 20,
+            "topP": 0.949999988079071
+          },
+          "maxVisionTokenBudget": null,
+          "visionTokenOptions": []
+        }
+      },
+      "device": {
+        "platform": "android",
+        "osVersion": "17",
+        "model": "samsung SM-S911B",
+        "socModel": "SM8550",
+        "socManufacturer": "QTI",
+        "totalMemoryBytes": 7416266752,
+        "gpuAvailable": true,
+        "isEmulator": false
+      },
+      "recommendBackend": {
+        "backend": "cpu",
+        "candidates": [
+          "cpu",
+          "gpu"
+        ],
+        "compatible": true,
+        "reason": "The bundle prefers cpu > gpu; cpu is the best this device can run."
+      },
+      "runtime": "litertlm-android 0.18.1",
+      "maxNewTokens": 512,
+      "thinking": "off:api",
+      "thinkingDetail": "LiteRT-LM ExecuteOptions/LLMConfig thinking: { enabled } (bundle chat template enable_thinking)",
+      "thinkStrip": {
+        "blocks": 0,
+        "emptyBlocks": 0,
+        "chars": 0,
+        "inTokensOut": false
+      },
+      "ttftBasis": "stream"
+    }
+  },
+  "timing": {
+    "e2eMs": 7016.9452059865,
+    "clock": "performance.now",
+    "loadColdMs": 20399.222492992878,
+    "loadWarmMs": null,
+    "ttftMs": 1770.9417179971933,
+    "engineMs": 6984.79557,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-17T10:09:19.858Z",
+  "memory": {
+    "baselineMb": 165.2861328125,
+    "loadedMb": 3964.3896484375,
+    "peakMb": 3964.3896484375,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 187.0029296875,
+    "disposeWaitMs": 0
+  },
+  "tokens": {
+    "in": null,
+    "out": null,
+    "source": "library"
+  },
+  "output": {
+    "raw": "{\"merchant\":\"Greenfield Market\",\"date\":\"2027-05-23\",\"time\":\"18:45\",\"currency\":\"USD\",\"items\":[{\"name\":\"Lemons\",\"quantity\":2,\"price\":1.25},{\"name\":\"Sourdough loaf\",\"quantity\":1,\"price\":4.99},{\"name\":\"Yogurt cup\",\"quantity\":3,\"price\":0.89}],\"total\":10.97,\"payment_method\":\"cash\"}",
+    "json": {
+      "merchant": "Greenfield Market",
+      "date": "2027-05-23",
+      "time": "18:45",
+      "currency": "USD",
+      "items": [
+        {
+          "name": "Lemons",
+          "quantity": 2,
+          "price": 1.25
+        },
+        {
+          "name": "Sourdough loaf",
+          "quantity": 1,
+          "price": 4.99
+        },
+        {
+          "name": "Yogurt cup",
+          "quantity": 3,
+          "price": 0.89
+        }
+      ],
+      "total": 10.97,
+      "payment_method": "cash"
+    },
+    "parse": "constrained",
+    "valid": true,
+    "validationErrors": []
+  }
+}

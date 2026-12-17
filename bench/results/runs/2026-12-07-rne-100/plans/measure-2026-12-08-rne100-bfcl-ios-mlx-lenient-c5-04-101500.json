@@ -1,0 +1,216 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-08-rne100-bfcl-ios-mlx-lenient-c5-04-101500",
+ "mode": "measure",
+ "description": "RNE 1.0.0, Qwen3 MLX in chunks of 5 cases with an app restart between them (memory grows per new input length, the full plan is killed): cases 16-20 of measure-2026-12-07-rne100-bfcl-ios-mlx-lenient-231500",
+ "createdAt": "2026-12-01T09:30:00Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-executorch/tools-lenient",
+   "modelId": "qwen3-1.7b-rne-mlx-int4-v100",
+   "inputs": [
+    {
+     "id": "bfcl:simple_116",
+     "dataset": "bfcl",
+     "text": "What's the probability of drawing a king from a well shuffled standard deck of 52 cards?",
+     "payload": {
+      "tools": [
+       {
+        "name": "probabilities.calculate_single",
+        "description": "Calculate the probability of an event.",
+        "parameters": {
+         "properties": {
+          "event_outcomes": {
+           "description": "The number of outcomes where the event occurs.",
+           "type": "integer"
+          },
+          "round": {
+           "description": "Round the answer to a specified number of decimal places. Defaults to 2.",
+           "type": "integer"
+          },
+          "total_outcomes": {
+           "description": "The total number of outcomes.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "total_outcomes",
+          "event_outcomes"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_123",
+     "dataset": "bfcl",
+     "text": "Perform a two-sample t-test to determine if there is a significant difference between the mean of group1 (e.g., 12.4, 15.6, 11.2, 18.9) and group2 (e.g., 10.5, 9.8, 15.2, 13.8) at the significance level 0.05.",
+     "payload": {
+      "tools": [
+       {
+        "name": "hypothesis_testing.two_sample_t_test",
+        "description": "Perform a two-sample t-test to determine if there is a significant difference between the means of two independent samples.",
+        "parameters": {
+         "properties": {
+          "alpha": {
+           "description": "Significance level for the t-test. Default is 0.05.",
+           "type": "number"
+          },
+          "group1": {
+           "description": "Sample observations from group 1.",
+           "items": {
+            "type": "number"
+           },
+           "type": "array"
+          },
+          "group2": {
+           "description": "Sample observations from group 2.",
+           "items": {
+            "type": "number"
+           },
+           "type": "array"
+          }
+         },
+         "required": [
+          "group1",
+          "group2"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_134",
+     "dataset": "bfcl",
+     "text": "Predict the total expected profit of stocks XYZ in 5 years given I have invested $5000 and annual return rate is 7%.",
+     "payload": {
+      "tools": [
+       {
+        "name": "investment.predictProfit",
+        "description": "Predict the profit for given investment after specified number of years.",
+        "parameters": {
+         "properties": {
+          "annual_return": {
+           "description": "The annual return rate of the investment.",
+           "type": "number"
+          },
+          "investment_amount": {
+           "description": "The amount invested in dollars.",
+           "type": "integer"
+          },
+          "years": {
+           "description": "The time period in years for which the investment is made.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "investment_amount",
+          "annual_return",
+          "years"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_136",
+     "dataset": "bfcl",
+     "text": "Find the compound interest for an investment of $10000 with an annual interest rate of 5% compounded monthly for 5 years.",
+     "payload": {
+      "tools": [
+       {
+        "name": "compound_interest",
+        "description": "Calculate compound interest for a certain time period.",
+        "parameters": {
+         "properties": {
+          "annual_rate": {
+           "description": "The interest rate for a year as a percentage.",
+           "type": "number"
+          },
+          "compounding_freq": {
+           "description": "The number of times that interest is compounded per unit period.",
+           "enum": [
+            "monthly",
+            "quarterly",
+            "annually"
+           ],
+           "type": "string"
+          },
+          "principal": {
+           "description": "The initial amount of money that was invested or loaned out.",
+           "type": "integer"
+          },
+          "time_in_years": {
+           "description": "The time the money is invested for in years.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "principal",
+          "annual_rate",
+          "compounding_freq",
+          "time_in_years"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_139",
+     "dataset": "bfcl",
+     "text": "What is the estimated return on a mutual fund, given that it has a yearly yield of 5%, an investment amount of $2000 and a time period of 3 years?",
+     "payload": {
+      "tools": [
+       {
+        "name": "estimate_mutual_fund_return",
+        "description": "Calculate the estimated return on a mutual fund given the yearly yield, the investment amount and the time period.",
+        "parameters": {
+         "properties": {
+          "investment_amount": {
+           "description": "The initial investment amount in the mutual fund.",
+           "type": "integer"
+          },
+          "yearly_yield": {
+           "description": "The yearly yield of the mutual fund as a percentage.",
+           "type": "number"
+          },
+          "years": {
+           "description": "The time period for which the investment is made in years.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "yearly_yield",
+          "investment_amount",
+          "years"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

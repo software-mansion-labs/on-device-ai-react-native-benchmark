@@ -1,0 +1,61 @@
+{
+  "tool": "expo-ai-kit",
+  "pinnedVersion": "0.18.2",
+  "repo": "https://github.com/saidkaban/expo-ai-kit",
+  "ref": "v0.18.2 (5567b82f97f0d2766e47f5662bf7e5fa447e10e1)",
+  "examplePath": "example/",
+  "projectType": "Expo prebuild (CNG) app, Expo ~56.0.8, RN 0.85.3, old architecture (newArchEnabled false), npm",
+  "libraryVersionInExample": "0.18.2: example/package.json has \"expo-ai-kit\": \"file:..\" and the root was built from the v0.18.2 checkout; `pod install` listed 'Installing ExpoAiKit (0.18.2)'; LiteRT-LM CLiteRTLM.xcframework downloaded by the podspec prepare_command into ios/Vendor",
+  "documentedSteps": "no user-facing steps (README points to the docs site; AGENTS.md only says `npm run build`); the exact recipe exists only in .github/workflows/ci.yml (Node 20, Java 17: npm ci, npm run build, example npm ci, expo prebuild --no-install, pod install, xcodebuild sim / gradlew compileDebugKotlin), which was followed",
+  "date": "2026-11-23",
+  "machine": "macOS 26.7.3 (25G342), Xcode 27.2 (27B52), Swift 6.4.2, CocoaPods 1.17.0; Node v20.20.2 (CI version); Java: zulu 17 (CI version)",
+  "ios": {
+    "value": "after-fixes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "ok",
+    "launched": true,
+    "ranOn": "iOS simulator iPhone 16 Pro Max (D4-C iOS18, created for this run) iOS 18.6 (22G86); on iOS 27.0 it does not launch",
+    "fixes": [
+      "Bumped the Expo SDK 56 patch versions in example/package.json + package-lock.json (`npm i expo@~56.0.24 && npx expo install --fix`: expo ~56.0.8 -> ~56.0.24, expo-build-properties -> ~56.0.27, expo-constants -> ~56.0.27, expo-dev-client -> ~56.0.28), which pulls expo-modules-jsi 56.0.14 instead of 56.0.7. With the lockfile versions, Xcode 27.2 / Swift 6.4.2 fails: 'expo-modules-jsi/apple/Sources/ExpoModulesJSI/Runtime/JavaScriptRuntime.swift:242:74: error: a C function pointer can only be formed from a reference to a 'func' or a literal closure'",
+      "After the bump, deleted the generated ios/Podfile.lock and re-ran pod install (CocoaPods refused: 'You should run pod update ExpoFont')",
+      "Ran the app on an iOS 18.6 simulator runtime instead of iOS 27.0: on the iOS 27.0 simulator the app is killed at launch with 'Application failed to launch: UIScene life cycle is required for apps built with this SDK' (Expo SDK 56 template has no scene lifecycle; built with the iOS 27.2 SDK)"
+    ],
+    "undocumentedSteps": [
+      "The first `pod install` crashed with Errno::ENOENT in the shared CocoaPods cache (~/Library/Caches/CocoaPods/.../React-Core-prebuilt/.../InspectorInterfaces.h), most likely a race with other agents' concurrent pod installs; a plain re-run succeeded (environmental, not a project fix)"
+    ],
+    "blocker": null,
+    "inferenceTried": "iOS 18.6 sim: 'Send' with active model apple-fm left the reply at '…' (Apple Foundation Models need iOS 26+ with Apple Intelligence); status lines show speech-to-text unavailable (os-version), vision cutout/labels/faces unavailable (device), OCR available. Gemma 4 E2B LiteRT-LM download (2.59 GB) not tried.",
+    "screenshot": "bench/docs/data/d4-examples/expo-ai-kit.ios.png",
+    "commands": [
+      "git clone --depth 1 --branch v0.18.2 https://github.com/saidkaban/expo-ai-kit.git",
+      "PATH=node v20.20.2: npm ci && npm run build && cd example && npm ci",
+      "npx expo prebuild --platform ios --no-install && cd ios && pod install   (re-run once after the cache ENOENT)",
+      "xcodebuild -workspace ios/example.xcworkspace -scheme example -configuration Release -sdk iphonesimulator -destination id=<iOS 27 sim> build   -> FAILED (expo-modules-jsi 56.0.7, Swift 6.4.2)",
+      "npm i expo@~56.0.24 && npx expo install --fix; rm ios/Podfile.lock; pod install; same xcodebuild -> BUILD SUCCEEDED",
+      "xcrun simctl install + launch on iOS 27.0 sim -> killed at launch (UIScene life cycle required)",
+      "xcrun simctl create 'iPhone 16 Pro Max D4-C iOS18' iPhone-16-Pro-Max iOS-18-6; install + argent launch-app com.saidkaban.example -> first screen renders",
+      "xcodebuild ... -configuration Release -sdk iphoneos -destination generic/platform=iOS CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build -> BUILD SUCCEEDED (with the fix-1 dependencies)"
+    ],
+    "notes": "Research guessed both blockers (SDK 56 vs Xcode 27). Consequence for phones: an app built with the iOS 27.2 SDK without scene lifecycle should also be refused on the iOS 27 iPhone 17, so on current toolchain + OS the example only runs on iOS <= 18.x (not verified on hardware). Fixing that properly needs a scene-delegate migration (e.g. moving to Expo SDK 57/58), out of the time box. Release configuration used to avoid Metro. The fixed package.json/lock are saved in /tmp/d4-examples/expo-ai-kit/logs/fix1-package*.json; the checkout was restored afterwards. Built-in LLM needs an Apple Intelligence iPhone."
+  },
+  "android": {
+    "value": "yes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "not-tried",
+    "launched": true,
+    "ranOn": "Android emulator Pixel_9_Pro_XL arm64 API 36",
+    "fixes": [],
+    "undocumentedSteps": [],
+    "blocker": null,
+    "inferenceTried": "'Send' with active model mlkit (Gemini Nano via ML Kit GenAI) left the reply at '…' (no AICore model on the emulator). Status lines: speech-to-text available, vision cutout downloadable / labels / OCR / faces available, embeddings model not downloaded.",
+    "screenshot": "bench/docs/data/d4-examples/expo-ai-kit.android.png",
+    "commands": [
+      "git checkout example/package.json example/package-lock.json (original lockfile, expo 56.0.8) && npm ci",
+      "npx expo prebuild --platform android --no-install",
+      "cd android && JAVA_HOME=zulu-17 ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon   # BUILD SUCCESSFUL, 540 tasks",
+      "adb -s emulator-5554 install -r app/build/outputs/apk/release/app-release.apk",
+      "adb -s emulator-5554 shell am start -W -n com.saidkaban.example/.MainActivity"
+    ],
+    "notes": "Built and ran with the unmodified checkout (an earlier build with the iOS fix-1 dependencies also ran). CI only compiles Kotlin (compileDebugKotlin); a full release APK (debug-keystore signed, JS bundled) was built instead so no Metro was needed. The Gemma 4 LiteRT-LM download (2.59 GB) and embeddings model download were not tried. Gemini Nano needs an AICore device (none available)."
+  }
+}

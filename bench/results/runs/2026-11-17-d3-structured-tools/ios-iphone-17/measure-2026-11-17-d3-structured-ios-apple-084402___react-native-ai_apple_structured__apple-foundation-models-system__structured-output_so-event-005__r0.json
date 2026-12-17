@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-17-d3-structured-ios-apple-084402___react-native-ai_apple_structured__apple-foundation-models-system__structured-output_so-event-005__r0",
+  "planId": "measure-2026-11-17-d3-structured-ios-apple-084402",
+  "adapterId": "@react-native-ai/apple/structured",
+  "tool": "@react-native-ai/apple",
+  "toolVersion": "0.12.0",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "apple-foundation-models-system",
+    "name": "Apple Foundation Models (on-device, ~3B)",
+    "file": "",
+    "sha256": "unverified",
+    "bytes": 0,
+    "quant": null,
+    "files": []
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "system",
+    "threads": null,
+    "evidence": "config",
+    "detail": "FoundationModels SystemLanguageModel.default, guided generation (OS-managed; compute unit not exposed by @react-native-ai/apple 0.12.0)"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "structured-output:so-event-005",
+    "dataset": "structured-output",
+    "params": {
+      "temperature": 0,
+      "maxOutputTokens": 512,
+      "method": "ai.generateText + Output.object(jsonSchema) -> native generation schema (constrained); jsonschema re-validate",
+      "schema": {
+        "type": "object",
+        "description": "One calendar event. Every field is required; write \"\" for a text field the text does not state.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Event name as written (the quoted or headed name), without quotes"
+          },
+          "date": {
+            "type": "string",
+            "description": "Date the event takes place (start date) as YYYY-MM-DD"
+          },
+          "start_time": {
+            "type": "string",
+            "description": "When the event itself starts, 24-hour HH:MM, or \"\" if no time is stated"
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End or arrival time as 24-hour HH:MM if stated; \"\" otherwise (do not compute it from a duration)"
+          },
+          "location": {
+            "type": "string",
+            "description": "Place as written (for travel: the departure place); \"\" if none is stated or the event is online only (a video platform or website is not a location)"
+          },
+          "online": {
+            "type": "boolean",
+            "description": "true only if the event takes place online (video call, stream or website)"
+          },
+          "attendees": {
+            "type": "array",
+            "description": "Names of people explicitly listed as attendees, invitees, guests, players or participants, as written; [] if none",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "meeting",
+              "appointment",
+              "social",
+              "class",
+              "sports",
+              "performance",
+              "travel",
+              "other"
+            ],
+            "description": "meeting = work or school meeting; appointment = personal booking with a professional (doctor, dentist, vet, hairdresser, mechanic); social = party, dinner, wedding, gala, club gathering; class = lesson, course, workshop, lecture, talk, webinar; sports = match, race, training; performance = concert, play, film screening; travel = flight, train, ferry, bus trip; other = anything else"
+          }
+        },
+        "required": [
+          "title",
+          "date",
+          "start_time",
+          "end_time",
+          "location",
+          "online",
+          "attendees",
+          "category"
+        ],
+        "additionalProperties": false
+      },
+      "schemaTitles": "added by the adapter (withObjectTitles): the package names generation-schema objects after `title`",
+      "maxNewTokens": 512,
+      "thinking": "n/a",
+      "thinkingDetail": "Apple Foundation Models (no thinking mode)",
+      "ttftBasis": "none",
+      "ttftNote": "the package cannot stream structured output (\"Streaming JSON responses is not yet supported\")"
+    }
+  },
+  "timing": {
+    "e2eMs": 1658.034500002861,
+    "clock": "performance.now",
+    "loadColdMs": 1.2611249685287476,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-17T08:19:06.283Z",
+  "memory": {
+    "baselineMb": 36.46965026855469,
+    "loadedMb": 38.42277526855469,
+    "peakMb": 93.39157104492188,
+    "metric": "phys_footprint",
+    "peakSamples": 9,
+    "disposedMb": 83.82907104492188,
+    "disposeWaitMs": 0
+  },
+  "output": {
+    "raw": "{\"title\": \"Spring Charity Gala\", \"date\": \"2027-04-20\", \"end_time\": \"2027-04-20\", \"start_time\": \"18:30\", \"attendees\": [\"RSVP\"], \"location\": \"Grand Hall of Elmswick Town Hall\", \"category\": \"social\", \"online\": false}",
+    "json": {
+      "title": "Spring Charity Gala",
+      "date": "2027-04-20",
+      "end_time": "2027-04-20",
+      "start_time": "18:30",
+      "attendees": [
+        "RSVP"
+      ],
+      "location": "Grand Hall of Elmswick Town Hall",
+      "category": "social",
+      "online": false
+    },
+    "parse": "native",
+    "valid": true,
+    "validationErrors": [],
+    "finishReason": "stop"
+  }
+}

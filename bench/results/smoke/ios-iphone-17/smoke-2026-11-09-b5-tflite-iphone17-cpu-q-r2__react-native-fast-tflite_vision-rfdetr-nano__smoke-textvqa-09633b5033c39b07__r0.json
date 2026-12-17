@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "smoke-2026-11-09-b5-tflite-iphone17-cpu-q-r2__react-native-fast-tflite_vision-rfdetr-nano__smoke-textvqa-09633b5033c39b07__r0",
+  "planId": "smoke-2026-11-09-b5-tflite-iphone17-cpu-q-r2",
+  "adapterId": "react-native-fast-tflite/vision-rfdetr-nano",
+  "tool": "react-native-fast-tflite",
+  "toolVersion": "3.0.1",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-litert-fp16",
+    "name": "RF-DETR Nano",
+    "file": "rfdetr_nano_384_float16.tflite",
+    "sha256": "7b12ded09b39f6ae6d57dff720a14f9cb379eae03ad49ea0b21b02cea6ddc623",
+    "bytes": 56508308,
+    "quant": "fp16",
+    "files": [
+      {
+        "name": "rfdetr_nano_384_float16.tflite",
+        "sha256": "7b12ded09b39f6ae6d57dff720a14f9cb379eae03ad49ea0b21b02cea6ddc623",
+        "bytes": 56508308
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false
+  },
+  "backend": {
+    "kind": "cpu",
+    "requested": "cpu",
+    "threads": null,
+    "evidence": "config",
+    "detail": "react-native-fast-tflite 3.0.1, TensorFlowLiteC 2.17.0 (CocoaPods); loadTensorflowModel delegates [], model.delegates [] (echo of the request, not a partition report); no delegate: TFLite builtin CPU kernels (no XNNPACK: the native log never shows the XNNPACK delegate being created), thread count = TFLite default, not settable through the package"
+  },
+  "mode": "smoke",
+  "input": {
+    "id": "smoke-textvqa-09633b5033c39b07",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x384x384x3 NHWC RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; boxes [1,300,4] cxcywh normalised (outputs matched by shape)",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "confidenceThreshold": 0.5,
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "delegatesRequested": [],
+      "delegatesReported": [],
+      "modelInputs": [
+        {
+          "name": "pixel_values",
+          "dataType": "float32",
+          "shape": [
+            1,
+            384,
+            384,
+            3
+          ]
+        }
+      ],
+      "modelOutputs": [
+        {
+          "name": "Identity",
+          "dataType": "float32",
+          "shape": [
+            1,
+            300,
+            4
+          ]
+        },
+        {
+          "name": "Identity_1",
+          "dataType": "float32",
+          "shape": [
+            1,
+            300,
+            91
+          ]
+        }
+      ],
+      "inputW": 1024,
+      "inputH": 685,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 318,
+      "preprocessMs": 20,
+      "modelRunMs": 372,
+      "postprocessMs": 0
+    }
+  },
+  "timing": {
+    "e2eMs": 391.6550840139389,
+    "clock": "performance.now",
+    "loadWarmMs": 37.74099999666214,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "pass",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-09T07:59:18.701Z",
+  "output": {
+    "detections": [
+      {
+        "label": "person",
+        "score": 0.9335,
+        "box": [
+          0.1532,
+          0.2622,
+          0.4536,
+          0.8556
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.931,
+        "box": [
+          0.2941,
+          0.3929,
+          0.6832,
+          0.9943
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.8936,
+        "box": [
+          0.5285,
+          0.1942,
+          0.8634,
+          0.9879
+        ]
+      }
+    ],
+    "count": 3,
+    "persons": 3
+  },
+  "sanityNote": "3 person / 3 boxes: person 0.93, person 0.93, person 0.89"
+}

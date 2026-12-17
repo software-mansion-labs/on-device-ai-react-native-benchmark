@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-11-wtools-bfcl-ios-expolocal-200000__expo-local-llm_tools__apple-foundation-models-system__bfcl_multiple_24__r0",
+  "planId": "measure-2026-12-11-wtools-bfcl-ios-expolocal-200000",
+  "adapterId": "expo-local-llm/tools",
+  "tool": "expo-local-llm",
+  "toolVersion": "0.8.1",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "apple-foundation-models-system",
+    "name": "Apple Foundation Models (on-device, ~3B)",
+    "file": "",
+    "sha256": "unverified",
+    "bytes": 0,
+    "quant": null,
+    "files": []
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "system",
+    "threads": null,
+    "evidence": "config",
+    "detail": "FoundationModels SystemLanguageModel.default, tools (guided generation of arguments) (OS-managed; compute unit not exposed by expo-local-llm 0.8.1)"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "bfcl:multiple_24",
+    "dataset": "bfcl",
+    "params": {
+      "api": "createLLMSession({ tools }) + toolCall event + resolveToolCall + respond; calls recorded in the event listener",
+      "options": {
+        "temperature": 0,
+        "maxTokens": 512
+      },
+      "toolNamesSentToModel": "original",
+      "declaredTools": [
+        "route_planner.calculate_route",
+        "chess_club_details.find"
+      ],
+      "paramTypes": "documented",
+      "undeclarableParams": [],
+      "allParametersRequired": true,
+      "packageTools": [
+        {
+          "name": "route_planner.calculate_route",
+          "parameters": {
+            "destination": {
+              "type": "string",
+              "description": "The destination of the journey."
+            },
+            "method": {
+              "type": "string",
+              "description": "The method to use when calculating the route (default is 'fastest').",
+              "enum": [
+                "fastest",
+                "shortest",
+                "balanced"
+              ]
+            },
+            "start": {
+              "type": "string",
+              "description": "The starting point of the journey."
+            }
+          }
+        },
+        {
+          "name": "chess_club_details.find",
+          "parameters": {
+            "city": {
+              "type": "string",
+              "description": "The city in which the chess club is located."
+            },
+            "event": {
+              "type": "string",
+              "description": "The event hosted by the club."
+            },
+            "name": {
+              "type": "string",
+              "description": "The name of the chess club."
+            }
+          }
+        }
+      ],
+      "handlerErrors": [],
+      "capabilities": {
+        "platform": "ios",
+        "backend": "appleFoundationModels",
+        "status": "available",
+        "text": true,
+        "streaming": true,
+        "tools": true,
+        "structuredOutput": true,
+        "structuredOutputMode": "constrained",
+        "experimental": false
+      },
+      "stubDelayMs": 150,
+      "timeToFirstCallMs": 613,
+      "callsFirstTurn": 1,
+      "callsLaterTurns": 1,
+      "firstTurnRule": "calls handed to the app before the first stub returned (stub waits stubDelayMs)",
+      "loopStop": "a call of a later turn is refused, which ends the library loop",
+      "loopStopped": true,
+      "tools": [
+        "route_planner.calculate_route",
+        "chess_club_details.find"
+      ],
+      "toolSource": "payload.tools",
+      "singleTurn": true,
+      "toolExecution": "stub result; the framework owns the loop",
+      "singleTurnNote": "framework-owned loop: the stub result is fed back and the model answers once more inside the timed run",
+      "thinking": "n/a",
+      "thinkingDetail": "system model (Apple Foundation Models), no thinking mode",
+      "ttftBasis": "none",
+      "ttftNote": "respond, no stream; see timeToFirstCallMs"
+    }
+  },
+  "timing": {
+    "e2eMs": 1330.9143328666687,
+    "clock": "performance.now",
+    "loadColdMs": 6.17662501335144,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-11T19:13:45.176Z",
+  "memory": {
+    "baselineMb": 46.65715026855469,
+    "loadedMb": 51.39152526855469,
+    "peakMb": 94.76654815673828,
+    "metric": "phys_footprint",
+    "peakSamples": 8,
+    "disposedMb": 91.56344604492188,
+    "disposeWaitMs": 0
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "route_planner.calculate_route",
+        "arguments": {
+          "start": "London",
+          "method": "fastest",
+          "destination": "Edinburgh"
+        },
+        "result": null,
+        "step": 0,
+        "atMs": 613
+      },
+      {
+        "name": "chess_club_details.find",
+        "arguments": {
+          "name": "Edinburgh Chess Club",
+          "city": "Edinburgh",
+          "event": "chess championship"
+        },
+        "result": null,
+        "step": 1,
+        "atMs": 1331
+      }
+    ],
+    "text": "",
+    "loopError": null,
+    "libraryToolCalls": []
+  }
+}

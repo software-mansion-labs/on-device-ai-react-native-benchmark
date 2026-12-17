@@ -1,0 +1,183 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "smoke-2026-12-14-ra-gaps-android-structured-130000__runanywhere_structured__qwen3-1.7b-gguf-q4_0__smoke__r0",
+  "planId": "smoke-2026-12-14-ra-gaps-android-structured-130000",
+  "adapterId": "runanywhere/structured",
+  "tool": "runanywhere",
+  "toolVersion": "0.20.27",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "qwen3-1.7b-gguf-q4_0",
+    "name": "Qwen3 1.7B",
+    "file": "Qwen3-1.7B-Q4_0.gguf",
+    "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+    "bytes": 1056782912,
+    "quant": "Q4_0",
+    "files": [
+      {
+        "name": "Qwen3-1.7B-Q4_0.gguf",
+        "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+        "bytes": 1056782912
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "cpu",
+    "requested": "default (no accelerator option in the RN load ABI)",
+    "threads": null,
+    "evidence": "config",
+    "detail": "runanywhere 0.20.27 llama.cpp backend; actualBackend=n/a actualDevice=n/a; Android llama.cpp backend is a CPU-only build"
+  },
+  "mode": "smoke",
+  "input": {
+    "id": "smoke",
+    "params": {
+      "api": "RunAnywhere.llm.generateStructured(prompt, schema, LlmOptions, mode)",
+      "method": "schema added to the prompt by the SDK, free generation, SDK-side extraction + validation; not constrained decoding (mode \"constrained\" throws notImplemented in 0.20.27)",
+      "structuredMode": "validationOnly",
+      "prompt": "Extract the person described in this sentence: \"Anna is a 34-year-old engineer who lives in Kraków.\" /no_think",
+      "options": {
+        "temperature": 0,
+        "topK": 1,
+        "topP": 1,
+        "model": "bench-qwen3-1.7b-gguf-q4_0",
+        "reasoning": {
+          "mode": "off",
+          "includeInOutput": false
+        },
+        "maxOutputTokens": 128
+      },
+      "schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "age": {
+            "type": "number"
+          },
+          "city": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "age",
+          "city"
+        ]
+      },
+      "maxNewTokens": 128,
+      "libraryTtftMs": 0,
+      "sdk": {
+        "llamaRegistered": true,
+        "onnxRegistered": true,
+        "initMs": 44,
+        "isReady": true,
+        "version": "0.20.27",
+        "environment": "development (default, no apiKey)"
+      },
+      "registryId": "bench-qwen3-1.7b-gguf-q4_0",
+      "manifestId": "qwen3-1.7b-gguf-q4_0",
+      "download": {
+        "ms": 36514,
+        "events": 1012,
+        "last": {
+          "type": "completed",
+          "operationId": "bench-qwen3-1.7b-gguf-q4_0",
+          "sequence": 1011,
+          "model": {
+            "id": "bench-qwen3-1.7b-gguf-q4_0",
+            "name": "Qwen3 1.7B",
+            "category": 1,
+            "format": 1,
+            "framework": 2,
+            "downloadUrl": "https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/d7f544eead698dbd1f15126ef60b45a1e1933222/Qwen3-1.7B-Q4_0.gguf",
+            "localPath": "",
+            "downloadSizeBytes": 0,
+            "contextLength": 2048,
+            "supportsThinking": false,
+            "supportsLora": false,
+            "source": 1,
+            "createdAtUnixMs": 1797275062118,
+            "updatedAtUnixMs": 1797275062118,
+            "singleFile": {},
+            "registryStatus": 1,
+            "isAvailable": false
+          }
+        },
+        "localPath": "/data/user/0/com.swmansion.bench.main/files/RunAnywhere/Models/LlamaCpp/bench-qwen3-1.7b-gguf-q4_0/Qwen3-1.7B-Q4_0.gguf",
+        "registryStatus": 3,
+        "downloadSizeBytes": 0
+      },
+      "sdkLoadMs": 3123,
+      "loaded": {
+        "category": 1,
+        "actualBackend": 2,
+        "actualDevice": "unknown"
+      },
+      "thinking": "off:prompt",
+      "thinkingDetail": "LlmOptions.reasoning.mode off does not stop Qwen3 (B12), so Qwen3 /no_think is appended as well",
+      "thinkStrip": {
+        "blocks": 0,
+        "emptyBlocks": 0,
+        "chars": 0,
+        "inTokensOut": false
+      },
+      "ttftBasis": "none",
+      "ttftNote": "generateStructured does not stream"
+    }
+  },
+  "timing": {
+    "e2eMs": 19467.397543907166,
+    "clock": "performance.now",
+    "loadWarmMs": 39835.35935997963,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "pass",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-14T19:04:21.888Z",
+  "memory": {
+    "baselineMb": 154.568359375,
+    "loadedMb": 1408.015625,
+    "peakMb": 1458.8193359375,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1400.5068359375,
+    "disposeWaitMs": 3000
+  },
+  "tokens": {
+    "in": 36,
+    "out": 23,
+    "source": "library"
+  },
+  "output": {
+    "raw": "{\n\n\n\"age\": 34,\n\"city\": \"Kraków\",\n\"name\": \"Anna\"\n}",
+    "json": {
+      "age": 34,
+      "city": "Kraków",
+      "name": "Anna"
+    },
+    "parse": "validated",
+    "valid": true,
+    "validationErrors": [],
+    "finishReason": "stop",
+    "libraryValid": true
+  },
+  "sanityNote": "parse=validated valid=true {\"age\":34,\"city\":\"Kraków\",\"name\":\"Anna\"}"
+}

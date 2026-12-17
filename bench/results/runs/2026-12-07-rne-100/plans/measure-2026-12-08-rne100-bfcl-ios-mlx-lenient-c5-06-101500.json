@@ -1,0 +1,190 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-08-rne100-bfcl-ios-mlx-lenient-c5-06-101500",
+ "mode": "measure",
+ "description": "RNE 1.0.0, Qwen3 MLX in chunks of 5 cases with an app restart between them (memory grows per new input length, the full plan is killed): cases 26-30 of measure-2026-12-07-rne100-bfcl-ios-mlx-lenient-231500",
+ "createdAt": "2026-12-01T09:30:00Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-executorch/tools-lenient",
+   "modelId": "qwen3-1.7b-rne-mlx-int4-v100",
+   "inputs": [
+    {
+     "id": "bfcl:simple_215",
+     "dataset": "bfcl",
+     "text": "Give me a brief on movie 'Interstellar'",
+     "payload": {
+      "tools": [
+       {
+        "name": "movie_details.brief",
+        "description": "This function retrieves a brief about a specified movie.",
+        "parameters": {
+         "properties": {
+          "extra_info": {
+           "default": "false",
+           "description": "Option to get additional information like Director, Cast, Awards etc.",
+           "type": "boolean"
+          },
+          "title": {
+           "description": "Title of the movie",
+           "type": "string"
+          }
+         },
+         "required": [
+          "title"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_227",
+     "dataset": "bfcl",
+     "text": "Get me strength and weakness traits for ENFJ personality type.",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_personality_traits",
+        "description": "Retrieve the personality traits for a specific personality type, including their strengths and weaknesses.",
+        "parameters": {
+         "properties": {
+          "traits": {
+           "description": "List of traits to be retrieved, default is ['strengths'].",
+           "items": {
+            "enum": [
+             "strengths",
+             "weaknesses"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "type": {
+           "description": "The personality type.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "type"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_228",
+     "dataset": "bfcl",
+     "text": "Find three personality traits of people who like jogging.",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_personality_traits",
+        "description": "Retrieve the common personality traits of people based on their hobbies or activities.",
+        "parameters": {
+         "properties": {
+          "hobby": {
+           "description": "The hobby or activity of interest.",
+           "type": "string"
+          },
+          "trait_count": {
+           "description": "The number of top traits to return, default is 5",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "hobby"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_229",
+     "dataset": "bfcl",
+     "text": "What's my Big Five Personality trait scores given that I am efficient, organized, easy going and compassionate?",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_bigfive_scores",
+        "description": "Retrieve Big Five Personality trait scores based on individual's behavioural characteristics.",
+        "parameters": {
+         "properties": {
+          "characteristics": {
+           "description": "List of user's behavioural characteristics.",
+           "items": {
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "scale": {
+           "description": "The scoring scale of traits (default is medium).",
+           "enum": [
+            "high",
+            "medium",
+            "low"
+           ],
+           "type": "string"
+          }
+         },
+         "required": [
+          "characteristics"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_248",
+     "dataset": "bfcl",
+     "text": "Who invented the theory of relativity and in which year?",
+     "payload": {
+      "tools": [
+       {
+        "name": "science_history.get_invention",
+        "description": "Retrieve the inventor and year of invention based on the invention's name.",
+        "parameters": {
+         "properties": {
+          "invention_name": {
+           "description": "The name of the invention.",
+           "type": "string"
+          },
+          "want_year": {
+           "default": false,
+           "description": "Return the year of invention if set to true.",
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "invention_name",
+          "want_year"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

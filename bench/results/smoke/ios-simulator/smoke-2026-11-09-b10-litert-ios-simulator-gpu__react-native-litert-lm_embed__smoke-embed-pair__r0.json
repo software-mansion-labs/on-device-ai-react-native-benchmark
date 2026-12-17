@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "smoke-2026-11-09-b10-litert-ios-simulator-gpu__react-native-litert-lm_embed__smoke-embed-pair__r0",
+  "planId": "smoke-2026-11-09-b10-litert-ios-simulator-gpu",
+  "adapterId": "react-native-litert-lm/embed",
+  "tool": "react-native-litert-lm",
+  "toolVersion": "0.8.2",
+  "variant": "main",
+  "family": "embed",
+  "model": {
+    "id": "embeddinggemma-2-text-270m-litertlm",
+    "name": "EmbeddingGemma 2 text 270M (LiteRT-LM)",
+    "file": "embeddinggemma-2-text-270m.litertlm",
+    "sha256": "2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb",
+    "bytes": 164626432,
+    "quant": null,
+    "files": [
+      {
+        "name": "embeddinggemma-2-text-270m.litertlm",
+        "sha256": "2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb",
+        "bytes": 164626432
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "Simulator iOS",
+    "os": "iOS",
+    "osVersion": "27.0",
+    "isSimulator": true
+  },
+  "backend": {
+    "kind": "metal",
+    "requested": "gpu",
+    "threads": null,
+    "evidence": "config",
+    "detail": "react-native-litert-lm 0.8.2 on LiteRT-LM CLiteRTLM.xcframework 0.18.1; requested gpu, passed gpu; device gpuAvailable=true soc=n/a; bundle backends {\"text\":[\"cpu\",\"gpu\"],\"vision\":[\"cpu\",\"gpu\"],\"audio\":[\"cpu\",\"gpu\"],\"video\":[]}; recommendBackend -> cpu [cpu, gpu]: The bundle prefers cpu > gpu; cpu is the best this device can run.; engine-creation failure falls back to CPU silently (device log only), so this is the request: see the device-log check in docs/tools/react-native-litert-lm.md"
+  },
+  "mode": "smoke",
+  "input": {
+    "id": "smoke-embed-pair",
+    "params": {
+      "api": "createEmbedder().loadModel(path, config) + embedBatch(texts, { normalize: true })",
+      "batch": 3,
+      "apiBatching": true,
+      "taskPrompt": "EmbeddingTask.sentenceSimilarity",
+      "config": {
+        "maxInputLength": 256,
+        "backend": "gpu"
+      },
+      "modelInfo": {
+        "type": "embedding",
+        "backends": {
+          "text": [
+            "cpu",
+            "gpu"
+          ],
+          "vision": [
+            "cpu",
+            "gpu"
+          ],
+          "audio": [
+            "cpu",
+            "gpu"
+          ],
+          "video": []
+        },
+        "embedding": {
+          "dimension": 768,
+          "inputLengthOptions": [
+            128,
+            256,
+            512,
+            1024,
+            2048,
+            8192
+          ],
+          "maxVisionTokenBudget": null,
+          "visionTokenOptions": []
+        },
+        "minRuntimeVersion": null
+      },
+      "device": {
+        "platform": "ios",
+        "osVersion": "27.0.0",
+        "model": "iPhone18,3",
+        "totalMemoryBytes": 51539607552,
+        "gpuAvailable": true,
+        "isEmulator": true
+      },
+      "recommendBackend": {
+        "backend": "cpu",
+        "candidates": [
+          "cpu",
+          "gpu"
+        ],
+        "compatible": true,
+        "reason": "The bundle prefers cpu > gpu; cpu is the best this device can run."
+      }
+    }
+  },
+  "timing": {
+    "e2eMs": 138.17262506484985,
+    "clock": "performance.now",
+    "loadWarmMs": 2916.678458213806,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "pass",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-09T12:32:37.537Z",
+  "output": {
+    "dim": 768,
+    "count": 3,
+    "cosine01": 0.9322344581370902,
+    "cosine02": 0.7146439708940018,
+    "head": [
+      0.012295523658394814,
+      -0.04634466767311096,
+      -0.0026671828236430883,
+      -0.024572132155299187,
+      -0.03060639649629593,
+      0.044831372797489166,
+      0.01621117629110813,
+      -0.0022841300815343857
+    ]
+  },
+  "sanityNote": "dim 768, cos(para) 0.932 > cos(unrelated) 0.715"
+}

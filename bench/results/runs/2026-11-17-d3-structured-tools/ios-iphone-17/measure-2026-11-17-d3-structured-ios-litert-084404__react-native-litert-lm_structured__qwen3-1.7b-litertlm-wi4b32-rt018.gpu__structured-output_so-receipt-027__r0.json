@@ -1,0 +1,288 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-17-d3-structured-ios-litert-084404__react-native-litert-lm_structured__qwen3-1.7b-litertlm-wi4b32-rt018.gpu__structured-output_so-receipt-027__r0",
+  "planId": "measure-2026-11-17-d3-structured-ios-litert-084404",
+  "adapterId": "react-native-litert-lm/structured",
+  "tool": "react-native-litert-lm",
+  "toolVersion": "0.8.2",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "qwen3-1.7b-litertlm-wi4b32-rt018",
+    "name": "Qwen3 1.7B",
+    "file": "Qwen3-1.7B_dynamic_wi4b32_afp32.litertlm",
+    "sha256": "2a72330b504a6596d53a2c00923c57173b10f1b83e6a541213ffec08d1fc5de8",
+    "bytes": 977184032,
+    "quant": "dynamic_wi4b32_afp32",
+    "files": [
+      {
+        "name": "Qwen3-1.7B_dynamic_wi4b32_afp32.litertlm",
+        "sha256": "2a72330b504a6596d53a2c00923c57173b10f1b83e6a541213ffec08d1fc5de8",
+        "bytes": 977184032
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "metal",
+    "requested": "gpu",
+    "threads": null,
+    "evidence": "config",
+    "detail": "react-native-litert-lm 0.8.2 on LiteRT-LM CLiteRTLM.xcframework 0.18.1; requested gpu, passed gpu; device gpuAvailable=true soc=n/a; bundle backends {\"text\":[\"cpu\",\"gpu\"],\"vision\":[],\"audio\":[],\"video\":[]}; recommendBackend -> cpu [cpu, gpu]: The bundle prefers cpu > gpu; cpu is the best this device can run.; engine-creation failure falls back to CPU silently (device log only), so this is the request: see the device-log check in docs/tools/react-native-litert-lm.md"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "structured-output:so-receipt-027",
+    "dataset": "structured-output",
+    "params": {
+      "method": "LiteRT-LM constrained decoding (LLGuidance): enableStructuredOutput at load + ExecuteOptions.responseSchema; one generation, no repair",
+      "prompt": "task + \"Answer with a JSON object that conforms to this JSON schema: <schema>\" (B9 wording, without its /no_think suffix: thinking is off through the API)",
+      "config": {
+        "temperature": 0,
+        "topK": 1,
+        "topP": 1,
+        "maxContextTokens": 4096,
+        "maxOutputTokens": 256,
+        "numThreads": 4,
+        "thinking": {
+          "enabled": false
+        },
+        "backend": "gpu",
+        "enableStructuredOutput": true
+      },
+      "executeOptions": {
+        "maxOutputTokens": 512,
+        "responseSchema": {
+          "type": "object",
+          "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+          "properties": {
+            "merchant": {
+              "type": "string",
+              "description": "Store or business name as printed"
+            },
+            "date": {
+              "type": "string",
+              "description": "Purchase date as YYYY-MM-DD"
+            },
+            "time": {
+              "type": "string",
+              "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+            },
+            "currency": {
+              "type": "string",
+              "enum": [
+                "USD",
+                "EUR",
+                "GBP",
+                "PLN",
+                "CHF",
+                "CAD",
+                "AUD",
+                "JPY",
+                "SEK"
+              ],
+              "description": "ISO 4217 code of the amounts; a bare $ means USD"
+            },
+            "items": {
+              "type": "array",
+              "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Item name as printed, without quantity or price"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "description": "Number of units bought; 1 if not shown"
+                  },
+                  "price": {
+                    "type": "number",
+                    "description": "Line total for this item as printed (all units)"
+                  }
+                },
+                "required": [
+                  "name",
+                  "quantity",
+                  "price"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "total": {
+              "type": "number",
+              "description": "Final amount paid as printed, after tax, discounts and tip"
+            },
+            "payment_method": {
+              "type": "string",
+              "enum": [
+                "cash",
+                "card",
+                "mobile",
+                "unknown"
+              ],
+              "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+            }
+          },
+          "required": [
+            "merchant",
+            "date",
+            "time",
+            "currency",
+            "items",
+            "total",
+            "payment_method"
+          ],
+          "additionalProperties": false
+        },
+        "thinking": {
+          "enabled": false
+        }
+      },
+      "libraryStats": {
+        "promptTokens": 417.25,
+        "completionTokens": 95,
+        "totalTokens": 512.25,
+        "timeToFirstToken": 619.590018,
+        "totalTime": 3346.560001373291,
+        "tokensPerSecond": 34.494879307424505,
+        "contextTokens": 524,
+        "tokenEvents": null,
+        "outBasis": "engine completionTokens (iOS)",
+        "note": "promptTokens = chars/4 (both OS); completionTokens = chars/4 on Android, engine decode count on iOS; tokens.in = contextTokens - out"
+      },
+      "modelInfo": {
+        "type": "llm",
+        "modalities": {
+          "text": true,
+          "vision": false,
+          "audio": false,
+          "video": false
+        },
+        "maxContextTokens": 4096,
+        "minRuntimeVersion": null,
+        "backends": {
+          "text": [
+            "cpu",
+            "gpu"
+          ],
+          "vision": [],
+          "audio": [],
+          "video": []
+        },
+        "llm": {
+          "supportsThinking": false,
+          "supportsFunctionCalling": false,
+          "speculativeDecoding": false,
+          "samplerDefaults": {
+            "type": "topP",
+            "temperature": 0.6000000238418579,
+            "topK": 20,
+            "topP": 0.949999988079071
+          },
+          "maxVisionTokenBudget": null,
+          "visionTokenOptions": []
+        }
+      },
+      "device": {
+        "platform": "ios",
+        "osVersion": "26.5.2",
+        "model": "iPhone18,3",
+        "totalMemoryBytes": 8044216320,
+        "gpuAvailable": true,
+        "isEmulator": false
+      },
+      "recommendBackend": {
+        "backend": "cpu",
+        "candidates": [
+          "cpu",
+          "gpu"
+        ],
+        "compatible": true,
+        "reason": "The bundle prefers cpu > gpu; cpu is the best this device can run."
+      },
+      "runtime": "CLiteRTLM.xcframework 0.18.1",
+      "maxNewTokens": 512,
+      "thinking": "off:api",
+      "thinkingDetail": "LiteRT-LM ExecuteOptions/LLMConfig thinking: { enabled } (bundle chat template enable_thinking)",
+      "thinkStrip": {
+        "blocks": 0,
+        "emptyBlocks": 0,
+        "chars": 0,
+        "inTokensOut": false
+      },
+      "ttftBasis": "stream"
+    }
+  },
+  "timing": {
+    "e2eMs": 4299.87554192543,
+    "clock": "performance.now",
+    "loadColdMs": 2289.497375011444,
+    "loadWarmMs": null,
+    "ttftMs": 1652.0608339309692,
+    "engineMs": 3346.560001373291,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-17T08:29:27.126Z",
+  "memory": {
+    "baselineMb": 42.20404815673828,
+    "loadedMb": 914.0957717895508,
+    "peakMb": 984.3145446777344,
+    "metric": "phys_footprint",
+    "peakSamples": 29,
+    "disposedMb": 229.7359619140625,
+    "disposeWaitMs": 0
+  },
+  "tokens": {
+    "in": 429,
+    "out": 95,
+    "source": "library"
+  },
+  "output": {
+    "raw": "{\"merchant\":\"Fjallstuga Outdoor\",\"date\":\"2027-09-09\",\"time\":\"16:40\",\"currency\":\"SEK\",\"items\":[{\"name\":\"Wool hat\",\"quantity\":1,\"price\":249.00},{\"name\":\"Thermos 1 l\",\"quantity\":1,\"price\":399.00}],\"total\":648.00,\"payment_method\":\"card\"}",
+    "json": {
+      "merchant": "Fjallstuga Outdoor",
+      "date": "2027-09-09",
+      "time": "16:40",
+      "currency": "SEK",
+      "items": [
+        {
+          "name": "Wool hat",
+          "quantity": 1,
+          "price": 249
+        },
+        {
+          "name": "Thermos 1 l",
+          "quantity": 1,
+          "price": 399
+        }
+      ],
+      "total": 648,
+      "payment_method": "card"
+    },
+    "parse": "constrained",
+    "valid": true,
+    "validationErrors": []
+  }
+}

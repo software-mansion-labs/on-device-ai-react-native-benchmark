@@ -1,0 +1,400 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-08-rne100-bfcl-ios-mlx-lenient-c5-16-101500",
+ "mode": "measure",
+ "description": "RNE 1.0.0, Qwen3 MLX in chunks of 5 cases with an app restart between them (memory grows per new input length, the full plan is killed): cases 76-80 of measure-2026-12-07-rne100-bfcl-ios-mlx-lenient-231500",
+ "createdAt": "2026-12-01T09:30:00Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-executorch/tools-lenient",
+   "modelId": "qwen3-1.7b-rne-mlx-int4-v100",
+   "inputs": [
+    {
+     "id": "bfcl:multiple_94",
+     "dataset": "bfcl",
+     "text": "I want to book a suite with queen size bed for 3 nights in Hilton New York. Can you find the pricing for me?",
+     "payload": {
+      "tools": [
+       {
+        "name": "hotel_room_pricing.get",
+        "description": "Get pricing for a specific type of hotel room for specified number of nights.",
+        "parameters": {
+         "properties": {
+          "hotelName": {
+           "description": "The name of the hotel e.g. Hilton New York",
+           "type": "string"
+          },
+          "nights": {
+           "description": "Number of nights to book the room for.",
+           "type": "integer"
+          },
+          "roomType": {
+           "description": "Type of the room to be booked.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "hotelName",
+          "roomType",
+          "nights"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "car_rental_pricing.get",
+        "description": "Get pricing for a specific type of rental car for a specified number of days.",
+        "parameters": {
+         "properties": {
+          "carType": {
+           "description": "Type of the car to be rented.",
+           "type": "string"
+          },
+          "days": {
+           "description": "Number of days to rent the car.",
+           "type": "integer"
+          },
+          "rentalCompany": {
+           "description": "The name of the rental company.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "rentalCompany",
+          "carType",
+          "days"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "flight_ticket_pricing.get",
+        "description": "Get pricing for a specific type of flight ticket for specified number of passengers.",
+        "parameters": {
+         "properties": {
+          "airline": {
+           "description": "The name of the airline.",
+           "type": "string"
+          },
+          "flightClass": {
+           "description": "Class of the flight.",
+           "type": "string"
+          },
+          "passengers": {
+           "description": "Number of passengers.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "airline",
+          "flightClass",
+          "passengers"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_97",
+     "dataset": "bfcl",
+     "text": "What's the area of a circle with a radius of 10?",
+     "payload": {
+      "tools": [
+       {
+        "name": "geometry.area_circle",
+        "description": "Calculate the area of a circle given the radius.",
+        "parameters": {
+         "properties": {
+          "radius": {
+           "description": "The radius of the circle.",
+           "type": "integer"
+          },
+          "units": {
+           "default": "meters",
+           "description": "The units in which the radius is measured (defaults to meters).",
+           "type": "string"
+          }
+         },
+         "required": [
+          "radius"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "plot_sine_wave",
+        "description": "Plot a sine wave for a given frequency in a given range.",
+        "parameters": {
+         "properties": {
+          "amplitude": {
+           "description": "Amplitude of the sine wave. Default is 1.",
+           "type": "number"
+          },
+          "end_range": {
+           "description": "End of the range in radians.",
+           "type": "number"
+          },
+          "frequency": {
+           "description": "Frequency of the sine wave in Hz.",
+           "type": "number"
+          },
+          "phase_shift": {
+           "description": "Phase shift of the sine wave in radians. Default is 0.",
+           "type": "number"
+          },
+          "start_range": {
+           "description": "Start of the range in radians.",
+           "type": "number"
+          }
+         },
+         "required": [
+          "start_range",
+          "end_range",
+          "frequency"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_98",
+     "dataset": "bfcl",
+     "text": "Calculate the circumference of a circle with radius 3",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_earliest_reference",
+        "description": "Retrieve the earliest historical reference of a person.",
+        "parameters": {
+         "properties": {
+          "name": {
+           "description": "The name of the person.",
+           "type": "string"
+          },
+          "source": {
+           "description": "Source to fetch the reference. Default is 'scriptures'",
+           "enum": [
+            "scriptures",
+            "historical records"
+           ],
+           "type": "string"
+          }
+         },
+         "required": [
+          "name"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "get_current_time",
+        "description": "Retrieve the current time for a specified city and country.",
+        "parameters": {
+         "properties": {
+          "city": {
+           "description": "The city for which the current time is to be retrieved.",
+           "type": "string"
+          },
+          "country": {
+           "description": "The country where the city is located.",
+           "type": "string"
+          },
+          "format": {
+           "description": "The format in which the time is to be displayed, optional (defaults to 'HH:MM:SS').",
+           "type": "string"
+          }
+         },
+         "required": [
+          "city",
+          "country"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "music_generator.generate_melody",
+        "description": "Generate a melody based on certain musical parameters.",
+        "parameters": {
+         "properties": {
+          "key": {
+           "description": "The key of the melody. E.g., 'C' for C major.",
+           "type": "string"
+          },
+          "length": {
+           "description": "The number of measures in the melody.",
+           "type": "integer"
+          },
+          "start_note": {
+           "description": "The first note of the melody, specified in scientific pitch notation. E.g., 'C4'.",
+           "type": "string"
+          },
+          "tempo": {
+           "description": "The tempo of the melody, in beats per minute. Optional parameter. If not specified, defaults to 120.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "key",
+          "start_note",
+          "length"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "geometry.circumference",
+        "description": "Calculate the circumference of a circle given the radius.",
+        "parameters": {
+         "properties": {
+          "radius": {
+           "description": "The radius of the circle.",
+           "type": "integer"
+          },
+          "units": {
+           "description": "Units for the output circumference measurement. Default is 'cm'.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "radius"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_101",
+     "dataset": "bfcl",
+     "text": "Find the greatest common divisor (GCD) of 12 and 18",
+     "payload": {
+      "tools": [
+       {
+        "name": "math.gcd",
+        "description": "Calculate the greatest common divisor of two integers.",
+        "parameters": {
+         "properties": {
+          "num1": {
+           "description": "First number.",
+           "type": "integer"
+          },
+          "num2": {
+           "description": "Second number.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "num1",
+          "num2"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "get_top_cases",
+        "description": "Retrieve a list of the most influential or landmark cases in a specific field of law.",
+        "parameters": {
+         "properties": {
+          "country": {
+           "description": "The country where the law cases should be retrieved from. Default is US.",
+           "type": "string"
+          },
+          "field_of_law": {
+           "description": "The specific field of law e.g., constitutional law, criminal law, etc.",
+           "type": "string"
+          },
+          "top_number": {
+           "description": "The number of top cases to retrieve.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "field_of_law",
+          "top_number"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_107",
+     "dataset": "bfcl",
+     "text": "What is the density of a substance with a mass of 45 kg and a volume of 15 m\u00b3?",
+     "payload": {
+      "tools": [
+       {
+        "name": "mix_paint_color",
+        "description": "Combine two primary paint colors and adjust the resulting color's lightness level.",
+        "parameters": {
+         "properties": {
+          "color1": {
+           "description": "The first primary color to be mixed.",
+           "type": "string"
+          },
+          "color2": {
+           "description": "The second primary color to be mixed.",
+           "type": "string"
+          },
+          "lightness": {
+           "description": "The desired lightness level of the resulting color in percentage. The default level is set to 50%.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "color1",
+          "color2"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "calculate_density",
+        "description": "Calculate the density of a substance based on its mass and volume.",
+        "parameters": {
+         "properties": {
+          "mass": {
+           "description": "The mass of the substance in kilograms.",
+           "type": "integer"
+          },
+          "unit": {
+           "description": "The unit of density. Default is kg/m\u00b3",
+           "type": "string"
+          },
+          "volume": {
+           "description": "The volume of the substance in cubic meters.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "mass",
+          "volume"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

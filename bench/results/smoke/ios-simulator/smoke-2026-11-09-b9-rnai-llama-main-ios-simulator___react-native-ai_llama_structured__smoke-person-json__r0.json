@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "smoke-2026-11-09-b9-rnai-llama-main-ios-simulator___react-native-ai_llama_structured__smoke-person-json__r0",
+  "planId": "smoke-2026-11-09-b9-rnai-llama-main-ios-simulator",
+  "adapterId": "@react-native-ai/llama/structured",
+  "tool": "@react-native-ai/llama",
+  "toolVersion": "0.12.0",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "qwen3-1.7b-gguf-q4_0",
+    "name": "Qwen3 1.7B",
+    "file": "Qwen3-1.7B-Q4_0.gguf",
+    "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+    "bytes": 1056782912,
+    "quant": "Q4_0",
+    "files": [
+      {
+        "name": "Qwen3-1.7B-Q4_0.gguf",
+        "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+        "bytes": 1056782912
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "Simulator iOS",
+    "os": "iOS",
+    "osVersion": "27.0",
+    "isSimulator": true
+  },
+  "backend": {
+    "kind": "cpu",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "@react-native-ai/llama 0.12.0 on llama.rn 0.13.0-rc.9 (build 11960 8642541); n_threads 4; requested gpu; used devices [MTL0]; available [MTL0(MTL/gpu), BLAS(BLAS/accel), CPU(CPU/cpu)]; context.gpu = true but 0 layers offloaded; native log: offloaded 0/29 layers to GPU"
+  },
+  "mode": "smoke",
+  "input": {
+    "id": "smoke-person-json",
+    "params": {
+      "temperature": 0,
+      "topK": 1,
+      "maxOutputTokens": 128,
+      "mode": "gpu",
+      "providerOptions": {
+        "contextParams": {
+          "n_threads": 4,
+          "use_mlock": false
+        },
+        "effectiveContextParams": {
+          "n_ctx": 2048,
+          "n_gpu_layers": 99,
+          "n_threads": 4,
+          "use_mlock": false
+        }
+      },
+      "initLog": [
+        "llama_prepare_model_devices: using device MTL0 (Apple iOS simulator GPU) (unknown id) - 0 MiB free",
+        "load_tensors: offloading 0 repeating layers to GPU",
+        "load_tensors: offloaded 0/29 layers to GPU",
+        "load_all_data: no device found for buffer type CPU for async uploads",
+        "ggml_metal_init: allocating",
+        "ggml_metal_init: picking default device: Apple iOS simulator GPU",
+        "ggml_metal_init: use fusion         = true",
+        "ggml_metal_init: use concurrency    = true",
+        "ggml_metal_init: use graph optimize = true",
+        "llama_context: enumerating backends",
+        "llama_context: backend_ptrs.size() = 3"
+      ],
+      "availableDevices": [
+        {
+          "backend": "MTL",
+          "type": "gpu",
+          "deviceName": "MTL0"
+        },
+        {
+          "backend": "BLAS",
+          "type": "accel",
+          "deviceName": "BLAS"
+        },
+        {
+          "backend": "CPU",
+          "type": "cpu",
+          "deviceName": "CPU"
+        }
+      ],
+      "thinking": "Qwen3 soft switch \"/no_think\" appended to the user turn (no enable_thinking passthrough in the provider)",
+      "method": "ai.streamText + Output.object(jsonSchema) -> responseFormat json -> provider: llama.rn response_format {type: json_object, schema} -> GBNF grammar; on NoObjectGeneratedError the JSON object is cut out of the raw text (parse: extracted); jsonschema re-validate",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "age": {
+            "type": "number"
+          },
+          "city": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "age",
+          "city"
+        ]
+      }
+    }
+  },
+  "timing": {
+    "e2eMs": 3450.3658339977264,
+    "clock": "performance.now",
+    "loadWarmMs": 274.1915829181671,
+    "ttftMs": 3446.039417028427,
+    "engineMs": 3399.279,
+    "prefillMs": 2752.652,
+    "decodeMs": 646.627,
+    "firstAudioMs": null
+  },
+  "sanity": "pass",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-09T12:08:31.831Z",
+  "tokens": {
+    "in": 82,
+    "out": 20,
+    "source": "library"
+  },
+  "output": {
+    "raw": "<|im_start|>assistant\n\n\n\n\n\n\n{\"name\":\"Anna\",\"age\":34,\"city\":\"Kraków\"}",
+    "json": {
+      "name": "Anna",
+      "age": 34,
+      "city": "Kraków"
+    },
+    "parse": "extracted",
+    "sdkError": "NoObjectGeneratedError: No object generated: could not parse the response.",
+    "valid": true,
+    "validationErrors": [],
+    "finishReason": "stop"
+  },
+  "sanityNote": "parse=extracted valid=true {\"name\":\"Anna\",\"age\":34,\"city\":\"Kraków\"}"
+}

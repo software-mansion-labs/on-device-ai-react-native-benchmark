@@ -1,0 +1,227 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-11-wtools-bfcl-ios-expoai-200000__expo-ai_tools__apple-foundation-models-system__bfcl_multiple_56__r0",
+  "planId": "measure-2026-12-11-wtools-bfcl-ios-expoai-200000",
+  "adapterId": "expo-ai/tools",
+  "tool": "expo-ai",
+  "toolVersion": "0.1.2",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "apple-foundation-models-system",
+    "name": "Apple Foundation Models (on-device, ~3B)",
+    "file": "",
+    "sha256": "unverified",
+    "bytes": 0,
+    "quant": null,
+    "files": []
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "system",
+    "threads": null,
+    "evidence": "config",
+    "detail": "FoundationModels SystemLanguageModel.default, native tools (guided generation of arguments); provider apple-foundation-models, model null (OS-managed; compute unit not exposed by expo-ai 0.1.2)"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "bfcl:multiple_56",
+    "dataset": "bfcl",
+    "params": {
+      "api": "createSessionAsync({ tools }) + session.generateStream(prompt, { maximumToolCalls }); calls recorded in execute",
+      "request": {
+        "maximumOutputTokens": 512,
+        "maximumToolCalls": 4
+      },
+      "sampling": "package default (no sampling control in expo-ai 0.1.2)",
+      "toolNamesSentToModel": "underscore",
+      "declaredTools": [
+        "volume_traded",
+        "total_revenue",
+        "avg_closing_price"
+      ],
+      "packageSchemas": [
+        {
+          "type": "object",
+          "properties": {
+            "company": {
+              "type": "string",
+              "description": "Name of the company to get data for"
+            },
+            "data_source": {
+              "type": "string",
+              "description": "Source to fetch the financial data. default is 'yahoo finance'"
+            },
+            "days": {
+              "type": "integer",
+              "description": "Number of past days to calculate volume traded for"
+            }
+          },
+          "required": [
+            "company",
+            "days"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "company": {
+              "type": "string",
+              "description": "Name of the company to get data for"
+            },
+            "data_source": {
+              "type": "string",
+              "description": "Source to fetch the financial data. default is 'google finance'"
+            },
+            "days": {
+              "type": "integer",
+              "description": "Number of past days to calculate total revenue for"
+            }
+          },
+          "required": [
+            "company",
+            "days"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "company": {
+              "type": "string",
+              "description": "Name of the company to get data for"
+            },
+            "data_source": {
+              "type": "string",
+              "description": "Source to fetch the stock data. default is 'yahoo finance'"
+            },
+            "days": {
+              "type": "integer",
+              "description": "Number of past days to calculate average closing price for"
+            }
+          },
+          "required": [
+            "company",
+            "days"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "capabilities": {
+        "provider": "apple-foundation-models",
+        "model": null,
+        "execution": "on-device",
+        "constrainedOutput": "supported",
+        "runtimeToolDeclarations": "supported",
+        "images": "unsupported",
+        "imageTools": "supported",
+        "contextTokens": 4096
+      },
+      "availability": [
+        "available"
+      ],
+      "stubDelayMs": 150,
+      "timeToFirstCallMs": 703,
+      "callsFirstTurn": 1,
+      "callsLaterTurns": 1,
+      "firstTurnRule": "calls handed to the app before the first stub returned (stub waits stubDelayMs)",
+      "loopStop": "a call of a later turn is refused, which ends the library loop",
+      "loopStopped": true,
+      "tools": [
+        "volume_traded",
+        "total_revenue",
+        "avg_closing_price"
+      ],
+      "toolSource": "payload.tools",
+      "singleTurn": true,
+      "toolExecution": "stub result; the framework owns the loop",
+      "singleTurnNote": "framework-owned loop: the stub result is fed back and the model answers once more inside the timed run",
+      "thinking": "n/a",
+      "thinkingDetail": "system model (Apple Foundation Models / Gemini Nano), no thinking mode",
+      "ttftBasis": "none",
+      "ttftNote": "text snapshots arrive only after the tool call; see timeToFirstCallMs"
+    }
+  },
+  "timing": {
+    "e2eMs": 1395.6917080879211,
+    "clock": "performance.now",
+    "loadColdMs": 1.4120421409606934,
+    "loadWarmMs": 0.9530410766601562,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-11T19:02:18.443Z",
+  "memory": {
+    "baselineMb": 73.17284393310547,
+    "loadedMb": 73.17284393310547,
+    "peakMb": 80.51659393310547,
+    "metric": "phys_footprint",
+    "peakSamples": 8,
+    "disposedMb": 92.26661682128906,
+    "disposeWaitMs": 0
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "avg_closing_price",
+        "arguments": {
+          "days": 60,
+          "company": "Apple",
+          "data_source": "yahoo finance"
+        },
+        "result": null,
+        "step": 0,
+        "atMs": 703
+      },
+      {
+        "name": "avg_closing_price",
+        "arguments": {
+          "days": 60,
+          "company": "Apple",
+          "data_source": "yahoo finance"
+        },
+        "result": null,
+        "step": 1,
+        "atMs": 1396
+      }
+    ],
+    "text": "",
+    "loopError": null,
+    "libraryToolCalls": [
+      {
+        "type": "tool-start",
+        "toolName": "avg_closing_price"
+      },
+      {
+        "type": "tool-end",
+        "toolName": "avg_closing_price"
+      },
+      {
+        "type": "tool-start",
+        "toolName": "avg_closing_price"
+      }
+    ]
+  }
+}

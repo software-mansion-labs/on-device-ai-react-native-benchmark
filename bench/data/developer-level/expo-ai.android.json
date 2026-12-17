@@ -1,0 +1,320 @@
+{
+  "schemaVersion": "1.0.0",
+  "tool": "expo-ai",
+  "toolVersion": "0.1.2",
+  "platform": "android",
+  "snapshotDate": "2026-11-20",
+  "assessor": "the benchmark authors during adapter work (AI assisted)",
+  "secondChecker": null,
+  "notes": [
+    "Android = Galaxy S23 (Android 17) debug and release builds of variant main, and the arm64 emulator. The install attempt succeeded (builds first try), the result is that Gemini Nano is unavailable on both devices (no AICore), so nothing generated."
+  ],
+  "readiness": {
+    "bringYourOwnModel": {
+      "value": "not-supported",
+      "note": "OS models only; the README says \"Third-party model backends are not included\".",
+      "evidence": [
+        "node_modules/expo-ai/README.md"
+      ]
+    },
+    "conversionEffort": {
+      "value": {
+        "llm": {
+          "referenceModel": "Qwen3 1.7B fine-tune (safetensors)",
+          "possible": false,
+          "toolchain": null,
+          "steps": null
+        }
+      },
+      "note": "Not possible: the package serves only the OS model (no model choice).",
+      "evidence": [
+        "node_modules/expo-ai/README.md",
+        "bench/docs/tools/expo-ai.md, header (Engines)"
+      ]
+    },
+    "exampleAppRuns": {
+      "value": "after-fixes",
+      "note": "Package's own example app (https://github.com/expo/expo at no tag; branch sdk-58 commit fdf7ef1fcd819ab0bdfabde5df15b47062138247 (merge of PR #52278 'Version packages (sdk-58)', which published expo-ai 0.1.2), apps/bare-expo (host app) + apps/native-component-list/src/screens/AI (the expo-ai demo screens: Availability & Requirements, Text Generation, Structured Output, Session, Streaming, Reminders), reached via APIs -> AI; bare RN 0.88 app with tracked ios/ + android/ inside the Expo pnpm monorepo (New Architecture, Hermes)), built on 2026-11-23. Checked on Android emulator Pixel_9_Pro_XL arm64 API 36 (arm64 APK), not on the phone (deviation from the plan: a free Apple team cannot sign a dozen extra apps). Built and launched only after changes. Fixes: (1) Raised the Gradle daemon metaspace on the command line: `-Dorg.gradle.jvmargs=\"-Xmx8g -XX:MaxMetaspaceSize=2g -Dfile.encoding=UTF-8\"` (gradle.properties has -XX:MaxMetaspaceSize=512m). With the repo value, :app:minifyReleaseWithR…. Undocumented steps: (1) direnv not installed: .envrc variables exported by hand (as for iOS); (2) Skipped the documented `pnpm run setup:native`: it exits without direnv, its submodule uses an SSH URL (git@github.com:expo/react-native.git), and its sdkmanager step would reinstall the emulator / platform-tools packages under t…; (3) Built `./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a` (gradle.properties defaults to 4 ABIs; release has minify on and is debug-keystore signed) instead of `pnpm android` (= expo run:android Debug + Metro),…. Inference in the example: APIs -> AI -> Availability & Requirements shows 'unavailable' (no Gemini Nano / AICore on the emulator); no generation possible. Library version the example built against: 0.1.2: apps/bare-expo/package.json has \"expo-ai\": \"workspace:*\" and packages/expo-ai/package.json at fdf7ef1 says 0.1.2 (the package README still calls it an unpublished private preview) Notes: The first build compiled everything (about 4850 tasks) and only stalled in R8; the machine was heavily loaded by other agents at that time (load average up to 880), but the GC statistics point at the 512m metaspace cap, not only load. Whether the Debug variant of `pnpm android` (no R8) would have built without the metaspace change was not tested. Gemini Nano needs an AICore device (none available).",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/examples/expo-ai.json",
+        "bench/docs/data/d4-examples/expo-ai.android.png",
+        "bench/docs/data/D4-examples-research.md"
+      ]
+    },
+    "buildTimeClean": {
+      "value": 67.0,
+      "note": "Clean Release build of a probe app = the bench app with only expo-ai linked (2026-11-20/23; gradlew assembleRelease, arm64-v8a only, no build cache, daemon stopped, library build dirs cleared; warm global Gradle / CocoaPods caches, prebuilt React Native core). 67.0 s against 75.05 s for the same app with no AI library (2 runs, stdev 1.9 s): the library adds -8.0 s; differences within about 5 s are noise. One build per library.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/expo-ai.android.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md"
+      ]
+    },
+    "appSizeDelta": {
+      "value": 0.458,
+      "note": "arm64-v8a release APK (not an AAB) of the probe app with only expo-ai linked, minus the same app with no AI library (26.48 MB): +0.458 MB. Native libraries inside the APK, uncompressed: +0.0 MB. Models are not included (downloaded at runtime). Size repeats to a few bytes. Earlier observation: iPhone .app 151 MB and Android release APK 188 MB, the same as before expo-ai after rounding (B10), i.e. a small addition.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/expo-ai.android.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md",
+        "bench/docs/tools/expo-ai.md, Definition of Done"
+      ]
+    },
+    "licenceClarity": {
+      "value": "partly",
+      "note": "MIT LICENSE file present; the package states no terms for the OS models it calls (Apple Foundation Models; Gemini Nano through ML Kit / AICore).",
+      "evidence": [
+        "node_modules/expo-ai/LICENSE",
+        "bench/data/models/manifest.json (apple-foundation-models-system, mlkit-genai-prompt-gemini-nano-system)"
+      ]
+    },
+    "readyModels": {
+      "value": {
+        "llm": {
+          "count": 1,
+          "observed": []
+        },
+        "vlm": {
+          "count": 0,
+          "observed": []
+        },
+        "stt": {
+          "count": 0,
+          "observed": []
+        },
+        "tts": {
+          "count": 0,
+          "observed": []
+        },
+        "embed": {
+          "count": 0,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "One OS model: Gemini Nano through the ML Kit GenAI Prompt API (AICore). Not loaded by this benchmark: `model-unavailable` on the Galaxy S23 and the emulator (no com.google.android.aicore). vlm 0: the 0.1.2 Kotlin backend reports images unsupported.",
+      "evidence": [
+        "bench/docs/tools/expo-ai.md, header, Status per family, finding 8",
+        "node_modules/expo-ai/android/src/main/java/expo/modules/ai/LanguageModelBackend.kt"
+      ]
+    },
+    "readyModelsCommercial": {
+      "value": {
+        "llm": {
+          "count": null,
+          "observed": []
+        },
+        "vlm": {
+          "count": 0,
+          "observed": []
+        },
+        "stt": {
+          "count": 0,
+          "observed": []
+        },
+        "tts": {
+          "count": 0,
+          "observed": []
+        },
+        "embed": {
+          "count": 0,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "Gemini Nano is an OS-managed Google model (manifest: Gemini Nano terms); the plan section 3 rule does not classify these terms, so not counted.",
+      "evidence": [
+        "bench/data/models/manifest.json (mlkit-genai-prompt-gemini-nano-system)"
+      ]
+    },
+    "featuresOutOfTheBox": {
+      "value": {
+        "streaming": null,
+        "cancellation": null,
+        "structuredOutput": null,
+        "toolCalling": null,
+        "imageInput": "not-available",
+        "sttFile": "not-available",
+        "liveStt": "not-available",
+        "tts": "not-available",
+        "ttsStreaming": "not-available",
+        "embeddings": "not-available",
+        "batchEmbeddings": "not-available",
+        "rag": "not-available",
+        "modelDownload": null,
+        "imageDecoding": "not-available",
+        "visionTaskApi": "not-available",
+        "unload": null
+      },
+      "note": "Null = could not be established: no generation ran on Android (Gemini Nano unavailable on both devices). Per source and docs the same session API applies (generateStream, signal, dispose); structured output and tools would run in library mode (validate + bounded repairs), not constrained (finding 8); prepareAsync({ allowDownload, onProgress }) triggers the AICore download. Images: Kotlin hard-codes `images: unsupported`.",
+      "evidence": [
+        "bench/docs/tools/expo-ai.md finding 8; Known limitations",
+        "node_modules/expo-ai/src/compatibility.ts",
+        "node_modules/expo-ai/android/src/main/java/expo/modules/ai/LanguageModelBackend.kt",
+        "https://docs.expo.dev/versions/unversioned/sdk/ai/"
+      ]
+    },
+    "backendsReady": {
+      "value": {
+        "system": false
+      },
+      "note": "Advertised (Gemini Nano via ML Kit Prompt API, genai-prompt 1.0.0-beta4) but no result: getAvailabilityAsync() = unavailable(model-unavailable) on the S23 and the emulator, debug and release. Not a build problem: neither device has AICore.",
+      "evidence": [
+        "bench/docs/tools/expo-ai.md, Status per family (full Android error), finding 8"
+      ]
+    },
+    "installSteps": {
+      "value": {
+        "total": 4,
+        "outsideAppCode": 0
+      },
+      "note": "Docs: npx expo install expo-ai; development build; install expo-build-properties; minSdkVersion 26 and kotlinVersion 2.2.21. The bench needed no edit: minSdk was already 26 and react-native-litert-lm's config plugin already set Kotlin 2.3.0, which the generated build.gradle reads (the README's \"corrected Android template\"). In a fresh app the Kotlin and minSdk settings would be 1 expo-build-properties edit. Release build: the consumer ProGuard rule was enough.",
+      "evidence": [
+        "bench/docs/tools/expo-ai.md, Install log steps 2-3, 7",
+        "https://docs.expo.dev/versions/unversioned/sdk/ai/"
+      ]
+    },
+    "expoCompatibility": {
+      "value": "needs-prebuild",
+      "note": "No config plugin; Android needs minSdk 26 and Kotlin 2.2.21+ through expo-build-properties; development build only.",
+      "evidence": [
+        "bench/docs/tools/expo-ai.md, Install log",
+        "https://docs.expo.dev/versions/unversioned/sdk/ai/"
+      ]
+    },
+    "modelManagement": {
+      "value": "download-cache-progress",
+      "note": "prepareAsync({ allowDownload, onProgress, signal }) asks AICore to download Gemini Nano and reports progress; the OS keeps the model. Not exercised (model unavailable on both devices).",
+      "evidence": [
+        "https://docs.expo.dev/versions/unversioned/sdk/ai/",
+        "node_modules/expo-ai/build/LanguageModels.d.ts"
+      ]
+    },
+    "platformParity": {
+      "value": {
+        "onlyOnThisPlatform": [
+          "explicit model download with progress (prepareAsync)"
+        ],
+        "missingOnThisPlatform": [
+          "constrained structured output (library-validated instead)",
+          "Apple image tools",
+          "image input (0.1.2 Kotlin reports images unsupported)",
+          "results on the bench phone (no Gemini Nano on the S23)"
+        ]
+      },
+      "note": "From source and docs; a foreground, resumed Activity is required for every Android call (ERR_APP_BACKGROUND, finding 5).",
+      "evidence": [
+        "bench/docs/tools/expo-ai.md findings 5, 8",
+        "node_modules/expo-ai/android/src/main/java/expo/modules/ai/LanguageModelBackend.kt"
+      ]
+    },
+    "maintenance": {
+      "value": {
+        "releasesLast12Months": 4,
+        "issuesOpened90d": 2,
+        "issuesClosed90d": 2,
+        "medianFirstResponseHours": null,
+        "newArchitecture": true,
+        "minOs": "Android minSdk 26 (build.gradle)"
+      },
+      "note": "Monorepo expo/expo: issue numbers filtered by the regex `expo-ai(?!-kit)\\b|@expo/ai\\b` (rough lower bound). medianFirstResponseHours is null because both issues opened in 90 days are unanswered. 4 stable releases in 12 months (npm name first published 2023-12-07; latest 2026-11-17, already past the pinned 0.1.2). newArchitecture true: Expo module, ran in the New Architecture app (Expo 58).",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json (tools.expo-ai)",
+        "node_modules/expo-ai/android/build.gradle",
+        "node_modules/expo-ai/expo-module.config.json"
+      ]
+    }
+  },
+  "rubric": {
+    "docs": {
+      "score": 1,
+      "note": "One API page (getAvailabilityAsync, prepareAsync, createSessionAsync, generateAsync, generateStream, dispose, signal, timeoutMs) and the install steps match 0.1.2, but the package homepage (versions/latest/sdk/ai) is 404, the page exists only under `unversioned` (it follows the main branch and describes Android image input that 0.1.2's Kotlin reports as unsupported), the README still says \"This package is unpublished\" / private preview and links docs as a repo-relative .mdx path, and an alpha banner warns of frequent breaking changes (0.2.0 a week later).",
+      "evidence": [
+        "bench/docs/tools/expo-ai.md finding 9; Install log",
+        "node_modules/expo-ai/README.md",
+        "node_modules/expo-ai/package.json (homepage)",
+        "node_modules/expo-ai/android/src/main/java/expo/modules/ai/LanguageModelBackend.kt (images unsupported)",
+        "https://docs.expo.dev/versions/unversioned/sdk/ai/"
+      ]
+    },
+    "types": {
+      "score": 1,
+      "note": "Full TypeScript types with schema inference (InferSchema<S> for structured results), no `any` in build/*.d.ts; `unknown` on the public surface in ToolCall.arguments (the validated arguments passed to beforeTool are not typed per tool) and in ToolDefinition.execute's return (acceptable for serialized tool output).",
+      "evidence": [
+        "node_modules/expo-ai/build/LanguageModels.types.d.ts",
+        "node_modules/expo-ai/build/index.d.ts",
+        "bench/docs/tools/expo-ai.md Adaptation log (tsc passed first time)"
+      ]
+    },
+    "errors": {
+      "score": 1,
+      "note": "The error names a cause (`ERR_MODEL_UNAVAILABLE ... The device provides no on-device model, or its system configuration is not ready`) but not the fix, and the Kotlin backend maps every ML Kit FeatureStatus other than available/downloadable/downloading to `model-unavailable`. With the phone locked, every call including getAvailabilityAsync failed with ERR_APP_BACKGROUND, so the reported status depended on start-up timing (finding 5).",
+      "evidence": [
+        "bench/docs/tools/expo-ai.md, Status per family (full Android error), findings 5, 10",
+        "node_modules/expo-ai/android/src/main/java/expo/modules/ai/ExpoAIModule.kt"
+      ]
+    },
+    "apiShape": {
+      "score": null,
+      "note": "Not scored on Android: no generation could run (Gemini Nano unavailable on both devices), so streaming, cancellation and dispose could not be checked. The JS API is the same as on iOS (scored 2 there).",
+      "evidence": [
+        "bench/docs/tools/expo-ai.md, Status per family"
+      ]
+    }
+  },
+  "devTime": {
+    "assistant": null,
+    "priorExperience": null,
+    "features": {
+      "llmChatStreaming": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run (D4 protocol, section 4.3 and 4.4). Session times in the adaptation log are bench adapter work.",
+        "blockers": []
+      },
+      "sttFromFile": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run.",
+        "blockers": []
+      },
+      "visionFromPhoto": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run.",
+        "blockers": []
+      }
+    }
+  },
+  "evidence": [
+    {
+      "label": "Tool log",
+      "href": "bench/docs/tools/expo-ai.md"
+    },
+    {
+      "label": "Installed package",
+      "href": "node_modules/expo-ai"
+    },
+    {
+      "label": "Expo SDK docs, unversioned page (read 2026-11-20)",
+      "href": "https://docs.expo.dev/versions/unversioned/sdk/ai/"
+    },
+    {
+      "label": "Maintenance data",
+      "href": "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json"
+    },
+    {
+      "label": "Backends observed",
+      "href": "bench/data/developer-level/_snapshot/backends-observed.json"
+    }
+  ]
+}

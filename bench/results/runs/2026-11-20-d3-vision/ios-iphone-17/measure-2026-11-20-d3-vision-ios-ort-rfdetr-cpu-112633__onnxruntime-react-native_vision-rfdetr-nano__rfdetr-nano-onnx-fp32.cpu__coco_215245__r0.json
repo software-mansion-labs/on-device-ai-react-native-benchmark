@@ -1,0 +1,1188 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-20-d3-vision-ios-ort-rfdetr-cpu-112633__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.cpu__coco_215245__r0",
+  "planId": "measure-2026-11-20-d3-vision-ios-ort-rfdetr-cpu-112633",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "cpu",
+    "requested": "cpu",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.2); requested [cpu]; registered EPs [cpu, xnnpack, coreml]; intraOpNumThreads 4; ORT profiler (probe run 177 ms): CPUExecutionProvider 775 kernels 100% time; CPU ops: Reshapex238 Gemmx102 Transposex76 Addx51 Mulx51 LayerNormalizationx29 ReduceMeanx18 Slicex17 Softmaxx16 Unsqueezex16 Divx15 FusedMatMulx14"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:215245",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 775
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 174419
+        },
+        "cpuOps": {
+          "Conv": 9,
+          "Reshape": 238,
+          "Transpose": 76,
+          "Concat": 13,
+          "Add": 51,
+          "Split": 7,
+          "Tile": 2,
+          "LayerNormalization": 29,
+          "Gemm": 102,
+          "FusedMatMul": 14,
+          "Softmax": 16,
+          "MatMul": 14,
+          "Mul": 51,
+          "Gelu": 12,
+          "SkipLayerNormalization": 7,
+          "Slice": 17,
+          "ReduceMean": 18,
+          "Sub": 11,
+          "Pow": 9,
+          "Sqrt": 9,
+          "Div": 15,
+          "QuickGelu": 8,
+          "Where": 1,
+          "Relu": 7,
+          "Exp": 2,
+          "ReduceMax": 1,
+          "TopK": 1,
+          "Unsqueeze": 16,
+          "GatherElements": 1,
+          "Squeeze": 4,
+          "Cos": 4,
+          "Sin": 4,
+          "Gather": 2,
+          "GridSample": 2,
+          "ReduceSum": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 640,
+      "inputH": 480,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 293,
+      "preprocessMs": 27,
+      "sessionRunMs": 179,
+      "postprocessMs": 18
+    }
+  },
+  "timing": {
+    "e2eMs": 223.6119999885559,
+    "clock": "performance.now",
+    "loadColdMs": 163.6498339176178,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-20T11:05:15.776Z",
+  "memory": {
+    "baselineMb": 25.578933715820312,
+    "loadedMb": 159.14157104492188,
+    "peakMb": 424.2825393676758,
+    "metric": "phys_footprint",
+    "peakSamples": 3,
+    "disposedMb": 531.8297348022461,
+    "disposeWaitMs": 0
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "zebra",
+        "score": 0.9037,
+        "box": [
+          0.2325,
+          0.5611,
+          0.5006,
+          0.8697
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.8925,
+        "box": [
+          0.3594,
+          0.4149,
+          0.4492,
+          0.4765
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.8883,
+        "box": [
+          0.0186,
+          0.5952,
+          0.2926,
+          0.8805
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.8612,
+        "box": [
+          0.5064,
+          0.6252,
+          0.6869,
+          0.8581
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.7584,
+        "box": [
+          0.2554,
+          0.4166,
+          0.3621,
+          0.478
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.5945,
+        "box": [
+          0.2957,
+          0.4217,
+          0.3695,
+          0.4767
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.4903,
+        "box": [
+          0.5793,
+          0.5629,
+          0.7341,
+          0.791
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.4174,
+        "box": [
+          0.4851,
+          0.5567,
+          0.5621,
+          0.6948
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.3895,
+        "box": [
+          0.4855,
+          0.556,
+          0.7264,
+          0.7829
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.249,
+        "box": [
+          0.4889,
+          0.5561,
+          0.6959,
+          0.838
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.2464,
+        "box": [
+          0.4847,
+          0.5564,
+          0.5744,
+          0.8295
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.2192,
+        "box": [
+          0.5781,
+          0.5629,
+          0.6987,
+          0.6619
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.1741,
+        "box": [
+          0.5788,
+          0.5633,
+          0.7032,
+          0.6946
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.157,
+        "box": [
+          0.2543,
+          0.4162,
+          0.3127,
+          0.4708
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.1538,
+        "box": [
+          0.4994,
+          0.6441,
+          0.596,
+          0.8411
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.1466,
+        "box": [
+          0.576,
+          0.5615,
+          0.7324,
+          0.7745
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.1376,
+        "box": [
+          0.4869,
+          0.5581,
+          0.5549,
+          0.8316
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.1367,
+        "box": [
+          0.6181,
+          0.712,
+          0.7334,
+          0.8435
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.1292,
+        "box": [
+          0.5112,
+          0.6327,
+          0.5931,
+          0.6912
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.1272,
+        "box": [
+          0.3786,
+          0.5585,
+          0.5592,
+          0.8341
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.1238,
+        "box": [
+          0.4984,
+          0.6313,
+          0.605,
+          0.8338
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.119,
+        "box": [
+          0.549,
+          0.6249,
+          0.6977,
+          0.8426
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.1101,
+        "box": [
+          0.5079,
+          0.6904,
+          0.7317,
+          0.8509
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.1034,
+        "box": [
+          0.6939,
+          0.7139,
+          0.734,
+          0.7748
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.1015,
+        "box": [
+          0.6138,
+          0.629,
+          0.7113,
+          0.8425
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.1008,
+        "box": [
+          0.5053,
+          0.6281,
+          0.659,
+          0.852
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0963,
+        "box": [
+          0.6172,
+          0.6534,
+          0.732,
+          0.8434
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0945,
+        "box": [
+          0.5754,
+          0.5627,
+          0.7231,
+          0.7563
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0835,
+        "box": [
+          0.4851,
+          0.5562,
+          0.5631,
+          0.788
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0821,
+        "box": [
+          0.6238,
+          0.2966,
+          0.6474,
+          0.3105
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0788,
+        "box": [
+          0.4843,
+          0.5577,
+          0.6312,
+          0.7291
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0782,
+        "box": [
+          0.2205,
+          0.5593,
+          0.3444,
+          0.8607
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0757,
+        "box": [
+          0.4938,
+          0.6474,
+          0.5449,
+          0.704
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0753,
+        "box": [
+          0.5985,
+          0.3024,
+          0.6097,
+          0.3138
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0748,
+        "box": [
+          0.4851,
+          0.5552,
+          0.6729,
+          0.7344
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0745,
+        "box": [
+          0.5689,
+          0.6152,
+          0.7066,
+          0.8447
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0733,
+        "box": [
+          0.3879,
+          0.5627,
+          0.6962,
+          0.8375
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0733,
+        "box": [
+          0.3814,
+          0.5556,
+          0.7266,
+          0.8438
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0727,
+        "box": [
+          0.2336,
+          0.5623,
+          0.4999,
+          0.8619
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0726,
+        "box": [
+          0.4976,
+          0.6165,
+          0.6943,
+          0.8515
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.0721,
+        "box": [
+          0.6238,
+          0.2966,
+          0.6474,
+          0.3105
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0717,
+        "box": [
+          0.5022,
+          0.6404,
+          0.5988,
+          0.8544
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0709,
+        "box": [
+          0.2553,
+          0.4172,
+          0.3565,
+          0.4767
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0698,
+        "box": [
+          0.5704,
+          0.2087,
+          0.5804,
+          0.2164
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0682,
+        "box": [
+          0.1705,
+          0.5919,
+          0.2949,
+          0.876
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0674,
+        "box": [
+          0.5061,
+          0.5934,
+          0.7119,
+          0.8411
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0673,
+        "box": [
+          0.6962,
+          0.7139,
+          0.7332,
+          0.7741
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.067,
+        "box": [
+          0.6045,
+          0.7727,
+          0.6495,
+          0.8429
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0653,
+        "box": [
+          0.5098,
+          0.7139,
+          0.585,
+          0.8534
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0649,
+        "box": [
+          0.6382,
+          0.2046,
+          0.6466,
+          0.2121
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0647,
+        "box": [
+          0.3601,
+          0.4144,
+          0.4484,
+          0.4759
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0645,
+        "box": [
+          0.2323,
+          0.2681,
+          0.2459,
+          0.2822
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.063,
+        "box": [
+          0.6639,
+          0.2969,
+          0.6815,
+          0.3089
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0625,
+        "box": [
+          0.5789,
+          0.5628,
+          0.7322,
+          0.7853
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0612,
+        "box": [
+          0.2543,
+          0.4158,
+          0.2955,
+          0.4753
+        ]
+      },
+      {
+        "label": "airplane",
+        "score": 0.0597,
+        "box": [
+          0.3687,
+          0.2216,
+          0.3825,
+          0.2306
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0593,
+        "box": [
+          0.6471,
+          0.5677,
+          0.7342,
+          0.7764
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0589,
+        "box": [
+          0.2363,
+          0.5687,
+          0.7296,
+          0.8547
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0587,
+        "box": [
+          0.0193,
+          0.5947,
+          0.2925,
+          0.8802
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0584,
+        "box": [
+          0.3546,
+          0.6357,
+          0.5018,
+          0.8508
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.0579,
+        "box": [
+          0.5985,
+          0.3024,
+          0.6097,
+          0.3138
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0574,
+        "box": [
+          0.493,
+          0.5558,
+          0.5981,
+          0.836
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0573,
+        "box": [
+          0.3777,
+          0.6329,
+          0.506,
+          0.8425
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0571,
+        "box": [
+          0.2225,
+          0.578,
+          0.3191,
+          0.8586
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0571,
+        "box": [
+          0.4033,
+          0.4179,
+          0.4495,
+          0.4749
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.057,
+        "box": [
+          0.5792,
+          0.5627,
+          0.7002,
+          0.6747
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0559,
+        "box": [
+          0.518,
+          0.6993,
+          0.6341,
+          0.8567
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.0553,
+        "box": [
+          0.2323,
+          0.2681,
+          0.2459,
+          0.2822
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0547,
+        "box": [
+          0.1829,
+          0.5841,
+          0.304,
+          0.8709
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0545,
+        "box": [
+          0.2158,
+          0.5587,
+          0.4004,
+          0.863
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0536,
+        "box": [
+          0.3687,
+          0.2216,
+          0.3825,
+          0.2306
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0536,
+        "box": [
+          0.2419,
+          0.5639,
+          0.4999,
+          0.8648
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0527,
+        "box": [
+          0.2246,
+          0.5614,
+          0.5474,
+          0.8594
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.0524,
+        "box": [
+          0.8234,
+          0.2728,
+          0.8348,
+          0.2835
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0516,
+        "box": [
+          0.5704,
+          0.2087,
+          0.5804,
+          0.2164
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0503,
+        "box": [
+          0.549,
+          0.6277,
+          0.5874,
+          0.6671
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0498,
+        "box": [
+          0.5985,
+          0.3024,
+          0.6097,
+          0.3138
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0492,
+        "box": [
+          0.8234,
+          0.2728,
+          0.8348,
+          0.2835
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0489,
+        "box": [
+          0.5237,
+          0.6996,
+          0.7217,
+          0.8569
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0488,
+        "box": [
+          0.0114,
+          0.5699,
+          0.4993,
+          0.8784
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.0487,
+        "box": [
+          0.5985,
+          0.3024,
+          0.6097,
+          0.3138
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.0487,
+        "box": [
+          0.6639,
+          0.2969,
+          0.6815,
+          0.3089
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0481,
+        "box": [
+          0.6238,
+          0.2966,
+          0.6474,
+          0.3105
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.048,
+        "box": [
+          0.6238,
+          0.2966,
+          0.6474,
+          0.3105
+        ]
+      },
+      {
+        "label": "frisbee",
+        "score": 0.0479,
+        "box": [
+          0.3687,
+          0.2216,
+          0.3825,
+          0.2306
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.0477,
+        "box": [
+          0.6127,
+          0.2736,
+          0.6268,
+          0.2834
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.0471,
+        "box": [
+          0.6448,
+          0.2984,
+          0.6633,
+          0.311
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0464,
+        "box": [
+          0.0773,
+          0.5763,
+          0.5565,
+          0.8705
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.0459,
+        "box": [
+          0.6238,
+          0.2966,
+          0.6474,
+          0.3105
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0458,
+        "box": [
+          0.7099,
+          0.2735,
+          0.7299,
+          0.2836
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0453,
+        "box": [
+          0.6382,
+          0.2046,
+          0.6466,
+          0.2121
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0453,
+        "box": [
+          0.6238,
+          0.2966,
+          0.6474,
+          0.3105
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0448,
+        "box": [
+          0.2319,
+          0.5616,
+          0.4964,
+          0.8621
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.0448,
+        "box": [
+          0.3433,
+          0.2698,
+          0.3536,
+          0.2832
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0443,
+        "box": [
+          0.5649,
+          0.5948,
+          0.6303,
+          0.6539
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.0442,
+        "box": [
+          0.7099,
+          0.2735,
+          0.7299,
+          0.2836
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0438,
+        "box": [
+          0.5479,
+          0.5772,
+          0.572,
+          0.6545
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0435,
+        "box": [
+          0.2723,
+          0.4199,
+          0.325,
+          0.4749
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0434,
+        "box": [
+          0.5793,
+          0.5641,
+          0.7137,
+          0.7736
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.0429,
+        "box": [
+          0.825,
+          0.2742,
+          0.8356,
+          0.2849
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 0
+  }
+}

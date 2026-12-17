@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-25-thermal-d3-chat-latency-ios-litert-b-160000__react-native-litert-lm_llm__qwen3-1.7b-litertlm-wi4b32-rt018.gpu__chat-latency_chat-24__r3",
+  "planId": "measure-2026-11-25-thermal-d3-chat-latency-ios-litert-b-160000",
+  "adapterId": "react-native-litert-lm/llm",
+  "tool": "react-native-litert-lm",
+  "toolVersion": "0.8.2",
+  "variant": "main",
+  "family": "llm",
+  "model": {
+    "id": "qwen3-1.7b-litertlm-wi4b32-rt018",
+    "name": "Qwen3 1.7B",
+    "file": "Qwen3-1.7B_dynamic_wi4b32_afp32.litertlm",
+    "sha256": "2a72330b504a6596d53a2c00923c57173b10f1b83e6a541213ffec08d1fc5de8",
+    "bytes": 977184032,
+    "quant": "dynamic_wi4b32_afp32",
+    "files": [
+      {
+        "name": "Qwen3-1.7B_dynamic_wi4b32_afp32.litertlm",
+        "sha256": "2a72330b504a6596d53a2c00923c57173b10f1b83e6a541213ffec08d1fc5de8",
+        "bytes": 977184032
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "metal",
+    "requested": "gpu",
+    "threads": null,
+    "evidence": "config",
+    "detail": "react-native-litert-lm 0.8.2 on LiteRT-LM CLiteRTLM.xcframework 0.18.1; requested gpu, passed gpu; device gpuAvailable=true soc=n/a; bundle backends {\"text\":[\"cpu\",\"gpu\"],\"vision\":[],\"audio\":[],\"video\":[]}; recommendBackend -> cpu [cpu, gpu]: The bundle prefers cpu > gpu; cpu is the best this device can run.; engine-creation failure falls back to CPU silently (device log only), so this is the request: see the device-log check in docs/tools/react-native-litert-lm.md"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 3,
+    "warmup": false,
+    "block": 3
+  },
+  "input": {
+    "id": "chat-latency:chat-24",
+    "dataset": "chat-latency",
+    "params": {
+      "api": "createLLM().loadModel(path, config) + executeWithEvents([{type:\"text\"}], onEvent, options)",
+      "config": {
+        "temperature": 0,
+        "topK": 1,
+        "topP": 1,
+        "maxContextTokens": 4096,
+        "maxOutputTokens": 256,
+        "numThreads": 4,
+        "thinking": {
+          "enabled": false
+        },
+        "backend": "gpu"
+      },
+      "executeOptions": {
+        "maxOutputTokens": 512,
+        "thinking": {
+          "enabled": false
+        }
+      },
+      "systemPrompt": true,
+      "systemPromptMode": "api",
+      "systemPromptApi": "resetConversation(undefined, systemPrompt)",
+      "finishReasonBasis": "length if engine decode count (iOS completionTokens) >= maxOutputTokens, else stop",
+      "finishOutTokens": 88,
+      "libraryStats": {
+        "promptTokens": 12.75,
+        "completionTokens": 88,
+        "totalTokens": 100.75,
+        "timeToFirstToken": 158.86560724999998,
+        "totalTime": 1881.168007850647,
+        "tokensPerSecond": 50.545090025543935,
+        "contextTokens": 125,
+        "tokenEvents": 87,
+        "outBasis": "engine completionTokens (iOS)",
+        "note": "promptTokens = chars/4 (both OS); completionTokens = chars/4 on Android, engine decode count on iOS; tokens.in = contextTokens - out",
+        "emptyTokenEvents": 1
+      },
+      "modelInfo": {
+        "type": "llm",
+        "modalities": {
+          "text": true,
+          "vision": false,
+          "audio": false,
+          "video": false
+        },
+        "maxContextTokens": 4096,
+        "minRuntimeVersion": null,
+        "backends": {
+          "text": [
+            "cpu",
+            "gpu"
+          ],
+          "vision": [],
+          "audio": [],
+          "video": []
+        },
+        "llm": {
+          "supportsThinking": false,
+          "supportsFunctionCalling": false,
+          "speculativeDecoding": false,
+          "samplerDefaults": {
+            "type": "topP",
+            "temperature": 0.6000000238418579,
+            "topK": 20,
+            "topP": 0.949999988079071
+          },
+          "maxVisionTokenBudget": null,
+          "visionTokenOptions": []
+        }
+      },
+      "device": {
+        "platform": "ios",
+        "osVersion": "26.5.2",
+        "model": "iPhone18,3",
+        "totalMemoryBytes": 8044216320,
+        "gpuAvailable": true,
+        "isEmulator": false
+      },
+      "recommendBackend": {
+        "backend": "cpu",
+        "candidates": [
+          "cpu",
+          "gpu"
+        ],
+        "compatible": true,
+        "reason": "The bundle prefers cpu > gpu; cpu is the best this device can run."
+      },
+      "runtime": "CLiteRTLM.xcframework 0.18.1",
+      "thinking": "off:api",
+      "thinkingDetail": "LiteRT-LM ExecuteOptions/LLMConfig thinking: { enabled } (bundle chat template enable_thinking)",
+      "thinkStrip": {
+        "blocks": 0,
+        "emptyBlocks": 0,
+        "chars": 0,
+        "inTokensOut": false
+      },
+      "ttftBasis": "stream",
+      "ttftNote": "first token event (libraryTtftMs in output)"
+    }
+  },
+  "timing": {
+    "e2eMs": 1882.483542084694,
+    "clock": "performance.now",
+    "loadColdMs": 1802.5161669254303,
+    "loadWarmMs": null,
+    "ttftMs": 214.6230000257492,
+    "engineMs": 1881.168007850647,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-25T16:09:58.125Z",
+  "memory": {
+    "baselineMb": 38.96965026855469,
+    "loadedMb": 1098.439567565918,
+    "peakMb": 1098.439567565918,
+    "metric": "phys_footprint",
+    "peakSamples": 17,
+    "disposedMb": 221.87642669677734,
+    "disposeWaitMs": 0
+  },
+  "tokens": {
+    "in": 37,
+    "out": 88,
+    "source": "library"
+  },
+  "output": {
+    "text": "When choosing running shoes, consider the following:  \n- **Foot type** (flat feet, arches, or high arches)  \n- **Running surface** (track, road, trail)  \n- **Footwear needs** (support, cushioning, flexibility)  \n- **Brand and model** (suitable for your gait and comfort)  \n- **Fit and comfort** (proper toe box and cushioning)",
+    "raw": "When choosing running shoes, consider the following:  \n- **Foot type** (flat feet, arches, or high arches)  \n- **Running surface** (track, road, trail)  \n- **Footwear needs** (support, cushioning, flexibility)  \n- **Brand and model** (suitable for your gait and comfort)  \n- **Fit and comfort** (proper toe box and cushioning)",
+    "thinking": "",
+    "tokensPerSecond": 50.545090025543935,
+    "libraryTtftMs": 158.86560724999998,
+    "finishReason": "stop"
+  }
+}

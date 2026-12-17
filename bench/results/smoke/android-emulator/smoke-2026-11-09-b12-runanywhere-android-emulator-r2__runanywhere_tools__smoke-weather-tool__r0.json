@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "smoke-2026-11-09-b12-runanywhere-android-emulator-r2__runanywhere_tools__smoke-weather-tool__r0",
+  "planId": "smoke-2026-11-09-b12-runanywhere-android-emulator-r2",
+  "adapterId": "runanywhere/tools",
+  "tool": "runanywhere",
+  "toolVersion": "0.20.27",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "qwen3-1.7b-gguf-q4_0",
+    "name": "Qwen3 1.7B",
+    "file": "Qwen3-1.7B-Q4_0.gguf",
+    "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+    "bytes": 1056782912,
+    "quant": "Q4_0",
+    "files": [
+      {
+        "name": "Qwen3-1.7B-Q4_0.gguf",
+        "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+        "bytes": 1056782912
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "sdk_gphone64_arm64",
+    "os": "Android",
+    "osVersion": "16",
+    "isSimulator": true
+  },
+  "backend": {
+    "kind": "cpu",
+    "requested": "default (no accelerator option in the RN load ABI)",
+    "threads": null,
+    "evidence": "config",
+    "detail": "runanywhere 0.20.27 llama.cpp backend; actualBackend=n/a actualDevice=n/a; Android llama.cpp backend is a CPU-only build"
+  },
+  "mode": "smoke",
+  "input": {
+    "id": "smoke-weather-tool",
+    "params": {
+      "api": "llm.tools.register(tool, executor) + llm.generate(prompt, { toolChoice, maxToolCalls })",
+      "prompt": "What's the weather in Paris in celsius? /no_think",
+      "tools": [
+        {
+          "name": "get_weather",
+          "description": "Get the current weather in a given city.",
+          "parameters": "{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\",\"description\":\"City name, e.g. \\\"Warsaw\\\"\"},\"unit\":{\"type\":\"string\",\"enum\":[\"celsius\",\"fahrenheit\"],\"description\":\"Temperature unit\"}},\"required\":[\"city\",\"unit\"]}"
+        }
+      ],
+      "options": {
+        "temperature": 0,
+        "topK": 1,
+        "topP": 1,
+        "model": "bench-qwen3-1.7b-gguf-q4_0",
+        "reasoning": {
+          "mode": "off",
+          "includeInOutput": false
+        },
+        "toolChoice": "auto",
+        "maxToolCalls": 2,
+        "maxOutputTokens": 256
+      },
+      "sdk": {
+        "llamaRegistered": true,
+        "onnxRegistered": true,
+        "initMs": 32,
+        "isReady": true,
+        "version": "0.20.27",
+        "environment": "development (default, no apiKey)"
+      },
+      "registryId": "bench-qwen3-1.7b-gguf-q4_0",
+      "manifestId": "qwen3-1.7b-gguf-q4_0",
+      "download": {
+        "ms": 198,
+        "events": 4,
+        "last": {
+          "type": "completed",
+          "operationId": "bench-qwen3-1.7b-gguf-q4_0",
+          "sequence": 3,
+          "model": {
+            "id": "bench-qwen3-1.7b-gguf-q4_0",
+            "name": "Qwen3 1.7B",
+            "category": 1,
+            "format": 1,
+            "framework": 2,
+            "downloadUrl": "https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/d7f544eead698dbd1f15126ef60b45a1e1933222/Qwen3-1.7B-Q4_0.gguf",
+            "localPath": "/data/user/0/com.swmansion.bench.main/files/RunAnywhere/Models/LlamaCpp/bench-qwen3-1.7b-gguf-q4_0/Qwen3-1.7B-Q4_0.gguf",
+            "downloadSizeBytes": 0,
+            "contextLength": 2048,
+            "supportsThinking": false,
+            "supportsLora": false,
+            "source": 1,
+            "createdAtUnixMs": 1794233996217,
+            "updatedAtUnixMs": 1794234297605,
+            "singleFile": {},
+            "registryStatus": 3,
+            "isAvailable": true
+          }
+        },
+        "localPath": "/data/user/0/com.swmansion.bench.main/files/RunAnywhere/Models/LlamaCpp/bench-qwen3-1.7b-gguf-q4_0/Qwen3-1.7B-Q4_0.gguf",
+        "registryStatus": 3,
+        "downloadSizeBytes": 0
+      },
+      "sdkLoadMs": 955,
+      "loaded": {
+        "category": 1,
+        "actualBackend": 2,
+        "actualDevice": "unknown"
+      }
+    }
+  },
+  "timing": {
+    "e2eMs": 12758.977714002132,
+    "clock": "performance.now",
+    "loadWarmMs": 1158.0643340051174,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "pass",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-09T14:24:59.232Z",
+  "tokens": {
+    "in": 419,
+    "out": 47,
+    "source": "library"
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "get_weather",
+        "arguments": {
+          "city": "Paris",
+          "unit": "celsius"
+        },
+        "result": {
+          "temperature": 18,
+          "unit": "celsius",
+          "condition": "cloudy",
+          "city": "Paris"
+        }
+      }
+    ],
+    "text": "The current weather in Paris is 18 degrees Celsius, cloudy.",
+    "libraryToolCalls": [
+      {
+        "id": "call_1",
+        "name": "get_weather",
+        "argumentsJson": "{\"city\":\"Paris\",\"unit\":\"celsius\"}",
+        "createdAtMs": 1794234309000,
+        "rawText": "<think>\n\n</think>\n\n<tool_call>{\"tool\": \"get_weather\", \"arguments\": {\"city\": \"Paris\", \"unit\": \"celsius\"}}</tool_call>"
+      }
+    ],
+    "finishReason": "stop"
+  },
+  "sanityNote": "call={\"city\":\"Paris\",\"unit\":\"celsius\"}; answer mentions 18: true; text: The current weather in Paris is 18 degrees Celsius, cloudy."
+}

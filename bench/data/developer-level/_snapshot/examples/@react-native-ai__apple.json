@@ -1,0 +1,53 @@
+{
+  "tool": "@react-native-ai/apple",
+  "pinnedVersion": "0.12.0",
+  "repo": "https://github.com/callstackincubator/ai",
+  "ref": "v0.12.0 (f3e484f27ac7539b18a2ca9282aed20cd771fe36)",
+  "examplePath": "apps/expo-example (shared with @react-native-ai/llama)",
+  "projectType": "Expo prebuild / CNG app (Expo 54.0.10, RN 0.81.4, New Architecture), bun workspaces",
+  "libraryVersionInExample": "@react-native-ai/apple 0.12.0 from source (workspace:* -> packages/apple-llm; JS from src/, native AppleLLM pod compiled from packages/apple-llm/ios via autolinking; Podfile.lock built at prebuild).",
+  "documentedSteps": "partly: apps/expo-example/README.md (stale MLC runtime build, then bun run ios / bun run android) and CONTRIBUTING.md (bun install; cd apps/expo-example; bun run start; bun run ios). The MLC step is stale (no MLC dependency at v0.12.0) and was skipped.",
+  "date": "2026-11-23",
+  "machine": "macOS 26.7.3 (25G342); Xcode 27.2 (27B52), iOS SDK 27.2; Node 22.23.2; bun 1.2.19 (packageManager pin, from npm into /tmp/d4-toolchain); CocoaPods 1.17.0",
+  "ios": {
+    "value": "after-fixes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "ok",
+    "launched": true,
+    "ranOn": "iOS simulator iPhone 16 Pro, iOS 18.6 (22G86). The same build crashes at launch on the iOS 27.0 simulator (iPhone 17 Pro)",
+    "fixes": [
+      "bun install exits 1: prepare script of the unused workspace package @react-native-ai/dev-tools-plugin fails ('Cannot find module ajv/dist/core'); continued with the installed tree",
+      "IPHONEOS_DEPLOYMENT_TARGET=15.1 on the xcodebuild command line (Xcode 27 rejects pods targeting 9.0/11.0)",
+      "node_modules/react-native-audio-api (0.7.2) Constants.h: added #include <cstddef> ('unknown type name size_t' with Xcode 27)",
+      "Ran on an iOS 18.6 simulator: on iOS 27.0 the app aborts at launch (EXC_BREAKPOINT in _UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption, Expo 54 AppDelegate has no UIScene lifecycle)"
+    ],
+    "undocumentedSteps": [
+      "Skipped the documented (stale) MLC runtime build",
+      "bun run ios (expo run:ios) fails after prebuild + pod install with 'Can't determine id of Simulator app' (Xcode 27); built with xcodebuild and installed with xcrun simctl install",
+      "Metro on port 8092 (shared machine); bundler location set with defaults write com.callstack.ai.example RCT_jsLocation localhost:8092 in the simulator"
+    ],
+    "blocker": null,
+    "inferenceTried": "no generation possible on the simulator used: the Chat tab with 'Apple Foundation Model' selected shows 'Provider is not available on this device' (iOS 18.6 has no FoundationModels; the iOS 27 simulator, which has them, cannot launch this build). TTS/transcription tabs not tried.",
+    "screenshot": "bench/docs/data/d4-examples/@react-native-ai__apple.ios.png",
+    "commands": [
+      "same build as @react-native-ai__llama.json (one app, bundle id com.callstack.ai.example)",
+      "xcodebuild -workspace reactnativeaiexample.xcworkspace -scheme reactnativeaiexample -configuration Debug -sdk iphonesimulator -destination id=<sim> -derivedDataPath /tmp/d4-examples/react-native-ai/dd/sim RCT_METRO_PORT=8092 IPHONEOS_DEPLOYMENT_TARGET=15.1 build",
+      "xcodebuild ... -sdk iphoneos -destination generic/platform=iOS IPHONEOS_DEPLOYMENT_TARGET=15.1 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build"
+    ],
+    "notes": "Built and launched: the app's first screen renders with Apple Foundation Model as the default provider and reports it unavailable. The actual Apple features (Foundation Models chat, SpeechTranscriber, NLContextualEmbedding) can only be exercised on an iOS 26+ phone with Apple Intelligence enabled and its model downloaded (the bench saw LanguageModelError -1 on the iOS 27 simulator on this host anyway). The UIScene launch crash on iOS 27 would also hit an iOS 27 phone with this Xcode 27 build."
+  },
+  "android": {
+    "value": null,
+    "simulatorBuild": "not-tried",
+    "deviceBuildUnsigned": "not-tried",
+    "launched": false,
+    "ranOn": null,
+    "fixes": [],
+    "undocumentedSteps": [],
+    "blocker": null,
+    "inferenceTried": null,
+    "screenshot": null,
+    "commands": [],
+    "notes": "@react-native-ai/apple has no Android code (iOS-only Turbo Modules). The shared example app does build for Android (see @react-native-ai__llama.json), but importing @react-native-ai/apple there throws at module load ('TurboModuleRegistry.getEnforcing(...): NativeAppleEmbeddings could not be found'), which blanks the whole app until the package's Native*.ts lookups are made optional."
+  }
+}

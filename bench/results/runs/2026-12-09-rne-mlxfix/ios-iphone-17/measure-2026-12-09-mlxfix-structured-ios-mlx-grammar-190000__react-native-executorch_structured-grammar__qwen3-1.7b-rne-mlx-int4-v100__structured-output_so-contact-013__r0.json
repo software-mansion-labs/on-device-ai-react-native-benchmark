@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-09-mlxfix-structured-ios-mlx-grammar-190000__react-native-executorch_structured-grammar__qwen3-1.7b-rne-mlx-int4-v100__structured-output_so-contact-013__r0",
+  "planId": "measure-2026-12-09-mlxfix-structured-ios-mlx-grammar-190000",
+  "adapterId": "react-native-executorch/structured-grammar",
+  "tool": "react-native-executorch",
+  "toolVersion": "1.0.0",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "qwen3-1.7b-rne-mlx-int4-v100",
+    "name": "Qwen3 1.7B",
+    "file": "qwen_3_1_7b_mlx_int4.pte",
+    "sha256": "35f250d4821bba47f5cd1c4fb1742e4101393746ce157bc532b4184ddf07c531",
+    "bytes": 1548251048,
+    "quant": "int4",
+    "files": [
+      {
+        "name": "qwen_3_1_7b_mlx_int4.pte",
+        "sha256": "35f250d4821bba47f5cd1c4fb1742e4101393746ce157bc532b4184ddf07c531",
+        "bytes": 1536819968
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "bytes": 11422654
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "40baaad5ff41e28668add0a761c0e004fc7d79ff4b3c37e83762363f1cabae03",
+        "bytes": 8426
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "mlx",
+    "threads": null,
+    "evidence": "config",
+    "detail": "pte exported for mlx; linked backends: [XnnpackBackend, CoreMLBackend, MLXBackend]"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "structured-output:so-contact-013",
+    "dataset": "structured-output",
+    "params": {
+      "temperature": 0,
+      "topK": 1,
+      "enableThinking": false,
+      "maxNewTokens": 512,
+      "freshSessionPerRun": true,
+      "method": "prompt (same as react-native-executorch/structured) + constrained decoding: app-side JSON Schema grammar on SamplingConfig.constraints (byte automaton + token trie adapted from the RNE gallery widget builder); then the same strip / JSON.parse / jsonschema validate",
+      "constrainedDecoding": true,
+      "grammar": {
+        "compiled": false,
+        "dfaStates": 104,
+        "byteClasses": 37,
+        "cachedMasks": 43,
+        "grammarPrepareMs": 0,
+        "limits": {
+          "maxArrayItems": 32,
+          "maxIntegerDigits": 9,
+          "maxFractionDigits": 4
+        },
+        "tokenizerVocab": 151669,
+        "logitsSize": 151936,
+        "bannedAlways": 318,
+        "trieNodes": 333024,
+        "eosIds": [
+          151645
+        ],
+        "eosToken": "<|im_end|>",
+        "tokenTablePrepareMs": 1128
+      },
+      "schema": {
+        "type": "object",
+        "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+          },
+          "nickname": {
+            "type": "string",
+            "description": "Nickname or short name the person goes by, or \"\""
+          },
+          "organization": {
+            "type": "string",
+            "description": "Current employer or organization name, or \"\""
+          },
+          "job_title": {
+            "type": "string",
+            "description": "Current job title or role, or \"\""
+          },
+          "email": {
+            "type": "string",
+            "description": "Email address, or \"\""
+          },
+          "phone": {
+            "type": "string",
+            "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+          },
+          "city": {
+            "type": "string",
+            "description": "City or town as written, or \"\""
+          },
+          "country": {
+            "type": "string",
+            "description": "Country as written, or \"\""
+          }
+        },
+        "required": [
+          "name",
+          "nickname",
+          "organization",
+          "job_title",
+          "email",
+          "phone",
+          "city",
+          "country"
+        ],
+        "additionalProperties": false
+      },
+      "rawCleanup": {
+        "chatPrefix": false,
+        "thinkBlocks": 0
+      },
+      "thinking": "off:api",
+      "thinkingDetail": "RNE generationConfig enableThinking: false (chat template)",
+      "ttftBasis": "stream"
+    }
+  },
+  "timing": {
+    "e2eMs": 3037.946459054947,
+    "clock": "performance.now",
+    "loadColdMs": 1545.3789579868317,
+    "loadWarmMs": null,
+    "ttftMs": 1224.6162090301514,
+    "engineMs": 2713,
+    "prefillMs": 1171,
+    "decodeMs": 1542,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-09T17:49:29.871Z",
+  "memory": {
+    "baselineMb": 42.282127380371094,
+    "loadedMb": 1169.9074935913086,
+    "peakMb": 1699.267189025879,
+    "metric": "phys_footprint",
+    "peakSamples": 20,
+    "disposedMb": 473.8922119140625,
+    "disposeWaitMs": 0
+  },
+  "tokens": {
+    "in": 434,
+    "out": 82,
+    "source": "library"
+  },
+  "output": {
+    "raw": "{\n  \"name\": \"Priya Raman\",\n  \"nickname\": \"\",\n  \"organization\": \"Tealeaf Logistics\",\n  \"job_title\": \"Operations Director\",\n  \"email\": \"priya.raman@tealeaf.example\",\n  \"phone\": \"+44 161 496 0177\",\n  \"city\": \"\",\n  \"country\": \"\"\n}",
+    "json": {
+      "name": "Priya Raman",
+      "nickname": "",
+      "organization": "Tealeaf Logistics",
+      "job_title": "Operations Director",
+      "email": "priya.raman@tealeaf.example",
+      "phone": "+44 161 496 0177",
+      "city": "",
+      "country": ""
+    },
+    "parse": "direct",
+    "valid": true,
+    "validationErrors": [],
+    "finishReason": "stop"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "tool": "react-native-fast-tflite",
+  "pinnedVersion": "3.0.1",
+  "repo": "https://github.com/margelo/react-native-fast-tflite",
+  "ref": "v3.0.1 (51fa54a0ca5358dfb63cb4578f753ec7e43cb951)",
+  "examplePath": "example/",
+  "projectType": "bare React Native CLI app, RN 0.85.0-rc.5, New Arch, Hermes, yarn 1",
+  "libraryVersionInExample": "3.0.1: the example has no dependency entry; example/react-native.config.js autolinks root '..' (the checked-out tag, package.json 3.0.1) and pod install resolved react-native-fast-tflite (3.0.1) (committed Podfile.lock said 3.0.0)",
+  "documentedSteps": "partly: CONTRIBUTING.md says `yarn`, `yarn example start`, `yarn example android`, `yarn example ios`; installing the example's own dependencies and pods is not in CONTRIBUTING (only in the root `bootstrap` script: yarn && yarn example && yarn example pods; example/README.md is the RN template text with `bundle exec pod install`)",
+  "date": "2026-11-23",
+  "machine": "macOS 26.7.3 (25G342), Xcode 27.2 (27B52), CocoaPods 1.17.0, JDK zulu 17.0.20.1, Node 22.23.2, yarn 1.22.22",
+  "ios": {
+    "value": "after-fixes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "ok",
+    "launched": true,
+    "ranOn": "iOS simulator iPhone 17 iOS 27.0",
+    "fixes": [
+      "example/ios/Podfile post_install: raise IPHONEOS_DEPLOYMENT_TARGET of all pod targets below 15.1 to 15.1 (Xcode 27.2 error: \"The iOS Simulator deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 12.0, but the range of supported deployment target versions is 15.0 to 27.2.x. (in target 'TensorFlowLiteC-TensorFlowLiteCCoreML')\"), then pod install again",
+      "example/ios/TfliteExample/AppDelegate.swift + Info.plist: adopt the UIScene life cycle (UIApplicationSceneManifest + a SceneDelegate that creates the window and calls startReactNative). Without it the app built with the iOS 27 SDK dies ~1.5 s after launch with SIGTRAP: \"Application failed to launch: UIScene life cycle is required for apps built with this SDK.\""
+    ],
+    "undocumentedSteps": [
+      "yarn example (install example dependencies) and pod install in example/ios: not in CONTRIBUTING, only in the root bootstrap script / RN template README",
+      "used system CocoaPods 1.17.0 instead of `bundle install && bundle exec pod install` (Gemfile pins cocoapods 1.15.2); no system gem installs allowed"
+    ],
+    "blocker": null,
+    "inferenceTried": "Simulator has no camera: screen shows 'No Camera available.' (the documented behaviour); camera permission prompt appeared and was accepted; no model error on screen. Frame-processor inference needs a camera (phone).",
+    "screenshot": "bench/docs/data/d4-examples/react-native-fast-tflite.ios.png",
+    "commands": [
+      "git clone --depth 1 -b v3.0.1 https://github.com/margelo/react-native-fast-tflite repo",
+      "YARN_CACHE_FOLDER=<private> yarn && yarn example && (cd example/ios && pod install)",
+      "xcodebuild -workspace TfliteExample.xcworkspace -scheme TfliteExample -configuration Release -sdk iphonesimulator -destination id=IOS_SIMULATOR_UDID -derivedDataPath dd/sim build  (failed: deployment target 12.0)",
+      "edit Podfile, pod install, rebuild (ok); xcrun simctl install + launch -> SIGTRAP (UIScene required)",
+      "edit AppDelegate.swift + Info.plist (UIScene), rebuild (ok), install, launch-app -> camera prompt -> 'No Camera available.', alive > 10 min",
+      "xcodebuild ... -configuration Release -sdk iphoneos -destination generic/platform=iOS CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build (ok; built with the Podfile fix, before the UIScene change)"
+    ],
+    "notes": "Release configuration used instead of the documented `yarn example ios` (Debug + Metro) so the JS is embedded. The UIScene requirement hits every bare RN template app built with the iOS 27 SDK on iOS 27 runtimes; it is not specific to this library. A separate YARN_CACHE_FOLDER was used only because concurrent yarn installs by other agents corrupted the shared yarn cache (environment, not the example). Hard-coded DEVELOPMENT_TEAM B3P8HDC2S6 would need overriding for a signed phone build. Real camera inference on iOS needs a phone."
+  },
+  "android": {
+    "value": "after-fixes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "not-tried",
+    "launched": true,
+    "ranOn": "Android emulator Pixel_9_Pro_XL arm64 API 36",
+    "fixes": [],
+    "undocumentedSteps": [
+      "yarn example (install example dependencies): not in CONTRIBUTING, only in the root bootstrap script"
+    ],
+    "blocker": null,
+    "inferenceTried": "Debug build + Metro: log 'Model loaded!' with EfficientDet input uint8[1,320,320,3]; after granting camera permission the emulator virtual camera feed shows and the frame processor runs inference every ~30 ms ('Running inference on 640 x 480 yuv Frame' / 'Result: 25').",
+    "screenshot": "bench/docs/data/d4-examples/react-native-fast-tflite.android.png",
+    "commands": [
+      "JAVA_HOME=zulu-17 ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a (ok, 34 MB APK)",
+      "adb install -r app-release.apk; launch -> screen 'Failed to load model! java.net.MalformedURLException: no protocol: assets_efficientdet'",
+      "JAVA_HOME=zulu-17 ./gradlew assembleDebug -PreactNativeArchitectures=arm64-v8a -PreactNativeDevServerPort=8095 (ok)",
+      "yarn example start --port 8095; adb reverse tcp:8095 tcp:8095; adb install -r app-debug.apk; am start -n com.margelo.nitro.tflite.example/.MainActivity -> model loads, camera permission, live inference"
+    ],
+    "notes": "Value counts the documented path (`yarn example android` = Debug + Metro), which works with no file changes; the only gap is the undocumented example dependency install, hence after-fixes rather than yes. The Release APK (not the documented path) builds but fails at runtime to load the bundled model: the Android asset loader gets the release resource name 'assets_efficientdet' and treats it as a URL. Port 8095 and the gradle port property only avoid clashing with other agents' Metro on 8081 on the shared emulator. ABI limited to arm64-v8a via -PreactNativeArchitectures (gradle.properties lists all four)."
+  }
+}

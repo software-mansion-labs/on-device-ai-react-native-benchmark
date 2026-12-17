@@ -1,0 +1,1180 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-25-thermal-d3-coco-ios-ort-rfdetr-coreml-013500__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.coreml__coco_166918__r0",
+  "planId": "measure-2026-11-25-thermal-d3-coco-ios-ort-rfdetr-coreml-013500",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "coreml",
+    "requested": "coreml",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.2); requested [{\"name\":\"coreml\",\"coreMlFlags\":16}, cpu]; registered EPs [cpu, xnnpack, coreml]; intraOpNumThreads 4; ORT profiler (probe run 164 ms): CoreMLExecutionProvider 11 kernels 99% time, CPUExecutionProvider 51 kernels 1% time; CPU ops: Reshapex12 Gatherx6 Mulx6 Transposex5 Cosx4 Sinx4 Tilex2 Divx2 Addx2 Subx2 Wherex1 TopKx1"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:166918",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "coreml",
+          "coreMlFlags": 16
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CoreMLExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CoreMLExecutionProvider": 11,
+          "CPUExecutionProvider": 51
+        },
+        "kernelUs": {
+          "CoreMLExecutionProvider": 162535,
+          "CPUExecutionProvider": 1059
+        },
+        "cpuOps": {
+          "Reshape": 12,
+          "Transpose": 5,
+          "Tile": 2,
+          "Where": 1,
+          "TopK": 1,
+          "GatherElements": 1,
+          "Concat": 1,
+          "Gather": 6,
+          "Cos": 4,
+          "Sin": 4,
+          "Unsqueeze": 1,
+          "Split": 1,
+          "Div": 2,
+          "Mul": 6,
+          "Add": 2,
+          "Sub": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "coreml",
+            "coreMlFlags": 16
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 480,
+      "inputH": 640,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 259,
+      "preprocessMs": 25,
+      "sessionRunMs": 45,
+      "postprocessMs": 19
+    }
+  },
+  "timing": {
+    "e2eMs": 88.5170830488205,
+    "clock": "performance.now",
+    "loadColdMs": 29153.55054104328,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-25T02:48:37.184Z",
+  "memory": {
+    "baselineMb": 24.469558715820312,
+    "loadedMb": 215.45459747314453,
+    "peakMb": 1414.361557006836,
+    "metric": "phys_footprint",
+    "peakSamples": 119,
+    "disposedMb": 470.03295135498047,
+    "disposeWaitMs": 750
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "person",
+        "score": 0.8644,
+        "box": [
+          0.8262,
+          0.4411,
+          0.9996,
+          0.711
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.8142,
+        "box": [
+          0.0006,
+          0.4652,
+          0.121,
+          0.6933
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.7916,
+        "box": [
+          0.187,
+          0.4424,
+          0.3238,
+          0.593
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.7854,
+        "box": [
+          0.4351,
+          0.4175,
+          0.5218,
+          0.5213
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.75,
+        "box": [
+          0.0727,
+          0.4109,
+          0.2277,
+          0.6449
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.7402,
+        "box": [
+          0.7266,
+          0.4418,
+          0.8677,
+          0.5974
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.738,
+        "box": [
+          0.7368,
+          0.7633,
+          0.8213,
+          0.8912
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.6922,
+        "box": [
+          0.8046,
+          0.6777,
+          0.8748,
+          0.8347
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.6549,
+        "box": [
+          0.6363,
+          0.8802,
+          0.782,
+          0.9997
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.6468,
+        "box": [
+          0.6157,
+          0.4497,
+          0.6963,
+          0.5241
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.6459,
+        "box": [
+          0.3611,
+          0.5944,
+          0.4129,
+          0.7188
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.6208,
+        "box": [
+          0.932,
+          0.876,
+          1,
+          0.9998
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.6085,
+        "box": [
+          0.8607,
+          0.8746,
+          0.9532,
+          0.9993
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.6043,
+        "box": [
+          0.7259,
+          0.4353,
+          0.8094,
+          0.5347
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.6026,
+        "box": [
+          0.9206,
+          0.444,
+          1,
+          0.5196
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.601,
+        "box": [
+          0.0023,
+          0.4938,
+          0.9956,
+          0.9915
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.5947,
+        "box": [
+          0.6981,
+          0.698,
+          0.7769,
+          0.8576
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.5833,
+        "box": [
+          0.8303,
+          0.3866,
+          0.9244,
+          0.4505
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.5363,
+        "box": [
+          0.6363,
+          0.8802,
+          0.782,
+          0.9997
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.5302,
+        "box": [
+          0.4971,
+          0.4476,
+          0.5796,
+          0.5241
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.5189,
+        "box": [
+          0.5177,
+          0.5244,
+          0.5564,
+          0.6058
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.4702,
+        "box": [
+          0.7725,
+          0.8472,
+          0.9008,
+          0.9996
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.4582,
+        "box": [
+          0.3005,
+          0.4696,
+          0.4091,
+          0.5562
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.457,
+        "box": [
+          0.1107,
+          0.6446,
+          0.1682,
+          0.7383
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.4259,
+        "box": [
+          0.0036,
+          0.482,
+          1,
+          0.9939
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.3947,
+        "box": [
+          0.7821,
+          0.6197,
+          0.8296,
+          0.6874
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.3898,
+        "box": [
+          0.0039,
+          0.4919,
+          1,
+          0.9886
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.3841,
+        "box": [
+          0.157,
+          0.6084,
+          0.195,
+          0.6428
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.3805,
+        "box": [
+          0.8575,
+          0.7648,
+          0.9994,
+          0.7771
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.3628,
+        "box": [
+          0.4143,
+          0.5763,
+          0.4549,
+          0.6365
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.3561,
+        "box": [
+          0.8573,
+          0.7624,
+          0.9991,
+          0.7772
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.3508,
+        "box": [
+          0.7595,
+          0.5782,
+          0.7948,
+          0.6348
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.3498,
+        "box": [
+          0.7743,
+          0.4101,
+          0.8141,
+          0.4507
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.3465,
+        "box": [
+          0.1549,
+          0.6085,
+          0.2056,
+          0.6756
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.3363,
+        "box": [
+          0.6485,
+          0.5429,
+          0.681,
+          0.6088
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.3303,
+        "box": [
+          0.4983,
+          0.9759,
+          0.6531,
+          0.9999
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.329,
+        "box": [
+          0.4171,
+          0.8157,
+          0.581,
+          0.8773
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.3271,
+        "box": [
+          0.4983,
+          0.9759,
+          0.6531,
+          0.9999
+        ]
+      },
+      {
+        "label": "clock",
+        "score": 0.3225,
+        "box": [
+          0.1993,
+          0.3809,
+          0.242,
+          0.422
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.3178,
+        "box": [
+          0.3569,
+          0.4666,
+          0.4139,
+          0.5369
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.3096,
+        "box": [
+          0.5564,
+          0.5019,
+          0.5816,
+          0.5618
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.302,
+        "box": [
+          0.686,
+          0.6211,
+          0.7329,
+          0.718
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.2922,
+        "box": [
+          0.2351,
+          0.5937,
+          0.2754,
+          0.6535
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.2921,
+        "box": [
+          0.2173,
+          0.5838,
+          0.2569,
+          0.635
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.2899,
+        "box": [
+          0.7725,
+          0.8472,
+          0.9008,
+          0.9996
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.2871,
+        "box": [
+          0.7333,
+          0.5831,
+          0.7734,
+          0.6505
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.2843,
+        "box": [
+          0.8575,
+          0.7648,
+          0.9994,
+          0.7771
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.2766,
+        "box": [
+          0.4455,
+          0.568,
+          0.5277,
+          0.6755
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.2733,
+        "box": [
+          0.7157,
+          0.6394,
+          0.7723,
+          0.7212
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.2684,
+        "box": [
+          0.3291,
+          0.6813,
+          0.4017,
+          0.8233
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2624,
+        "box": [
+          0.788,
+          0.4448,
+          0.8773,
+          0.6018
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.2578,
+        "box": [
+          0.1541,
+          0.5003,
+          0.2137,
+          0.5511
+        ]
+      },
+      {
+        "label": "tie",
+        "score": 0.2577,
+        "box": [
+          0.7532,
+          0.4799,
+          0.7708,
+          0.5115
+        ]
+      },
+      {
+        "label": "tie",
+        "score": 0.2571,
+        "box": [
+          0.4778,
+          0.4457,
+          0.4895,
+          0.4657
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.2545,
+        "box": [
+          0.0759,
+          0.6461,
+          0.1329,
+          0.7049
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.2525,
+        "box": [
+          0.2224,
+          0.5802,
+          0.2651,
+          0.6059
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2499,
+        "box": [
+          0.285,
+          0.4731,
+          0.3486,
+          0.5768
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.2488,
+        "box": [
+          0.8261,
+          0.6838,
+          0.9389,
+          0.6964
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.2447,
+        "box": [
+          0.8261,
+          0.6838,
+          0.9389,
+          0.6964
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.2431,
+        "box": [
+          0.347,
+          0.7147,
+          0.3992,
+          0.8243
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.2364,
+        "box": [
+          0.4039,
+          0.5358,
+          0.4359,
+          0.5779
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.2327,
+        "box": [
+          0.2718,
+          0.5725,
+          0.3075,
+          0.6078
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.232,
+        "box": [
+          0.5656,
+          0.495,
+          0.5893,
+          0.5451
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.2307,
+        "box": [
+          0.932,
+          0.876,
+          1,
+          0.9998
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.2291,
+        "box": [
+          0.3957,
+          0.5813,
+          0.4367,
+          0.6367
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.227,
+        "box": [
+          0.3837,
+          0.5452,
+          0.4134,
+          0.5864
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.2265,
+        "box": [
+          0.7028,
+          0.5715,
+          0.7402,
+          0.6212
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.2263,
+        "box": [
+          0.7142,
+          0.619,
+          0.7597,
+          0.6697
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.2254,
+        "box": [
+          0.8694,
+          0.8718,
+          0.9998,
+          1
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.2249,
+        "box": [
+          0.695,
+          0.4739,
+          0.7477,
+          0.5046
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.2222,
+        "box": [
+          0.242,
+          0.5803,
+          0.2817,
+          0.6417
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.2222,
+        "box": [
+          0.6804,
+          0.6147,
+          0.7257,
+          0.6756
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.22,
+        "box": [
+          0.8624,
+          0.7714,
+          0.9993,
+          0.7845
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.2176,
+        "box": [
+          0.7077,
+          0.6812,
+          0.7758,
+          0.7665
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.2163,
+        "box": [
+          0.3644,
+          0.5366,
+          0.3919,
+          0.5877
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.2146,
+        "box": [
+          0.179,
+          0.6418,
+          0.2753,
+          0.7252
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.2145,
+        "box": [
+          0.7821,
+          0.6197,
+          0.8296,
+          0.6874
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.2137,
+        "box": [
+          0.6913,
+          0.5535,
+          0.729,
+          0.6049
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.2118,
+        "box": [
+          0.5344,
+          0.5136,
+          0.5622,
+          0.5764
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.2105,
+        "box": [
+          0.6031,
+          0.4926,
+          0.6261,
+          0.5307
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.2105,
+        "box": [
+          0.157,
+          0.6084,
+          0.195,
+          0.6428
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.2098,
+        "box": [
+          0.7595,
+          0.5782,
+          0.7948,
+          0.6348
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.2094,
+        "box": [
+          0.4966,
+          0.511,
+          0.5269,
+          0.5554
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.2089,
+        "box": [
+          0.565,
+          0.4873,
+          0.5889,
+          0.5294
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.2076,
+        "box": [
+          0.6722,
+          0.5057,
+          0.7015,
+          0.5351
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.2062,
+        "box": [
+          0.8573,
+          0.7624,
+          0.9991,
+          0.7772
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.2035,
+        "box": [
+          0.572,
+          0.5057,
+          0.5984,
+          0.5591
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.1994,
+        "box": [
+          0.7675,
+          0.6359,
+          0.8139,
+          0.7076
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.1974,
+        "box": [
+          0.458,
+          0.5083,
+          0.4916,
+          0.5435
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.1966,
+        "box": [
+          0.6668,
+          0.458,
+          0.7029,
+          0.4853
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.1955,
+        "box": [
+          0.179,
+          0.6418,
+          0.2753,
+          0.7252
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.1921,
+        "box": [
+          0.854,
+          0.7689,
+          0.9992,
+          0.7819
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.1904,
+        "box": [
+          0.6804,
+          0.6147,
+          0.7257,
+          0.6756
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.1903,
+        "box": [
+          0.5015,
+          0.4892,
+          0.5288,
+          0.5276
+        ]
+      },
+      {
+        "label": "tie",
+        "score": 0.1875,
+        "box": [
+          0.1325,
+          0.4992,
+          0.1578,
+          0.5294
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.1848,
+        "box": [
+          0.8499,
+          0.6913,
+          0.944,
+          0.7077
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.1832,
+        "box": [
+          0.4947,
+          0.4885,
+          0.523,
+          0.5279
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.183,
+        "box": [
+          0.6211,
+          0.4912,
+          0.6451,
+          0.5307
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1812,
+        "box": [
+          0.9424,
+          0.6571,
+          0.9999,
+          0.7291
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.1811,
+        "box": [
+          0.7235,
+          0.5421,
+          0.7624,
+          0.5696
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 17
+  }
+}

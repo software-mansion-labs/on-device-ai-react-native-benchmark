@@ -1,0 +1,231 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-08-rne100-bfcl-ios-mlx-lenient-c5-08-101500",
+ "mode": "measure",
+ "description": "RNE 1.0.0, Qwen3 MLX in chunks of 5 cases with an app restart between them (memory grows per new input length, the full plan is killed): cases 36-40 of measure-2026-12-07-rne100-bfcl-ios-mlx-lenient-231500",
+ "createdAt": "2026-12-01T09:30:00Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-executorch/tools-lenient",
+   "modelId": "qwen3-1.7b-rne-mlx-int4-v100",
+   "inputs": [
+    {
+     "id": "bfcl:simple_287",
+     "dataset": "bfcl",
+     "text": "Find me a classical concert this weekend in Los Angeles with cheap tickets.",
+     "payload": {
+      "tools": [
+       {
+        "name": "concert.search",
+        "description": "Locate a concert based on specific criteria like genre, location, and date.",
+        "parameters": {
+         "properties": {
+          "date": {
+           "description": "Date of the concert, e.g. this weekend, today, tomorrow.",
+           "enum": [
+            "this weekend",
+            "next weekend",
+            "this month",
+            "next month",
+            "today",
+            "tomorrow",
+            "the day after"
+           ],
+           "type": "string"
+          },
+          "genre": {
+           "description": "Genre of the concert.",
+           "type": "string"
+          },
+          "location": {
+           "description": "City of the concert.",
+           "type": "string"
+          },
+          "price_range": {
+           "description": "Expected price range of the concert tickets. Default is 'free'.",
+           "enum": [
+            "free",
+            "cheap",
+            "moderate",
+            "expensive"
+           ],
+           "type": "string"
+          }
+         },
+         "required": [
+          "genre",
+          "location",
+          "date"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_288",
+     "dataset": "bfcl",
+     "text": "Get me two tickets for next Eminem concert in New York City.",
+     "payload": {
+      "tools": [
+       {
+        "name": "concert_booking.book_ticket",
+        "description": "Book concert tickets for a specific artist in a specified city.",
+        "parameters": {
+         "properties": {
+          "artist": {
+           "description": "The artist you want to book tickets for.",
+           "type": "string"
+          },
+          "city": {
+           "description": "The city where the concert is.",
+           "type": "string"
+          },
+          "num_tickets": {
+           "description": "Number of tickets required. Default is 1.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "artist",
+          "city"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_305",
+     "dataset": "bfcl",
+     "text": "Calculate the overall goal and assist of soccer player Messi in La Liga 2020-2021 season",
+     "payload": {
+      "tools": [
+       {
+        "name": "sports_stats.get_performance",
+        "description": "Compute the performance score of a soccer player given his game stats for a specific tournament in a season.",
+        "parameters": {
+         "properties": {
+          "performance_indicator": {
+           "description": "Array of performance indicators. Use as much as possible. Default to use all if not specified.",
+           "items": {
+            "enum": [
+             "Goals Scored",
+             "Assists Made",
+             "Saves Made",
+             "Cards Received"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "player_name": {
+           "description": "Name of the player.",
+           "type": "string"
+          },
+          "season": {
+           "description": "Specific season in format 'YYYY-YYYY'.",
+           "type": "string"
+          },
+          "tournament": {
+           "description": "Name of the soccer tournament.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "player_name",
+          "tournament",
+          "season"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_314",
+     "dataset": "bfcl",
+     "text": "Find all the major achievements of the footballer Lionel Messi.",
+     "payload": {
+      "tools": [
+       {
+        "name": "sports_celebrity.get_major_achievements",
+        "description": "Returns a list of major achievements of a particular sports celebrity.",
+        "parameters": {
+         "properties": {
+          "celebrity_name": {
+           "description": "Name of the sports celebrity.",
+           "type": "string"
+          },
+          "sports": {
+           "description": "Type of sports the celebrity involved in. Default is Football.",
+           "type": "string"
+          },
+          "team": {
+           "description": "Optional. Team where celebrity currently plays. Default is 'all'",
+           "type": "string"
+          }
+         },
+         "required": [
+          "celebrity_name"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_338",
+     "dataset": "bfcl",
+     "text": "What is the probability of drawing a heart card from a deck of 52 cards?",
+     "payload": {
+      "tools": [
+       {
+        "name": "card_game_probability.calculate",
+        "description": "Calculate the probability of drawing a certain card or suit from a deck of cards.",
+        "parameters": {
+         "properties": {
+          "cards_drawn": {
+           "default": 1,
+           "description": "Number of cards drawn from the deck.",
+           "type": "integer"
+          },
+          "desired_cards": {
+           "description": "Number of cards in the deck that satisfy the conditions.",
+           "type": "integer"
+          },
+          "total_cards": {
+           "description": "Total number of cards in the deck.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "total_cards",
+          "desired_cards"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+  "tool": "runanywhere",
+  "pinnedVersion": "0.20.27 (@runanywhere/core, llamacpp, onnx)",
+  "repo": "https://github.com/RunanywhereAI/runanywhere-sdks",
+  "ref": "v0.20.27 (0b95af9ae12cadfe9df5c9445dec1b083ab62f87)",
+  "examplePath": "bindings/react-native/example (runanywhere-ai-example, 'RunAnywhereAI')",
+  "projectType": "bare React Native 0.85.3 app (committed ios/ + android/, Nitro modules), Yarn 3.6.1 workspaces (bindings/react-native), native C++ core built from source with CMake",
+  "libraryVersionInExample": "0.20.27 from source: @runanywhere/{core,llamacpp,onnx,mlx,qhexrt} are workspace:* packages at 0.20.27; the Android JNI libraries (librac_commons, rac_backend_llamacpp/onnx/sherpa) were built from core/ at the tag by scripts/build/build-core-android.sh and used via runanywhere.useLocalNatives=true. Not the npm tarballs (which ship prebuilt binaries).",
+  "documentedSteps": "yes but incomplete/inaccurate: bindings/react-native/example/README.md 'Setup' (corepack enable; yarn install --ignore-scripts; ./scripts/build/build-core-android.sh arm64-v8a; ./bindings/swift/scripts/build-core-xcframework.sh; yarn pod-install; cd android && ./gradlew :app:assembleDebug; xcodebuild -project ...; yarn start / ios / android). Requirements: Node 22.12+, Yarn 3 via Corepack, Xcode 26+ / Swift 6.2, JDK 17, NDK with ANDROID_HOME / ANDROID_NDK_HOME.",
+  "date": "2026-11-23",
+  "machine": "macOS 26.7.3 (25G342); Xcode 27.2 (27B52); JDK zulu 17.0.20.1 (JAVA_HOME for Gradle 9.0.0); Node 22.23.2; Yarn 3.6.1 via 'corepack yarn' (no global corepack enable); CMake 3.31.6; NDK 27.3.13750724 (build.gradle's ndkVersion, installed with sdkmanager); protoc from Homebrew (pre-installed)",
+  "ios": {
+    "value": "no",
+    "simulatorBuild": "failed",
+    "deviceBuildUnsigned": "not-tried",
+    "launched": false,
+    "ranOn": null,
+    "fixes": [],
+    "undocumentedSteps": [
+      "yarn install --ignore-scripts (documented) is rejected by Yarn 3 ('Unknown Syntax Error: Unsupported option name (\"--ignore-scripts\")'); used yarn install --mode=skip-build",
+      "build-core-xcframework.sh (documented) exits unless NeuRT slices exist ('packaging the Swift SDK requires all three complete NeuRT slices ... needs NEURUN_TOKEN'); used RAC_ALLOW_NEURT_STUB=1",
+      "build-core-xcframework.sh also needs core/scripts/ios/download-onnx.sh and download-sherpa-onnx.sh first (not in the README); sherpa download worked"
+    ],
+    "blocker": "core/scripts/ios/download-onnx.sh: 'curl: (60) SSL: no alternative certificate subject name matches target host name download.onnxruntime.ai' for https://download.onnxruntime.ai/pod-archive-onnxruntime-c-1.28.0.zip (host now serves a *.azureedge.net certificate; the Azure storage behind it returns 404/403), so 'error: ONNX Runtime iOS xcframework not found' and the XCFramework build stops before compiling. The archive is SHA-256 pinned (1.28.0) and no other public copy was found (the bench machine only has the 1.24.3 pod).",
+    "inferenceTried": null,
+    "screenshot": null,
+    "commands": [
+      "git clone --depth 1 --branch v0.20.27 https://github.com/RunanywhereAI/runanywhere-sdks repo",
+      "cd bindings/react-native/example && corepack yarn install --ignore-scripts   (rejected) ; corepack yarn install --mode=skip-build",
+      "./bindings/swift/scripts/build-core-xcframework.sh   (exits: NeuRT slices missing)",
+      "./core/scripts/ios/download-onnx.sh   (TLS failure, see blocker); ./core/scripts/ios/download-sherpa-onnx.sh   (ok, sherpa-onnx 1.13.5)",
+      "RAC_ALLOW_NEURT_STUB=1 ./bindings/swift/scripts/build-core-xcframework.sh   (stops: ONNX Runtime iOS xcframework not found)",
+      "corepack yarn postinstall   (its pod-install step also fails: Gemfile.lock bundler 1.17.2 on Ruby 3.4.2 -> NoMethodError undefined method 'untaint')"
+    ],
+    "notes": "Stopped after 3 attempts: without the ONNX Runtime 1.28.0 iOS archive the documented XCFramework step cannot complete, and the RN onnx podspec vendors RABackendONNX.xcframework, so RAC_BACKEND_ONNX=OFF would not give a buildable example either (not tried). A second iOS problem is already visible: scripts/pod-install.sh runs CocoaPods through the example's Gemfile.lock (bundler 1.17.2), which does not run on Ruby 3.4. The research also expected Swift 6 / Xcode 27 compile errors (bench finding 2), not reached. NeuRT would be a non-routable stub on any build without NEURUN_TOKEN; ANE/MLX need a physical iPhone."
+  },
+  "android": {
+    "value": "after-fixes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "not-tried",
+    "launched": true,
+    "ranOn": "Android emulator Pixel_9_Pro_XL arm64 API 36",
+    "fixes": [
+      "yarn install --mode=skip-build instead of the documented yarn install --ignore-scripts (unsupported by Yarn 3)",
+      "core/CMakeLists.txt: bzip2 1.0.8 FetchContent URL changed from https://github.com/Siddhesh2377/runanywhere-build-mirrors/releases/download/bzip2-1.0.8/bzip2-1.0.8.tar.gz (404, 8 attempts) to https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz (same SHA-256)",
+      "Ran core/scripts/android/download-sherpa-onnx.sh (undocumented; build-core-android.sh fails without it: 'Sherpa-ONNX not found. Please run ... download-sherpa-onnx.sh'). Its ONNX Runtime 1.28.0 header download from raw.githubusercontent.com/microsoft/onnxruntime 404s (repository gone), so the headers were copied from the Maven Central AAR com.microsoft.onnxruntime:onnxruntime-android:1.28.0 (headers/) into core/third_party/sherpa-onnx-android/include",
+      "android/gradle.properties created from gradle.properties.example (gitignored, not mentioned in the README); without it Gradle fails: 'Configuration :app:debugRuntimeClasspath contains AndroidX dependencies, but the android.useAndroidX property is not enabled'",
+      "react-native-worklets bumped to ~0.10.0 in example/package.json (yarn up; 0.10.4): the committed yarn.lock pairs react-native-reanimated 4.5.3 with worklets 0.9.3 and :react-native-reanimated:assertWorkletsVersionTask fails ('Your installed version of Worklets (0.9.3) is not compatible with installed version of Reanimated (4.5.3). Please install Worklets 0.10.x or newer')",
+      "Symlink <repo root>/node_modules -> bindings/react-native/node_modules: example/metro.config.js resolves react, react-native and @bufbuild/protobuf from the repo root ('Unable to locate @bufbuild/protobuf wire runtime under <repo>/node_modules/@bufbuild/protobuf'), but the documented install (from the example dir) creates node_modules in bindings/react-native",
+      "Generated the gitignored proto TypeScript: ./idl/codegen/ensure_generated.sh --only ts --with-ts-dist after installing ts-proto@2.11.8 into bindings/proto-ts/node_modules (needs protoc; the script asks for a global npm install). Without it the bundle fails: 'Unable to resolve module @runanywhere/proto-ts/model_types' and the app stays on a blank screen"
+    ],
+    "undocumentedSteps": [
+      "NDK 27.3.13750724 installed with sdkmanager (the README only says 'NDK'; build.gradle pins 27.3)",
+      "corepack yarn postinstall (README: optional, 'after reviewing local patches'; generated android/app/debug.keystore; no patch files; its iOS pod-install step failed)",
+      "-PreactNativeArchitectures=arm64-v8a -PreactNativeDevServerPort=8094 on the Gradle line, Metro with yarn start --port 8094, adb reverse tcp:8094 (shared machine)"
+    ],
+    "blocker": "Without fixes: scripts/build/build-core-android.sh stops in CMake configure: 'error: downloading https://github.com/Siddhesh2377/runanywhere-build-mirrors/releases/download/bzip2-1.0.8/bzip2-1.0.8.tar.gz failed ... The requested URL returned error: 404'",
+    "inferenceTried": null,
+    "screenshot": "bench/docs/data/d4-examples/runanywhere.android.jpg",
+    "commands": [
+      "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.3.13750724 ./scripts/build/build-core-android.sh arm64-v8a   (after the bzip2 URL fix, download-sherpa-onnx.sh and the ORT header copy; EXIT 0)",
+      "cd bindings/react-native/example && corepack yarn postinstall",
+      "cp android/gradle.properties.example android/gradle.properties",
+      "corepack yarn up react-native-worklets@~0.10.0 --mode=skip-build",
+      "cd android && JAVA_HOME=zulu-17 ./gradlew :app:assembleDebug -PreactNativeArchitectures=arm64-v8a -PreactNativeDevServerPort=8094   (BUILD SUCCESSFUL)",
+      "ln -s bindings/react-native/node_modules <repo>/node_modules; ./idl/codegen/ensure_generated.sh --only ts --with-ts-dist",
+      "corepack yarn start --port 8094; adb -s emulator-5554 install -r app/build/outputs/apk/debug/app-debug.apk; adb shell am start -n com.runanywhereaI/.MainActivity"
+    ],
+    "notes": "Over the time box (7 fixes), kept going because each step was short. After the fixes the app starts, logs 'SDK initialized in DEVELOPMENT mode (keyless)' (MLX and QHexRT register false: iOS-only / Snapdragon NPU only), renders the Chat screen ('No language model selected', Select a model) and stayed up > 30 s. The APK carries librac_commons, rac_backend_llamacpp/onnx/sherpa and libonnxruntime built or staged from the tag. The emulator was restarted by another agent mid-check; results are from the fresh boot. Root causes are mostly upstream drift: a dead personal download mirror, the vanished microsoft/onnxruntime repository, a lockfile with incompatible reanimated/worklets, and generated proto sources that are gitignored without a README step."
+  }
+}

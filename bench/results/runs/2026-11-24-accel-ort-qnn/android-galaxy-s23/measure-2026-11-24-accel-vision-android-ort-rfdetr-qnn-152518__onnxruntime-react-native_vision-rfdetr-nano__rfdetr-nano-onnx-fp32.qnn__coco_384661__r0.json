@@ -1,0 +1,1173 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.qnn__coco_384661__r0",
+  "planId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "qnn",
+    "requested": "qnn",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"qnn\",\"backendType\":\"htp\",\"enableFp16Precision\":true}, cpu]; registered EPs [cpu, xnnpack, qnn]; intraOpNumThreads 4; ORT profiler (probe run 82 ms): QNNExecutionProvider 3 kernels 93% time, CPUExecutionProvider 18 kernels 7% time; CPU ops: Mulx6 Reshapex2 Divx2 Addx2 Subx2 Gatherx2 Unsqueezex1 Splitx1"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:384661",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "qnn",
+          "backendType": "htp",
+          "enableFp16Precision": true
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "QNNExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "QNNExecutionProvider": 3,
+          "CPUExecutionProvider": 18
+        },
+        "kernelUs": {
+          "QNNExecutionProvider": 73817,
+          "CPUExecutionProvider": 5651
+        },
+        "cpuOps": {
+          "Unsqueeze": 1,
+          "Split": 1,
+          "Reshape": 2,
+          "Div": 2,
+          "Mul": 6,
+          "Add": 2,
+          "Sub": 2,
+          "Gather": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "qnn",
+            "backendType": "htp",
+            "enableFp16Precision": true
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 500,
+      "inputH": 375,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 246,
+      "preprocessMs": 33,
+      "sessionRunMs": 79,
+      "postprocessMs": 38
+    }
+  },
+  "timing": {
+    "e2eMs": 150.60093699768186,
+    "clock": "performance.now",
+    "loadColdMs": 5996.1023419983685,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-24T14:28:46.973Z",
+  "memory": {
+    "baselineMb": 107.0908203125,
+    "loadedMb": 578.984375,
+    "peakMb": 1035.072265625,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1055.2373046875,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "refrigerator",
+        "score": 0.924,
+        "box": [
+          0.8427,
+          0.0007,
+          1,
+          0.9729
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.8864,
+        "box": [
+          0.0884,
+          0.0129,
+          0.6016,
+          0.9846
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.5791,
+        "box": [
+          0.7193,
+          0.1012,
+          0.7455,
+          0.2347
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.4681,
+        "box": [
+          0.7851,
+          0.2643,
+          0.834,
+          0.3758
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.3621,
+        "box": [
+          0.7719,
+          0.3542,
+          0.8248,
+          0.4783
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.333,
+        "box": [
+          0.8236,
+          0.3467,
+          0.8698,
+          0.4761
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.2884,
+        "box": [
+          0.8236,
+          0.1523,
+          0.8747,
+          0.2015
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.2797,
+        "box": [
+          0.779,
+          0.2692,
+          0.8343,
+          0.473
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.2706,
+        "box": [
+          0.6476,
+          0.2403,
+          0.8046,
+          0.4633
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.2647,
+        "box": [
+          0.6091,
+          0.7051,
+          0.6946,
+          0.8662
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.2634,
+        "box": [
+          0.6402,
+          0.1111,
+          0.7231,
+          0.2375
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.2581,
+        "box": [
+          0.7896,
+          0.1426,
+          0.811,
+          0.239
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.2498,
+        "box": [
+          0.7455,
+          0.1348,
+          0.7799,
+          0.2248
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.246,
+        "box": [
+          0.7424,
+          0.715,
+          0.8387,
+          0.8494
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.2427,
+        "box": [
+          0.7719,
+          0.3542,
+          0.8248,
+          0.4783
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.2393,
+        "box": [
+          0.8041,
+          0.1958,
+          0.8795,
+          0.2778
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.2297,
+        "box": [
+          0.8317,
+          0.2041,
+          0.8822,
+          0.2922
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.229,
+        "box": [
+          0.8434,
+          0.2088,
+          0.8841,
+          0.2777
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.2282,
+        "box": [
+          0.7424,
+          0.715,
+          0.8387,
+          0.8494
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.228,
+        "box": [
+          0.7896,
+          0.1426,
+          0.811,
+          0.239
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.2237,
+        "box": [
+          0.7513,
+          0.2015,
+          0.8024,
+          0.2655
+        ]
+      },
+      {
+        "label": "scissors",
+        "score": 0.2152,
+        "box": [
+          0.7455,
+          0.1348,
+          0.7799,
+          0.2248
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.2116,
+        "box": [
+          0.8058,
+          0.1919,
+          0.8524,
+          0.2729
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.2028,
+        "box": [
+          0.837,
+          0.2095,
+          0.8847,
+          0.3008
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.1798,
+        "box": [
+          0.7425,
+          0.7148,
+          0.8395,
+          0.8496
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.1711,
+        "box": [
+          0.7617,
+          0.1735,
+          0.8076,
+          0.2615
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.1684,
+        "box": [
+          0.7657,
+          0.1945,
+          0.8104,
+          0.2684
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.1665,
+        "box": [
+          0.7424,
+          0.715,
+          0.8387,
+          0.8494
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.163,
+        "box": [
+          0.7424,
+          0.715,
+          0.8387,
+          0.8494
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.1629,
+        "box": [
+          0.7446,
+          0.1369,
+          0.7876,
+          0.2564
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.1607,
+        "box": [
+          0.6091,
+          0.7051,
+          0.6946,
+          0.8662
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.1497,
+        "box": [
+          0.7779,
+          0.1713,
+          0.8091,
+          0.2313
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.1485,
+        "box": [
+          0.8103,
+          0.2665,
+          0.8371,
+          0.3477
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.1482,
+        "box": [
+          0.7155,
+          0.5071,
+          0.8363,
+          0.6218
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.1449,
+        "box": [
+          0.8098,
+          0.1532,
+          0.867,
+          0.2379
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.1428,
+        "box": [
+          0.8076,
+          0.1884,
+          0.8389,
+          0.2731
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.1428,
+        "box": [
+          0.8012,
+          0.1561,
+          0.8375,
+          0.2726
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.1427,
+        "box": [
+          0.8078,
+          0.1534,
+          0.8416,
+          0.203
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.1389,
+        "box": [
+          0.7155,
+          0.5071,
+          0.8363,
+          0.6218
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.1372,
+        "box": [
+          0.7896,
+          0.1426,
+          0.811,
+          0.239
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.136,
+        "box": [
+          0.7187,
+          0.1289,
+          0.7413,
+          0.2378
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.1343,
+        "box": [
+          0.8002,
+          0.1936,
+          0.8345,
+          0.3083
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.128,
+        "box": [
+          0.8278,
+          0.3799,
+          0.8666,
+          0.4746
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.1279,
+        "box": [
+          0.832,
+          0.3036,
+          0.8692,
+          0.3702
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.1239,
+        "box": [
+          0.7169,
+          0.8145,
+          0.7763,
+          0.8721
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.1225,
+        "box": [
+          0.0985,
+          0.4889,
+          0.5973,
+          0.9838
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.1218,
+        "box": [
+          0.7193,
+          0.1012,
+          0.7455,
+          0.2347
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.117,
+        "box": [
+          0.8373,
+          0.3209,
+          0.8746,
+          0.3861
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.116,
+        "box": [
+          0.7824,
+          0.2589,
+          0.8172,
+          0.3524
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.1156,
+        "box": [
+          0.8236,
+          0.1523,
+          0.8747,
+          0.2015
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.1124,
+        "box": [
+          0.65,
+          0.241,
+          0.8011,
+          0.3239
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.1095,
+        "box": [
+          0.8196,
+          0.3002,
+          0.8552,
+          0.379
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.1091,
+        "box": [
+          0.7184,
+          0.1028,
+          0.7464,
+          0.2319
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.1089,
+        "box": [
+          0.7424,
+          0.715,
+          0.8387,
+          0.8494
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.1073,
+        "box": [
+          0.7425,
+          0.7148,
+          0.8395,
+          0.8496
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.1027,
+        "box": [
+          0.7425,
+          0.7148,
+          0.8395,
+          0.8496
+        ]
+      },
+      {
+        "label": "scissors",
+        "score": 0.1021,
+        "box": [
+          0.7446,
+          0.1369,
+          0.7876,
+          0.2564
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.1014,
+        "box": [
+          0.7954,
+          0.2871,
+          0.8335,
+          0.372
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.1005,
+        "box": [
+          0.652,
+          0.3235,
+          0.7855,
+          0.4616
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0991,
+        "box": [
+          0.8041,
+          0.1958,
+          0.8795,
+          0.2778
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0962,
+        "box": [
+          0.6412,
+          0.1119,
+          0.7221,
+          0.1974
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0953,
+        "box": [
+          0.7494,
+          0.5155,
+          0.8033,
+          0.5792
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.0942,
+        "box": [
+          0.7424,
+          0.7137,
+          0.8386,
+          0.8497
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0927,
+        "box": [
+          0.7425,
+          0.7148,
+          0.8395,
+          0.8496
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0922,
+        "box": [
+          0.7748,
+          0.3552,
+          0.8248,
+          0.4744
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.0919,
+        "box": [
+          0.7455,
+          0.1348,
+          0.7799,
+          0.2248
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0915,
+        "box": [
+          0.0884,
+          0.2056,
+          0.5996,
+          0.9839
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0911,
+        "box": [
+          0.1094,
+          0.5005,
+          0.5972,
+          0.9829
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0907,
+        "box": [
+          0.7809,
+          0.3121,
+          0.8285,
+          0.3773
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0901,
+        "box": [
+          0.8236,
+          0.1523,
+          0.8747,
+          0.2015
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0895,
+        "box": [
+          0.6417,
+          0.1136,
+          0.7206,
+          0.2336
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.0891,
+        "box": [
+          0.6091,
+          0.7051,
+          0.6946,
+          0.8662
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.089,
+        "box": [
+          0.7779,
+          0.1713,
+          0.8091,
+          0.2313
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.089,
+        "box": [
+          0.0898,
+          0.1907,
+          0.5986,
+          0.9861
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.0888,
+        "box": [
+          0.7455,
+          0.1348,
+          0.7799,
+          0.2248
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.0868,
+        "box": [
+          0.7617,
+          0.1735,
+          0.8076,
+          0.2615
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.0856,
+        "box": [
+          0.7617,
+          0.1735,
+          0.8076,
+          0.2615
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "score": 0.0846,
+        "box": [
+          0.5929,
+          0.3215,
+          0.8954,
+          0.9509
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0843,
+        "box": [
+          0.6476,
+          0.2403,
+          0.8046,
+          0.4633
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0842,
+        "box": [
+          0.7748,
+          0.3552,
+          0.8248,
+          0.4744
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0818,
+        "box": [
+          0.7104,
+          0.1675,
+          0.7379,
+          0.2421
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.0817,
+        "box": [
+          0.7513,
+          0.2015,
+          0.8024,
+          0.2655
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.0806,
+        "box": [
+          0.7513,
+          0.2015,
+          0.8024,
+          0.2655
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.0789,
+        "box": [
+          0.7779,
+          0.1713,
+          0.8091,
+          0.2313
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.0779,
+        "box": [
+          0.7187,
+          0.1289,
+          0.7413,
+          0.2378
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0767,
+        "box": [
+          0.699,
+          0.1955,
+          0.7209,
+          0.2486
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0761,
+        "box": [
+          0.6586,
+          0.1117,
+          0.7242,
+          0.2396
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.0748,
+        "box": [
+          0.7184,
+          0.1028,
+          0.7464,
+          0.2319
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0737,
+        "box": [
+          0.6545,
+          0.1561,
+          0.7166,
+          0.2409
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.073,
+        "box": [
+          0.7324,
+          0.5104,
+          0.7783,
+          0.5833
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.0725,
+        "box": [
+          0.7187,
+          0.1289,
+          0.7413,
+          0.2378
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0721,
+        "box": [
+          0.0947,
+          0.0209,
+          0.5977,
+          0.5074
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0717,
+        "box": [
+          0.7425,
+          0.7148,
+          0.8395,
+          0.8496
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.0715,
+        "box": [
+          0.8012,
+          0.1561,
+          0.8375,
+          0.2726
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.0706,
+        "box": [
+          0.8098,
+          0.1532,
+          0.867,
+          0.2379
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0703,
+        "box": [
+          0.659,
+          0.2412,
+          0.7336,
+          0.3027
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0698,
+        "box": [
+          0.0869,
+          0.0156,
+          0.9063,
+          0.9736
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.069,
+        "box": [
+          0.5929,
+          0.3215,
+          0.8954,
+          0.9509
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.0688,
+        "box": [
+          0.7657,
+          0.1945,
+          0.8104,
+          0.2684
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0688,
+        "box": [
+          0.7424,
+          0.7137,
+          0.8386,
+          0.8497
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 0
+  }
+}

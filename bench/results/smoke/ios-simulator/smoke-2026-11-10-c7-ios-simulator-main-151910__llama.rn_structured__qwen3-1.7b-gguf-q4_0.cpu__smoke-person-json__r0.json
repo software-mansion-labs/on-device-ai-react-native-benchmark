@@ -1,0 +1,154 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "smoke-2026-11-10-c7-ios-simulator-main-151910__llama.rn_structured__qwen3-1.7b-gguf-q4_0.cpu__smoke-person-json__r0",
+  "planId": "smoke-2026-11-10-c7-ios-simulator-main-151910",
+  "adapterId": "llama.rn/structured",
+  "tool": "llama.rn",
+  "toolVersion": "0.13.0-rc.9",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "qwen3-1.7b-gguf-q4_0",
+    "name": "Qwen3 1.7B",
+    "file": "Qwen3-1.7B-Q4_0.gguf",
+    "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+    "bytes": 1056782912,
+    "quant": "Q4_0",
+    "files": [
+      {
+        "name": "Qwen3-1.7B-Q4_0.gguf",
+        "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+        "bytes": 1056782912
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "Simulator iOS",
+    "os": "iOS",
+    "osVersion": "27.0",
+    "isSimulator": true,
+    "marketingName": "iPhone 17",
+    "modelId": "arm64",
+    "manufacturer": "Apple",
+    "osBuild": "25G83"
+  },
+  "backend": {
+    "kind": "cpu",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "llama.rn 0.13.0-rc.9 (build 11960 8642541); n_threads 4; requested cpu; used devices [MTL0]; available [MTL0(MTL/gpu), BLAS(BLAS/accel), CPU(CPU/cpu)]; context.gpu = true but 0 layers offloaded; native log: offloaded 0/29 layers to GPU",
+    "requested": "cpu"
+  },
+  "mode": "smoke",
+  "input": {
+    "id": "smoke-person-json",
+    "params": {
+      "temperature": 0,
+      "top_k": 1,
+      "enable_thinking": false,
+      "jinja": true,
+      "n_predict": 128,
+      "mode": "cpu",
+      "contextOptions": {
+        "n_ctx": 2048,
+        "n_threads": 4,
+        "use_mlock": false,
+        "n_gpu_layers": 0,
+        "no_gpu_devices": true
+      },
+      "initLog": [
+        "llama_prepare_model_devices: using device MTL0 (Apple iOS simulator GPU) (unknown id) - 0 MiB free",
+        "load_tensors: offloading 0 repeating layers to GPU",
+        "load_tensors: offloaded 0/29 layers to GPU",
+        "load_all_data: no device found for buffer type CPU for async uploads",
+        "ggml_metal_init: allocating",
+        "ggml_metal_init: picking default device: Apple iOS simulator GPU",
+        "ggml_metal_init: use fusion         = true",
+        "ggml_metal_init: use concurrency    = true",
+        "ggml_metal_init: use graph optimize = true",
+        "llama_context: enumerating backends",
+        "llama_context: backend_ptrs.size() = 3"
+      ],
+      "availableDevices": [
+        {
+          "backend": "MTL",
+          "type": "gpu",
+          "deviceName": "MTL0"
+        },
+        {
+          "backend": "BLAS",
+          "type": "accel",
+          "deviceName": "BLAS"
+        },
+        {
+          "backend": "CPU",
+          "type": "cpu",
+          "deviceName": "CPU"
+        }
+      ],
+      "method": "native: response_format json_schema (strict) -> llama.rn JSON-schema-to-GBNF grammar sampling; then JSON.parse + jsonschema validate (same as RNE adapter)",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "age": {
+            "type": "number"
+          },
+          "city": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "age",
+          "city"
+        ]
+      },
+      "maxNewTokens": 128,
+      "rawCleanup": {
+        "chatPrefix": true,
+        "thinkBlocks": 0
+      },
+      "thinking": "off:api",
+      "thinkingDetail": "llama.rn completion({ enable_thinking: false }) -> chat template kwarg",
+      "ttftBasis": "stream"
+    }
+  },
+  "timing": {
+    "e2eMs": 3821.7582499980927,
+    "clock": "performance.now",
+    "loadWarmMs": 272.5717079639435,
+    "ttftMs": 2713.3784580230713,
+    "engineMs": 3774.293,
+    "prefillMs": 2700.069,
+    "decodeMs": 1074.2240000000002,
+    "firstAudioMs": null
+  },
+  "sanity": "pass",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-10T14:19:45.000Z",
+  "tokens": {
+    "in": 82,
+    "out": 35,
+    "source": "library"
+  },
+  "output": {
+    "raw": "{\n  \"name\": \"Anna\",\n  \"age\": 34,\n  \"city\": \"Kraków\"\n}",
+    "rawUnstripped": "<|im_start|>assistant\n{\n  \"name\": \"Anna\",\n  \"age\": 34,\n  \"city\": \"Kraków\"\n}",
+    "resultText": "<|im_start|>assistant\n{\n  \"name\": \"Anna\",\n  \"age\": 34,\n  \"city\": \"Kraków\"\n}",
+    "json": {
+      "name": "Anna",
+      "age": 34,
+      "city": "Kraków"
+    },
+    "parse": "direct",
+    "valid": true,
+    "validationErrors": [],
+    "finishReason": "eos"
+  },
+  "sanityNote": "parse=direct valid=true {\"name\":\"Anna\",\"age\":34,\"city\":\"Kraków\"}"
+}

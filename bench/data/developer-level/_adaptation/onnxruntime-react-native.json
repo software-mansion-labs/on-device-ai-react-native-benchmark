@@ -1,0 +1,28 @@
+{
+  "tool": "onnxruntime-react-native",
+  "rows": [
+    {
+      "element": "B4 (device runs by subagents)",
+      "date": "2026-11-06",
+      "wallHours": null,
+      "toolCalls": null,
+      "nativeBuilds": 5,
+      "docsLookups": null,
+      "sourceLookups": 8,
+      "nonExistentApiCalls": null,
+      "humanInterventions": null,
+      "note": "No counter was kept in B4. wallHours not recorded (smoke results span 15:58-17:05 UTC). nativeBuilds 5 is a lower bound from the listed builds (iOS simulator, Android emulator, S23 release, iPhone Release, iPhone rebuild with BENCH_VARIANT=onnx; a debug build for seeding is also mentioned), exact count not recorded. sourceLookups 8 is a lower bound: files cited in the code comments (podspec, android/build.gradle, ios/OnnxruntimeModule.mm, cpp/SessionUtils.cpp, typings, app.plugin.js, unimodule.json, ORT split_op_builder.cc). docsLookups not recorded (README is 44 lines). humanInterventions not recorded (one app was uninstalled from the iPhone for the free-team limit; who did it is not recorded)."
+    }
+  ],
+  "totals": {
+    "wallHours": null,
+    "toolCalls": null,
+    "nativeBuilds": 5,
+    "docsLookups": null,
+    "sourceLookups": 8,
+    "nonExistentApiCalls": null,
+    "humanInterventions": null,
+    "rowsWithMissingData": 1
+  },
+  "frictionSummary": "Most of the cost was packaging, not the inference API: the package does not pin its native runtime (unversioned pod, latest.integration aar), a legacy unimodule.json breaks Android autolinking, android/build.gradle uses VersionNumber removed in Gradle 9, and ios/OnnxruntimeModule.mm casts to RCTCxxBridge, which bridgeless RN 0.88 lacks. A manual xcodebuild without BENCH_VARIANT gave a white screen (bench-side). The NNAPI failures needed reading ORT source to explain."
+}

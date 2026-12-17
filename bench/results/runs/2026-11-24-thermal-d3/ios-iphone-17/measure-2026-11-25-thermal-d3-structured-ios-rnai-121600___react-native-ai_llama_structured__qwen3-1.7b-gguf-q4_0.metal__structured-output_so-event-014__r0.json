@@ -1,0 +1,223 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-25-thermal-d3-structured-ios-rnai-121600___react-native-ai_llama_structured__qwen3-1.7b-gguf-q4_0.metal__structured-output_so-event-014__r0",
+  "planId": "measure-2026-11-25-thermal-d3-structured-ios-rnai-121600",
+  "adapterId": "@react-native-ai/llama/structured",
+  "tool": "@react-native-ai/llama",
+  "toolVersion": "0.12.0",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "qwen3-1.7b-gguf-q4_0",
+    "name": "Qwen3 1.7B",
+    "file": "Qwen3-1.7B-Q4_0.gguf",
+    "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+    "bytes": 1056782912,
+    "quant": "Q4_0",
+    "files": [
+      {
+        "name": "Qwen3-1.7B-Q4_0.gguf",
+        "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+        "bytes": 1056782912
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "metal",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "@react-native-ai/llama 0.12.0 on llama.rn 0.13.0-rc.9 (build 11960 8642541); n_threads 4; requested gpu; used devices [MTL0]; available [MTL0(MTL/gpu), BLAS(BLAS/accel), CPU(CPU/cpu)]; context.gpu = true; native log: offloaded 29/29 layers to GPU",
+    "requested": "metal"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "structured-output:so-event-014",
+    "dataset": "structured-output",
+    "params": {
+      "temperature": 0,
+      "topK": 1,
+      "maxOutputTokens": 512,
+      "mode": "gpu",
+      "providerOptions": {
+        "contextParams": {
+          "n_threads": 4,
+          "use_mlock": false
+        },
+        "effectiveContextParams": {
+          "n_ctx": 2048,
+          "n_gpu_layers": 99,
+          "n_threads": 4,
+          "use_mlock": false
+        }
+      },
+      "initLog": [
+        "llama_prepare_model_devices: using device MTL0 (Apple A19 GPU) (unknown id) - 5460 MiB free",
+        "load_tensors: offloading output layer to GPU",
+        "load_tensors: offloading 27 repeating layers to GPU",
+        "load_tensors: offloaded 29/29 layers to GPU",
+        "load_all_data: device MTL0 does not support async, host buffers or events",
+        "load_all_data: no device found for buffer type CPU for async uploads",
+        "ggml_metal_init: allocating",
+        "ggml_metal_init: picking default device: Apple A19 GPU",
+        "ggml_metal_init: use fusion         = true",
+        "ggml_metal_init: use concurrency    = true",
+        "ggml_metal_init: use graph optimize = true",
+        "llama_context: enumerating backends",
+        "llama_context: backend_ptrs.size() = 3"
+      ],
+      "availableDevices": [
+        {
+          "backend": "MTL",
+          "type": "gpu",
+          "deviceName": "MTL0"
+        },
+        {
+          "backend": "BLAS",
+          "type": "accel",
+          "deviceName": "BLAS"
+        },
+        {
+          "backend": "CPU",
+          "type": "cpu",
+          "deviceName": "CPU"
+        }
+      ],
+      "thinking": "off:prompt",
+      "thinkingDetail": "Qwen3 soft switch \"/no_think\" appended to the user turn (no enable_thinking passthrough in the provider)",
+      "method": "ai.streamText + Output.object(jsonSchema) -> responseFormat json -> provider: llama.rn response_format {type: json_object, schema} -> GBNF grammar; on NoObjectGeneratedError the JSON object is cut out of the raw text (parse: extracted); jsonschema re-validate",
+      "schema": {
+        "type": "object",
+        "description": "One calendar event. Every field is required; write \"\" for a text field the text does not state.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Event name as written (the quoted or headed name), without quotes"
+          },
+          "date": {
+            "type": "string",
+            "description": "Date the event takes place (start date) as YYYY-MM-DD"
+          },
+          "start_time": {
+            "type": "string",
+            "description": "When the event itself starts, 24-hour HH:MM, or \"\" if no time is stated"
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End or arrival time as 24-hour HH:MM if stated; \"\" otherwise (do not compute it from a duration)"
+          },
+          "location": {
+            "type": "string",
+            "description": "Place as written (for travel: the departure place); \"\" if none is stated or the event is online only (a video platform or website is not a location)"
+          },
+          "online": {
+            "type": "boolean",
+            "description": "true only if the event takes place online (video call, stream or website)"
+          },
+          "attendees": {
+            "type": "array",
+            "description": "Names of people explicitly listed as attendees, invitees, guests, players or participants, as written; [] if none",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "meeting",
+              "appointment",
+              "social",
+              "class",
+              "sports",
+              "performance",
+              "travel",
+              "other"
+            ],
+            "description": "meeting = work or school meeting; appointment = personal booking with a professional (doctor, dentist, vet, hairdresser, mechanic); social = party, dinner, wedding, gala, club gathering; class = lesson, course, workshop, lecture, talk, webinar; sports = match, race, training; performance = concert, play, film screening; travel = flight, train, ferry, bus trip; other = anything else"
+          }
+        },
+        "required": [
+          "title",
+          "date",
+          "start_time",
+          "end_time",
+          "location",
+          "online",
+          "attendees",
+          "category"
+        ],
+        "additionalProperties": false
+      },
+      "maxNewTokens": 512,
+      "rawCleanup": {
+        "chatPrefix": true,
+        "thinkBlocks": 0
+      },
+      "ttftBasis": "stream-buffered",
+      "ttftNote": "AI SDK Output.object withholds text deltas until the partial JSON parses (B9 c): ttft is close to e2e"
+    }
+  },
+  "timing": {
+    "e2eMs": 1864.7436250448227,
+    "clock": "performance.now",
+    "loadColdMs": 995.3850829601288,
+    "loadWarmMs": null,
+    "ttftMs": 1862.019875049591,
+    "engineMs": 2267.8160000000003,
+    "prefillMs": 433.858,
+    "decodeMs": 1833.958,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-25T15:14:13.696Z",
+  "memory": {
+    "baselineMb": 42.23529815673828,
+    "loadedMb": 1641.439682006836,
+    "peakMb": 1698.8459777832031,
+    "metric": "phys_footprint",
+    "peakSamples": 13,
+    "disposedMb": 152.68865203857422,
+    "disposeWaitMs": 0
+  },
+  "tokens": {
+    "in": 459,
+    "out": 64,
+    "source": "library"
+  },
+  "output": {
+    "raw": "{\"title\":\"Haircut\",\"date\":\"2027-07-21\",\"start_time\":\"12:30\",\"end_time\":\"12:30\",\"location\":\"Fade Street Barbers\",\"online\":false,\"attendees\":[],\"category\":\"other\"}",
+    "rawUnstripped": "<|im_start|>assistant\n \n                \n \t\t\t\t\t\t\t \t\t\t\t\t\t\t \t\t {\"title\":\"Haircut\",\"date\":\"2027-07-21\",\"start_time\":\"12:30\",\"end_time\":\"12:30\",\"location\":\"Fade Street Barbers\",\"online\":false,\"attendees\":[],\"category\":\"other\"}",
+    "json": {
+      "title": "Haircut",
+      "date": "2027-07-21",
+      "start_time": "12:30",
+      "end_time": "12:30",
+      "location": "Fade Street Barbers",
+      "online": false,
+      "attendees": [],
+      "category": "other"
+    },
+    "parse": "extracted",
+    "sdkError": "NoObjectGeneratedError: No object generated: could not parse the response.",
+    "valid": true,
+    "validationErrors": [],
+    "finishReason": "stop"
+  }
+}

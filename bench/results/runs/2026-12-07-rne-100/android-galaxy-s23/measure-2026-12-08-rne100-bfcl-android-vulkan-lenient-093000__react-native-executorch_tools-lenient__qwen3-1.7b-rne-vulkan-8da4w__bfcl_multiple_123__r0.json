@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-08-rne100-bfcl-android-vulkan-lenient-093000__react-native-executorch_tools-lenient__qwen3-1.7b-rne-vulkan-8da4w__bfcl_multiple_123__r0",
+  "planId": "measure-2026-12-08-rne100-bfcl-android-vulkan-lenient-093000",
+  "adapterId": "react-native-executorch/tools-lenient",
+  "tool": "react-native-executorch",
+  "toolVersion": "1.0.0",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "qwen3-1.7b-rne-vulkan-8da4w",
+    "name": "Qwen3 1.7B",
+    "file": "qwen_3_1_7b_vulkan_8da4w.pte",
+    "sha256": "a6204a3de289bd32bb8590b3d9a7cd2e56d74f33a96a95e24361c99360fff2c9",
+    "bytes": 1317105964,
+    "quant": "8da4w",
+    "files": [
+      {
+        "name": "qwen_3_1_7b_vulkan_8da4w.pte",
+        "sha256": "a6204a3de289bd32bb8590b3d9a7cd2e56d74f33a96a95e24361c99360fff2c9",
+        "bytes": 1305674884
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "bytes": 11422654
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "40baaad5ff41e28668add0a761c0e004fc7d79ff4b3c37e83762363f1cabae03",
+        "bytes": 8426
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "vulkan",
+    "threads": null,
+    "evidence": "config",
+    "detail": "pte exported for vulkan; linked backends: [XnnpackBackend, VulkanBackend, QnnBackend]"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "bfcl:multiple_123",
+    "dataset": "bfcl",
+    "params": {
+      "temperature": 0,
+      "topK": 1,
+      "enableThinking": false,
+      "maxNewTokens": 512,
+      "freshSessionPerRun": true,
+      "maxToolTurns": 1,
+      "tools": [
+        "calculate_probability",
+        "lawsuit_search",
+        "predict_house_price"
+      ],
+      "toolSource": "payload.tools",
+      "singleTurn": true,
+      "toolExecution": "none (first model turn only, BFCL)",
+      "singleTurnNote": "maxToolTurns 1: RNE still runs execute() (stub) and prefills the assistant + tool messages at the end of the turn, inside the timed run",
+      "parser": "adapter: tolerant Qwen parser (call object with or without <tool_call> tags, trailing text ignored) + QWEN_TOOL_STOP_REGEX of the RNE example app",
+      "stopRegex": "/(?:<\\/tool_call>|<\\|im_end\\|>)/",
+      "statsSummedOverSteps": 1,
+      "thinking": "off:api",
+      "thinkingDetail": "RNE generationConfig enableThinking: false (chat template)",
+      "thinkStrip": {
+        "blocks": 0,
+        "emptyBlocks": 0,
+        "chars": 0,
+        "inTokensOut": false
+      },
+      "ttftBasis": "stream",
+      "ttftNote": "first token of the first turn",
+      "perStep": [
+        {
+          "prefillMs": 2058,
+          "prefillTokens": 496,
+          "decodeMs": 1510,
+          "outTokens": 39
+        }
+      ]
+    }
+  },
+  "timing": {
+    "e2eMs": 4051.4452590346336,
+    "clock": "performance.now",
+    "loadColdMs": 7620.724581003189,
+    "loadWarmMs": null,
+    "ttftMs": 2212.0888010263443,
+    "engineMs": 3568,
+    "prefillMs": 2058,
+    "decodeMs": 1510,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-08T12:01:46.734Z",
+  "memory": {
+    "baselineMb": 167.0546875,
+    "loadedMb": 2817.251953125,
+    "peakMb": 2817.251953125,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 240.8095703125,
+    "disposeWaitMs": 0
+  },
+  "tokens": {
+    "in": 496,
+    "out": 39,
+    "source": "library"
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "calculate_probability",
+        "arguments": {
+          "favorable_outcomes": 13,
+          "total_outcomes": 52,
+          "round_to": 2
+        },
+        "result": null
+      }
+    ],
+    "text": "",
+    "finishReason": "maxToolTurns",
+    "toolTurns": 1,
+    "rawSteps": [
+      "<tool_call>\n{\"name\": \"calculate_probability\", \"arguments\": {\"favorable_outcomes\": 13, \"total_outcomes\": 52, \"round_to\": 2}}\n</tool_call>"
+    ],
+    "parseErrors": []
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "smoke-2026-11-06-b3-llama-emu-default__llama.rn_embed__smoke-embed-pair__r0",
+  "planId": "smoke-2026-11-06-b3-llama-emu-default",
+  "adapterId": "llama.rn/embed",
+  "tool": "llama.rn",
+  "toolVersion": "0.13.0-rc.9",
+  "variant": "main",
+  "family": "embed",
+  "model": {
+    "id": "all-minilm-l6-v2-gguf-f16",
+    "name": "all-MiniLM-L6-v2",
+    "file": "all-MiniLM-L6-v2-ggml-model-f16.gguf",
+    "sha256": "797b70c4edf85907fe0a49eb85811256f65fa0f7bf52166b147fd16be2be4662",
+    "bytes": 45949216,
+    "quant": "f16",
+    "files": [
+      {
+        "name": "all-MiniLM-L6-v2-ggml-model-f16.gguf",
+        "sha256": "797b70c4edf85907fe0a49eb85811256f65fa0f7bf52166b147fd16be2be4662",
+        "bytes": 45949216
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "sdk_gphone64_arm64",
+    "os": "Android",
+    "osVersion": "16",
+    "isSimulator": true
+  },
+  "backend": {
+    "kind": "cpu",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "llama.rn 0.13.0-rc.9 (build 11960 8642541); n_threads 4; requested gpu; used devices []; available [CPU(CPU/cpu)]; androidLib rnllama_jni_v8_2_dotprod_i8mm; context.gpu = false: GPU backend is not available; no offload line in native log"
+  },
+  "mode": "smoke",
+  "input": {
+    "id": "smoke-embed-pair",
+    "params": {
+      "batch": 2,
+      "apiBatching": false,
+      "mode": "gpu",
+      "contextOptions": {
+        "n_ctx": 512,
+        "n_threads": 4,
+        "use_mlock": false,
+        "n_gpu_layers": 99,
+        "embedding": true,
+        "pooling_type": "mean",
+        "n_batch": 512,
+        "n_ubatch": 512
+      },
+      "initLog": [
+        "done_getting_tensors: tensor 'token_embd.weight' (f16) (and 100 others) cannot be used with preferred buffer type CPU_REPACK, using CPU instead",
+        "load_all_data: no device found for buffer type CPU for async uploads",
+        "llama_context: enumerating backends",
+        "llama_context: backend_ptrs.size() = 1"
+      ],
+      "availableDevices": [
+        {
+          "backend": "CPU",
+          "type": "cpu",
+          "deviceName": "CPU"
+        }
+      ],
+      "api": "LlamaContext.embedding(text)"
+    }
+  },
+  "timing": {
+    "e2eMs": 42.82149999961257,
+    "clock": "performance.now",
+    "loadWarmMs": 78.2948340009898,
+    "ttftMs": 19.84554100036621,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "pass",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-06T14:00:55.535Z",
+  "output": {
+    "dim": 384,
+    "count": 2,
+    "perTextMs": [
+      19.264207998290658,
+      22.782792000100017
+    ],
+    "cosine01": 0.6219210973089739,
+    "head": [
+      0.10250479727983475,
+      -0.015869298949837685,
+      -0.048561934381723404,
+      0.12291213124990463,
+      -0.04883517324924469,
+      0.015668075531721115,
+      -0.003224787535145879,
+      0.0017944908468052745
+    ]
+  },
+  "sanityNote": "dim 384, cos 0.622"
+}

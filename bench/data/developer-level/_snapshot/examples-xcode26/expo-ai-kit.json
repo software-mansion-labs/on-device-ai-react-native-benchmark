@@ -1,0 +1,66 @@
+{
+  "tool": "expo-ai-kit",
+  "pinnedVersion": "0.18.2",
+  "repo": "https://github.com/saidkaban/expo-ai-kit",
+  "ref": "v0.18.2 (5567b82f97f0d2766e47f5662bf7e5fa447e10e1)",
+  "examplePath": "example/",
+  "date": "2026-12-08",
+  "machine": "macOS 26.7.3 (25G342), Xcode 26.2 (17C52) via DEVELOPER_DIR, Swift 6.2.3, iOS SDK 26.2, CocoaPods 1.17.0, Node v22.23.2 (the earlier run used Node v20.20.2)",
+  "ios": {
+    "value": "yes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "ok",
+    "launchedOn": {
+      "iOS 18.6": {
+        "launched": true,
+        "note": "iPhone 16 Pro Max D4-C iOS18 (85B74092-...): first screen 'expo-ai-kit · iOS Gemma 4 test' rendered with all cards (model, prompt, speech-to-text, vision, embeddings)"
+      },
+      "iOS 27.0": {
+        "launched": true,
+        "note": "iPhone 17 Pro Max D4-C (6B18B7CF-...): the same .app launches and renders the same first screen; no 'UIScene life cycle is required' kill (the app is built with the iOS 26.2 SDK; its Info.plist has no UIApplicationSceneManifest)"
+      }
+    },
+    "fixes": [],
+    "undocumentedSteps": [],
+    "environmentWorkarounds": [],
+    "blocker": null,
+    "inferenceTried": "iOS 27.0 sim: 'Send' with active model apple-fm showed status 'asking', then the reply stayed at '…' and the status went back to 'not-downloaded' (same outcome as the earlier run on 18.6; no Apple Intelligence model in the simulator). Status lines on 27.0: speech-to-text unavailable (device), on 18.6: unavailable (os-version); vision cutout / labels / faces unavailable (device), OCR available on both. Gemma 4 E2B download (2.59 GB) not tried.",
+    "screenshot": "bench/docs/data/d4-examples/expo-ai-kit.ios.xcode26.png (iOS 27.0 simulator)",
+    "commands": [
+      "export DEVELOPER_DIR=/Applications/Xcode-26.2.app/Contents/Developer; PATH=node v22.23.2; npm_config_cache and CP_HOME_DIR inside /tmp/d4-x26/expo-ai-kit",
+      "git clone --depth 1 --branch v0.18.2 https://github.com/saidkaban/expo-ai-kit.git",
+      "npm ci && npm run build && cd example && npm ci   (lockfile versions: expo 56.0.8, expo-modules-jsi 56.0.7)",
+      "npx expo prebuild --platform ios --no-install && cd ios && pod install   (first try ok; 'Installing ExpoModulesJSI (56.0.7)', 'Installing ExpoAiKit (0.18.2)')",
+      "xcodebuild -workspace example.xcworkspace -scheme example -configuration Release -sdk iphonesimulator -destination id=85B74092-39BF-44CD-8B4C-4EF0D4B332AB -derivedDataPath ../../../dd build   -> BUILD SUCCEEDED (iPhoneSimulator26.2.sdk)",
+      "argent reinstall-app + launch-app com.saidkaban.example on the iOS 18.6 simulator -> first screen renders",
+      "argent reinstall-app + launch-app of the same .app on the iOS 27.0 simulator -> first screen renders",
+      "xcodebuild -workspace example.xcworkspace -scheme example -configuration Release -sdk iphoneos -destination generic/platform=iOS CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build   -> BUILD SUCCEEDED (iPhoneOS26.2.sdk, arm64)"
+    ],
+    "notes": "Built and launched from the checkout exactly as committed: `git status` in the clone was clean after both builds (generated example/ios and ios/Vendor are ignored). The recipe is the one from .github/workflows/ci.yml (as in the earlier run), with Release instead of the CI's Debug so that the JS is bundled and no Metro is needed; the CI itself targets macos-26. The normal scheme build was accepted (iOS 26.3.1 runtime installed), no per-target workaround. `expo run:ios` was not tried (the earlier run did not report it broken). Logs: /tmp/d4-x26/expo-ai-kit/logs/."
+  },
+  "comparedWithXcode27": [
+    {
+      "earlierFix": "Bumped the Expo SDK 56 patch versions in example/package.json + package-lock.json (expo ~56.0.8 -> ~56.0.24 etc., pulling expo-modules-jsi 56.0.14 instead of 56.0.7) because of the Swift 6.4.2 error in JavaScriptRuntime.swift:242 ('a C function pointer can only be formed from a reference to a func or a literal closure')",
+      "stillNeeded": false,
+      "evidence": "built and launched without it: with the lockfile versions (expo 56.0.8, ExpoModulesJSI 56.0.7) the simulator and device builds succeeded under Xcode 26.2 / Swift 6.2.3; no 'error:' line in the simulator log"
+    },
+    {
+      "earlierFix": "After the bump, deleted the generated ios/Podfile.lock and re-ran pod install (CocoaPods: 'You should run pod update ExpoFont')",
+      "stillNeeded": false,
+      "evidence": "not applicable without the bump; a single pod install succeeded"
+    },
+    {
+      "earlierFix": "Ran the app on an iOS 18.6 simulator instead of iOS 27.0, because on iOS 27.0 the app was killed at launch with 'UIScene life cycle is required for apps built with this SDK'",
+      "stillNeeded": false,
+      "evidence": "the app built with the iOS 26.2 SDK launched and rendered its first screen on the iOS 27.0 simulator (and on 18.6)"
+    },
+    {
+      "earlierFix": "Undocumented step: re-run of `pod install` after Errno::ENOENT in the shared CocoaPods cache (race with other agents)",
+      "stillNeeded": false,
+      "evidence": "with a private CP_HOME_DIR the first pod install succeeded; confirms the earlier failure was environmental"
+    }
+  ],
+  "newIssues": [
+    "Device build log contains one line 'Internal Error: DecodingError.dataCorrupted: Data was corrupted. Debug description: Corrupted JSON. Underlying error: unexpected end of file' during Swift compilation of the EXUpdatesInterface pod; the build still ended with BUILD SUCCEEDED and the line does not appear as a compiler 'error:'. Not investigated; the device build was not run on hardware."
+  ]
+}

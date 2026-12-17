@@ -1,0 +1,40 @@
+{
+  "tool": "react-native-sherpa-onnx",
+  "rows": [
+    {
+      "element": "B6",
+      "date": "2026-11-06",
+      "wallHours": 1.4,
+      "toolCalls": 170,
+      "nativeBuilds": 7,
+      "docsLookups": 2,
+      "sourceLookups": 20,
+      "nonExistentApiCalls": 0,
+      "humanInterventions": 1,
+      "note": "One subagent, ~1.4 h wall (17:10-18:35 UTC incl. downloads, builds, runs, write-up), ~170 tool calls (approximate). 7 native builds (iOS simulator x2, Android debug x3, iPhone Release x1, one Gradle run for debug + release) plus 2 prebuilds. Docs: README and docs/execution-providers.md at v0.4.4. ~20 source lookups (approximate, incl. sherpa-onnx csrc/session.cc). Intervention: S23 unplugged mid-session, S23 dropped from scope."
+    },
+    {
+      "element": "B6 S23 leftover",
+      "date": "2026-11-09",
+      "wallHours": 1.08,
+      "toolCalls": 55,
+      "nativeBuilds": 0,
+      "docsLookups": 0,
+      "sourceLookups": 0,
+      "nonExistentApiCalls": 0,
+      "humanInterventions": 1,
+      "note": "One subagent, ~65 min wall (07:39-08:45 UTC) of which ~38 min waiting for the unplugged phone; ~55 tool calls; prebuilt APKs. Intervention: phone re-cabled by the user; 2 Play Protect dialogs were answered by the agent (not counted). The 2026-11-10 R8 release fix (finding 11) is not in the adaptation table."
+    }
+  ],
+  "totals": {
+    "wallHours": 2.48,
+    "toolCalls": 225,
+    "nativeBuilds": 7,
+    "docsLookups": 2,
+    "sourceLookups": 20,
+    "nonExistentApiCalls": 0,
+    "humanInterventions": 2,
+    "rowsWithMissingData": 0
+  },
+  "frictionSummary": "No package API was guessed wrongly; the cost was packaging: the package's libonnxruntime.so cannot share an Android APK with onnxruntime-react-native (symbol versions differ), and a latent autolinking bug of the earlier ORT setup surfaced on iOS. Two failure paths killed the process with no JS error (a Zipformer2 streaming model and a stray AppleDouble tokens file) and were found only in native stderr/logcat. Later the R8 release APK crashed at start (WorkManager/Room from play:asset-delivery, then JNI field lookups) and needed app-side keep rules."
+}

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "smoke-2026-11-06-b3-llama-iphone17-metal-2__llama.rn_embed__smoke-embed-pair__r0",
+  "planId": "smoke-2026-11-06-b3-llama-iphone17-metal-2",
+  "adapterId": "llama.rn/embed",
+  "tool": "llama.rn",
+  "toolVersion": "0.13.0-rc.9",
+  "variant": "main",
+  "family": "embed",
+  "model": {
+    "id": "all-minilm-l6-v2-gguf-f16",
+    "name": "all-MiniLM-L6-v2",
+    "file": "all-MiniLM-L6-v2-ggml-model-f16.gguf",
+    "sha256": "797b70c4edf85907fe0a49eb85811256f65fa0f7bf52166b147fd16be2be4662",
+    "bytes": 45949216,
+    "quant": "f16",
+    "files": [
+      {
+        "name": "all-MiniLM-L6-v2-ggml-model-f16.gguf",
+        "sha256": "797b70c4edf85907fe0a49eb85811256f65fa0f7bf52166b147fd16be2be4662",
+        "bytes": 45949216
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false
+  },
+  "backend": {
+    "kind": "metal",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "llama.rn 0.13.0-rc.9 (build 11960 8642541); n_threads 4; requested gpu; used devices [MTL0]; available [MTL0(MTL/gpu), BLAS(BLAS/accel), CPU(CPU/cpu)]; context.gpu = true; native log: offloaded 7/7 layers to GPU"
+  },
+  "mode": "smoke",
+  "input": {
+    "id": "smoke-embed-pair",
+    "params": {
+      "batch": 2,
+      "apiBatching": false,
+      "mode": "gpu",
+      "contextOptions": {
+        "n_ctx": 512,
+        "n_threads": 4,
+        "use_mlock": false,
+        "n_gpu_layers": 99,
+        "embedding": true,
+        "pooling_type": "mean",
+        "n_batch": 512,
+        "n_ubatch": 512
+      },
+      "initLog": [
+        "llama_prepare_model_devices: using device MTL0 (Apple A19 GPU) (unknown id) - 5460 MiB free",
+        "load_tensors: offloading output layer to GPU",
+        "load_tensors: offloading 5 repeating layers to GPU",
+        "load_tensors: offloaded 7/7 layers to GPU",
+        "load_all_data: device MTL0 does not support async, host buffers or events",
+        "load_all_data: no device found for buffer type CPU for async uploads",
+        "ggml_metal_init: allocating",
+        "ggml_metal_init: picking default device: Apple A19 GPU",
+        "ggml_metal_init: use fusion         = true",
+        "ggml_metal_init: use concurrency    = true",
+        "ggml_metal_init: use graph optimize = true",
+        "llama_context: enumerating backends",
+        "llama_context: backend_ptrs.size() = 3"
+      ],
+      "availableDevices": [
+        {
+          "backend": "MTL",
+          "type": "gpu",
+          "deviceName": "MTL0"
+        },
+        {
+          "backend": "BLAS",
+          "type": "accel",
+          "deviceName": "BLAS"
+        },
+        {
+          "backend": "CPU",
+          "type": "cpu",
+          "deviceName": "CPU"
+        }
+      ],
+      "api": "LlamaContext.embedding(text)"
+    }
+  },
+  "timing": {
+    "e2eMs": 11.088917016983032,
+    "clock": "performance.now",
+    "loadWarmMs": 73.38079196214676,
+    "ttftMs": 5.5696669816970825,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "pass",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-06T14:20:40.155Z",
+  "output": {
+    "dim": 384,
+    "count": 2,
+    "perTextMs": [
+      5.5625,
+      5.498208999633789
+    ],
+    "cosine01": 0.6219372078726791,
+    "head": [
+      0.10254109650850296,
+      -0.015873048454523087,
+      -0.04854118824005127,
+      0.12291737645864487,
+      -0.04887259006500244,
+      0.015679610893130302,
+      -0.0032217754051089287,
+      0.0017968247411772609
+    ]
+  },
+  "sanityNote": "dim 384, cos 0.622"
+}

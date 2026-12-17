@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-09-cool-bfcl-android-vulkan-lenient-c01-190000__react-native-executorch_tools-lenient__qwen3-1.7b-rne-vulkan-8da4w__bfcl_simple_200__r0",
+  "planId": "measure-2026-12-09-cool-bfcl-android-vulkan-lenient-c01-190000",
+  "adapterId": "react-native-executorch/tools-lenient",
+  "tool": "react-native-executorch",
+  "toolVersion": "1.0.0",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "qwen3-1.7b-rne-vulkan-8da4w",
+    "name": "Qwen3 1.7B",
+    "file": "qwen_3_1_7b_vulkan_8da4w.pte",
+    "sha256": "a6204a3de289bd32bb8590b3d9a7cd2e56d74f33a96a95e24361c99360fff2c9",
+    "bytes": 1317105964,
+    "quant": "8da4w",
+    "files": [
+      {
+        "name": "qwen_3_1_7b_vulkan_8da4w.pte",
+        "sha256": "a6204a3de289bd32bb8590b3d9a7cd2e56d74f33a96a95e24361c99360fff2c9",
+        "bytes": 1305674884
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "bytes": 11422654
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "40baaad5ff41e28668add0a761c0e004fc7d79ff4b3c37e83762363f1cabae03",
+        "bytes": 8426
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "vulkan",
+    "threads": null,
+    "evidence": "config",
+    "detail": "pte exported for vulkan; linked backends: [XnnpackBackend, VulkanBackend, QnnBackend]"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "bfcl:simple_200",
+    "dataset": "bfcl",
+    "params": {
+      "temperature": 0,
+      "topK": 1,
+      "enableThinking": false,
+      "maxNewTokens": 512,
+      "freshSessionPerRun": true,
+      "maxToolTurns": 1,
+      "tools": [
+        "calculate_emissions"
+      ],
+      "toolSource": "payload.tools",
+      "singleTurn": true,
+      "toolExecution": "none (first model turn only, BFCL)",
+      "singleTurnNote": "maxToolTurns 1: RNE still runs execute() (stub) and prefills the assistant + tool messages at the end of the turn, inside the timed run",
+      "parser": "adapter: tolerant Qwen parser (call object with or without <tool_call> tags, trailing text ignored) + QWEN_TOOL_STOP_REGEX of the RNE example app",
+      "stopRegex": "/(?:<\\/tool_call>|<\\|im_end\\|>)/",
+      "statsSummedOverSteps": 1,
+      "thinking": "off:api",
+      "thinkingDetail": "RNE generationConfig enableThinking: false (chat template)",
+      "thinkStrip": {
+        "blocks": 0,
+        "emptyBlocks": 0,
+        "chars": 0,
+        "inTokensOut": false
+      },
+      "ttftBasis": "stream",
+      "ttftNote": "first token of the first turn",
+      "perStep": [
+        {
+          "prefillMs": 1242,
+          "prefillTokens": 298,
+          "decodeMs": 1475,
+          "outTokens": 41
+        }
+      ]
+    }
+  },
+  "timing": {
+    "e2eMs": 3175.3358319997787,
+    "clock": "performance.now",
+    "loadColdMs": 7168.184112012386,
+    "loadWarmMs": null,
+    "ttftMs": 1388.2462500333786,
+    "engineMs": 2717,
+    "prefillMs": 1242,
+    "decodeMs": 1475,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-09T18:00:40.528Z",
+  "memory": {
+    "baselineMb": 152.1845703125,
+    "loadedMb": 2810.00390625,
+    "peakMb": 2810.00390625,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 227.6171875,
+    "disposeWaitMs": 0
+  },
+  "tokens": {
+    "in": 298,
+    "out": 41,
+    "source": "library"
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "calculate_emissions",
+        "arguments": {
+          "distance": 12000,
+          "fuel_type": "gasoline",
+          "fuel_efficiency": 25
+        },
+        "result": null
+      }
+    ],
+    "text": "",
+    "finishReason": "maxToolTurns",
+    "toolTurns": 1,
+    "rawSteps": [
+      "<tool_call>\n{\"name\": \"calculate_emissions\", \"arguments\": {\"distance\": 12000, \"fuel_type\": \"gasoline\", \"fuel_efficiency\": 25}}\n</tool_call>"
+    ],
+    "parseErrors": []
+  }
+}

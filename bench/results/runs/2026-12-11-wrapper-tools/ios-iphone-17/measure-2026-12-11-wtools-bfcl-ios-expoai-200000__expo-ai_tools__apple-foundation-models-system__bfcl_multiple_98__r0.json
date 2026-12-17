@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-11-wtools-bfcl-ios-expoai-200000__expo-ai_tools__apple-foundation-models-system__bfcl_multiple_98__r0",
+  "planId": "measure-2026-12-11-wtools-bfcl-ios-expoai-200000",
+  "adapterId": "expo-ai/tools",
+  "tool": "expo-ai",
+  "toolVersion": "0.1.2",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "apple-foundation-models-system",
+    "name": "Apple Foundation Models (on-device, ~3B)",
+    "file": "",
+    "sha256": "unverified",
+    "bytes": 0,
+    "quant": null,
+    "files": []
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "system",
+    "threads": null,
+    "evidence": "config",
+    "detail": "FoundationModels SystemLanguageModel.default, native tools (guided generation of arguments); provider apple-foundation-models, model null (OS-managed; compute unit not exposed by expo-ai 0.1.2)"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "bfcl:multiple_98",
+    "dataset": "bfcl",
+    "params": {
+      "api": "createSessionAsync({ tools }) + session.generateStream(prompt, { maximumToolCalls }); calls recorded in execute",
+      "request": {
+        "maximumOutputTokens": 512,
+        "maximumToolCalls": 4
+      },
+      "sampling": "package default (no sampling control in expo-ai 0.1.2)",
+      "toolNamesSentToModel": "underscore",
+      "declaredTools": [
+        "get_earliest_reference",
+        "get_current_time",
+        "music_generator_generate_melody",
+        "geometry_circumference"
+      ],
+      "packageSchemas": [
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "The name of the person."
+            },
+            "source": {
+              "type": "string",
+              "description": "Source to fetch the reference. Default is 'scriptures'",
+              "enum": [
+                "scriptures",
+                "historical records"
+              ]
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string",
+              "description": "The city for which the current time is to be retrieved."
+            },
+            "country": {
+              "type": "string",
+              "description": "The country where the city is located."
+            },
+            "format": {
+              "type": "string",
+              "description": "The format in which the time is to be displayed, optional (defaults to 'HH:MM:SS')."
+            }
+          },
+          "required": [
+            "city",
+            "country"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "description": "The key of the melody. E.g., 'C' for C major."
+            },
+            "length": {
+              "type": "integer",
+              "description": "The number of measures in the melody."
+            },
+            "start_note": {
+              "type": "string",
+              "description": "The first note of the melody, specified in scientific pitch notation. E.g., 'C4'."
+            },
+            "tempo": {
+              "type": "integer",
+              "description": "The tempo of the melody, in beats per minute. Optional parameter. If not specified, defaults to 120."
+            }
+          },
+          "required": [
+            "key",
+            "start_note",
+            "length"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "radius": {
+              "type": "integer",
+              "description": "The radius of the circle."
+            },
+            "units": {
+              "type": "string",
+              "description": "Units for the output circumference measurement. Default is 'cm'."
+            }
+          },
+          "required": [
+            "radius"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "capabilities": {
+        "provider": "apple-foundation-models",
+        "model": null,
+        "execution": "on-device",
+        "constrainedOutput": "supported",
+        "runtimeToolDeclarations": "supported",
+        "images": "unsupported",
+        "imageTools": "supported",
+        "contextTokens": 4096
+      },
+      "availability": [
+        "available"
+      ],
+      "stubDelayMs": 150,
+      "timeToFirstCallMs": 719,
+      "callsFirstTurn": 1,
+      "callsLaterTurns": 0,
+      "firstTurnRule": "calls handed to the app before the first stub returned (stub waits stubDelayMs)",
+      "loopStop": "a call of a later turn is refused, which ends the library loop",
+      "loopStopped": false,
+      "tools": [
+        "get_earliest_reference",
+        "get_current_time",
+        "music_generator.generate_melody",
+        "geometry.circumference"
+      ],
+      "toolSource": "payload.tools",
+      "singleTurn": true,
+      "toolExecution": "stub result; the framework owns the loop",
+      "singleTurnNote": "framework-owned loop: the stub result is fed back and the model answers once more inside the timed run",
+      "thinking": "n/a",
+      "thinkingDetail": "system model (Apple Foundation Models / Gemini Nano), no thinking mode",
+      "ttftBasis": "none",
+      "ttftNote": "text snapshots arrive only after the tool call; see timeToFirstCallMs"
+    }
+  },
+  "timing": {
+    "e2eMs": 1435.3702080249786,
+    "clock": "performance.now",
+    "loadColdMs": 1.4120421409606934,
+    "loadWarmMs": 0.9530410766601562,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-11T19:02:32.389Z",
+  "memory": {
+    "baselineMb": 73.17284393310547,
+    "loadedMb": 73.17284393310547,
+    "peakMb": 94.34474182128906,
+    "metric": "phys_footprint",
+    "peakSamples": 8,
+    "disposedMb": 92.26661682128906,
+    "disposeWaitMs": 0
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "geometry.circumference",
+        "arguments": {
+          "radius": 3
+        },
+        "result": null,
+        "step": 0,
+        "atMs": 719
+      }
+    ],
+    "text": "The circumference of a circle with a radius of 3 is 18.85.",
+    "loopError": null,
+    "libraryToolCalls": [
+      {
+        "type": "tool-start",
+        "toolName": "geometry_circumference"
+      },
+      {
+        "type": "tool-end",
+        "toolName": "geometry_circumference"
+      }
+    ]
+  }
+}

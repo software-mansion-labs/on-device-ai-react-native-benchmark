@@ -1,0 +1,137 @@
+# react-native-fast-tflite 3.0.1: install and adaptation log
+
+Variant: `onnx`, iOS and Android. Pinned: `react-native-fast-tflite@3.0.1` plus its required peer `react-native-nitro-modules@0.37.2` (the package declares the peer as `*`; 0.37.2 was the current release, and the generated code comes from nitrogen ^0.35.2). Native runtimes come with the package: iOS pod `TensorFlowLiteC 2.17.0` (+ `TensorFlowLiteC/CoreML 2.17.0`), Android `com.google.ai.edge.litert:litert:1.4.0` + `litert-gpu:1.4.0`. App: Expo SDK 58.0.23, RN 0.88.1. Session B5, 2026-11-09.
+
+Adapter ids: `react-native-fast-tflite/vision-yolo` (YOLO26n 640) and `react-native-fast-tflite/vision-rfdetr-nano` (RF-DETR Nano 384), files `bench/apps/rn/src/adapters/fast-tflite/{common,vision,detect,index}.ts`, mirroring B4 (`adapters/onnxruntime`). Same smoke image (`smoke-textvqa-09633b5033c39b07`), same sanity (at least one `person`), same JS pre/post-processing from `@bench/vision-pre-post` (NHWC tensor via `imageToTensor(..., layout: 'nhwc')`, `decodeYoloEnd2End` with the new `normalizedBoxes` option, `decodeDetr` unchanged). Models: the C4 LiteRT exports `yolo26n-640-litert-{fp32,int8}`, `rfdetr-nano-litert-{fp32,fp16}`. EfficientNetV2-S is not implemented (licence Q3, decision 11 in `bench/docs/PLAN.md`).
+
+Compute mode per run-plan step `backend` → `loadTensorflowModel({ url: 'file://…' }, delegates)`: `cpu` (default) `[]`; `coreml` `['core-ml']`; `gpu` `['android-gpu']` on Android, `['metal']` on iOS; `nnapi` `['nnapi']`. The package has no thread setting and no XNNPACK option.
+
+## Definition of Done (see `../PLAN.md`)
+
+- [x] installed at the pinned version in variant `onnx`. iOS simulator debug, iPhone 17 Release (xcodebuild, arm64) and Android debug + release (arm64, R8 on) build and run; the release APK runs on the emulator and the Galaxy S23. **Android variant decision:** `BENCH_EXCLUDE=react-native-sherpa-onnx`, so the APK holds fast-tflite + onnxruntime-react-native (no TFLite/ORT library clash; B4 YOLO passes in the same APK, finding 9). iOS links all three packages. One Android build fix was needed (`android:largeHeap`, blocker 1)
+- [x] model files: all four manifest entries load on CPU on all four targets. With delegates: Core ML loads all four on iOS. The Android GPU delegate loads none on the emulator (no usable OpenCL / GL); on the S23 it loads both YOLO files, and neither RF-DETR file (`Batch size mismatch, expected 1 but got 300`, finding 7). NNAPI loads all four on the S23, but takes 0 nodes there (finding 12); on the emulator it loads three, not RF-DETR fp16 (finding 6)
+- [x] adapters: vision-yolo and vision-rfdetr-nano pass on CPU on the simulator, the emulator (debug and release) and the iPhone 17 (3 persons each time). Core ML passes 4/4 on the simulator and 3/4 on the iPhone: **RF-DETR fp16 + Core ML returns NaN boxes** (finding 5). The `metal` delegate always fails at load (finding 3). Galaxy S23 (release APK): CPU 4/4 and NNAPI 4/4 pass (NNAPI is effectively CPU there); `android-gpu` passes YOLO fp32 with correct scores, and passes YOLO int8 by sanity only, with degraded detections (finding 7)
+- [x] result JSON validates (48 files; `node bench/packages/schema/validate.js result …`). `backend` is filled from the request, with `evidence: config`, because the package cannot report anything else (finding 2). Delegate node counts per run are in this file, taken from the native log
+- [x] runs on the simulator / emulator: iOS simulator **CPU and Core ML** (Core ML takes only 2–10 % of the nodes there); Android emulator **CPU and NNAPI** (NNAPI runs on the emulator's `nnapi-sample_sl` driver; it is not a hardware accelerator), **GPU fails**
+- [x] install log (below)
+- [x] adaptation log (below)
+- [x] known limitations (below)
+
+## Status per model
+
+These are single smoke runs, not measurements. Times are in ms: load is `loadWarmMs` (`loadTensorflowModel`: file read + interpreter creation + delegate preparation); e2e is the harness `e2eMs` (JS NHWC tensor build + `model.run` + JS head decode; the JPEG decode happens outside the timer); `run` is the `modelRunMs` part. "fail" means no result. The person scores are the top 3. The B4 reference on the same devices (onnxruntime-react-native CPU) is YOLO 0.919 / 0.908 / 0.878 and RF-DETR 0.933 / 0.931 / 0.893; fast-tflite fp32 matches it to 3 decimals everywhere.
+
+| Model | Mode | iOS 27.0 simulator (debug) | Android emulator `sdk_gphone64_arm64`, Android 16 (debug) | iPhone 17, iOS 26.5.2 (Release) |
+|---|---|---|---|---|
+| YOLO26n fp32 | `cpu` | **pass**: load 6, e2e 148.2 (run 51); 0.919/0.908/0.878 | **pass**: load 52, e2e 859.6 (run 455); same scores. Release APK: load 103, e2e 970.5 | **pass**: load 10, e2e 115.8 (run 74); same scores |
+| YOLO26n int8 (dyn. range) | `cpu` | **pass**: load 2, e2e 132.3 (run 45); 0.937/0.934/0.908 | **pass**: load 28, e2e 138.2 (run 67); 0.929/0.926/0.890 | **pass**: load 6, e2e 87.6 (run 44); 0.937/0.934/0.908 |
+| RF-DETR Nano fp32 | `cpu` | **pass**: load 69, e2e 510.2 (run 470); 0.933/0.931/0.893 | **pass**: load 456, e2e 4888.8 (run 4615); same. Release APK: load 456, e2e 6455.9 | **pass**: load 70, e2e 380.0 (run 360); same |
+| RF-DETR Nano fp16 | `cpu` | **pass**: load 18, e2e 519.4; 0.934/0.931/0.894 | **pass**: load 53, e2e 963.7; same | **pass**: load 38, e2e 391.7; same |
+| YOLO26n fp32 | `coreml` | **pass**: load 74, e2e 158.3; Core ML 48/477 nodes, 98 partitions | — | **pass**: load 2294, e2e 195.0; Core ML 128/477 nodes, 98 partitions; 0.920/0.909/0.879 |
+| YOLO26n int8 | `coreml` | **pass**: load 71, e2e 143.3; 42/433 nodes | — | **pass**: load 2254, e2e 158.3; 122/433 nodes; 0.940/0.934/0.904 |
+| RF-DETR Nano fp32 | `coreml` | **pass**: load 46, e2e 515.1; 9/1438 nodes, 38 partitions | — | **pass**: load 1254, e2e 713.9; 44/1438 nodes, 38 partitions; 0.934/0.931/0.893 |
+| RF-DETR Nano fp16 | `coreml` | **pass**: load 31, e2e 503.9; 9/1764 nodes | — | **fail (sanity)**: load 1173, e2e 463.6; 44/1764 nodes; 0 detections, boxes NaN (finding 5) |
+| both, fp32 | `gpu` | **fail**: `TfliteModule.createModel(...): Metal Delegate is not yet supported!` | **fail**: `TfliteModule.createModel(...): Failed to create TFLite interpreter!` (logcat: no OpenCL, GL fallback `GL_INVALID_OPERATION`) | **fail**: Metal, same as the simulator |
+| both, int8/fp16 | `gpu` | — | **fail**: same as fp32 | — |
+| YOLO26n fp32 | `nnapi` | — | **pass**: load 539, e2e 979.6; NNAPI 56/477 nodes, 7 partitions | — |
+| YOLO26n int8 | `nnapi` | — | **pass**: load 452, e2e 912.8; 28/433 nodes | — |
+| RF-DETR Nano fp32 | `nnapi` | — | **pass**: load 1509, e2e 5462.1; 51/1438 nodes, 7 partitions | — |
+| RF-DETR Nano fp16 | `nnapi` | — | **fail**: `Failed to create TFLite interpreter!` (logcat: `conv.cc:401 bias->type != input_type (FLOAT16 != FLOAT32)`, finding 6) | — |
+
+The emulator numbers are noisy. An earlier emulator run of the same `cpu`/int8/fp16 plan gave YOLO int8 e2e 823 ms and RF-DETR fp16 5903 ms, against 138 / 964 ms in the saved run. Only the saved run is reported; none of these are measurements.
+
+**Galaxy S23** (`SM-S911B`, reports Android 17), release APK (`/tmp/b5-apk/app-release.apk`, 59 MB, arm64, `BENCH_EXCLUDE=react-native-sherpa-onnx`), run with `/tmp/b5scripts/s23all.sh` (seeding via the debug APK, then `install -r` release). The B4 reference on this phone is ORT-RN CPU YOLO 128.8 / RF-DETR 305.0 ms; in this APK B4 YOLO gave e2e 129.4 ms (`s23-ortcheck`).
+
+| Model | `cpu` | `gpu` (`android-gpu`) | `nnapi` |
+|---|---|---|---|
+| YOLO26n fp32 | **pass**: load 59, e2e 219.5 (run 165); 0.919/0.908/0.878 | **pass**: load 353, e2e 196.4 (run 145); same scores; GPU 26/477 nodes, 1 GPU kernel (OpenCL) | **pass**: load 48, e2e 188.5; same scores; 0 nodes delegated (finding 12) |
+| YOLO26n int8 | **pass**: load 26, e2e 202.9 (run 145); 0.929/0.926/0.890 | **pass (sanity), degraded**: load 264, e2e 178.3; GPU 13/433 nodes; persons 0.907 / 0.836 / **0.349 + duplicate 0.296** (4 boxes; finding 7) | **pass**: load 32, e2e 179.4; same as CPU |
+| RF-DETR Nano fp32 | **pass**: load 651, e2e 1378.9 (run 1353); 0.933/0.931/0.893 | **fail**: `Failed to create TFLite interpreter!` (logcat `TfLiteGpuDelegate Init: Batch size mismatch, expected 1 but got 300`) | **pass**: load 316, e2e 1350.9; same |
+| RF-DETR Nano fp16 | **pass**: load 288, e2e 1395.5; 0.934/0.931/0.894 | **fail**: same error | **pass**: load 141, e2e 1387.3; same (unlike the emulator) |
+
+Result files: `bench/results/smoke/{ios-simulator,android-emulator,ios-iphone-17,android-galaxy-s23}/smoke-2026-11-09-b5-tflite-<target>-<backend>-<fp32|q>[-rN]__react-native-fast-tflite_<adapter>__smoke-textvqa-09633b5033c39b07__r0.json`. `fp32` = YOLO fp32 + RF-DETR fp32, `q` = YOLO int8 + RF-DETR fp16. Each plan holds one model per adapter because the runId (and so the file name) carries no model id; a plan with two models per adapter overwrites the first result. `-rN` = rerun after the `backend.detail` text was corrected (finding 1). Also `emu-ortcheck` / `s23-ortcheck` (B4 YOLO in the B5 APK) and `emu-release-cpu-fp32` (release APK on the emulator). On the S23 the GPU plans are `-r2`: the first attempts were lost to runner-script problems (finding 13), not to the app.
+
+## Install log
+
+Official guide (README "Installation"): 4 steps. 1 `yarn add react-native-fast-tflite react-native-nitro-modules`; 2 add `tflite` to Metro `assetExts` (**not needed here**: models are files in the sandbox loaded by `file://` URL, not bundled assets); 3 optional GPU delegates (Expo plugin `enableCoreMLDelegate` / `enableAndroidGpuLibraries`); 4 run. We did 1 and 3, plus the variant plumbing.
+
+| # | Step | Edits outside app code | Result |
+|---|---|---|---|
+| 1 | `npm install --save-exact react-native-fast-tflite@3.0.1 react-native-nitro-modules@0.37.2` in `bench/apps/rn` | — | ok; no other nitro consumer is installed yet, so the plan 1.2 (build variants) nitro conflict (`main`: litert-lm vs RunAnywhere) does not touch this variant |
+| 2 | `variants.json`: `react-native-nitro-modules` added to `onnx` (fast-tflite was already listed) | — | other variants exclude nitro from autolinking |
+| 3 | `app.config.ts`: the package's own Expo plugin `['react-native-fast-tflite', { enableCoreMLDelegate: true, enableAndroidGpuLibraries: true }]`, only in variants that link the package | Podfile (`$EnableCoreMLDelegate=true` at the top, written by the plugin), Xcode project (`CoreML.framework`), AndroidManifest (`<uses-native-library android:name="libOpenCL.so" android:required="false"/>`) | ok; `Podfile.lock` gets `TensorFlowLiteC/CoreML (2.17.0)` |
+| 4 | `npm run prebuild:onnx`, `expo run:ios --no-bundler` (simulator) | — | first try, no errors |
+| 5 | iPhone Release: `xcodebuild … -configuration Release ARCHS=arm64 DEVELOPMENT_TEAM=APPLE_TEAM_1 CODE_SIGN_ENTITLEMENTS=/tmp/empty.entitlements -derivedDataPath /tmp/bench-ios-iphone-dd-b5` with `BENCH_VARIANT=onnx` | — | first try; `.app` 79 MB (B6: 60 MB for `main`) |
+| 6 | Android: `BENCH_EXCLUDE=react-native-sherpa-onnx` for `scripts/variant.js`, `expo prebuild --clean --platform android`, `./gradlew assembleDebug -PreactNativeArchitectures=arm64-v8a`, and Metro | — | builds; APK holds `libtensorflowlite_jni.so` 4.3 MB, `libtensorflowlite_gpu_jni.so` 2.5 MB, `libNitroTflite.so`, `libNitroModules.so`, `libonnxruntime.so`, `libonnxruntimejsi.so`, no duplicate-library warnings |
+| 7 | `plugins/withLargeHeap.js` (`android:largeHeap="true"`) | AndroidManifest | fixes blocker 1 |
+| 8 | `./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a` (R8 on) | — | 59 MB; runs on the emulator (the Nitro / fast-tflite classes carry `@Keep` / `@DoNotStrip`, no ProGuard rules needed) |
+
+Native builds: 6, none failed (iOS simulator debug 1, iPhone Release 2: the second only for the `detail` text fix; Android debug 2, the second for blocker 1; Android release 1). Prebuilds: 3 (one full, two Android-only).
+
+Blockers:
+
+1. **Android OOM loading RF-DETR fp32 (110 MB).** `java.lang.OutOfMemoryError: Failed to allocate a 110208048 byte allocation with 25165824 free bytes and 69MB until OOM, target footprint 153734496, growth limit 201326592` at `kotlin.io.ByteStreamsKt.readBytes` ← `com.margelo.nitro.tflite.HybridAssetLoader$loadAsset$1`. The Android asset loader is `URL(path).readBytes()`, so every model passes through the Java heap (a `ByteArrayOutputStream` plus a copy) before it reaches the native `ArrayBuffer`. Fix (our own, from reading the package source): `android:largeHeap="true"` through `plugins/withLargeHeap.js`. The 56 MB fp16 file loaded without it. iOS has no such limit (`Data(contentsOf:)` + `ArrayBuffer.copy`, two native copies).
+
+## API used
+
+- `loadTensorflowModel({ url: 'file://<sandbox path>' }, delegates)` → `TfliteModel`. A bare path fails: both asset loaders parse it with `URL(...)`.
+- `model.inputs` / `model.outputs` (`{ name, dataType, shape }`): RF-DETR outputs are matched by shape (`[1,300,4]` boxes, `[1,300,91]` logits), because onnx2tf names them `Identity` / `Identity_1`.
+- `model.run([Float32Array.buffer])` → `ArrayBuffer[]` (async on a Nitro thread). The input is copied with `TfLiteTensorCopyFromBuffer` without a size check, so the caller must pass exactly `1*H*W*3*4` bytes. The output buffers are allocated once per tensor name and **reused on every run**, so they must be decoded before the next run.
+- `model.delegates`: echoes the request (finding 2).
+- No dedicated unload API in the package, but `TfliteModel` is a Nitro HybridObject and inherits `dispose()`; the adapter's `unload()` calls it and then drops the reference (corrected 2026-11-27, was "No unload API").
+
+## Manifest
+
+The four C4 entries were used unchanged (`yolo26n-640-litert-fp32`, `yolo26n-640-litert-int8`, `rfdetr-nano-litert-fp32`, `rfdetr-nano-litert-fp16`; `bench://` URLs, pre-seeded into `<Documents>/bench/models/<id>/` on iOS and `files/bench/models/<id>/` on Android). `manifest.json` was not edited.
+
+## Findings
+
+1. **No XNNPACK on the CPU path, on either platform.** The package creates the interpreter through the TFLite C API (`TfLiteInterpreterCreate`) with no delegate, and neither runtime applies its default XNNPACK delegate. Both binaries contain XNNPACK (iOS: `_TfLiteXNNPackDelegateCreate`; Android: the string "Created TensorFlow Lite XNNPACK delegate for CPU." is in `libtensorflowlite_jni.so`), but that line never shows up in the native log; only "Initialized TensorFlow Lite runtime." does. So `cpu` means the builtin TFLite kernels at the default thread count, and the package exposes neither XNNPACK nor `num_threads`. The adapter's `backend.detail` first said "XNNPACK applied"; that was corrected, and the CPU plans were rerun (`-r2` / `-r3` files) before saving.
+2. **The backend cannot be reported by the package.** `model.delegates` returns the vector passed to `createModel` (`cpp/HybridTfliteModel.cpp`), and the C API returns no partition info. A delegate that rejects the whole graph makes `createModel` throw "Failed to create TFLite interpreter!"; a partial delegation is silent. Results therefore carry `evidence: config`, plus a `detail` that says this. The node splits in the table come from the native log: `INFO: CoreML delegate: N nodes delegated out of M nodes` (stderr, captured with `simctl launch --console-pty` / `devicectl … --console`) and `Replacing N out of M node(s) with delegate (…)` (logcat).
+3. **`metal` throws on iOS:** `getMetalDelegate()` is `throw std::runtime_error("Metal Delegate is not yet supported!")` (matches the feature matrix). GPU on iOS is only reachable through Core ML. The throw happens after `TfLiteModelCreate` / `TfLiteInterpreterOptionsCreate`, which are then never deleted (a small leak per failed load).
+4. **Core ML delegate options are uninitialised.** `TfliteHelpers.cpp`: `TfLiteCoreMlDelegateOptions delegateOptions; TfLiteCoreMlDelegateCreate(&delegateOptions);` (no `= {}`), so `enabled_devices`, `coreml_version`, `max_delegated_partitions` and `min_nodes_per_partition` are stack garbage. Every load logs `coreml_version must be 2 or 3. Setting to 3.`. The delegate was also created on the simulator, which has no ANE, so `enabled_devices` happened to read as "all devices". The behaviour is undefined in principle and may differ between builds. In practice the delegate takes few nodes: YOLO 128/477 on the iPhone (48 on the simulator) in 98 partitions; RF-DETR 44/1438 on the iPhone (9 on the simulator). Every RF-DETR layer norm is rejected (`ERROR: Mean op is only supported for 4D input.` ×72, `Mean op should reduce for H and W dimensions.` ×18). So "Core ML" here means mostly CPU plus many CPU↔Core ML hops. On the iPhone it is slower than CPU (YOLO 195 vs 116 ms, RF-DETR 714 vs 380 ms), and the load costs 1.2–2.3 s of Core ML compilation.
+5. **RF-DETR fp16 + Core ML on the iPhone: NaN boxes.** The same 44 nodes are delegated as for fp32, but the outputs are corrupted: 0 detections at the 0.5 threshold. A diagnostic run with `scoreThreshold 0.0001` (not saved to results; `/tmp/b5-out/iphone/diag-2026-11-09-b5-tflite-iphone17-coreml-rfdetr-fp16/`) returned 300 candidates, all boxes `null` (NaN in JSON) and a top score of 0.25. The fp32 file with the same delegate is correct, and on the simulator (9 nodes, no ANE) fp16 + Core ML is correct. Likely cause: the fp16 weights (`DEQUANTIZE` inputs) in the partitions that Core ML runs on the ANE. This was not investigated further.
+6. **NNAPI and fp16 weights:** RF-DETR fp16 with NNAPI fails at interpreter creation (`tflite/kernels/conv.cc:401 bias->type != input_type (FLOAT16 != FLOAT32)`, `Node number 326 (CONV_2D) failed to prepare.`, `Restored original execution plan after delegate application failure.`). The NNAPI delegate rewrites the graph so that a CPU CONV_2D sees an fp16 bias, and the fallback plan is not used: the C API returns null and the package throws. NNAPI takes 28–56 nodes of YOLO and 51 of RF-DETR fp32 on the emulator, on the `nnapi-sample_sl` driver (software). The default `TfLiteNnapiDelegateOptionsDefault()` keeps the NNAPI CPU reference implementation disallowed, so the work went to the sample SL, not to `nnapi-reference`.
+7. **Android GPU delegate on the emulator:** `Can not open OpenCL library on this device - undefined symbol: clEnqueueReleaseEGLObjectsKHR`, `Falling back to OpenGL`, `TfLiteGpuDelegate Init: [GL_INVALID_OPERATION]`, `Created 0 GPU delegate kernels`, so `createModel` throws "Failed to create TFLite interpreter!" for all four files. Before that, the delegate had planned only 16/477 (YOLO fp32), 13/433 (int8) and 35/1438 / 35/1764 (RF-DETR) nodes: TOPK_V2, GATHER_ND, SPLIT, CAST int32→int64, MUL v5 and 5-D STRIDED_SLICE are unsupported. **On the S23 (Adreno, OpenCL)** the GPU delegate runs: `Loaded OpenCL library with dlopen`, `Initialized OpenCL-based API`. The default options delegate only 1 partition (`Created 1 GPU delegate kernels`): YOLO fp32 26/477 nodes, int8 13/433. RF-DETR fails at init (`TfLiteGpuDelegate Init: Batch size mismatch, expected 1 but got 300`, then `Node number 1438 (TfLiteGpuDelegateV2) failed to prepare`), so `createModel` throws. **C4 risk (YOLO fp16 index rounding under a GPU fp16 delegate): not reproduced.** YOLO fp32 on the GPU gives exactly the CPU scores, because the head's index arithmetic (CAST/FLOOR_MOD/GATHER) is among the unsupported ops that stay on the CPU in fp32. **YOLO int8 (dynamic range) on the GPU is degraded:** person 3 drops from 0.890 to 0.349 and gets a duplicate box at 0.296, while persons 1–2 move by up to 0.09. The sanity (≥1 person) still passes, so the result is marked pass, but it is not equivalent to CPU. Cause not investigated: the delegated partition dequantises the int8 weights, and lower GPU precision is a plausible source. The package uses `TfLiteGpuDelegateOptionsV2Default()` (in the TFLite source that is `is_precision_loss_allowed = 0`, priority1 MAX_PRECISION, i.e. fp32; not verified in this binary; the header only says the defaults also limit delegation to 1 partition).
+8. **Detections match B4 to 3 decimals** for the fp32 files on every target (YOLO 0.9193/0.9080/0.8783, RF-DETR 0.9334/0.9307/0.8925), so the NHWC tensor, the 0..1 box scaling and the shape-based output matching are right. YOLO int8 shifts scores by up to 0.03 (same 3 persons); RF-DETR fp16 by ≤ 0.001.
+9. **Coexistence:** one Android APK holds fast-tflite (LiteRT 1.4.0) and onnxruntime-react-native 1.24.3 without conflicts. `emu-ortcheck`: B4 YOLO passes with the same scores; e2e 106.7 ms, against fast-tflite fp32 CPU 860 ms in the same APK (ORT uses 4 threads and fast-tflite cannot set any, finding 1). iOS links fast-tflite, ORT-RN and sherpa-onnx together.
+10. **Release logging:** in the release APK `console.log` never reaches logcat, and the app has no `run-as`, so the B6 recipe of counting `[run]` log lines cannot see the end of a plan. `/tmp/b5scripts/relrun.sh` waits a fixed time, reinstalls the debug APK and checks the `runplan.json.done-<planId>` marker.
+11. **Harness gap (no harness change made):** the runId is `<planId>__<adapter>__<input>__r<repeat>`, without the model id, so two steps with the same adapter and different models in one plan write the same file. Worked around with one plan per precision; this should be fixed before measurements.
+12. **NNAPI on the S23 delegates nothing.** logcat shows `Created TensorFlow Lite delegate for NNAPI.`, but no `Replacing … TfLiteNnapiDelegate` line for any of the four files. All four load and run with CPU-identical scores and times, so `backend.kind: nnapi` (evidence `config`) is effectively CPU on this phone. Likely cause: no NNAPI accelerator is offered to the app on Android 17 except `nnapi-reference`, which the default options disallow (`disallow_nnapi_cpu = 1`, header `nnapi_delegate_c_api.h`). The emulator, in contrast, has the `nnapi-sample_sl` support library (finding 6). Same class of result as B6 finding (d).
+13. **Runner incidents (host side, not the package):** (a) the first S23 `gpu fp32` attempt saw `pidof` run before `monkey` had spawned the process ("APP DIED after 0s"), so the runner skipped the plan; `relrun.sh` now sleeps 8 s after launch. (b) I edited `relrun.sh` while bash was executing it, which broke the `gpu q` invocation (`syntax error near unexpected token 'done'`); both GPU plans were rerun as `-r2`. (c) During the `cpu q` window, someone started a UI "smoke all" run on the phone (results dir `smoke-2026-11-09-09-04-05`, ORT NNAPI lines in logcat at 10:04 CET). It began after our plan had finished (our results are stamped 09:03:11Z), so it does not affect them; it was not started by this session, and its results were not saved.
+14. Load times on CPU are small (2–651 ms) because loading is a file read plus `AllocateTensors`; no weight repacking happens without XNNPACK. With Core ML, load includes model compilation (1.2–2.3 s on the iPhone).
+15. **Detection on D3 3.7 (2026-11-20, COCO val 500, both phones, 0 errors; `bench/results/runs/2026-11-20-d3-vision/`).** fp32 models match ONNX Runtime exactly (YOLO26n mAP 0.437, RF-DETR Nano 0.504); YOLO int8 (dynamic range) 0.430–0.433. **RF-DETR fp16 loses 6–8 pp** (0.440 iPhone CPU, 0.419 S23 CPU) and with Core ML returns NaN boxes for 69 of 500 images (0.429) — do not use the fp16 file. Median e2e: iPhone CPU 147 ms (YOLO fp32), 109 ms (int8), 530 ms (RF-DETR); Core ML is slower for YOLO (203 / 159 ms) and no faster for RF-DETR (524 ms). S23 CPU 249 ms (YOLO fp32), 234 ms (int8), **1.9 s** (RF-DETR, 3.7× ORT CPU); the GPU delegate gives the same boxes and the same time as CPU for YOLO fp32 (256 ms). Without XNNPACK and a thread setting the package is the slowest of the three detector runtimes on both phones.
+
+## Toolchain notes
+
+- Node 22.23.2, JDK 25, Xcode as in B4/B6; Metro `expo start --clear` (watchman broken), restarted with `BENCH_EXCLUDE=react-native-sherpa-onnx` for the Android debug app and without it for iOS.
+- iPhone: free Personal Team, empty entitlements, `BENCH_VARIANT=onnx` exported for xcodebuild, DerivedData `/tmp/bench-ios-iphone-dd-b5`. Models copied with `devicectl device copy to` per file.
+- Scripts: `/tmp/b5scripts/{plan.py,simrun.sh,emurun.sh,iprun.sh,relrun.sh,s23all.sh,summ.py}`.
+
+## Adaptation log (data for 4.4, one pass)
+
+- Session time: 08:40–10:25 (about 1 h 45 min wall clock), of which about 40 min was waiting for the S23 (locked, then unplugged); about 65 min of active work.
+- Turns / tool calls: 1 task turn plus 2 coordinator messages; about 115 tool calls.
+- Native builds: 6 (0 failed), plus 3 prebuilds.
+- Docs lookups: 1 (package README, install and delegate sections).
+- Package-source lookups: 8 (`src/loadTensorflowModel.ts`, `src/specs/Tflite.nitro.ts`, expo plugin, podspec, `cpp/HybridTfliteModule.cpp`, `cpp/HybridTfliteModel.cpp`, `cpp/TfliteHelpers.cpp`, both asset loaders, `android/build.gradle` + `CMakeLists.txt`), plus `strings` / `nm` on the two TFLite binaries.
+- Calls to nonexistent API: 0.
+- Human interventions: 2 (the S23 was occupied by the B6 run, then unplugged, and the coordinator extended the wait and later released the phone; a UI "smoke all" run was started on the S23 by someone else, finding 13c).
+
+## Known limitations
+
+- No XNNPACK and no thread control on the CPU path (finding 1). That makes fast-tflite CPU slower than ORT-RN CPU on the same device (iPhone YOLO 116 vs 79 ms, RF-DETR 380 vs 106 ms). This is a property of the package, not of the models.
+- The backend is only `config` evidence; node splits are only in the native log (finding 2).
+- iOS GPU: Metal unsupported; Core ML delegate with uninitialised options (findings 3–4) and NaN output for the fp16 RF-DETR (finding 5).
+- Android: the whole model passes through the Java heap at load (blocker 1); the GPU delegate cannot run on the emulator, takes only one partition on the S23, cannot run RF-DETR and degrades YOLO int8 (finding 7); NNAPI cannot take the fp16 RF-DETR on the emulator and takes no nodes at all on the S23 (findings 6, 12).
+- No unload / dispose API.
+
+## Status
+
+`works` (one family, vision, both models). All four targets were run. CPU passes 4/4 models on the simulator, the emulator (debug + release), the iPhone 17 and the S23, with the same 3 persons as B4. Core ML: 4/4 on the simulator, 3/4 on the iPhone (RF-DETR fp16 NaN). NNAPI: 3/4 on the emulator and 4/4 on the S23 (0 nodes delegated, effectively CPU). GPU: Metal unsupported on iOS; the emulator has no usable GPU; on the S23, YOLO fp32 passes, YOLO int8 is degraded, and RF-DETR fails at load. fast-tflite CPU is slower than ORT-RN CPU on the same phones, because it has no XNNPACK and no thread setting.
+
+Device state left: the iPhone 17 has the B5 Release build of `com.swmansion.bench.onnx` with the four LiteRT files in `Documents/bench/models/` (plus the B4/B6 models). The emulator has the B5 debug APK (`BENCH_EXCLUDE=react-native-sherpa-onnx`, so no B6 adapters) with the LiteRT files seeded. The S23 has the B5 debug APK (same exclusion; it replaced the B6 debug APK) with the LiteRT files and B4 YOLO ONNX seeded (~190 MB); /data has 2.4 GB free.
+
+## Measurement settings (pre-measurement fixes, 2026-11-10)
+
+- Detection: measure mode decodes with score >= 0.001 and keeps the top 100 boxes per image (`params.confidenceThreshold`, `maxDetections`, `detectionPolicy`); smoke keeps 0.25 (YOLO) / 0.5 (RF-DETR). `runOpts.scoreThreshold` / `maxDetections` override both.

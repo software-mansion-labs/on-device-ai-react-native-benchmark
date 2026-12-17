@@ -1,0 +1,88 @@
+{
+  "tool": "react-native-executorch",
+  "rows": [
+    {
+      "element": "A1-A2 skeleton (no RNE code yet)",
+      "date": "2026-11-05",
+      "wallHours": 1.5,
+      "toolCalls": null,
+      "nativeBuilds": 2,
+      "docsLookups": 2,
+      "sourceLookups": 1,
+      "nonExistentApiCalls": 0,
+      "humanInterventions": 0,
+      "note": "Session time ~1.5 h; turns not recorded. Builds: pod install, gradle. Docs: compatibility page, README. Source: package.json, src/index.ts."
+    },
+    {
+      "element": "A3, A4, A7, A8, A9 (ended by usage limit)",
+      "date": "2026-11-05",
+      "wallHours": null,
+      "toolCalls": null,
+      "nativeBuilds": 2,
+      "docsLookups": null,
+      "sourceLookups": 3,
+      "nonExistentApiCalls": 1,
+      "humanInterventions": null,
+      "note": "Time, turns, docs lookups and interventions not recorded. nativeBuilds 2 and sourceLookups 3 are lower bounds (log: at least one rebuild per platform for the memory module; >=3 source lookups). Non-existent API: LLMGenerationConfig as a root import. Date: session-2 smoke files are dated 2026-11-05."
+    },
+    {
+      "element": "A6 VLM",
+      "date": "2026-11-06",
+      "wallHours": 0.5,
+      "toolCalls": null,
+      "nativeBuilds": 1,
+      "docsLookups": 0,
+      "sourceLookups": 5,
+      "nonExistentApiCalls": 0,
+      "humanInterventions": 0,
+      "note": "iOS prebuild + rebuild for the entitlements; source: models.ts Gemma 4 constants, llmChatSession.ts, chatPreprocessor.ts, cv/image.ts, search for an image decoder."
+    },
+    {
+      "element": "A10 vision",
+      "date": "2026-11-06",
+      "wallHours": 1.0,
+      "toolCalls": null,
+      "nativeBuilds": 0,
+      "docsLookups": 0,
+      "sourceLookups": 8,
+      "nonExistentApiCalls": 0,
+      "humanInterventions": 0,
+      "note": "Source: models.ts vision constants, four CV task files, cv/ops/box.ts, core/runtime.ts, core/profiler.ts."
+    },
+    {
+      "element": "Phone acceptance A1/A3-A10 (two subagents)",
+      "date": "2026-11-06",
+      "wallHours": 0.4,
+      "toolCalls": null,
+      "nativeBuilds": 8,
+      "docsLookups": 0,
+      "sourceLookups": 0,
+      "nonExistentApiCalls": 0,
+      "humanInterventions": 1,
+      "note": "Wall time 20 + 13 min. Builds: 3 Android (release, debug, release after fix), 5 iOS (signing attempts, 2 successful). Intervention: cabling the phones."
+    },
+    {
+      "element": "A5 tools + structured",
+      "date": "2026-11-06",
+      "wallHours": 0.5,
+      "toolCalls": null,
+      "nativeBuilds": 0,
+      "docsLookups": 0,
+      "sourceLookups": 5,
+      "nonExistentApiCalls": 0,
+      "humanInterventions": 0,
+      "note": "Source: toolCalling.ts, llmChatSession.ts tool loop, chatPreprocessor.ts, Qwen3 tokenizer_config.json, legacy/src/utils/llm.ts + package.json deps."
+    }
+  ],
+  "totals": {
+    "wallHours": 3.9,
+    "toolCalls": null,
+    "nativeBuilds": 13,
+    "docsLookups": 2,
+    "sourceLookups": 22,
+    "nonExistentApiCalls": 1,
+    "humanInterventions": 1,
+    "rowsWithMissingData": 6
+  },
+  "frictionSummary": "Most of the time went into reading RNE source rather than docs (22 source lookups vs 2 docs lookups): the image input type, the tool loop, the vision constants and the missing tool-call parser and image decoder were found in src/. The one non-existent API call was a root import of LLMGenerationConfig. Native build time came from iOS signing with free Personal Teams (5 iOS builds, 2 usable) and the entitlement rebuild, not from RNE itself; session-2 semantics (resetOnTurn) and the toolchain (Node 22, watchman) cost time that was not recorded. Totals are lower bounds: no row has tool-call counts and the row for A3, A4, A7, A8, A9 is mostly unrecorded."
+}

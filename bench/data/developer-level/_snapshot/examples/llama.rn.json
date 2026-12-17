@@ -1,0 +1,57 @@
+{
+  "tool": "llama.rn",
+  "pinnedVersion": "0.13.0-rc.9",
+  "repo": "https://github.com/mybigday/llama.rn",
+  "ref": "v0.13.0-rc.9 (27783c86cea93ac534fba303d9be5cf335d2e945)",
+  "examplePath": "example/",
+  "projectType": "bare React Native app (RN 0.82.0, New Arch, Hermes, npm), llama.cpp built from source (RNLLAMA_BUILD_FROM_SOURCE=1 / rnllamaBuildFromSource=true)",
+  "libraryVersionInExample": "0.13.0-rc.9: example/react-native.config.js links llama.rn root '..' and babel aliases llama.rn -> ../src; pod install resolved llama-rn (0.13.0-rc.9) from ../.. (committed Podfile.lock said rc.3); Android :llama.rn project is the repo android/ dir",
+  "documentedSteps": "yes: example/README.md (root `npm install && npm run bootstrap`; iOS `npm run pods`, `npm run ios [-- --mode Release]`; Android `npm run android [-- --mode release]`)",
+  "date": "2026-11-23",
+  "machine": "macOS 26.7.3 (25G342), Xcode 27.2 (27B52), CocoaPods 1.17.0, JDK zulu 17.0.20.1 (Gradle 9.0.0), Node 22.23.2, npm 10.9.8, NDK 27.3.13750724 (present in the SDK, installed earlier the same day)",
+  "ios": {
+    "value": "yes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "ok",
+    "launched": true,
+    "ranOn": "iOS simulator iPhone 17 iOS 27.0",
+    "fixes": [],
+    "undocumentedSteps": [],
+    "blocker": null,
+    "inferenceTried": null,
+    "screenshot": "bench/docs/data/d4-examples/llama.rn.ios.png",
+    "commands": [
+      "git clone --depth 1 -b v0.13.0-rc.9 https://github.com/mybigday/llama.rn repo",
+      "npm install && HEXAGON_INSTALL_DIR=/tmp/d4-toolchain/hexagon-sdk npm run bootstrap  (downloads the 707 MB Hexagon SDK tarball, 3.2 GB unpacked; example npm install, Metal .s generation, pods)",
+      "xcodebuild -workspace RNLlamaExample.xcworkspace -scheme RNLlamaExample -configuration Release -sdk iphonesimulator -destination id=IOS_SIMULATOR_UDID -derivedDataPath dd/sim build (ok)",
+      "xcrun simctl install ... RNLlamaExample.app; argent launch-app org.reactjs.native.example.RNLlamaExample (home screen with all demo buttons)",
+      "xcodebuild ... -configuration Release -sdk iphoneos -destination generic/platform=iOS CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build (ok)"
+    ],
+    "notes": "Release build via xcodebuild = the documented `npm run ios -- --mode Release` without the CLI wrapper. The example AppDelegate already adopts the UIScene life cycle, so it launches on iOS 27 unchanged. HEXAGON_INSTALL_DIR (a variable the bootstrap script reads) only moved the SDK download from ~/.hexagon-sdk to /tmp because the brief forbids installs outside /tmp; the SDK is not used by iOS. Inference not tried (models are downloaded in-app from Hugging Face). Signed phone build would need the hard-coded DEVELOPMENT_TEAM 5427S6C58K replaced and a paid team for the extended-virtual-addressing / increased-memory-limit entitlements."
+  },
+  "android": {
+    "value": "after-fixes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "not-tried",
+    "launched": true,
+    "ranOn": "Android emulator Pixel_9_Pro_XL arm64 API 36",
+    "fixes": [
+      "skipped the Gradle task :app:prepareHTP (`-x prepareHTP`): with rnllamaBuildFromSource=true it always runs scripts/build-hexagon-htp.sh, which on macOS needs a running Docker daemon (\"macOS detected - Docker is required for Hexagon builds ... Error: Docker daemon is not running\"); Docker is not mentioned in the example README",
+      "built CPU-only by not exposing the bootstrap-downloaded Hexagon SDK to Gradle: with the SDK present (documented state, ~/.hexagon-sdk/6.7.0.0) and prepareHTP skipped, CMake fails: \"Hexagon host QAIC artifacts are missing. Run scripts/build-hexagon-htp.sh\""
+    ],
+    "undocumentedSteps": [
+      "-x prepareHTP on the gradle command line",
+      "Hexagon SDK hidden from Gradle (HEXAGON_SDK_ROOT unset and SDK outside ~/.hexagon-sdk) so the HTP variants build without DSP support"
+    ],
+    "blocker": null,
+    "inferenceTried": null,
+    "screenshot": "bench/docs/data/d4-examples/llama.rn.android.png",
+    "commands": [
+      "attempt 1: JAVA_HOME=zulu-17 HEXAGON_SDK_ROOT=<bootstrap SDK> ./gradlew assembleDebug -PreactNativeArchitectures=arm64-v8a -PreactNativeDevServerPort=8096 -> FAILED at :app:prepareHTP (Docker daemon not running)",
+      "attempt 2: same + -x prepareHTP -> FAILED at :llama.rn:configureCMakeDebug[arm64-v8a] (Hexagon host QAIC artifacts are missing)",
+      "attempt 3: same with -x prepareHTP and no Hexagon SDK visible -> BUILD SUCCESSFUL (14 min 44 s under heavy host load)",
+      "npx react-native start --port 8096; adb reverse tcp:8096 tcp:8096; adb install -r app-debug.apk; am start -n com.rnllamaexample/.MainActivity (home screen renders, alive)"
+    ],
+    "notes": "Debug APK + Metro = the documented `npm run android`; release is blocked anyway by the missing rnllama-release.keystore (not tried). Port 8096 only avoids other agents' Metro on the shared emulator. The documented path cannot produce an Android build on a Mac without Docker running (and then an amd64 Linux toolchain image under emulation); not tried with Docker Desktop because starting it and pulling ghcr.io/snapdragon-toolchain/arm64-android:v0.8 is outside the time box. The Hexagon SDK download done by `npm run bootstrap` (707 MB) is therefore useless on macOS without Docker. NDK 27.3.13750724 (required by the example) was already in the SDK."
+  }
+}

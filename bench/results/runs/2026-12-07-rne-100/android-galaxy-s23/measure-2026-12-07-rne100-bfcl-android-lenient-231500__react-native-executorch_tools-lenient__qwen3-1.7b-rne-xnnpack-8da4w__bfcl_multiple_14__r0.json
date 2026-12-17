@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-07-rne100-bfcl-android-lenient-231500__react-native-executorch_tools-lenient__qwen3-1.7b-rne-xnnpack-8da4w__bfcl_multiple_14__r0",
+  "planId": "measure-2026-12-07-rne100-bfcl-android-lenient-231500",
+  "adapterId": "react-native-executorch/tools-lenient",
+  "tool": "react-native-executorch",
+  "toolVersion": "1.0.0",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "qwen3-1.7b-rne-xnnpack-8da4w",
+    "name": "Qwen3 1.7B",
+    "file": "qwen_3_1_7b_xnnpack_8da4w.pte",
+    "sha256": "c2ae1a4ec67602badb0cfd4156177d7c4a619abd73b398a8e6653b041e1a314b",
+    "bytes": 1319364648,
+    "quant": "8da4w",
+    "files": [
+      {
+        "name": "qwen_3_1_7b_xnnpack_8da4w.pte",
+        "sha256": "c2ae1a4ec67602badb0cfd4156177d7c4a619abd73b398a8e6653b041e1a314b",
+        "bytes": 1307933568
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "bytes": 11422654
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "40baaad5ff41e28668add0a761c0e004fc7d79ff4b3c37e83762363f1cabae03",
+        "bytes": 8426
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "xnnpack",
+    "threads": null,
+    "evidence": "config",
+    "detail": "pte exported for xnnpack; linked backends: [XnnpackBackend, VulkanBackend, QnnBackend]"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "bfcl:multiple_14",
+    "dataset": "bfcl",
+    "params": {
+      "temperature": 0,
+      "topK": 1,
+      "enableThinking": false,
+      "maxNewTokens": 512,
+      "freshSessionPerRun": true,
+      "maxToolTurns": 1,
+      "tools": [
+        "finance.property_depreciation",
+        "finance.loan_repayment",
+        "finance.inflation_adjustment"
+      ],
+      "toolSource": "payload.tools",
+      "singleTurn": true,
+      "toolExecution": "none (first model turn only, BFCL)",
+      "singleTurnNote": "maxToolTurns 1: RNE still runs execute() (stub) and prefills the assistant + tool messages at the end of the turn, inside the timed run",
+      "parser": "adapter: tolerant Qwen parser (call object with or without <tool_call> tags, trailing text ignored) + QWEN_TOOL_STOP_REGEX of the RNE example app",
+      "stopRegex": "/(?:<\\/tool_call>|<\\|im_end\\|>)/",
+      "statsSummedOverSteps": 1,
+      "thinking": "off:api",
+      "thinkingDetail": "RNE generationConfig enableThinking: false (chat template)",
+      "thinkStrip": {
+        "blocks": 0,
+        "emptyBlocks": 0,
+        "chars": 0,
+        "inTokensOut": false
+      },
+      "ttftBasis": "stream",
+      "ttftNote": "first token of the first turn",
+      "perStep": [
+        {
+          "prefillMs": 4049,
+          "prefillTokens": 556,
+          "decodeMs": 2040,
+          "outTokens": 43
+        }
+      ]
+    }
+  },
+  "timing": {
+    "e2eMs": 6723.5626020133495,
+    "clock": "performance.now",
+    "loadColdMs": 4834.168643981218,
+    "loadWarmMs": null,
+    "ttftMs": 4152.437968015671,
+    "engineMs": 6089,
+    "prefillMs": 4049,
+    "decodeMs": 2040,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-08T01:06:59.420Z",
+  "memory": {
+    "baselineMb": 146.8818359375,
+    "loadedMb": 2273.4296875,
+    "peakMb": 2284.8037109375,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 2198.02734375,
+    "disposeWaitMs": 3000
+  },
+  "tokens": {
+    "in": 556,
+    "out": 43,
+    "source": "library"
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "finance.property_depreciation",
+        "arguments": {
+          "depreciation_rate": 3,
+          "initial_cost": 200000,
+          "years": 5
+        },
+        "result": null
+      }
+    ],
+    "text": "",
+    "finishReason": "maxToolTurns",
+    "toolTurns": 1,
+    "rawSteps": [
+      "<tool_call>\n{\"name\": \"finance.property_depreciation\", \"arguments\": {\"depreciation_rate\": 3, \"initial_cost\": 200000, \"years\": 5}}\n</tool_call>"
+    ],
+    "parseErrors": []
+  }
+}

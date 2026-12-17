@@ -1,0 +1,324 @@
+{
+  "schemaVersion": "1.0.0",
+  "tool": "react-native-fast-tflite",
+  "toolVersion": "3.0.1",
+  "platform": "ios",
+  "snapshotDate": "2026-11-20",
+  "assessor": "the benchmark authors during adapter work (AI assisted)",
+  "secondChecker": null,
+  "notes": [
+    "Platform iOS = iPhone 17 (iOS 26.5.2) Release build of variant onnx.",
+    "Pinned with the required peer react-native-nitro-modules 0.37.2; native runtimes come with the package (iOS TensorFlowLiteC 2.17.0, Android LiteRT 1.4.0).",
+    "The tool log says there is no unload / dispose API; the package's own types do not declare one, but TfliteModel extends Nitro's HybridObject, whose dispose() is typed and implemented, and the bench adapter calls it."
+  ],
+  "readiness": {
+    "readyModels": {
+      "value": {
+        "llm": {
+          "count": 0,
+          "observed": []
+        },
+        "vlm": {
+          "count": 0,
+          "observed": []
+        },
+        "stt": {
+          "count": 0,
+          "observed": []
+        },
+        "tts": {
+          "count": 0,
+          "observed": []
+        },
+        "embed": {
+          "count": 0,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "Bare tensor runner with no own catalogue: count 0 in every family. The README points to tfhub.dev for .tflite files; files are also published on Kaggle Models and Hugging Face (e.g. litert-community). `observed` is empty: the four LiteRT files this bench ran are its own C4 exports (YOLO26n fp32 / int8, RF-DETR Nano fp32 / fp16), not ready files.",
+      "evidence": [
+        "node_modules/react-native-fast-tflite/README.md (Usage)",
+        "bench/docs/tools/react-native-fast-tflite.md Manifest",
+        "bench/docs/data/C4-log.md (Result)"
+      ]
+    },
+    "readyModelsCommercial": {
+      "value": {
+        "llm": {
+          "count": 0,
+          "observed": []
+        },
+        "vlm": {
+          "count": 0,
+          "observed": []
+        },
+        "stt": {
+          "count": 0,
+          "observed": []
+        },
+        "tts": {
+          "count": 0,
+          "observed": []
+        },
+        "embed": {
+          "count": 0,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "No catalogue, so count 0. Licences of the bench's own exports (manifest): YOLO26n AGPL-3.0, RF-DETR Nano Apache-2.0.",
+      "evidence": [
+        "bench/data/models/manifest.json (yolo26n-640-litert-*, rfdetr-nano-litert-*)"
+      ]
+    },
+    "bringYourOwnModel": {
+      "value": "generic-format",
+      "note": "Loads any .tflite file (require'd asset, file:// or https URL). The README describes no export or conversion; conversion is LiteRT's or the model vendor's documentation (Ultralytics, onnx2tf).",
+      "evidence": [
+        "node_modules/react-native-fast-tflite/README.md",
+        "node_modules/react-native-fast-tflite/src/loadTensorflowModel.ts"
+      ]
+    },
+    "conversionEffort": {
+      "value": {
+        "vision": {
+          "referenceModel": "YOLO26n checkpoint trained on own data (.pt)",
+          "possible": true,
+          "toolchain": "Ultralytics `yolo export format=tflite` (ONNX, then onnx2tf and the TF Lite converter)",
+          "steps": 1
+        }
+      },
+      "note": "Executed in C4: one Ultralytics command per precision, about 60 s; fp32 and dynamic-range int8 are correct, the fp16 file mis-pairs boxes and the full-integer int8 file is unusable (one output scale). RF-DETR Nano was also executed, from the onnx-community ONNX: 3 steps (onnxslim static 384 plus a 6-D Slice rewrite in the bench's rfdetr_static.py, then onnx2tf -rtpo Erf) after 2 failed attempts; from an own PyTorch checkpoint an ONNX export step comes first (not executed). The RF-DETR fp16 file later lost 6-8 pp mAP on device.",
+      "evidence": [
+        "bench/docs/data/C4-log.md (Result, items 1-4, Negative results)",
+        "bench/tools/export/README.md (YOLO26n, RF-DETR attempt log)",
+        "bench/docs/tools/react-native-fast-tflite.md finding 15"
+      ]
+    },
+    "featuresOutOfTheBox": {
+      "value": {
+        "streaming": "not-available",
+        "cancellation": "not-available",
+        "structuredOutput": "not-available",
+        "toolCalling": "not-available",
+        "imageInput": "not-available",
+        "sttFile": "not-available",
+        "liveStt": "not-available",
+        "tts": "not-available",
+        "ttsStreaming": "not-available",
+        "embeddings": "not-available",
+        "batchEmbeddings": "not-available",
+        "rag": "not-available",
+        "modelDownload": "works",
+        "imageDecoding": "extra-code",
+        "visionTaskApi": "extra-code",
+        "unload": "works"
+      },
+      "note": "Only vision is in scope. Inputs and outputs are raw ArrayBuffers: image decoding, NHWC tensor build and head decode were written by the bench (bench/packages/vision-pre-post). modelDownload: loadTensorflowModel accepts an https URL and reads it into memory each time (no cache, no progress; not exercised, the bench pre-seeds files). unload: no documented API, but TfliteModel inherits Nitro's HybridObject.dispose(), which the adapter calls.",
+      "evidence": [
+        "node_modules/react-native-fast-tflite/src/loadTensorflowModel.ts",
+        "node_modules/react-native-fast-tflite/ios/HybridAssetLoader.swift",
+        "node_modules/react-native-fast-tflite/android/src/main/java/com/margelo/nitro/tflite/HybridAssetLoader.kt",
+        "node_modules/nitro-core/js/lib/typescript/module/HybridObject.d.ts (dispose)",
+        "bench/apps/rn/src/adapters/fast-tflite/vision.ts (unload)"
+      ]
+    },
+    "backendsReady": {
+      "value": {
+        "cpu": true,
+        "coreml": false,
+        "gpu-metal": false
+      },
+      "note": "cpu: builtin TFLite kernels, no XNNPACK and no thread setting (finding 1); 2002 results on the iPhone in D3 3.7. coreml: produced results (2000 in D3) but only after the Podfile flag $EnableCoreMLDelegate (config plugin option enableCoreMLDelegate) plus CoreML.framework; it takes 44-128 of 433-1764 nodes, is slower than CPU, runs with uninitialised delegate options, and returns NaN boxes for the fp16 RF-DETR (69 of 500 images). gpu-metal: the `metal` delegate always throws 'Metal Delegate is not yet supported!'.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/backends-observed.json (react-native-fast-tflite rows)",
+        "bench/docs/tools/react-native-fast-tflite.md findings 1, 3, 4, 5, 15",
+        "node_modules/react-native-fast-tflite/react-native-fast-tflite.podspec",
+        "node_modules/react-native-fast-tflite/cpp/TfliteHelpers.cpp (getMetalDelegate)"
+      ]
+    },
+    "installSteps": {
+      "value": {
+        "total": 4,
+        "outsideAppCode": 1
+      },
+      "note": "README Installation has 4 steps (add both npm packages, Metro assetExts, optional GPU delegates, run); Metro assetExts was not needed because models load by file:// URL. Outside app code on iOS: 1 config plugin option (enableCoreMLDelegate, which writes $EnableCoreMLDelegate=true to the Podfile and adds CoreML.framework). Peer react-native-nitro-modules declared as `*`; 0.37.2 was installed.",
+      "evidence": [
+        "bench/docs/tools/react-native-fast-tflite.md Install log",
+        "node_modules/react-native-fast-tflite/README.md (Installation, Using GPU Delegates)",
+        "bench/apps/rn/plugins/withLargeHeap.js"
+      ]
+    },
+    "expoCompatibility": {
+      "value": "managed-config-plugin",
+      "note": "Ships an Expo config plugin (enableCoreMLDelegate writes the Podfile flag and adds CoreML.framework); no manual iOS edits were needed. Development build required (native module).",
+      "evidence": [
+        "node_modules/react-native-fast-tflite/src/expo-plugin/withFastTFLite.ts",
+        "bench/docs/tools/react-native-fast-tflite.md Install log steps 3, 7"
+      ]
+    },
+    "exampleAppRuns": {
+      "value": "after-fixes",
+      "note": "Package's own example app (https://github.com/margelo/react-native-fast-tflite at v3.0.1 (51fa54a0ca5358dfb63cb4578f753ec7e43cb951), example/; bare React Native CLI app, RN 0.85.0-rc.5, New Arch, Hermes, yarn 1), built on 2026-11-23. Checked on iOS simulator iPhone 17 iOS 27.0 plus an unsigned arm64 device build (ok), not on the phone (deviation from the plan: a free Apple team cannot sign a dozen extra apps). Built and launched only after changes. Fixes: (1) example/ios/Podfile post_install: raise IPHONEOS_DEPLOYMENT_TARGET of all pod targets below 15.1 to 15.1 (Xcode 27.2 error: \"The iOS Simulator deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 12.0, but the range of suppor…; (2) example/ios/TfliteExample/AppDelegate.swift + Info.plist: adopt the UIScene life cycle (UIApplicationSceneManifest + a SceneDelegate that creates the window and calls startReactNative). Without it the app built with the iOS 27 SD…. Undocumented steps: (1) yarn example (install example dependencies) and pod install in example/ios: not in CONTRIBUTING, only in the root bootstrap script / RN template README; (2) used system CocoaPods 1.17.0 instead of `bundle install && bundle exec pod install` (Gemfile pins cocoapods 1.15.2); no system gem installs allowed. Inference in the example: Simulator has no camera: screen shows 'No Camera available.' (the documented behaviour); camera permission prompt appeared and was accepted; no model error on screen. Frame-processor inference needs a camera (phone). Library version the example built against: 3.0.1: the example has no dependency entry; example/react-native.config.js autolinks root '..' (the checked-out tag, package.json 3.0.1) and pod install resolved react-native-fast-tflite (3.0.1) (committed Podfile.lock said 3.0.0) Notes: Release configuration used instead of the documented `yarn example ios` (Debug + Metro) so the JS is embedded. The UIScene requirement hits every bare RN template app built with the iOS 27 SDK on iOS 27 runtimes; it is not specific to this library. A separate YARN_CACHE_FOLDER was used only because concurrent yarn installs by other agents corrupted the shared yarn cache (environment, not the example). Hard-coded DEVELOPMENT_TEAM B3P8HDC2S6 would need overriding for a signed phone build. Real ca…",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/examples/react-native-fast-tflite.json",
+        "bench/docs/data/d4-examples/react-native-fast-tflite.ios.png",
+        "bench/docs/data/D4-examples-research.md"
+      ]
+    },
+    "modelManagement": {
+      "value": "download-only",
+      "note": "loadTensorflowModel takes a require'd asset or a { url } (file:// or http(s)://); a remote URL is read into memory on every load, with no cache and no progress callback. Not exercised: the bench pre-seeds files and loads by file:// URL.",
+      "evidence": [
+        "node_modules/react-native-fast-tflite/src/loadTensorflowModel.ts",
+        "node_modules/react-native-fast-tflite/README.md (Loading Models)",
+        "node_modules/react-native-fast-tflite/ios/HybridAssetLoader.swift"
+      ]
+    },
+    "buildTimeClean": {
+      "value": 51.7,
+      "note": "Clean Release build of a probe app = the bench app with only react-native-fast-tflite, react-native-nitro-modules linked (2026-11-20/23; unsigned arm64 Release xcodebuild, empty DerivedData, pod install timed separately; warm global Gradle / CocoaPods caches, prebuilt React Native core). 51.7 s against 52.9 s for the same app with no AI library (2 runs, stdev 1.6 s): the library adds -1.2 s; differences within about 5 s are noise. pod install 22.3 s (base 20.2 s), not included. One build per library.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/react-native-fast-tflite.ios.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md"
+      ]
+    },
+    "appSizeDelta": {
+      "value": 2.603,
+      "note": "Zip of Payload/<App>.app (unsigned IPA equivalent, arm64) of the probe app with only react-native-fast-tflite, react-native-nitro-modules linked, minus the same app with no AI library (11.63 MB): +2.603 MB. Against a base that already links react-native-nitro-modules: +2.393 MB. Models are not included (downloaded at runtime). Size repeats to a few bytes. Earlier observation: iPhone Release .app of variant onnx 79 MB with fast-tflite, ORT-RN and sherpa-onnx linked (60 MB for variant main), not a per-library number.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/react-native-fast-tflite.ios.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md",
+        "bench/docs/tools/react-native-fast-tflite.md Install log steps 5, 6, 8"
+      ]
+    },
+    "platformParity": {
+      "value": {
+        "onlyOnThisPlatform": [
+          "core-ml delegate"
+        ],
+        "missingOnThisPlatform": [
+          "android-gpu delegate",
+          "nnapi delegate"
+        ]
+      },
+      "note": "Core ML delegate is iOS only; android-gpu and nnapi are Android only. `metal` is in the delegate type on both platforms but throws on iOS. Neither platform gets XNNPACK or a thread setting on the CPU path.",
+      "evidence": [
+        "bench/docs/tools/react-native-fast-tflite.md findings 1-7, 12; blocker 1",
+        "node_modules/react-native-fast-tflite/src/specs/Tflite.nitro.ts"
+      ]
+    },
+    "maintenance": {
+      "value": {
+        "releasesLast12Months": 3,
+        "issuesOpened90d": 0,
+        "issuesClosed90d": 0,
+        "medianFirstResponseHours": null,
+        "newArchitecture": true,
+        "minOs": "iOS: RN min_ios_version_supported (podspec does not fix a version)"
+      },
+      "note": "3 stable npm releases plus 1 pre-release in the 12 months before 2026-11-20 (latest 2026-04-21). 0 issues opened and 0 closed in the 90-day window, so there is no first-response median. The repository mrousavy/react-native-fast-tflite now redirects to margelo/react-native-fast-tflite. newArchitecture: Nitro module, built and ran on bridgeless RN 0.88.1. minOs: the podspec uses React Native's min_ios_version_supported.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json (react-native-fast-tflite)",
+        "bench/docs/tools/react-native-fast-tflite.md header (Expo SDK 58, RN 0.88.1)",
+        "node_modules/react-native-fast-tflite/react-native-fast-tflite.podspec"
+      ]
+    },
+    "licenceClarity": {
+      "value": "yes",
+      "note": "MIT LICENSE file in the package. No default models are bundled, so there is no model licence to state; the licence of each .tflite file is the developer's to check.",
+      "evidence": [
+        "node_modules/react-native-fast-tflite/LICENSE",
+        "node_modules/react-native-fast-tflite/package.json"
+      ]
+    }
+  },
+  "rubric": {
+    "docs": {
+      "score": 1,
+      "note": "README covers install, loading (asset / file / URL), run, the hook, Core ML and Android GPU setup for Expo and bare RN, with examples. Gaps: it lists Metal as a supported GPU delegate but `metal` always throws; it says zero-copy ArrayBuffers while Android reads the whole model through the Java heap; model.inputs / outputs and dispose() are not documented; the model source links point to tfhub.dev.",
+      "evidence": [
+        "node_modules/react-native-fast-tflite/README.md",
+        "node_modules/react-native-fast-tflite/cpp/TfliteHelpers.cpp (getMetalDelegate)",
+        "node_modules/react-native-fast-tflite/android/src/main/java/com/margelo/nitro/tflite/HybridAssetLoader.kt",
+        "bench/docs/tools/react-native-fast-tflite.md findings 3, blocker 1"
+      ]
+    },
+    "types": {
+      "score": 1,
+      "note": "Complete TypeScript types generated from the Nitro spec, no `any` on the public surface. Wrong on the surface: the TensorflowModelDelegate union includes 'metal', documented in JSDoc as GPU-accelerated, which always throws at runtime; run() takes untyped ArrayBuffer[] with no size check (finding API used).",
+      "evidence": [
+        "node_modules/react-native-fast-tflite/src/specs/Tflite.nitro.ts",
+        "node_modules/react-native-fast-tflite/src/loadTensorflowModel.ts (JSDoc)",
+        "bench/docs/tools/react-native-fast-tflite.md finding 3; API used"
+      ]
+    },
+    "errors": {
+      "score": 0,
+      "note": "Most failures met were generic or silent: every rejected delegate (emulator GPU, S23 GPU for RF-DETR, NNAPI with fp16 weights) throws the same 'Failed to create TFLite interpreter!' with the cause only in logcat; partial delegation and NNAPI taking 0 nodes are silent; Core ML returns NaN boxes for the fp16 RF-DETR without an error; the RF-DETR fp32 load is a Java OutOfMemoryError. Only Metal has a clear message.",
+      "evidence": [
+        "bench/docs/tools/react-native-fast-tflite.md findings 2, 4, 5, 6, 7, 12; blocker 1",
+        "node_modules/react-native-fast-tflite/cpp/HybridTfliteModule.cpp"
+      ]
+    },
+    "apiShape": {
+      "score": 1,
+      "note": "loadTensorflowModel is async and run() returns a promise on a Nitro thread (runSync also exists), plus a useTensorflowModel hook. But createModel itself is synchronous (interpreter creation and delegate preparation, including 1.2-2.3 s of Core ML compilation, run in that call), unload exists only as Nitro's inherited dispose(), undocumented, and output buffers are reused across runs so results must be read before the next run.",
+      "evidence": [
+        "node_modules/react-native-fast-tflite/src/specs/Tflite.nitro.ts",
+        "node_modules/react-native-fast-tflite/src/useTensorflowModel.ts",
+        "bench/docs/tools/react-native-fast-tflite.md API used, finding 14"
+      ]
+    }
+  },
+  "devTime": {
+    "assistant": null,
+    "priorExperience": null,
+    "features": {
+      "llmChatStreaming": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run in this snapshot (D4 protocol, 4.3).",
+        "blockers": []
+      },
+      "sttFromFile": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run in this snapshot (D4 protocol, 4.3).",
+        "blockers": []
+      },
+      "visionFromPhoto": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run in this snapshot (D4 protocol, 4.3).",
+        "blockers": []
+      }
+    }
+  },
+  "evidence": [
+    {
+      "label": "Tool log",
+      "href": "bench/docs/tools/react-native-fast-tflite.md"
+    },
+    {
+      "label": "Package README",
+      "href": "node_modules/react-native-fast-tflite/README.md"
+    },
+    {
+      "label": "C4 export log",
+      "href": "bench/docs/data/C4-log.md"
+    }
+  ]
+}

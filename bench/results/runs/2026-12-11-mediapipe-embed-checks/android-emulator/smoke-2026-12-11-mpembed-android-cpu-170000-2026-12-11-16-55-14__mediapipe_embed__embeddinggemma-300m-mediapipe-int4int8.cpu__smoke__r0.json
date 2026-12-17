@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "smoke-2026-12-11-mpembed-android-cpu-170000-2026-12-11-16-55-14__mediapipe_embed__embeddinggemma-300m-mediapipe-int4int8.cpu__smoke__r0",
+  "planId": "smoke-2026-12-11-mpembed-android-cpu-170000-2026-12-11-16-55-14",
+  "adapterId": "mediapipe/embed",
+  "tool": "mediapipe",
+  "toolVersion": "1.2.2",
+  "variant": "native",
+  "family": "embed",
+  "model": {
+    "id": "embeddinggemma-300m-mediapipe-int4int8",
+    "name": "EmbeddingGemma 300M (MediaPipe .task, int4/int8)",
+    "file": "embedding_gemma.task",
+    "sha256": "913b7a1edc7c7c3d1da3979ec1d0648ed9e0a370f181bb59ab177ca4b97707ad",
+    "bytes": 183816181,
+    "quant": "int4/int8",
+    "files": [
+      {
+        "name": "embedding_gemma.task",
+        "sha256": "913b7a1edc7c7c3d1da3979ec1d0648ed9e0a370f181bb59ab177ca4b97707ad",
+        "bytes": 183816181
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "sdk_gphone64_arm64",
+    "os": "Android",
+    "osVersion": "16",
+    "isSimulator": true,
+    "manufacturer": "Google",
+    "osBuild": "BP22.250325.006",
+    "osBuildFingerprint": "google/sdk_gphone64_arm64/emu64a:16/BP22.250325.006/13344233:user/release-keys"
+  },
+  "backend": {
+    "kind": "cpu",
+    "requested": "cpu",
+    "threads": null,
+    "evidence": "config",
+    "detail": "MediaPipe 1.2.2 android delegate CPU; TextEmbedder, EmbeddingGemma 300M int4/int8 .task (LiteRT)"
+  },
+  "mode": "smoke",
+  "input": {
+    "id": "smoke",
+    "params": {
+      "api": "TextEmbedder.createFromOptions(baseOptions) + embed(text, TextFormatContext) per text",
+      "batch": 3,
+      "apiBatching": false,
+      "task": "semantic-similarity",
+      "role": "query",
+      "l2Normalize": false,
+      "nativePerTextMs": [
+        25724.207929,
+        18615.548218,
+        598.376708
+      ],
+      "nativePostMs": 0.0475,
+      "jsLoadMs": 11621.630172000005,
+      "timingSources": {
+        "e2eMs": "JS performance.now around adapter.run() (bridge round trip + native file I/O + MediaPipe call + marshalling)",
+        "loadWarmMs": "native monotonic clock around the MediaPipe task constructor (+ prewarm for STT)",
+        "engineMs": "native monotonic clock, sum over the TextEmbedder.embed calls of the batch (one per text)"
+      },
+      "nativeMediapipeVersion": "1.2.2",
+      "nativeAbi": "arm64-v8a"
+    }
+  },
+  "timing": {
+    "e2eMs": 45031.01223000002,
+    "clock": "monotonic-native",
+    "loadWarmMs": 11583.236172,
+    "ttftMs": null,
+    "engineMs": 44938.132855,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "pass",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+native",
+  "ts": "2026-12-11T15:55:20.989Z",
+  "output": {
+    "dim": 768,
+    "count": 3,
+    "cosine01": 0.8573162478331068,
+    "cosine02": 0.1859885431265888,
+    "head": [
+      -0.06625786423683167,
+      0.07191383838653564,
+      0.053493682295084,
+      -0.012625876814126968,
+      -0.026041220873594284,
+      0.007668001111596823,
+      0.026712125167250633,
+      0.024870220571756363
+    ],
+    "norm0": 1.0000000182589444
+  },
+  "sanityNote": "dim 768, cos(para) 0.857 > cos(unrelated) 0.186"
+}

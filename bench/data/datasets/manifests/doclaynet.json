@@ -1,0 +1,4255 @@
+{
+ "dataset": "doclaynet",
+ "name": "DocLayNet 1.0 test split, English printed pages + text ground truth",
+ "manifest_version": 1,
+ "created": "2026-11-05",
+ "source": {
+  "core_zip": "https://codait-cos-dax.s3.us.cloud-object-storage.appdomain.cloud/dax-doclaynet/1.0.0/DocLayNet_core.zip",
+  "extra_zip": "https://codait-cos-dax.s3.us.cloud-object-storage.appdomain.cloud/dax-doclaynet/1.0.0/DocLayNet_extra.zip",
+  "members": [
+   "COCO/test.json",
+   "PNG/<hash>.png",
+   "JSON/<hash>.json"
+  ],
+  "homepage": "https://github.com/DS4SD/DocLayNet",
+  "note": "only the selected members are read from the 30 GB + 8 GB zips via HTTP Range"
+ },
+ "licence": {
+  "spdx": "CDLA-Permissive-1.0",
+  "url": "https://github.com/DS4SD/DocLayNet/blob/main/LICENSE"
+ },
+ "attribution": "DocLayNet, Pfitzmann et al. 2022, 'DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis', IBM Research, CDLA-Permissive-1.0.",
+ "selection": {
+  "method": "Test split, precedence 0 only, excluding documents whose name contains 'OCR' (scanned pages with an OCR text layer, e.g. *_AdobeOCR.pdf). Per doc_category (6), pages ranked by sha256(seed:page_hash); walk the ranking and keep the first 25 whose PDF text passes the English filter (>= 50 words, >= 98% ASCII letters, >= 8% English stopwords, <= 2% words longer than 15 letters i.e. no lost word spaces) -> 150 pages. Ground truth gt/<hash>.txt = PDF text cells from DocLayNet_extra JSON, cells grouped into visual lines (joined by spaces), $_{x}$/$^{x}$ markup reduced to x, in a heuristic reading order (see scripts/sources/doclaynet.py reading_order); raw cells kept in JSON/<hash>.json for order-insensitive scoring. Layout boxes for the 150 pages in test_subset_coco.json.",
+  "seed": 20261105,
+  "rule": "rank(id) = sha256(f'{seed}:{id}') as lowercase hex; candidates sorted by rank ascending, ties impossible; take the first n; items are then listed in source order.",
+  "population": 4999,
+  "count": 150
+ },
+ "hashing": "Files: sha256 of file bytes as stored under raw/<key>/<path>. Text items: sha256 of canonical_json(record) (json.dumps sort_keys=True, separators=(',',':'), ensure_ascii=False, UTF-8); the same record is one line of raw/<key>/items.jsonl.",
+ "strata": {
+  "financial_reports": 25,
+  "government_tenders": 25,
+  "laws_and_regulations": 25,
+  "manuals": 25,
+  "patents": 25,
+  "scientific_articles": 25
+ },
+ "candidates_examined": {
+  "financial_reports": 31,
+  "government_tenders": 41,
+  "laws_and_regulations": 40,
+  "manuals": 27,
+  "patents": 39,
+  "scientific_articles": 33
+ },
+ "derived_files": [
+  {
+   "path": "doclaynet/test_subset_coco.json",
+   "sha256": "9a768f9d3f3c9c235f6546e62e5f7db8a3297c497261300e1f686be35241743d",
+   "bytes": 989408
+  }
+ ],
+ "items": [
+  {
+   "id": "d6be7c6e761ff4a1dd50db68b22f023bd3350fbe1b462ec0271405ce5bc7493c",
+   "coco_image_id": 19,
+   "doc_category": "financial_reports",
+   "doc_name": "OTC_NSANY_2004.pdf",
+   "page_no": 95,
+   "collection": "ann_reports_00_04_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 403,
+   "path": "doclaynet/PNG/d6be7c6e761ff4a1dd50db68b22f023bd3350fbe1b462ec0271405ce5bc7493c.png",
+   "sha256": "8f563cce2fd16b5dcd344141de9a5d827c37cb9935855c1bede8dff1f0bcf245",
+   "bytes": 375559,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/d6be7c6e761ff4a1dd50db68b22f023bd3350fbe1b462ec0271405ce5bc7493c.json",
+     "sha256": "cfbea54bbac254d3bfffb15d521657a81b199f827906fc32a8b1fadcdbf7e50a",
+     "bytes": 70811
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/d6be7c6e761ff4a1dd50db68b22f023bd3350fbe1b462ec0271405ce5bc7493c.txt",
+     "sha256": "37eaefdb56e10a91a6d574ba557eb2dcd76f76fc29cb5f0fe90ec0273030079b",
+     "bytes": 4397
+    }
+   ]
+  },
+  {
+   "id": "1f981b8374d8287941b74f82608bad578f0f65c2f258f5dc3b74c559e24f23bd",
+   "coco_image_id": 34,
+   "doc_category": "financial_reports",
+   "doc_name": "ASX_MRM_2000.pdf",
+   "page_no": 36,
+   "collection": "ann_reports_00_04_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 131,
+   "path": "doclaynet/PNG/1f981b8374d8287941b74f82608bad578f0f65c2f258f5dc3b74c559e24f23bd.png",
+   "sha256": "ae9c75d5869f9f3056bd2dace964042367e6b9a0c0f0712d3509e1d5d884b6de",
+   "bytes": 248533,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/1f981b8374d8287941b74f82608bad578f0f65c2f258f5dc3b74c559e24f23bd.json",
+     "sha256": "d8fd5416f833f44a788ddcd5e7366262ae673c31b2bd611a0a255016acad253b",
+     "bytes": 12377
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/1f981b8374d8287941b74f82608bad578f0f65c2f258f5dc3b74c559e24f23bd.txt",
+     "sha256": "3e53f3e2d5054cd72c10b75d8c8fc5bbf8c5b87552af908f886d73e04653372c",
+     "bytes": 865
+    }
+   ]
+  },
+  {
+   "id": "ff29830944e70c60d80f750a4cc28b7cae3e75c4e1bec9be2810acc66b7ce8b8",
+   "coco_image_id": 276,
+   "doc_category": "financial_reports",
+   "doc_name": "NYSE_HNI_2003.pdf",
+   "page_no": 63,
+   "collection": "ann_reports_00_04_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 423,
+   "path": "doclaynet/PNG/ff29830944e70c60d80f750a4cc28b7cae3e75c4e1bec9be2810acc66b7ce8b8.png",
+   "sha256": "217bfe7f1026910dfc3697a8e36e6d7ac3cdf3a5b750307b4c00bcfa2934b5a9",
+   "bytes": 355400,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/ff29830944e70c60d80f750a4cc28b7cae3e75c4e1bec9be2810acc66b7ce8b8.json",
+     "sha256": "4d7581fd64ad64172696413b6483679c15b0ba9fc321e68a331c79c7be0ea6c6",
+     "bytes": 14502
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/ff29830944e70c60d80f750a4cc28b7cae3e75c4e1bec9be2810acc66b7ce8b8.txt",
+     "sha256": "67c21df7f05407240fcb4f6c41bf8c667a5082d11ab4f68eabba1c9dfd39cf46",
+     "bytes": 2766
+    }
+   ]
+  },
+  {
+   "id": "02a094caf73f02f681e81273a4b15ddb15308e79b59664835e306f3edbce0d56",
+   "coco_image_id": 596,
+   "doc_category": "financial_reports",
+   "doc_name": "OTC_NSANY_2004.pdf",
+   "page_no": 97,
+   "collection": "ann_reports_00_04_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 372,
+   "path": "doclaynet/PNG/02a094caf73f02f681e81273a4b15ddb15308e79b59664835e306f3edbce0d56.png",
+   "sha256": "8d58f3058d8aa2d5f442668b3be62119a8940495b3a6e84319887d9f22e724a8",
+   "bytes": 299084,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/02a094caf73f02f681e81273a4b15ddb15308e79b59664835e306f3edbce0d56.json",
+     "sha256": "c90a5ba19586daa285f0ae633274d10431fd5bd3e169681efb3dabd5911a8d76",
+     "bytes": 60172
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/02a094caf73f02f681e81273a4b15ddb15308e79b59664835e306f3edbce0d56.txt",
+     "sha256": "c7f7af1e2017dabc7c5da0c78b507d97ebfbfc8311ade643b700543bc5145f00",
+     "bytes": 3274
+    }
+   ]
+  },
+  {
+   "id": "e305b8aaaa1b965ca8ec4ad1901bda771926757c1d81693f9b5808db04f192c8",
+   "coco_image_id": 617,
+   "doc_category": "financial_reports",
+   "doc_name": "NYSE_MGM_2004.pdf",
+   "page_no": 41,
+   "collection": "ann_reports_00_04_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 681,
+   "path": "doclaynet/PNG/e305b8aaaa1b965ca8ec4ad1901bda771926757c1d81693f9b5808db04f192c8.png",
+   "sha256": "110951c8aa711f94134cae9115bf8836d324e1a52c183690b08e1787d58c882f",
+   "bytes": 466490,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/e305b8aaaa1b965ca8ec4ad1901bda771926757c1d81693f9b5808db04f192c8.json",
+     "sha256": "70a9b6c92d6b8ddb5b433d19ef5b78c7a4fedfc498e30f4bfd766518e8ec4f37",
+     "bytes": 19456
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/e305b8aaaa1b965ca8ec4ad1901bda771926757c1d81693f9b5808db04f192c8.txt",
+     "sha256": "9e97ed93a3e4bca48b79b4de890fba72021667e188b97a966142c7e2358d7a9d",
+     "bytes": 4608
+    }
+   ]
+  },
+  {
+   "id": "4219481cdf0ac108ce2139105053a1bf72eab47c7c57a418bf92496551afe1f6",
+   "coco_image_id": 735,
+   "doc_category": "financial_reports",
+   "doc_name": "NYSE_HRL_2004.pdf",
+   "page_no": 14,
+   "collection": "ann_reports_00_04_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 230,
+   "path": "doclaynet/PNG/4219481cdf0ac108ce2139105053a1bf72eab47c7c57a418bf92496551afe1f6.png",
+   "sha256": "b7070021701f12b3319e3888fcb8e80d6392f94fd69c16c26eef2e107e2926c4",
+   "bytes": 791300,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/4219481cdf0ac108ce2139105053a1bf72eab47c7c57a418bf92496551afe1f6.json",
+     "sha256": "489844c5f78cc9eed10ccf7001ce6b4d73c4053edc680af9598ea38b3d6525cb",
+     "bytes": 12824
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/4219481cdf0ac108ce2139105053a1bf72eab47c7c57a418bf92496551afe1f6.txt",
+     "sha256": "53c255a738053c58a905cae5ef880f143745bd5441cfecefdb0ec44fe60c25a0",
+     "bytes": 1447
+    }
+   ]
+  },
+  {
+   "id": "9c3f05449b4f207cf138ec43cce1267bfa91b30f3cd92cb4ba258cafe92b386f",
+   "coco_image_id": 778,
+   "doc_category": "financial_reports",
+   "doc_name": "NASDAQ_SHEN_2003.pdf",
+   "page_no": 17,
+   "collection": "ann_reports_00_04_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 220,
+   "path": "doclaynet/PNG/9c3f05449b4f207cf138ec43cce1267bfa91b30f3cd92cb4ba258cafe92b386f.png",
+   "sha256": "782661d8bc6f3bd36d7b6ae4311e2c4c4cf55d7470a6c24d54049116a49cc1bc",
+   "bytes": 236461,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/9c3f05449b4f207cf138ec43cce1267bfa91b30f3cd92cb4ba258cafe92b386f.json",
+     "sha256": "55f26254e6b4b85001c974b1741340795093121119c76be67e4c10988802ef12",
+     "bytes": 27870
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/9c3f05449b4f207cf138ec43cce1267bfa91b30f3cd92cb4ba258cafe92b386f.txt",
+     "sha256": "60ccf01e757316518197332d0fcc81d049fa5dfa7e62f695bfbb98bd86649744",
+     "bytes": 1455
+    }
+   ]
+  },
+  {
+   "id": "f11c0f7c44b18109fd19271a1d7137df0ed5db715d74eb4fe1e058b1d7d72683",
+   "coco_image_id": 943,
+   "doc_category": "financial_reports",
+   "doc_name": "ASX_KCN_2013.pdf",
+   "page_no": 115,
+   "collection": "ann_reports_10_14_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 127,
+   "path": "doclaynet/PNG/f11c0f7c44b18109fd19271a1d7137df0ed5db715d74eb4fe1e058b1d7d72683.png",
+   "sha256": "8304bed29baff83fe9a31b800d72993c5560d7e1350a7b13781cd8d2a3a7d3a8",
+   "bytes": 136507,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/f11c0f7c44b18109fd19271a1d7137df0ed5db715d74eb4fe1e058b1d7d72683.json",
+     "sha256": "fe05aa267594cf2407136104c9931fd108ad19701bd2bdd3b6da544320a360a5",
+     "bytes": 18716
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/f11c0f7c44b18109fd19271a1d7137df0ed5db715d74eb4fe1e058b1d7d72683.txt",
+     "sha256": "3f5a2edc0bd128d5427cc0dc93e154e09191a52562d3e1bab733a6a99374b346",
+     "bytes": 781
+    }
+   ]
+  },
+  {
+   "id": "806b75e88621b015bb500da2426e6040d0283208161ad10d7974a652e12734da",
+   "coco_image_id": 949,
+   "doc_category": "financial_reports",
+   "doc_name": "NYSE_SMFG_2011.pdf",
+   "page_no": 45,
+   "collection": "ann_reports_10_14_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 665,
+   "path": "doclaynet/PNG/806b75e88621b015bb500da2426e6040d0283208161ad10d7974a652e12734da.png",
+   "sha256": "c02a220c499544cefd9b1706f3ee99d48277f735190b0bfc002c1181755240c6",
+   "bytes": 457764,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/806b75e88621b015bb500da2426e6040d0283208161ad10d7974a652e12734da.json",
+     "sha256": "235d1d3ceee3ac39d909f5a1702e3a39e81f9b866187c0492a27120f9a99d36f",
+     "bytes": 41761
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/806b75e88621b015bb500da2426e6040d0283208161ad10d7974a652e12734da.txt",
+     "sha256": "33a087124c97105593d3c644b63922186dee221392092833e4ae5b58579d5a9e",
+     "bytes": 4505
+    }
+   ]
+  },
+  {
+   "id": "478340f28fe9ee856afdb2e0dd52ae31c77cdc64218815c38008ebb6f50aa3bf",
+   "coco_image_id": 986,
+   "doc_category": "financial_reports",
+   "doc_name": "NYSE_SMFG_2011.pdf",
+   "page_no": 142,
+   "collection": "ann_reports_10_14_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 354,
+   "path": "doclaynet/PNG/478340f28fe9ee856afdb2e0dd52ae31c77cdc64218815c38008ebb6f50aa3bf.png",
+   "sha256": "5d2bf679a7d5ba7fe2c6a43f349cdcc541176ee95b3ce0dbcf718fe549da2017",
+   "bytes": 357094,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/478340f28fe9ee856afdb2e0dd52ae31c77cdc64218815c38008ebb6f50aa3bf.json",
+     "sha256": "b82f61a8d56eccd94091d43742e25fa76fc69ad61eb7b28f612c2a813fc7fb5d",
+     "bytes": 52369
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/478340f28fe9ee856afdb2e0dd52ae31c77cdc64218815c38008ebb6f50aa3bf.txt",
+     "sha256": "2ff1faf0396e1780c0116ab7f830d3160b88c17e261967070a22065526668bbd",
+     "bytes": 5417
+    }
+   ]
+  },
+  {
+   "id": "4e70dfeb310002b6e21e181f032448c47ce0451a69927073f7b45622a6311f42",
+   "coco_image_id": 1011,
+   "doc_category": "financial_reports",
+   "doc_name": "NYSE_AIT_2012.pdf",
+   "page_no": 2,
+   "collection": "ann_reports_10_14_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 282,
+   "path": "doclaynet/PNG/4e70dfeb310002b6e21e181f032448c47ce0451a69927073f7b45622a6311f42.png",
+   "sha256": "0194e70dc09961ea9aea247582f51f6838cc50a0e12e47820f0af74abcca0845",
+   "bytes": 557712,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/4e70dfeb310002b6e21e181f032448c47ce0451a69927073f7b45622a6311f42.json",
+     "sha256": "eb596e4c147bb4b61eb201bad35d0175dce1ec145e6a531fae58d3e1b3c382e2",
+     "bytes": 19673
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/4e70dfeb310002b6e21e181f032448c47ce0451a69927073f7b45622a6311f42.txt",
+     "sha256": "ec1c443a160558c84303c9deb0907b7f371e57dae53283b6d7c169b5b31f38e8",
+     "bytes": 1854
+    }
+   ]
+  },
+  {
+   "id": "142cd45e12db5bfa36244821e8d9834652a42da55b4d40f5371d4280304e69b1",
+   "coco_image_id": 1023,
+   "doc_category": "financial_reports",
+   "doc_name": "NYSE_CHK_2010.pdf",
+   "page_no": 22,
+   "collection": "ann_reports_10_14_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 850,
+   "path": "doclaynet/PNG/142cd45e12db5bfa36244821e8d9834652a42da55b4d40f5371d4280304e69b1.png",
+   "sha256": "705dd62c7a8a7b7b511435f3570a17a2113c7c269f86533be0008bcb517ecd59",
+   "bytes": 759174,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/142cd45e12db5bfa36244821e8d9834652a42da55b4d40f5371d4280304e69b1.json",
+     "sha256": "be3d42ce14946e09cb37a09397c348c8fe0007cc38e4bb3ec1c7132d56188200",
+     "bytes": 38556
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/142cd45e12db5bfa36244821e8d9834652a42da55b4d40f5371d4280304e69b1.txt",
+     "sha256": "8cc47fb09c6b1ca2e3df16b54286faf9f1e28a59de275889a4af14e1e0d01290",
+     "bytes": 5486
+    }
+   ]
+  },
+  {
+   "id": "a35083236088727b9080200299de3064e480a417fbe61493c5f409d4a50c71df",
+   "coco_image_id": 1094,
+   "doc_category": "financial_reports",
+   "doc_name": "ASX_KCN_2013.pdf",
+   "page_no": 4,
+   "collection": "ann_reports_10_14_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 591,
+   "path": "doclaynet/PNG/a35083236088727b9080200299de3064e480a417fbe61493c5f409d4a50c71df.png",
+   "sha256": "a50a58e6d0713e9afe1ed8ae828dfb9cd2536b5c66ee748c9190edcec360f6aa",
+   "bytes": 480562,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/a35083236088727b9080200299de3064e480a417fbe61493c5f409d4a50c71df.json",
+     "sha256": "47cfd0b9143b02133dd1247f582ccb61ffc64d5d2e3faca5b3865a1bed6c6d61",
+     "bytes": 30329
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/a35083236088727b9080200299de3064e480a417fbe61493c5f409d4a50c71df.txt",
+     "sha256": "987404bd28b9bf35ced80dff6cd55a0c200a9cf1d2b03454e51054c8811a0c96",
+     "bytes": 3744
+    }
+   ]
+  },
+  {
+   "id": "74e9201af285ff6a593ad63c18f5221f5daf3fa09f993edb6b6eb711b7702e65",
+   "coco_image_id": 1127,
+   "doc_category": "financial_reports",
+   "doc_name": "NYSE_SMFG_2011.pdf",
+   "page_no": 170,
+   "collection": "ann_reports_10_14_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 527,
+   "path": "doclaynet/PNG/74e9201af285ff6a593ad63c18f5221f5daf3fa09f993edb6b6eb711b7702e65.png",
+   "sha256": "27d54c9f90c0af4dd5ed91dfe50c98191dfcf46a9347b2315d8597b68cf95016",
+   "bytes": 372729,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/74e9201af285ff6a593ad63c18f5221f5daf3fa09f993edb6b6eb711b7702e65.json",
+     "sha256": "e221b2d5c2128e77095c9c964f48104870bedc8e41a31817b056fcbd0078ba60",
+     "bytes": 37396
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/74e9201af285ff6a593ad63c18f5221f5daf3fa09f993edb6b6eb711b7702e65.txt",
+     "sha256": "7750fb45803c7b9cb9802aa3bab131bc5b52eec41149ddcbde7f6e86622e34c5",
+     "bytes": 4754
+    }
+   ]
+  },
+  {
+   "id": "ba9f72b776c931f53059eaf6314cd789d2b2067f52cfbe6d0902b9afccf2abf8",
+   "coco_image_id": 1226,
+   "doc_category": "financial_reports",
+   "doc_name": "NYSE_SMFG_2011.pdf",
+   "page_no": 32,
+   "collection": "ann_reports_10_14_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 130,
+   "path": "doclaynet/PNG/ba9f72b776c931f53059eaf6314cd789d2b2067f52cfbe6d0902b9afccf2abf8.png",
+   "sha256": "e416c58c9896f0729e8d74d1f25e92d5c3b9b2f60190be827479c91d4d27b666",
+   "bytes": 108278,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/ba9f72b776c931f53059eaf6314cd789d2b2067f52cfbe6d0902b9afccf2abf8.json",
+     "sha256": "f20a430903bd5ef6b3414edf42fade95d87017655d02f03655abf1146822f1ca",
+     "bytes": 10403
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/ba9f72b776c931f53059eaf6314cd789d2b2067f52cfbe6d0902b9afccf2abf8.txt",
+     "sha256": "7f0da306498fe1e4a27c205f1711e7ec9c7a604f7d53a429339f55199d937ce7",
+     "bytes": 851
+    }
+   ]
+  },
+  {
+   "id": "7937b803166f476a469b6cf0ac9d5bb213a3f3e2ecbd3f2c1e3430c4b0bb2e03",
+   "coco_image_id": 1263,
+   "doc_category": "financial_reports",
+   "doc_name": "NYSE_RCI_2013.pdf",
+   "page_no": 7,
+   "collection": "ann_reports_10_14_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 367,
+   "path": "doclaynet/PNG/7937b803166f476a469b6cf0ac9d5bb213a3f3e2ecbd3f2c1e3430c4b0bb2e03.png",
+   "sha256": "0f93ea2eccd01549fe3f733c4064c50472f3cc08be5a0be720757793cfb2dcee",
+   "bytes": 744111,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/7937b803166f476a469b6cf0ac9d5bb213a3f3e2ecbd3f2c1e3430c4b0bb2e03.json",
+     "sha256": "5a0e98f79303a8da5a0700c156174d192b7f5addb6e8c931eac8de051eae7843",
+     "bytes": 22803
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/7937b803166f476a469b6cf0ac9d5bb213a3f3e2ecbd3f2c1e3430c4b0bb2e03.txt",
+     "sha256": "8bba44392e34b31339d1adb8be52285d0add08bc14b8f08b0ae1da3c6022d828",
+     "bytes": 2627
+    }
+   ]
+  },
+  {
+   "id": "359af830dc56c46697311b4d7b08309ce5d4828b8945df02aa352bdc9c9b1954",
+   "coco_image_id": 1337,
+   "doc_category": "financial_reports",
+   "doc_name": "TSX_KMP_2013.pdf",
+   "page_no": 91,
+   "collection": "ann_reports_10_14_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 634,
+   "path": "doclaynet/PNG/359af830dc56c46697311b4d7b08309ce5d4828b8945df02aa352bdc9c9b1954.png",
+   "sha256": "72ca4f226ee0db765465240de5393cc2cabe6d56e22662f3235062f1633e09bc",
+   "bytes": 413128,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/359af830dc56c46697311b4d7b08309ce5d4828b8945df02aa352bdc9c9b1954.json",
+     "sha256": "d506600d5db4e9035c57db3658994b9bcc9b238a24f22df8e4a3fa9f8abaf613",
+     "bytes": 14523
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/359af830dc56c46697311b4d7b08309ce5d4828b8945df02aa352bdc9c9b1954.txt",
+     "sha256": "c99248d136254298d55af29da7e18560e5222af362e7a613f5e74c3521053cc4",
+     "bytes": 4105
+    }
+   ]
+  },
+  {
+   "id": "a8637e086d725075ef6bd8a594e0ca1088777dc01d6b064cc3ad621e71728f82",
+   "coco_image_id": 1349,
+   "doc_category": "financial_reports",
+   "doc_name": "NYSE_AIT_2012.pdf",
+   "page_no": 44,
+   "collection": "ann_reports_10_14_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 236,
+   "path": "doclaynet/PNG/a8637e086d725075ef6bd8a594e0ca1088777dc01d6b064cc3ad621e71728f82.png",
+   "sha256": "178bc1450d2a366f7273c07fc7464d061612d6db10a4ad1f69732601c3305c37",
+   "bytes": 182336,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/a8637e086d725075ef6bd8a594e0ca1088777dc01d6b064cc3ad621e71728f82.json",
+     "sha256": "82834db3769191c5eee61f48e2d0ff169793b43b950b6375bdec38abec7aea72",
+     "bytes": 57513
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/a8637e086d725075ef6bd8a594e0ca1088777dc01d6b064cc3ad621e71728f82.txt",
+     "sha256": "5e062136c3be0a87f698360853e8a8d9a22bdc3f01e56d4cdbddf42d51b16a38",
+     "bytes": 1334
+    }
+   ]
+  },
+  {
+   "id": "4f0fdb0c58392df039aa4209494d838607533be424f6d6376b995cbdc719d8ad",
+   "coco_image_id": 1405,
+   "doc_category": "financial_reports",
+   "doc_name": "NYSE_JWN_2014.pdf",
+   "page_no": 60,
+   "collection": "ann_reports_10_14_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 435,
+   "path": "doclaynet/PNG/4f0fdb0c58392df039aa4209494d838607533be424f6d6376b995cbdc719d8ad.png",
+   "sha256": "f1db39e35581e9c74c76f8a827d3345842314b45423f82d9d4b58eed0f3d3928",
+   "bytes": 357860,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/4f0fdb0c58392df039aa4209494d838607533be424f6d6376b995cbdc719d8ad.json",
+     "sha256": "7e519380293cb308153079acdf4f23e9d5b4fea16d5e0fca2b694250d9820746",
+     "bytes": 37082
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/4f0fdb0c58392df039aa4209494d838607533be424f6d6376b995cbdc719d8ad.txt",
+     "sha256": "63fbe19628cc453b4744be9f51df9c2e512397366e7d40fb1b2a96164146bc65",
+     "bytes": 2652
+    }
+   ]
+  },
+  {
+   "id": "1e05a944686b8ffa5de3b64a145bd6464339b132cfb33b57bce3e1903410f396",
+   "coco_image_id": 1415,
+   "doc_category": "financial_reports",
+   "doc_name": "ASX_SEA_2014.pdf",
+   "page_no": 38,
+   "collection": "ann_reports_10_14_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 448,
+   "path": "doclaynet/PNG/1e05a944686b8ffa5de3b64a145bd6464339b132cfb33b57bce3e1903410f396.png",
+   "sha256": "f68af7bca35e032a22375ab699b98ec366060201b561faf12c2d3c9e2459d4ca",
+   "bytes": 282139,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/1e05a944686b8ffa5de3b64a145bd6464339b132cfb33b57bce3e1903410f396.json",
+     "sha256": "b789473ca506791c0a8dc1564a0e772357188c427da4b42394e0e87a18749cb5",
+     "bytes": 21953
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/1e05a944686b8ffa5de3b64a145bd6464339b132cfb33b57bce3e1903410f396.txt",
+     "sha256": "b056ef979deb60c2d4aeb481c369124366108b12faf311069194b1b3c915c0cf",
+     "bytes": 2516
+    }
+   ]
+  },
+  {
+   "id": "a45e3e5c1c530a4e25a7d3c390955ea647876b7669728fa2e86b0d22100c3f38",
+   "coco_image_id": 1458,
+   "doc_category": "financial_reports",
+   "doc_name": "NYSE_JWN_2014.pdf",
+   "page_no": 65,
+   "collection": "ann_reports_10_14_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 532,
+   "path": "doclaynet/PNG/a45e3e5c1c530a4e25a7d3c390955ea647876b7669728fa2e86b0d22100c3f38.png",
+   "sha256": "c4ad0ccdec19e1e9911d27ce40bb9d6ba75c35656bab5b25f2ef7284a4f1a922",
+   "bytes": 449662,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/a45e3e5c1c530a4e25a7d3c390955ea647876b7669728fa2e86b0d22100c3f38.json",
+     "sha256": "0fcb5109a985bfc118b4b5a5a976212e56c04fa936c935ce247cd3734f05a429",
+     "bytes": 20771
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/a45e3e5c1c530a4e25a7d3c390955ea647876b7669728fa2e86b0d22100c3f38.txt",
+     "sha256": "7dff7f38ee3c8374c66823b4151c959d58394dc2b59e2a20f00a7fd2f2b8dd09",
+     "bytes": 3385
+    }
+   ]
+  },
+  {
+   "id": "f5b3bc3aa8a084ef0c290d60d3d52fff6ce6939f7731706e8e200c924f5f1d69",
+   "coco_image_id": 1718,
+   "doc_category": "financial_reports",
+   "doc_name": "NYSE_SMFG_2011.pdf",
+   "page_no": 112,
+   "collection": "ann_reports_10_14_fancy",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 435,
+   "path": "doclaynet/PNG/f5b3bc3aa8a084ef0c290d60d3d52fff6ce6939f7731706e8e200c924f5f1d69.png",
+   "sha256": "ebd29d470318188730cff0c73b6f8e0b78cc7ec7949d1695977f463d4b73c51e",
+   "bytes": 292323,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/f5b3bc3aa8a084ef0c290d60d3d52fff6ce6939f7731706e8e200c924f5f1d69.json",
+     "sha256": "2a39bd9821438b62e36f1de791f2128a0ed3996dee31041a46bd1d9d495c5965",
+     "bytes": 34610
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/f5b3bc3aa8a084ef0c290d60d3d52fff6ce6939f7731706e8e200c924f5f1d69.txt",
+     "sha256": "a18c6024494986fac74f7288c60f430e12c86c95217f59780a68952a864f8be2",
+     "bytes": 3838
+    }
+   ]
+  },
+  {
+   "id": "188bf16d45534de260a320e807d59be2ae59cf3580ccdea74de859b5e4f5290e",
+   "coco_image_id": 1791,
+   "doc_category": "scientific_articles",
+   "doc_name": "1010.2692.pdf",
+   "page_no": 12,
+   "collection": "arxiv_doublespaced",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 406,
+   "path": "doclaynet/PNG/188bf16d45534de260a320e807d59be2ae59cf3580ccdea74de859b5e4f5290e.png",
+   "sha256": "8abd215390828f7d061e4f7095929490a4dbef3115ed33887a0b587f93ab0f09",
+   "bytes": 370609,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/188bf16d45534de260a320e807d59be2ae59cf3580ccdea74de859b5e4f5290e.json",
+     "sha256": "ebca494a4d06e94da6202b8ac8808e8144fbd741594c87444f40485f60b49bd6",
+     "bytes": 38611
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/188bf16d45534de260a320e807d59be2ae59cf3580ccdea74de859b5e4f5290e.txt",
+     "sha256": "2201f9318de3d8e115419aee82a275a4ee09b81d7c2e6895488c1f7e06277b6c",
+     "bytes": 2201
+    }
+   ]
+  },
+  {
+   "id": "2c4320c8ef841e95a69ac11f2cec2f0347b6317ade9931f2c5f5bcad193919db",
+   "coco_image_id": 1800,
+   "doc_category": "scientific_articles",
+   "doc_name": "1410.5885.pdf",
+   "page_no": 74,
+   "collection": "arxiv_doublespaced",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 436,
+   "path": "doclaynet/PNG/2c4320c8ef841e95a69ac11f2cec2f0347b6317ade9931f2c5f5bcad193919db.png",
+   "sha256": "6d95444c156c4f0ff6aa53a6d7da2061d17ab2cf8ee8ea19a6d0b3650fc5f602",
+   "bytes": 292140,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/2c4320c8ef841e95a69ac11f2cec2f0347b6317ade9931f2c5f5bcad193919db.json",
+     "sha256": "2edd7021a72fc872f63d6b22f2d86c8a7a9773f89ee51de0524893e85dd2b85d",
+     "bytes": 32729
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/2c4320c8ef841e95a69ac11f2cec2f0347b6317ade9931f2c5f5bcad193919db.txt",
+     "sha256": "6e4d2e0da3a7bed89bd568af466209745044339ad5d616599f03368821c96fd0",
+     "bytes": 2468
+    }
+   ]
+  },
+  {
+   "id": "65a9109687563d98f6518eaa484e7a94c096d8e9efcdaa62d41d78cad96a0572",
+   "coco_image_id": 1962,
+   "doc_category": "scientific_articles",
+   "doc_name": "1511.06352.pdf",
+   "page_no": 42,
+   "collection": "arxiv_doublespaced",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 257,
+   "path": "doclaynet/PNG/65a9109687563d98f6518eaa484e7a94c096d8e9efcdaa62d41d78cad96a0572.png",
+   "sha256": "5db21ec1abc96605f7edc5573f6819ec70eb125a8ab1faa9ced105217038064e",
+   "bytes": 325098,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/65a9109687563d98f6518eaa484e7a94c096d8e9efcdaa62d41d78cad96a0572.json",
+     "sha256": "b23f265f17055aaf90ff371b3504ebf217d666baf8d8a89c624903f151d740d2",
+     "bytes": 7478
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/65a9109687563d98f6518eaa484e7a94c096d8e9efcdaa62d41d78cad96a0572.txt",
+     "sha256": "79239d36b9ce31c8ddbeb66296eec79cca52fae8626dc0c6f8ae2f9a5ce8ef6a",
+     "bytes": 1639
+    }
+   ]
+  },
+  {
+   "id": "f9d41aec9629da059ab0fbba3decc4411f60cc32bc7e12dce8ff4196c1a79707",
+   "coco_image_id": 2005,
+   "doc_category": "scientific_articles",
+   "doc_name": "1509.01678.pdf",
+   "page_no": 42,
+   "collection": "arxiv_doublespaced",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 297,
+   "path": "doclaynet/PNG/f9d41aec9629da059ab0fbba3decc4411f60cc32bc7e12dce8ff4196c1a79707.png",
+   "sha256": "cf20edb554e97170f30e81cea6a3098024894c221619cc4b4942d40cb9cc8cd3",
+   "bytes": 302853,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/f9d41aec9629da059ab0fbba3decc4411f60cc32bc7e12dce8ff4196c1a79707.json",
+     "sha256": "cde68635b9273cb4a9083e4322b12fbe9448b7c8ac6f58317e7b7886c8abfa94",
+     "bytes": 22935
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/f9d41aec9629da059ab0fbba3decc4411f60cc32bc7e12dce8ff4196c1a79707.txt",
+     "sha256": "01b894fa4458d33ab866a7c762fba75f3de2dbfc157da1898ba29a2a1e1c14e4",
+     "bytes": 2139
+    }
+   ]
+  },
+  {
+   "id": "73d4434fe4f5e5f55a2a491edc705afed35f8db1ccc61143aa883ec894dac449",
+   "coco_image_id": 2009,
+   "doc_category": "scientific_articles",
+   "doc_name": "1511.06352.pdf",
+   "page_no": 7,
+   "collection": "arxiv_doublespaced",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 301,
+   "path": "doclaynet/PNG/73d4434fe4f5e5f55a2a491edc705afed35f8db1ccc61143aa883ec894dac449.png",
+   "sha256": "3e905fae3e93591b6a47303843edbc950410b8f14481a69d9d9ab21499432b93",
+   "bytes": 262990,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/73d4434fe4f5e5f55a2a491edc705afed35f8db1ccc61143aa883ec894dac449.json",
+     "sha256": "6a9675d3ffcc7b1ee379384848cd44d41a354e32cd4a45c0e09f5e683089c890",
+     "bytes": 11370
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/73d4434fe4f5e5f55a2a491edc705afed35f8db1ccc61143aa883ec894dac449.txt",
+     "sha256": "4ef4ee413b749d723222dd0bb041277b3cd95151f4244427b6c9651c408f17e8",
+     "bytes": 2017
+    }
+   ]
+  },
+  {
+   "id": "cdd2c9a85899b86479d3e0138e495aa53cc4bb02ce5d948b1beb1ce88b4956eb",
+   "coco_image_id": 2071,
+   "doc_category": "scientific_articles",
+   "doc_name": "1001.2023.pdf",
+   "page_no": 2,
+   "collection": "arxiv_mediumspaced",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 393,
+   "path": "doclaynet/PNG/cdd2c9a85899b86479d3e0138e495aa53cc4bb02ce5d948b1beb1ce88b4956eb.png",
+   "sha256": "4d2d065faa5eec0709cdb10154a9790aa10a827b5b33eefc37dd9f2330e139f5",
+   "bytes": 342254,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/cdd2c9a85899b86479d3e0138e495aa53cc4bb02ce5d948b1beb1ce88b4956eb.json",
+     "sha256": "f3fb3094b23a79d7ebb173fbc143c436c874670012f563e14e09f124d900c7e1",
+     "bytes": 54439
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/cdd2c9a85899b86479d3e0138e495aa53cc4bb02ce5d948b1beb1ce88b4956eb.txt",
+     "sha256": "d632a0a0b57cc564abd0844f39320639f334a6b93e8a2b020ce92ef7586f6bd3",
+     "bytes": 2053
+    }
+   ]
+  },
+  {
+   "id": "6501ce1a9d6365e898e02e832bee7a61992f432d4f30b439a75c7adc9a963388",
+   "coco_image_id": 2079,
+   "doc_category": "scientific_articles",
+   "doc_name": "1001.4509.pdf",
+   "page_no": 28,
+   "collection": "arxiv_mediumspaced",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 478,
+   "path": "doclaynet/PNG/6501ce1a9d6365e898e02e832bee7a61992f432d4f30b439a75c7adc9a963388.png",
+   "sha256": "79dd5979a660a382a162bf2bdba086f95be2e9352b6d51fe3b02fba1835a57b6",
+   "bytes": 443844,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/6501ce1a9d6365e898e02e832bee7a61992f432d4f30b439a75c7adc9a963388.json",
+     "sha256": "e4439bdbfcc1253eaa1c0e6e8b429d1e1a56206f9b873b7b094a0f031238c1d1",
+     "bytes": 21723
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/6501ce1a9d6365e898e02e832bee7a61992f432d4f30b439a75c7adc9a963388.txt",
+     "sha256": "f9ad11d90433806ef5cbb042f0a129aa7f0c5934536c47b5af78b139ad526b1b",
+     "bytes": 2811
+    }
+   ]
+  },
+  {
+   "id": "740e487fd2daed72a272693fbc13a22edf80cdc3640695491d5b96d01f27ef90",
+   "coco_image_id": 2081,
+   "doc_category": "scientific_articles",
+   "doc_name": "1001.1584.pdf",
+   "page_no": 13,
+   "collection": "arxiv_mediumspaced",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 136,
+   "path": "doclaynet/PNG/740e487fd2daed72a272693fbc13a22edf80cdc3640695491d5b96d01f27ef90.png",
+   "sha256": "6fd752b5c63ed71b7488296f4aa9969cd51d4ce882d330248d14b2333f99fd27",
+   "bytes": 197525,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/740e487fd2daed72a272693fbc13a22edf80cdc3640695491d5b96d01f27ef90.json",
+     "sha256": "a9729447e28a767c746ed7d5f988340900d78136152eb0bb0f454542735bfc92",
+     "bytes": 17980
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/740e487fd2daed72a272693fbc13a22edf80cdc3640695491d5b96d01f27ef90.txt",
+     "sha256": "91a64e4787b37f7b94e6d94f8770a188959401c17e6351c13f37756d7f4a936c",
+     "bytes": 650
+    }
+   ]
+  },
+  {
+   "id": "07008bc020f888555801b65767472d16d89df20d8d2b58d3c3dc427ba4847663",
+   "coco_image_id": 2108,
+   "doc_category": "scientific_articles",
+   "doc_name": "1002.0542.pdf",
+   "page_no": 8,
+   "collection": "arxiv_mediumspaced",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 103,
+   "path": "doclaynet/PNG/07008bc020f888555801b65767472d16d89df20d8d2b58d3c3dc427ba4847663.png",
+   "sha256": "ab04a215d6e173a532835b00b79acc4293aae25ca6a58383e13d703e6343b5fe",
+   "bytes": 136796,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/07008bc020f888555801b65767472d16d89df20d8d2b58d3c3dc427ba4847663.json",
+     "sha256": "42a64a5c222c53ff9705abc8b1a97da14fcc95dfe2fe6657940598797dd1c246",
+     "bytes": 13560
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/07008bc020f888555801b65767472d16d89df20d8d2b58d3c3dc427ba4847663.txt",
+     "sha256": "658bd9ec205d9575f835f21009f7e2bfd9cf77951d5ffe252ee200c8f563fd72",
+     "bytes": 535
+    }
+   ]
+  },
+  {
+   "id": "21ed11e7ef2392037fa79966a4e8a5b4c40b018349e958e535268d193bb1707e",
+   "coco_image_id": 2198,
+   "doc_category": "scientific_articles",
+   "doc_name": "1001.4509.pdf",
+   "page_no": 2,
+   "collection": "arxiv_mediumspaced",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 467,
+   "path": "doclaynet/PNG/21ed11e7ef2392037fa79966a4e8a5b4c40b018349e958e535268d193bb1707e.png",
+   "sha256": "2e22cf1400196b8a1616dde6b37c22517bddc09836e453e4eff69d5bd03869ec",
+   "bytes": 438264,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/21ed11e7ef2392037fa79966a4e8a5b4c40b018349e958e535268d193bb1707e.json",
+     "sha256": "b3329aca7cdca80164467a4fcddb72a4a1301643ebfdea07c742a5e3167c5ff7",
+     "bytes": 18474
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/21ed11e7ef2392037fa79966a4e8a5b4c40b018349e958e535268d193bb1707e.txt",
+     "sha256": "cbbd15eceabc7bdf966ab84e6b2d4b194c44ea57e921f379e1c4c549721c02b9",
+     "bytes": 2754
+    }
+   ]
+  },
+  {
+   "id": "1ac1c639a5b39de99cf9a45f6bcbd14063122a96c7dfbdc4a720bab4441ac868",
+   "coco_image_id": 2255,
+   "doc_category": "scientific_articles",
+   "doc_name": "1002.0896.pdf",
+   "page_no": 4,
+   "collection": "arxiv_mediumspaced",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 461,
+   "path": "doclaynet/PNG/1ac1c639a5b39de99cf9a45f6bcbd14063122a96c7dfbdc4a720bab4441ac868.png",
+   "sha256": "54dc4f778c6c950dbc1b7c6c0c666e584163814f767ee444108d4cf985a1edc4",
+   "bytes": 450152,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/1ac1c639a5b39de99cf9a45f6bcbd14063122a96c7dfbdc4a720bab4441ac868.json",
+     "sha256": "e61322c64fd456fee75578edb8d43ead44f805ab178221e7851d9bbe306f3d56",
+     "bytes": 25288
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/1ac1c639a5b39de99cf9a45f6bcbd14063122a96c7dfbdc4a720bab4441ac868.txt",
+     "sha256": "701951f3341ad5e8f3b4fde64822c8d3d86cb72967d834f894542bd76ee7b3a8",
+     "bytes": 2828
+    }
+   ]
+  },
+  {
+   "id": "835d3e1c6fea084477b19634068f9377d8664631da751842be517012264fb03e",
+   "coco_image_id": 2290,
+   "doc_category": "scientific_articles",
+   "doc_name": "1002.1987.pdf",
+   "page_no": 3,
+   "collection": "arxiv_mediumspaced",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 461,
+   "path": "doclaynet/PNG/835d3e1c6fea084477b19634068f9377d8664631da751842be517012264fb03e.png",
+   "sha256": "b1bfc506362580d6b9e074ae1e29305f44de32e93286b35995e07160b5e98a3f",
+   "bytes": 327312,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/835d3e1c6fea084477b19634068f9377d8664631da751842be517012264fb03e.json",
+     "sha256": "bf6203c8847bb241faea083c3f24c11a8a71531ed1e21375782d3bd762db0912",
+     "bytes": 55834
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/835d3e1c6fea084477b19634068f9377d8664631da751842be517012264fb03e.txt",
+     "sha256": "34757444e4586f23da9dd738bc43aad828a45d61bb24b3f810107a95131afcbb",
+     "bytes": 2232
+    }
+   ]
+  },
+  {
+   "id": "c53cfc40596e7264c8c51719665867f06b20e70e36cd89b59e5bbf4d8c675d77",
+   "coco_image_id": 2356,
+   "doc_category": "scientific_articles",
+   "doc_name": "1002.0542.pdf",
+   "page_no": 3,
+   "collection": "arxiv_mediumspaced",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 426,
+   "path": "doclaynet/PNG/c53cfc40596e7264c8c51719665867f06b20e70e36cd89b59e5bbf4d8c675d77.png",
+   "sha256": "6b44b7cec700d311fc1ee23508497dbc60cdadc535fcb9d0a53bb68264e7b26b",
+   "bytes": 337310,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/c53cfc40596e7264c8c51719665867f06b20e70e36cd89b59e5bbf4d8c675d77.json",
+     "sha256": "23469cd22d2ed23aae45837812cac19cfc620f4e57d0f634bc19b4bbe360d35b",
+     "bytes": 45521
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/c53cfc40596e7264c8c51719665867f06b20e70e36cd89b59e5bbf4d8c675d77.txt",
+     "sha256": "94873c1315a2f02f1c5013ecda2bbb8aa2bbddc06af633f8a8cd95f3763d3472",
+     "bytes": 2254
+    }
+   ]
+  },
+  {
+   "id": "7ebff15a677e8619bdb38fcd7d9508b7589896801afa8bb76e952e1949b87a7a",
+   "coco_image_id": 2402,
+   "doc_category": "scientific_articles",
+   "doc_name": "1001.2023.pdf",
+   "page_no": 1,
+   "collection": "arxiv_mediumspaced",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 251,
+   "path": "doclaynet/PNG/7ebff15a677e8619bdb38fcd7d9508b7589896801afa8bb76e952e1949b87a7a.png",
+   "sha256": "f8d5a56f452d6a922dc54d1623078be8abb8665ded901761c36bdb63111c729f",
+   "bytes": 230569,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/7ebff15a677e8619bdb38fcd7d9508b7589896801afa8bb76e952e1949b87a7a.json",
+     "sha256": "f34c32a517d578d6a6a6453e7b6bf78b61d83d6b38d756e11263a9f3bc840dc7",
+     "bytes": 20821
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/7ebff15a677e8619bdb38fcd7d9508b7589896801afa8bb76e952e1949b87a7a.txt",
+     "sha256": "b02675920308cae68a288271741612e9738fceca16b032d2b22ea7edcb3d748e",
+     "bytes": 1502
+    }
+   ]
+  },
+  {
+   "id": "7d071a8efd1b507aa4522f2cbfda0e23a407eaf3c4e363e18032d3303d587e6f",
+   "coco_image_id": 2447,
+   "doc_category": "scientific_articles",
+   "doc_name": "1001.4509.pdf",
+   "page_no": 32,
+   "collection": "arxiv_mediumspaced",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 216,
+   "path": "doclaynet/PNG/7d071a8efd1b507aa4522f2cbfda0e23a407eaf3c4e363e18032d3303d587e6f.png",
+   "sha256": "1d037a3d1b277d66a02ce63b98cedfb3f0ce474331510fe696eea243d4678253",
+   "bytes": 219865,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/7d071a8efd1b507aa4522f2cbfda0e23a407eaf3c4e363e18032d3303d587e6f.json",
+     "sha256": "2a1c9a9af0b58633094b68fc171d1ac7ac8a494b85b6f85b90b536325677fadd",
+     "bytes": 15063
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/7d071a8efd1b507aa4522f2cbfda0e23a407eaf3c4e363e18032d3303d587e6f.txt",
+     "sha256": "fb4899c71fe854e5c0363698b705b7fd6ed8c179521e57b26929e079c75846a2",
+     "bytes": 1443
+    }
+   ]
+  },
+  {
+   "id": "1b6b12f1b6a01b6c838aaf1fe3a558cbf7b263ff09f4e9ce6074dc09b54ea617",
+   "coco_image_id": 2477,
+   "doc_category": "scientific_articles",
+   "doc_name": "1001.1469.pdf",
+   "page_no": 2,
+   "collection": "arxiv_two_columns",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 1358,
+   "path": "doclaynet/PNG/1b6b12f1b6a01b6c838aaf1fe3a558cbf7b263ff09f4e9ce6074dc09b54ea617.png",
+   "sha256": "2159650eabbb1fbf60e91f2d2ea4922409e71cd281c2f55f1ba482aaddc42452",
+   "bytes": 448355,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/1b6b12f1b6a01b6c838aaf1fe3a558cbf7b263ff09f4e9ce6074dc09b54ea617.json",
+     "sha256": "cdfbf6aa2d8077cebe7c8cd13feec0db0715499e57451dffdbb2cc75bf11d284",
+     "bytes": 286928
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/1b6b12f1b6a01b6c838aaf1fe3a558cbf7b263ff09f4e9ce6074dc09b54ea617.txt",
+     "sha256": "3767f274db74d8a07da90936694664a877f9dee4cd6d89dbb2f8e5d05e3fb001",
+     "bytes": 4577
+    }
+   ]
+  },
+  {
+   "id": "91396eaadc4f148048f7c7b028ad518ff8986f2317f76abf7ddcdd483976dd19",
+   "coco_image_id": 2479,
+   "doc_category": "scientific_articles",
+   "doc_name": "1001.2120.pdf",
+   "page_no": 0,
+   "collection": "arxiv_two_columns",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 819,
+   "path": "doclaynet/PNG/91396eaadc4f148048f7c7b028ad518ff8986f2317f76abf7ddcdd483976dd19.png",
+   "sha256": "df405acb4456a76d8c63515835cd291d76af34444a64d725867b555ddee556f4",
+   "bytes": 692012,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/91396eaadc4f148048f7c7b028ad518ff8986f2317f76abf7ddcdd483976dd19.json",
+     "sha256": "827234aee633670f162a7d0f3de941a29d07d11ce38c1e01d2b60b10ff43fbb9",
+     "bytes": 43394
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/91396eaadc4f148048f7c7b028ad518ff8986f2317f76abf7ddcdd483976dd19.txt",
+     "sha256": "22b72a338775b238378b33f5433f806f9fef8c960e129b02ed5a3c0297c7ebec",
+     "bytes": 5567
+    }
+   ]
+  },
+  {
+   "id": "3e1664f00ee74b8838978c7015549cb394ecb1a09f4f34579eacee418c04523d",
+   "coco_image_id": 2502,
+   "doc_category": "scientific_articles",
+   "doc_name": "1001.1447.pdf",
+   "page_no": 2,
+   "collection": "arxiv_two_columns",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 813,
+   "path": "doclaynet/PNG/3e1664f00ee74b8838978c7015549cb394ecb1a09f4f34579eacee418c04523d.png",
+   "sha256": "1ac245e64555be88a71b290185e12d1b4047323e818cfe840f07a26d49662df2",
+   "bytes": 485117,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/3e1664f00ee74b8838978c7015549cb394ecb1a09f4f34579eacee418c04523d.json",
+     "sha256": "ea5b97662d3aa4626fcc9924f8a91ec64062c32d872ba32e202b43608875c6f1",
+     "bytes": 98913
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/3e1664f00ee74b8838978c7015549cb394ecb1a09f4f34579eacee418c04523d.txt",
+     "sha256": "b7675fc4f1874344b375fdc7f0378a266734810805d047a4c8242e9444c73cb8",
+     "bytes": 4125
+    }
+   ]
+  },
+  {
+   "id": "808136b7da653a8fb3ef57db9440ae4569cde53193a5ef5a8b631f6879ce63b9",
+   "coco_image_id": 2512,
+   "doc_category": "scientific_articles",
+   "doc_name": "1001.2602.pdf",
+   "page_no": 3,
+   "collection": "arxiv_two_columns",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 301,
+   "path": "doclaynet/PNG/808136b7da653a8fb3ef57db9440ae4569cde53193a5ef5a8b631f6879ce63b9.png",
+   "sha256": "d55d5e7bd5a935ef216a8143bde8b137f0dc9a0b914777ea46d8ba03380b3308",
+   "bytes": 204426,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/808136b7da653a8fb3ef57db9440ae4569cde53193a5ef5a8b631f6879ce63b9.json",
+     "sha256": "cc8f297d6b38faf1db1ede68df192ea15643b782d4f9d95741d3fbc0e0bd71a7",
+     "bytes": 30702
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/808136b7da653a8fb3ef57db9440ae4569cde53193a5ef5a8b631f6879ce63b9.txt",
+     "sha256": "174116d203077096cec30b48fe33be0c7afec6318a42370e3cffb304f5cb7119",
+     "bytes": 1600
+    }
+   ]
+  },
+  {
+   "id": "8a232858f50157bfa9d0510665902cb2e9fc25754fcb1720598b8aad1502bb10",
+   "coco_image_id": 2514,
+   "doc_category": "scientific_articles",
+   "doc_name": "1001.0266.pdf",
+   "page_no": 8,
+   "collection": "arxiv_two_columns",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 1094,
+   "path": "doclaynet/PNG/8a232858f50157bfa9d0510665902cb2e9fc25754fcb1720598b8aad1502bb10.png",
+   "sha256": "808100162dc63c633ddd8fb4136659671cfbc86d1fbafbc020b2b68039aea511",
+   "bytes": 494640,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/8a232858f50157bfa9d0510665902cb2e9fc25754fcb1720598b8aad1502bb10.json",
+     "sha256": "0350bcb548ec06582bfb82d4c80c05b15b533511859f3a814cc6904291a44b74",
+     "bytes": 204301
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/8a232858f50157bfa9d0510665902cb2e9fc25754fcb1720598b8aad1502bb10.txt",
+     "sha256": "7d0aed2afd47c60afd3db9f657668468b2ccff0096ed172ced4dbde58242fe9b",
+     "bytes": 4525
+    }
+   ]
+  },
+  {
+   "id": "88ae9c960a24f68f3beba3249c1bc53164f8945f85c9611ee84c9c60efbc0204",
+   "coco_image_id": 2519,
+   "doc_category": "scientific_articles",
+   "doc_name": "1001.1154.pdf",
+   "page_no": 6,
+   "collection": "arxiv_two_columns",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 747,
+   "path": "doclaynet/PNG/88ae9c960a24f68f3beba3249c1bc53164f8945f85c9611ee84c9c60efbc0204.png",
+   "sha256": "a2a9c9ba7c69504b51cb6bc3b9534fd5f2e4fed64d4e03eb2ea64fb6c94b4196",
+   "bytes": 574590,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/88ae9c960a24f68f3beba3249c1bc53164f8945f85c9611ee84c9c60efbc0204.json",
+     "sha256": "b86d0c3ef8f5933d6a3683433c0d60b37ef5e09babac7e4402397b0120666245",
+     "bytes": 54838
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/88ae9c960a24f68f3beba3249c1bc53164f8945f85c9611ee84c9c60efbc0204.txt",
+     "sha256": "44ed73598f224c22096b58d201c4e4738400ef4667d191da2210f4fe0d3d8097",
+     "bytes": 4321
+    }
+   ]
+  },
+  {
+   "id": "436bddb2154aec082c7c12af1227b3192a3c0f467f230f7690ecc722be8a1be9",
+   "coco_image_id": 2555,
+   "doc_category": "scientific_articles",
+   "doc_name": "1001.0057.pdf",
+   "page_no": 5,
+   "collection": "arxiv_two_columns",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 783,
+   "path": "doclaynet/PNG/436bddb2154aec082c7c12af1227b3192a3c0f467f230f7690ecc722be8a1be9.png",
+   "sha256": "6e49dc558c7ba0f358a489958cb0de9a39c51eacb0ecd1daf599bee5373aa34e",
+   "bytes": 599073,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/436bddb2154aec082c7c12af1227b3192a3c0f467f230f7690ecc722be8a1be9.json",
+     "sha256": "be29a166f92bf9c27093cdd67c2901560a17d7208340c334dd9e57118cce7b87",
+     "bytes": 55597
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/436bddb2154aec082c7c12af1227b3192a3c0f467f230f7690ecc722be8a1be9.txt",
+     "sha256": "27fbcc24997cce0d3e97785cc47b3bb84a21abcc83353db78d61b2cd798afb5f",
+     "bytes": 4657
+    }
+   ]
+  },
+  {
+   "id": "5cda25ba81a9f989f2aedc5113f0efa103dcb3893e7ea5bc031b5cc50894d467",
+   "coco_image_id": 2648,
+   "doc_category": "scientific_articles",
+   "doc_name": "1001.3421.pdf",
+   "page_no": 3,
+   "collection": "arxiv_two_columns",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 1134,
+   "path": "doclaynet/PNG/5cda25ba81a9f989f2aedc5113f0efa103dcb3893e7ea5bc031b5cc50894d467.png",
+   "sha256": "eaf8e90ffb81023aca2cdff6e9921b67bc3a4573b0a2b205f379968b2aae16d2",
+   "bytes": 680623,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/5cda25ba81a9f989f2aedc5113f0efa103dcb3893e7ea5bc031b5cc50894d467.json",
+     "sha256": "c88c8356d24e1a0b2c46e33bb70d887015a8ef072194ac85c0153c1ff87727c8",
+     "bytes": 109239
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/5cda25ba81a9f989f2aedc5113f0efa103dcb3893e7ea5bc031b5cc50894d467.txt",
+     "sha256": "9d5fa497287235597b1c8d9be82c2b7ff8018510394a552c728c3cd3dd6fc493",
+     "bytes": 5804
+    }
+   ]
+  },
+  {
+   "id": "8ecf4e2c7a3efd5c22a9bd4328eb30c0bf27f0326e57c80bfe6b89ab8ea4ffc2",
+   "coco_image_id": 2669,
+   "doc_category": "scientific_articles",
+   "doc_name": "1001.2602.pdf",
+   "page_no": 0,
+   "collection": "arxiv_two_columns",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 856,
+   "path": "doclaynet/PNG/8ecf4e2c7a3efd5c22a9bd4328eb30c0bf27f0326e57c80bfe6b89ab8ea4ffc2.png",
+   "sha256": "e3e1368fc19f434fc502586f487a1c47149716a6d2b7f74dbd577a76b1e55713",
+   "bytes": 675489,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/8ecf4e2c7a3efd5c22a9bd4328eb30c0bf27f0326e57c80bfe6b89ab8ea4ffc2.json",
+     "sha256": "f46a6743fda14da12f81a769b17a767524911da1011225a400076cc390787387",
+     "bytes": 71783
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/8ecf4e2c7a3efd5c22a9bd4328eb30c0bf27f0326e57c80bfe6b89ab8ea4ffc2.txt",
+     "sha256": "6cfb440d821f516a60f6d3301ed0c356146e2d21b22ef9a8ae2206cb6d2d213b",
+     "bytes": 5142
+    }
+   ]
+  },
+  {
+   "id": "43097a11e3bf357a145b9f5477cddae80dad9f7f156adef76718f053f084c764",
+   "coco_image_id": 2714,
+   "doc_category": "scientific_articles",
+   "doc_name": "1001.0764.pdf",
+   "page_no": 1,
+   "collection": "arxiv_two_columns",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 1095,
+   "path": "doclaynet/PNG/43097a11e3bf357a145b9f5477cddae80dad9f7f156adef76718f053f084c764.png",
+   "sha256": "8b9cbc816837626cae74f26245245e7b6ce51ac3d5e0464ef33965ca18a91f33",
+   "bytes": 709579,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/43097a11e3bf357a145b9f5477cddae80dad9f7f156adef76718f053f084c764.json",
+     "sha256": "004321642fe846075c77201b72cd01a7b5ddef01a7fa70e186126351596b703b",
+     "bytes": 101260
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/43097a11e3bf357a145b9f5477cddae80dad9f7f156adef76718f053f084c764.txt",
+     "sha256": "96c59be607be25142655b9ea265973d143a0677b882f6992d00377bc3cbddfd5",
+     "bytes": 5990
+    }
+   ]
+  },
+  {
+   "id": "be15cbf6856f1d30373579a3a8535d9806759e8f0380b8f34097a130c3b7753f",
+   "coco_image_id": 2772,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "Botswana-constitution.pdf",
+   "page_no": 47,
+   "collection": "botswana_laws",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 654,
+   "path": "doclaynet/PNG/be15cbf6856f1d30373579a3a8535d9806759e8f0380b8f34097a130c3b7753f.png",
+   "sha256": "055089308d263ed3700f401db3463ba6ad05f3c8e48e88642fb78ec74ba7f418",
+   "bytes": 586977,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/be15cbf6856f1d30373579a3a8535d9806759e8f0380b8f34097a130c3b7753f.json",
+     "sha256": "fd19a4ea60d566d145e1ff979587578efaf74ab21294b8c9099cb6fd541fe902",
+     "bytes": 31922
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/be15cbf6856f1d30373579a3a8535d9806759e8f0380b8f34097a130c3b7753f.txt",
+     "sha256": "25e1115fc6a0d1a1839ed644e08cc48e6f08ed61c058847d0a77e0df159155a3",
+     "bytes": 3734
+    }
+   ]
+  },
+  {
+   "id": "6b3dabab2451021cc9e488d1dfc9ad4c53c772f15548cfe8b84db3690d801610",
+   "coco_image_id": 2777,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "Botswana-constitution.pdf",
+   "page_no": 12,
+   "collection": "botswana_laws",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 673,
+   "path": "doclaynet/PNG/6b3dabab2451021cc9e488d1dfc9ad4c53c772f15548cfe8b84db3690d801610.png",
+   "sha256": "0c0c6b06c703d7b57f9dab661eb00c92843e6afba13e3ae493419108191af3f9",
+   "bytes": 593778,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/6b3dabab2451021cc9e488d1dfc9ad4c53c772f15548cfe8b84db3690d801610.json",
+     "sha256": "ddc5d7850db5853d33f19e38e4829dbc2b3e7b00e886c24fd81c9913e44772a3",
+     "bytes": 29434
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/6b3dabab2451021cc9e488d1dfc9ad4c53c772f15548cfe8b84db3690d801610.txt",
+     "sha256": "af3363106bfe927aba555947d204101e76f3876046364ae65af4eb999cab51d7",
+     "bytes": 3835
+    }
+   ]
+  },
+  {
+   "id": "1861e2c21fd2ef226712b57067a90a388a1ecf045e2e387bd04dbce4673414af",
+   "coco_image_id": 2797,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "Botswana-constitution.pdf",
+   "page_no": 44,
+   "collection": "botswana_laws",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 608,
+   "path": "doclaynet/PNG/1861e2c21fd2ef226712b57067a90a388a1ecf045e2e387bd04dbce4673414af.png",
+   "sha256": "575411b6b2920dc9be1cc509ab59bb55f316d5dcbed88f3a0e4665488db4f2ba",
+   "bytes": 539195,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/1861e2c21fd2ef226712b57067a90a388a1ecf045e2e387bd04dbce4673414af.json",
+     "sha256": "67e75c00b89d2c1a543059eec65f357d74572bc99816ce2a686363d1751894dc",
+     "bytes": 31378
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/1861e2c21fd2ef226712b57067a90a388a1ecf045e2e387bd04dbce4673414af.txt",
+     "sha256": "b533443d3cab17cc1548456b23987e5b99a9e7ff710f27e16c288cff2529456c",
+     "bytes": 3382
+    }
+   ]
+  },
+  {
+   "id": "2c1c15831215655687bf02f1bdb282dcaf74d359c5caf4c4e209fd41787da5df",
+   "coco_image_id": 2814,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "Botswana-constitution.pdf",
+   "page_no": 40,
+   "collection": "botswana_laws",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 753,
+   "path": "doclaynet/PNG/2c1c15831215655687bf02f1bdb282dcaf74d359c5caf4c4e209fd41787da5df.png",
+   "sha256": "0afb15a9d877d1386f5d9b64ee65a1a75f5dda34299b66822e70d716d6331036",
+   "bytes": 627298,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/2c1c15831215655687bf02f1bdb282dcaf74d359c5caf4c4e209fd41787da5df.json",
+     "sha256": "86d86edc23a88229de88e7979b0c4169fe6dfe8d14b7cfe462631cce866029a0",
+     "bytes": 26748
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/2c1c15831215655687bf02f1bdb282dcaf74d359c5caf4c4e209fd41787da5df.txt",
+     "sha256": "2c911dd1ac435eff9b561ce3ef42afd368232a59af0fbcbc384130a7caa24c76",
+     "bytes": 4039
+    }
+   ]
+  },
+  {
+   "id": "59478c312dd074f854bc7cd28841476573cdd2fc712567ee0148ee93f131d569",
+   "coco_image_id": 2854,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-Draft contract.pdf",
+   "page_no": 14,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 387,
+   "path": "doclaynet/PNG/59478c312dd074f854bc7cd28841476573cdd2fc712567ee0148ee93f131d569.png",
+   "sha256": "9751bfcff160167deb3c546da66366e0332632f6316b814c444f415df29c9ffd",
+   "bytes": 387817,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/59478c312dd074f854bc7cd28841476573cdd2fc712567ee0148ee93f131d569.json",
+     "sha256": "9d7d1cef1680cc37738df53a7f833b11984e46a4750b45ea69bc2f9dfa6002ca",
+     "bytes": 31354
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/59478c312dd074f854bc7cd28841476573cdd2fc712567ee0148ee93f131d569.txt",
+     "sha256": "4d89c145a930fdd887b2bcf85ed21da20deb2be3922c8dddedc368927f242c15",
+     "bytes": 2482
+    }
+   ]
+  },
+  {
+   "id": "1d0ba97da7edca431bcde8c5f88b8f216c0e4ef9efd2ec098994142d707ac1a2",
+   "coco_image_id": 2868,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-Draft contract.pdf",
+   "page_no": 6,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 369,
+   "path": "doclaynet/PNG/1d0ba97da7edca431bcde8c5f88b8f216c0e4ef9efd2ec098994142d707ac1a2.png",
+   "sha256": "1a9a550bea7354f7be8c4ef22cdaaa5aa38bc989ef4464921f50d122ab1edccc",
+   "bytes": 355899,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/1d0ba97da7edca431bcde8c5f88b8f216c0e4ef9efd2ec098994142d707ac1a2.json",
+     "sha256": "12a94dd57189370a17c4798cd2ad48442261ab52541e8e235529ac4254196c40",
+     "bytes": 32484
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/1d0ba97da7edca431bcde8c5f88b8f216c0e4ef9efd2ec098994142d707ac1a2.txt",
+     "sha256": "3495b614f6eb8736333a64733c076d33edd5b527f990caf4c03097514a4ac697",
+     "bytes": 2281
+    }
+   ]
+  },
+  {
+   "id": "acf2b9d312890fd931e0522158c2fed4278ca8a256122e79ac28c814086f3ba7",
+   "coco_image_id": 2882,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-ECHA2020_666_Tender Specifications_002.pdf",
+   "page_no": 10,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 493,
+   "path": "doclaynet/PNG/acf2b9d312890fd931e0522158c2fed4278ca8a256122e79ac28c814086f3ba7.png",
+   "sha256": "1c6e030ccd023bbd81740e6d7c4d24ccb303f6a6e5fce06930b0c8777bf60e72",
+   "bytes": 450593,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/acf2b9d312890fd931e0522158c2fed4278ca8a256122e79ac28c814086f3ba7.json",
+     "sha256": "9f2015caa9bb7c2146b971676bf9bf01bdab12e30e0dbd99ecd1d9d71505f453",
+     "bytes": 17562
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/acf2b9d312890fd931e0522158c2fed4278ca8a256122e79ac28c814086f3ba7.txt",
+     "sha256": "94b03ba451a1496f3ff308e3e37f2311e0752b41e7fc416f51a203a2708ef466",
+     "bytes": 3040
+    }
+   ]
+  },
+  {
+   "id": "5d697e7c25b0bc27971f16ada688c6a4705cc2b005bc94e3b41c6ce0ebba1620",
+   "coco_image_id": 2898,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-ECHA2020_666_Tender Specifications_002.pdf",
+   "page_no": 13,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 522,
+   "path": "doclaynet/PNG/5d697e7c25b0bc27971f16ada688c6a4705cc2b005bc94e3b41c6ce0ebba1620.png",
+   "sha256": "028de46ec18688426e38d030745b572a6561a1b567521f5fa8cdeac6a5e58d1b",
+   "bytes": 483491,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/5d697e7c25b0bc27971f16ada688c6a4705cc2b005bc94e3b41c6ce0ebba1620.json",
+     "sha256": "e3f5b245afbe737f671eb61c35f68c5f56b4483fd7ac205928bfba327c793540",
+     "bytes": 27708
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/5d697e7c25b0bc27971f16ada688c6a4705cc2b005bc94e3b41c6ce0ebba1620.txt",
+     "sha256": "ebbfedce72f541f353a0ecf98517b947e6e2fac8daad4b71c1ef6f0437a6b440",
+     "bytes": 3231
+    }
+   ]
+  },
+  {
+   "id": "99ab5c249406890382fc9e103bd9b01bae2960146872e1be19a4ad9eefa7dd54",
+   "coco_image_id": 2912,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-ECHA2020_666_Tender Specifications_002.pdf",
+   "page_no": 40,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 372,
+   "path": "doclaynet/PNG/99ab5c249406890382fc9e103bd9b01bae2960146872e1be19a4ad9eefa7dd54.png",
+   "sha256": "7b479614148681ddb1b1a0cda668c5b5658d7ee64fcfa44eaf7e89a5abd2c9a7",
+   "bytes": 342434,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/99ab5c249406890382fc9e103bd9b01bae2960146872e1be19a4ad9eefa7dd54.json",
+     "sha256": "002d51910c0c7e3ead9273922b38d6f5fe8d8d5f8ee3675be2e91dbb30b6cdc1",
+     "bytes": 20644
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/99ab5c249406890382fc9e103bd9b01bae2960146872e1be19a4ad9eefa7dd54.txt",
+     "sha256": "3f914c7f8ad965dd5844cc01e05c61dd43b986992ee1ff4034d986a4645f1c05",
+     "bytes": 2157
+    }
+   ]
+  },
+  {
+   "id": "5bfefca1a91d10a3bf9f18e8eeafc92c535139f2a8700a447674311728135e22",
+   "coco_image_id": 2917,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-ECHA2020_666_Tender Specifications_002.pdf",
+   "page_no": 49,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 121,
+   "path": "doclaynet/PNG/5bfefca1a91d10a3bf9f18e8eeafc92c535139f2a8700a447674311728135e22.png",
+   "sha256": "69c4e5cdce2da74523f4533e86349262c91669789c851b14b7dd24e86bc7a59f",
+   "bytes": 161453,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/5bfefca1a91d10a3bf9f18e8eeafc92c535139f2a8700a447674311728135e22.json",
+     "sha256": "f39fefd2be974ac7fba2856734b2190d2449cf54302cdb174c38c21517d9d303",
+     "bytes": 24688
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/5bfefca1a91d10a3bf9f18e8eeafc92c535139f2a8700a447674311728135e22.txt",
+     "sha256": "5abea46acf38ca1f27b0ad00ecabc2694a2dfbcfc23cd84caa6010c4fa20bf98",
+     "bytes": 886
+    }
+   ]
+  },
+  {
+   "id": "f80f080c514f8bf0f50b2449e28dfd7e86d197cebc213a6245cf859823a2bf0f",
+   "coco_image_id": 2923,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-Procurement Document 3 - General Administrative And Submission Clauses (GASC).pdf",
+   "page_no": 11,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 452,
+   "path": "doclaynet/PNG/f80f080c514f8bf0f50b2449e28dfd7e86d197cebc213a6245cf859823a2bf0f.png",
+   "sha256": "c0ce4a1c147f0d5ac6c6cfcdce7f3854b93a2f01c1b853bf6182eb1fb65a827f",
+   "bytes": 481492,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/f80f080c514f8bf0f50b2449e28dfd7e86d197cebc213a6245cf859823a2bf0f.json",
+     "sha256": "0050f221f6152f75f06066447659ea64ffbf267c6a9739687b42f28cf9d8e90c",
+     "bytes": 17597
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/f80f080c514f8bf0f50b2449e28dfd7e86d197cebc213a6245cf859823a2bf0f.txt",
+     "sha256": "01cce4c37df4dfae0a61b3ededc60f52d0a5d774ebf84ee493a0721765721d94",
+     "bytes": 2830
+    }
+   ]
+  },
+  {
+   "id": "a60395ec8d0204c10ca6867fec9bea2a4217ff9865abca9a304cffaeb485a91f",
+   "coco_image_id": 2927,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-ECHA2020_666_Tender Specifications_002.pdf",
+   "page_no": 38,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 375,
+   "path": "doclaynet/PNG/a60395ec8d0204c10ca6867fec9bea2a4217ff9865abca9a304cffaeb485a91f.png",
+   "sha256": "a0b5d5b825e0d5d74e9493c1f8a8d4d46da98f21f398984f18b3acd852d0ffd8",
+   "bytes": 373431,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/a60395ec8d0204c10ca6867fec9bea2a4217ff9865abca9a304cffaeb485a91f.json",
+     "sha256": "65668f8986f9abc7411a66e7604515e4e3c10295ff62f2a6d7fdc40055aec3f1",
+     "bytes": 18867
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/a60395ec8d0204c10ca6867fec9bea2a4217ff9865abca9a304cffaeb485a91f.txt",
+     "sha256": "62cbdbc13b6d7563d8d90a97661b939be200cf1c87110f6d304104058c62d4bf",
+     "bytes": 2360
+    }
+   ]
+  },
+  {
+   "id": "fa7dd7cdc5be2be749e744147bdc5cae983a94fade4735ca2525b62db10671e5",
+   "coco_image_id": 2970,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-ECHA2020_666_Tender Specifications_002.pdf",
+   "page_no": 9,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 529,
+   "path": "doclaynet/PNG/fa7dd7cdc5be2be749e744147bdc5cae983a94fade4735ca2525b62db10671e5.png",
+   "sha256": "480d336d0dfa9c2f99be7ab12866084a49aa41f9c1e39b426ba23977e3d07175",
+   "bytes": 501423,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/fa7dd7cdc5be2be749e744147bdc5cae983a94fade4735ca2525b62db10671e5.json",
+     "sha256": "259998180a284343446c60bb7ab0a5e081dedcb69f1dbba598ec6464668d6427",
+     "bytes": 21730
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/fa7dd7cdc5be2be749e744147bdc5cae983a94fade4735ca2525b62db10671e5.txt",
+     "sha256": "bd6b2443dede2b7cf74666c3e99654ee46278d9783b1d301e35087877ed035f6",
+     "bytes": 3166
+    }
+   ]
+  },
+  {
+   "id": "4d8a9aa1cb4a706d963be86c94fc9af385327b3a958c67869a682db6ee69ec5c",
+   "coco_image_id": 3005,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-Draft FWC for services 0142.pdf",
+   "page_no": 0,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 347,
+   "path": "doclaynet/PNG/4d8a9aa1cb4a706d963be86c94fc9af385327b3a958c67869a682db6ee69ec5c.png",
+   "sha256": "97ba70ba728317f613062efb986e1c51604c3131fd84711fbe2aa7c5032a0627",
+   "bytes": 336036,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/4d8a9aa1cb4a706d963be86c94fc9af385327b3a958c67869a682db6ee69ec5c.json",
+     "sha256": "c8315fe00cd3d4bef2f45539ec212ad277b47c0029d22636959fd2182b58280e",
+     "bytes": 22115
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/4d8a9aa1cb4a706d963be86c94fc9af385327b3a958c67869a682db6ee69ec5c.txt",
+     "sha256": "54d8af9e724e8c17b5ba38b5e9c934a0d41b965b465784d1bbd4d667471c015f",
+     "bytes": 2135
+    }
+   ]
+  },
+  {
+   "id": "eaf28e2a92c47e9682d6ce8c5500b69a66bfed5ca09458c6732b10c4c0c1f682",
+   "coco_image_id": 3012,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-Draft contract.pdf",
+   "page_no": 12,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 367,
+   "path": "doclaynet/PNG/eaf28e2a92c47e9682d6ce8c5500b69a66bfed5ca09458c6732b10c4c0c1f682.png",
+   "sha256": "6cd03e53e95f43973ab1755391c7311bc56587b1a2145c4ab000010da58e6580",
+   "bytes": 363068,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/eaf28e2a92c47e9682d6ce8c5500b69a66bfed5ca09458c6732b10c4c0c1f682.json",
+     "sha256": "e89d96ae4c12218063e96fd6fc20330d56167acc88c00619b9da8e3642eed758",
+     "bytes": 36455
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/eaf28e2a92c47e9682d6ce8c5500b69a66bfed5ca09458c6732b10c4c0c1f682.txt",
+     "sha256": "c2e4aab1ab0c70f99bce5efb5d56e89c3360747e240f74f682fb95baac4ca333",
+     "bytes": 2346
+    }
+   ]
+  },
+  {
+   "id": "8f6821dc8bd42373ca221c4add6db4e11baaf85196ad08593be172419b0a9c2d",
+   "coco_image_id": 3014,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-Draft contract.pdf",
+   "page_no": 7,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 202,
+   "path": "doclaynet/PNG/8f6821dc8bd42373ca221c4add6db4e11baaf85196ad08593be172419b0a9c2d.png",
+   "sha256": "7af0f07ada4f9e6bd5b4a49ee5f569a8f92463bff074be894c6052fb5217966d",
+   "bytes": 225994,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/8f6821dc8bd42373ca221c4add6db4e11baaf85196ad08593be172419b0a9c2d.json",
+     "sha256": "5a5cafdf74d86781f15c399050b26bc6d2b27a90b0c6814deb7f871446d3fad3",
+     "bytes": 17874
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/8f6821dc8bd42373ca221c4add6db4e11baaf85196ad08593be172419b0a9c2d.txt",
+     "sha256": "b171a9c3ac445df4a7092c646cd238b1e8912aece5c82b00332c37237332f674",
+     "bytes": 1309
+    }
+   ]
+  },
+  {
+   "id": "fd7335980c2c7ba7f54e3ac3e2818b900a8fa63b659f48df8b7c1f074f11231f",
+   "coco_image_id": 3023,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-Draft FWC for services 0142.pdf",
+   "page_no": 30,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 356,
+   "path": "doclaynet/PNG/fd7335980c2c7ba7f54e3ac3e2818b900a8fa63b659f48df8b7c1f074f11231f.png",
+   "sha256": "524e1bf8065985f8c456164e8105b73269ec8a34553cea30560c5a9b473242bf",
+   "bytes": 340097,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/fd7335980c2c7ba7f54e3ac3e2818b900a8fa63b659f48df8b7c1f074f11231f.json",
+     "sha256": "f35f837d10a1eefbb86178258d0b6bb031058ec5bba5ee9db86191c1416862bb",
+     "bytes": 13730
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/fd7335980c2c7ba7f54e3ac3e2818b900a8fa63b659f48df8b7c1f074f11231f.txt",
+     "sha256": "7968278b6db98fe74635fd480277eaa019832f370dd4e60b552c8a5c339d277c",
+     "bytes": 2243
+    }
+   ]
+  },
+  {
+   "id": "807cbd78434cac98cfba916e9eb10f1ffe07f4a3a2bafe963b057c1c74701ce6",
+   "coco_image_id": 3036,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-Draft FWC for services 0142.pdf",
+   "page_no": 24,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 480,
+   "path": "doclaynet/PNG/807cbd78434cac98cfba916e9eb10f1ffe07f4a3a2bafe963b057c1c74701ce6.png",
+   "sha256": "e345cbfb40b5a054538dab5a671bdd3633852b01f316c5759eb26ab449a2983b",
+   "bytes": 422238,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/807cbd78434cac98cfba916e9eb10f1ffe07f4a3a2bafe963b057c1c74701ce6.json",
+     "sha256": "3a8c0edc708d00bafbcbd01cb9a740945c7b62f983b2d63bb724f54f525f2f1b",
+     "bytes": 22673
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/807cbd78434cac98cfba916e9eb10f1ffe07f4a3a2bafe963b057c1c74701ce6.txt",
+     "sha256": "b413df4a56bed9d04e06b3553b3c2f7a4d7f42497f903fb534d19be63c3388ea",
+     "bytes": 2948
+    }
+   ]
+  },
+  {
+   "id": "64d2584276761a2d2b4060fbd39d10fbb674e4405def325d3d23bbb147d2914e",
+   "coco_image_id": 3038,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-Draft contract.pdf",
+   "page_no": 4,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 141,
+   "path": "doclaynet/PNG/64d2584276761a2d2b4060fbd39d10fbb674e4405def325d3d23bbb147d2914e.png",
+   "sha256": "fbd31fa40600b6378eb868c32d42b8461d49db9dd463848be902f5623fc60088",
+   "bytes": 172809,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/64d2584276761a2d2b4060fbd39d10fbb674e4405def325d3d23bbb147d2914e.json",
+     "sha256": "0c06439400cfe51d087b240b0e910959f99a242e1a1aabc454e8dd354d79418b",
+     "bytes": 8880
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/64d2584276761a2d2b4060fbd39d10fbb674e4405def325d3d23bbb147d2914e.txt",
+     "sha256": "56f045b79b4ce0af5a771d945f4765687d5cdb4f68ae71f5dd3f6c07ff70f330",
+     "bytes": 2410
+    }
+   ]
+  },
+  {
+   "id": "08d3c1c78cdcdf1fb34bad7033bfd469200a874329d74eaa644131edaa6eda28",
+   "coco_image_id": 3057,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-Procurement Document 3 - General Administrative And Submission Clauses (GASC).pdf",
+   "page_no": 1,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 211,
+   "path": "doclaynet/PNG/08d3c1c78cdcdf1fb34bad7033bfd469200a874329d74eaa644131edaa6eda28.png",
+   "sha256": "fb902140f396c06bb59c9cb02f31d8b57c7d39c45621f821493cc7cd61ebfd23",
+   "bytes": 290918,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/08d3c1c78cdcdf1fb34bad7033bfd469200a874329d74eaa644131edaa6eda28.json",
+     "sha256": "f0fa6ad2f4cd4dfb1eaa15ab537509fc1e15732bdd34caa2ec2e991fd115e30d",
+     "bytes": 21835
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/08d3c1c78cdcdf1fb34bad7033bfd469200a874329d74eaa644131edaa6eda28.txt",
+     "sha256": "4aec91fa9dde60d6c6e08e97efdcccf06cd56dae942496313c59f8af5d22027a",
+     "bytes": 4855
+    }
+   ]
+  },
+  {
+   "id": "13a1c43f949ba144d6239926f199e3e743902060aae985d8c3bc710523f80805",
+   "coco_image_id": 3067,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-Draft contract.pdf",
+   "page_no": 8,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 196,
+   "path": "doclaynet/PNG/13a1c43f949ba144d6239926f199e3e743902060aae985d8c3bc710523f80805.png",
+   "sha256": "a5144f7d638ba141ad203bca695536967da97424822b31c8b0510a6a3f4d3aa4",
+   "bytes": 208134,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/13a1c43f949ba144d6239926f199e3e743902060aae985d8c3bc710523f80805.json",
+     "sha256": "012fb2bbf7b2cf56caf3164cb697c2eede0baae61e7f830063012fdbaa72207a",
+     "bytes": 14526
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/13a1c43f949ba144d6239926f199e3e743902060aae985d8c3bc710523f80805.txt",
+     "sha256": "04667e7ed04f19801b6b77225b9bf273b6a34380bda16d3655d9faf2a2c9d842",
+     "bytes": 1272
+    }
+   ]
+  },
+  {
+   "id": "c21ae1ba4e0e9e257620aaf2aea31158606bedd12e8ba7f6078f8786f53f2c82",
+   "coco_image_id": 3086,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-ECHA2020_666_Tender Specifications_002.pdf",
+   "page_no": 46,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 169,
+   "path": "doclaynet/PNG/c21ae1ba4e0e9e257620aaf2aea31158606bedd12e8ba7f6078f8786f53f2c82.png",
+   "sha256": "bf1c4c7e7c1dc081240041604b4856803ed405e120750854a8a01b51ee79f25f",
+   "bytes": 183501,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/c21ae1ba4e0e9e257620aaf2aea31158606bedd12e8ba7f6078f8786f53f2c82.json",
+     "sha256": "c9d4af37cfae4691334a81b6fc8294c575af6fc209040b242728eaf21e3116c2",
+     "bytes": 16097
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/c21ae1ba4e0e9e257620aaf2aea31158606bedd12e8ba7f6078f8786f53f2c82.txt",
+     "sha256": "30c382ab9b0b473a51e4842906357d437a5ce1b5e635b37082e025ca130abb25",
+     "bytes": 1064
+    }
+   ]
+  },
+  {
+   "id": "a281f6507ee45fee5bf3326231824c8db05582618688c11ef043e614308fb6e3",
+   "coco_image_id": 3087,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-Draft FWC for services 0142.pdf",
+   "page_no": 13,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 533,
+   "path": "doclaynet/PNG/a281f6507ee45fee5bf3326231824c8db05582618688c11ef043e614308fb6e3.png",
+   "sha256": "8fb4188d1bf75edc0599e1b542b433ba5fb39a093768261169d5437f21fe5cab",
+   "bytes": 477652,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/a281f6507ee45fee5bf3326231824c8db05582618688c11ef043e614308fb6e3.json",
+     "sha256": "60b14378bd2eb3f8083c95ded04cd6e1af6f62aececbe36f6b3500e85382840f",
+     "bytes": 22031
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/a281f6507ee45fee5bf3326231824c8db05582618688c11ef043e614308fb6e3.txt",
+     "sha256": "d91989ac7a99e817010c618df7834fef257fb5579d2cda6e6cb5db9f9ef9129f",
+     "bytes": 3440
+    }
+   ]
+  },
+  {
+   "id": "5f9484d8d6f2739a3874110d7636d31f2080a6850635984e87d5fb959a0f55fa",
+   "coco_image_id": 3096,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-AA-000799-002-D-01_TACONT draft.pdf",
+   "page_no": 3,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 638,
+   "path": "doclaynet/PNG/5f9484d8d6f2739a3874110d7636d31f2080a6850635984e87d5fb959a0f55fa.png",
+   "sha256": "f29f0ecd033545b66fd4120bbfb26b1faf77aec038718039e2173dde0510256a",
+   "bytes": 607301,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/5f9484d8d6f2739a3874110d7636d31f2080a6850635984e87d5fb959a0f55fa.json",
+     "sha256": "6bf385580e59fbe2e72a60b2cb41aebd56068039d6bef7271db0b031ade725f2",
+     "bytes": 20673
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/5f9484d8d6f2739a3874110d7636d31f2080a6850635984e87d5fb959a0f55fa.txt",
+     "sha256": "37104d6c685f8d33c6799927d3b4ab8424c0373a7d75bd29577cf971ad633c51",
+     "bytes": 4107
+    }
+   ]
+  },
+  {
+   "id": "8fc58c6061fbe35188ea9e7591894af0d153593a5ba407fe31198cd2ec581bea",
+   "coco_image_id": 3099,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-ECHA2020_666_Tender Specifications_002.pdf",
+   "page_no": 39,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 320,
+   "path": "doclaynet/PNG/8fc58c6061fbe35188ea9e7591894af0d153593a5ba407fe31198cd2ec581bea.png",
+   "sha256": "5a99fac14766746ef80b8556681ac30e2ef1c14ed8b7fc93ae991b6f275a73c7",
+   "bytes": 332682,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/8fc58c6061fbe35188ea9e7591894af0d153593a5ba407fe31198cd2ec581bea.json",
+     "sha256": "80d5532c9da069ec06fa5c850f09270c6ccf60c6ad0f1b158fc3ded3fcf6790e",
+     "bytes": 39437
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/8fc58c6061fbe35188ea9e7591894af0d153593a5ba407fe31198cd2ec581bea.txt",
+     "sha256": "c35b61e76127307325765d836d277b47643c6ba385df5d9ddb2d8bb51b36c8dc",
+     "bytes": 1952
+    }
+   ]
+  },
+  {
+   "id": "a59cc931dad74d3a93f32ef1da9334c0568a6b26dfe25afc50599def13b2e911",
+   "coco_image_id": 3115,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-ECHA2020_666_Tender Specifications_002.pdf",
+   "page_no": 43,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 551,
+   "path": "doclaynet/PNG/a59cc931dad74d3a93f32ef1da9334c0568a6b26dfe25afc50599def13b2e911.png",
+   "sha256": "90adf6f61636b10b42fab0d7db85c3edf5b49d9a4d2872b61a4942a4ad2040c1",
+   "bytes": 507493,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/a59cc931dad74d3a93f32ef1da9334c0568a6b26dfe25afc50599def13b2e911.json",
+     "sha256": "66539d4614a3239deaa8d3b68175b22c1eac600955382d3855e454f4d088926b",
+     "bytes": 18250
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/a59cc931dad74d3a93f32ef1da9334c0568a6b26dfe25afc50599def13b2e911.txt",
+     "sha256": "236c9735151d0fed9b78e516914fc1d26b5b63c626dcddea4aa61fdc57fde791",
+     "bytes": 3441
+    }
+   ]
+  },
+  {
+   "id": "36f49ef1c433eec49533e1e01e2db6cd5cb60d0aeaf500987ad01411d9fd8395",
+   "coco_image_id": 3140,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-c4l tenderform en.pdf",
+   "page_no": 8,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 132,
+   "path": "doclaynet/PNG/36f49ef1c433eec49533e1e01e2db6cd5cb60d0aeaf500987ad01411d9fd8395.png",
+   "sha256": "5568a3eea31389a2be3b7598e7bff63a4ea0b68bb08506fb437721e4bf7d00c4",
+   "bytes": 138431,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/36f49ef1c433eec49533e1e01e2db6cd5cb60d0aeaf500987ad01411d9fd8395.json",
+     "sha256": "7eab1f24d853172333c46f02a5c2c14118e119c793183963ab8c92eaa4b595d9",
+     "bytes": 17094
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/36f49ef1c433eec49533e1e01e2db6cd5cb60d0aeaf500987ad01411d9fd8395.txt",
+     "sha256": "f7f6db51bc54328e2229a366712a563b0d8469d5dd040622dab208da5bcfb557",
+     "bytes": 1010
+    }
+   ]
+  },
+  {
+   "id": "bc9e4833c1f9a9c91f7ef6c1bb6452a06be2e33913b78d0f5c1de18dbb19f14e",
+   "coco_image_id": 3163,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-Draft contract.pdf",
+   "page_no": 23,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 335,
+   "path": "doclaynet/PNG/bc9e4833c1f9a9c91f7ef6c1bb6452a06be2e33913b78d0f5c1de18dbb19f14e.png",
+   "sha256": "46a3e082a2d103a92b60c99b367fd15a0735b4042bd1cea0b1b866abe33cadaf",
+   "bytes": 352824,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/bc9e4833c1f9a9c91f7ef6c1bb6452a06be2e33913b78d0f5c1de18dbb19f14e.json",
+     "sha256": "c32bc0a974da3e976e31b783adaa1061d1cab00dd5ad45f99c9766663bf8f065",
+     "bytes": 36904
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/bc9e4833c1f9a9c91f7ef6c1bb6452a06be2e33913b78d0f5c1de18dbb19f14e.txt",
+     "sha256": "f5b037de3499ed4861312f901db31651d300cac7fc662760148ca14c240f7ecf",
+     "bytes": 2215
+    }
+   ]
+  },
+  {
+   "id": "e5d28d650563176e9cf5b1fc27d9d6312005aef444e8a723460fc0e46eea053a",
+   "coco_image_id": 3164,
+   "doc_category": "government_tenders",
+   "doc_name": "EN-01. Invitation to Tender e-submission_F-COD-20-T03.pdf",
+   "page_no": 0,
+   "collection": "eu_tenders",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 391,
+   "path": "doclaynet/PNG/e5d28d650563176e9cf5b1fc27d9d6312005aef444e8a723460fc0e46eea053a.png",
+   "sha256": "7fb5522217c9164ff36a3cadbedc08906db794d73b92fd728d7ab67b5c08f350",
+   "bytes": 433637,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/e5d28d650563176e9cf5b1fc27d9d6312005aef444e8a723460fc0e46eea053a.json",
+     "sha256": "39a24cf6dd3151f344a76a79fec68ddffec4b8beeb4f434fe357b1aa778910e1",
+     "bytes": 15509
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/e5d28d650563176e9cf5b1fc27d9d6312005aef444e8a723460fc0e46eea053a.txt",
+     "sha256": "c806ee46139cf8b981f8d6e3ddb24c9182b3623c5f0497a63b77007a7f61a599",
+     "bytes": 2904
+    }
+   ]
+  },
+  {
+   "id": "4c0e832a7ca2cce9882f4c42de914e85fb6db13e0ac21977720a70b304a30e74",
+   "coco_image_id": 3178,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "00-80T-80.pdf",
+   "page_no": 142,
+   "collection": "faa_regulations",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 646,
+   "path": "doclaynet/PNG/4c0e832a7ca2cce9882f4c42de914e85fb6db13e0ac21977720a70b304a30e74.png",
+   "sha256": "c9eea49d1d35bf7640c6511cc832498c16d3165c119bc9ea89c7fb9b52d42192",
+   "bytes": 715281,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/4c0e832a7ca2cce9882f4c42de914e85fb6db13e0ac21977720a70b304a30e74.json",
+     "sha256": "5897d762ad07953e677a0e8c120ae1bdada336324f8f32d24de8f0faba146c84",
+     "bytes": 38754
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/4c0e832a7ca2cce9882f4c42de914e85fb6db13e0ac21977720a70b304a30e74.txt",
+     "sha256": "da1c344b5b532862c37fa9f95d73c25fd6dfb231088d694eac77eaf284dd4c11",
+     "bytes": 4090
+    }
+   ]
+  },
+  {
+   "id": "3f951002c246f9c47b0f817c5d44b542e9961ef15a8a0a670475e5763467bc18",
+   "coco_image_id": 3269,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "00-80T-80.pdf",
+   "page_no": 320,
+   "collection": "faa_regulations",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 614,
+   "path": "doclaynet/PNG/3f951002c246f9c47b0f817c5d44b542e9961ef15a8a0a670475e5763467bc18.png",
+   "sha256": "099a86b809b849573e1b7b6f45699611af808dff0ebbff65f32e86843a17df28",
+   "bytes": 645494,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/3f951002c246f9c47b0f817c5d44b542e9961ef15a8a0a670475e5763467bc18.json",
+     "sha256": "4a2121642e48cb5335c2313f1817dd0d33ab14bbedd674109bb34eec8423864a",
+     "bytes": 34349
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/3f951002c246f9c47b0f817c5d44b542e9961ef15a8a0a670475e5763467bc18.txt",
+     "sha256": "b79d167f7587b6547cd895be7e3f84147d939475b3d4af380335e0fb4d06ef29",
+     "bytes": 3642
+    }
+   ]
+  },
+  {
+   "id": "ad3416790e2f3533944f09eb353c4f8f7713af0ba0c254bb0b122a3a94b4592b",
+   "coco_image_id": 3300,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "00-80T-80.pdf",
+   "page_no": 113,
+   "collection": "faa_regulations",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 570,
+   "path": "doclaynet/PNG/ad3416790e2f3533944f09eb353c4f8f7713af0ba0c254bb0b122a3a94b4592b.png",
+   "sha256": "b990a0f407259748357eb586af950186a4d127465adce7973529a474cc5858c3",
+   "bytes": 611268,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/ad3416790e2f3533944f09eb353c4f8f7713af0ba0c254bb0b122a3a94b4592b.json",
+     "sha256": "efb74b60a1d6bcbd280d2f34719e3a6789502e7bed3b4929be3baa6726545d4a",
+     "bytes": 32648
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/ad3416790e2f3533944f09eb353c4f8f7713af0ba0c254bb0b122a3a94b4592b.txt",
+     "sha256": "0f3e75c7a9885f590bca0ddb4d73c29abef8840271fdca0d14f4e417efd9d658",
+     "bytes": 3472
+    }
+   ]
+  },
+  {
+   "id": "a95967aad760d0fea6c2b39ba40d7f55abeccbc7dbe06206a2d32a6b0e485c0f",
+   "coco_image_id": 3445,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "00-80T-80.pdf",
+   "page_no": 126,
+   "collection": "faa_regulations",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 657,
+   "path": "doclaynet/PNG/a95967aad760d0fea6c2b39ba40d7f55abeccbc7dbe06206a2d32a6b0e485c0f.png",
+   "sha256": "f0d52cb1fc3457e2fb4fa6d0361a92503ec4dde67a89fb54681a751cb935708b",
+   "bytes": 679516,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/a95967aad760d0fea6c2b39ba40d7f55abeccbc7dbe06206a2d32a6b0e485c0f.json",
+     "sha256": "90b1ebaaa06ad822220eb290c199a7b015f920c587412410eda1711b7d46b8cd",
+     "bytes": 36588
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/a95967aad760d0fea6c2b39ba40d7f55abeccbc7dbe06206a2d32a6b0e485c0f.txt",
+     "sha256": "fadefa7b6878fbced203e898d4e51481fcc6f337dd9d6e4d5ee2daa52af46964",
+     "bytes": 4056
+    }
+   ]
+  },
+  {
+   "id": "d280350db42e4861e3a708cd74aaa2aa8cbc27238be5b5ddcb083641ecfc41ed",
+   "coco_image_id": 3462,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "00-80T-80.pdf",
+   "page_no": 304,
+   "collection": "faa_regulations",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 671,
+   "path": "doclaynet/PNG/d280350db42e4861e3a708cd74aaa2aa8cbc27238be5b5ddcb083641ecfc41ed.png",
+   "sha256": "aae4717e4b93910d94681c7089da563c0cade2514ce27c5dbca167ba64c39f97",
+   "bytes": 709563,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/d280350db42e4861e3a708cd74aaa2aa8cbc27238be5b5ddcb083641ecfc41ed.json",
+     "sha256": "e91fd36470b89360c04755014fdf4690ac10b477c58ea63dfd992d99eb42c102",
+     "bytes": 37220
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/d280350db42e4861e3a708cd74aaa2aa8cbc27238be5b5ddcb083641ecfc41ed.txt",
+     "sha256": "1fd0df673665d4e63bf8430570bdbd70f8541ddaf5ee091e94f71aba332bd22f",
+     "bytes": 4208
+    }
+   ]
+  },
+  {
+   "id": "dbd3cc8963e5b69526f3cc374aa412012eb82195dba72448743ae4878693e7cc",
+   "coco_image_id": 3522,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "00-80T-80.pdf",
+   "page_no": 425,
+   "collection": "faa_regulations",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 710,
+   "path": "doclaynet/PNG/dbd3cc8963e5b69526f3cc374aa412012eb82195dba72448743ae4878693e7cc.png",
+   "sha256": "eeee2b265a23a53e977192a00e52003acbf1f31b20aeda757ac7cf91c39fb4cd",
+   "bytes": 696463,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/dbd3cc8963e5b69526f3cc374aa412012eb82195dba72448743ae4878693e7cc.json",
+     "sha256": "c7c8108651c85b793fbc6f650a95ca19b212f8c04d10c363caa06a1aed5d79ec",
+     "bytes": 40457
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/dbd3cc8963e5b69526f3cc374aa412012eb82195dba72448743ae4878693e7cc.txt",
+     "sha256": "5cef9e98b71e0e44d0addaf63515b87cd1608fd11465c3e3a7985c0bb4881fbe",
+     "bytes": 4199
+    }
+   ]
+  },
+  {
+   "id": "b418d46e56e7dd9b955daf9bb38006e538c9f53cf8de9022407d7767325289b2",
+   "coco_image_id": 3543,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "00-80T-80.pdf",
+   "page_no": 294,
+   "collection": "faa_regulations",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 671,
+   "path": "doclaynet/PNG/b418d46e56e7dd9b955daf9bb38006e538c9f53cf8de9022407d7767325289b2.png",
+   "sha256": "1f2de2079fb522880d638e229c4a50052a7ac640d57598b9afaa20c5986a100d",
+   "bytes": 654954,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/b418d46e56e7dd9b955daf9bb38006e538c9f53cf8de9022407d7767325289b2.json",
+     "sha256": "035ca79a24a8b6c03fa8968cd89c0db586c8e586bf35f2332f683951d1e82b4e",
+     "bytes": 33459
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/b418d46e56e7dd9b955daf9bb38006e538c9f53cf8de9022407d7767325289b2.txt",
+     "sha256": "a2b76cc49f43a75cd60c2efda38be6758ad0ac5204fa6ffe14a6e252ac2797bc",
+     "bytes": 4045
+    }
+   ]
+  },
+  {
+   "id": "6a221fc3f0e14d7b544d2cd7916897c3038f427ccb5da6a5c8dd43e6c5c2fb38",
+   "coco_image_id": 3549,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "00-80T-80.pdf",
+   "page_no": 94,
+   "collection": "faa_regulations",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 657,
+   "path": "doclaynet/PNG/6a221fc3f0e14d7b544d2cd7916897c3038f427ccb5da6a5c8dd43e6c5c2fb38.png",
+   "sha256": "2e67de06e22b85632f88425756791a5f388a5d539ed2bc9497e7ac15a65229aa",
+   "bytes": 728369,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/6a221fc3f0e14d7b544d2cd7916897c3038f427ccb5da6a5c8dd43e6c5c2fb38.json",
+     "sha256": "f870a3ef5a2476c2885a00044152919abba8755170a906ec9fced6a88b4bc0b8",
+     "bytes": 35814
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/6a221fc3f0e14d7b544d2cd7916897c3038f427ccb5da6a5c8dd43e6c5c2fb38.txt",
+     "sha256": "937e2cb5b1790927ae35294aadc587ca4411b64c30852124bde429d69139844b",
+     "bytes": 4077
+    }
+   ]
+  },
+  {
+   "id": "0dff51a0f184ffdb50f19e9afae54201ff5696707227edad2d364f56dd11508c",
+   "coco_image_id": 3594,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "00-80T-80.pdf",
+   "page_no": 398,
+   "collection": "faa_regulations",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 659,
+   "path": "doclaynet/PNG/0dff51a0f184ffdb50f19e9afae54201ff5696707227edad2d364f56dd11508c.png",
+   "sha256": "66e992d0a84f4c7ead5336169b19d4e25b1f594dc61611894ca19e016b285225",
+   "bytes": 676975,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/0dff51a0f184ffdb50f19e9afae54201ff5696707227edad2d364f56dd11508c.json",
+     "sha256": "1e81a2ded56a8056e5a3785898829298d5a4e9324c00c3f8633613e64980d754",
+     "bytes": 37336
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/0dff51a0f184ffdb50f19e9afae54201ff5696707227edad2d364f56dd11508c.txt",
+     "sha256": "bafe2defb9867dbc74c245aabad70e36470f8d1e28b63e8d6cae0ecd99da0c96",
+     "bytes": 3975
+    }
+   ]
+  },
+  {
+   "id": "6dee7ed415e45147ad3915635a70f57be79b4bbd4ead5cab4fd66af8198fe767",
+   "coco_image_id": 3610,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "cug-complete.pdf",
+   "page_no": 48,
+   "collection": "faa_regulations",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 320,
+   "path": "doclaynet/PNG/6dee7ed415e45147ad3915635a70f57be79b4bbd4ead5cab4fd66af8198fe767.png",
+   "sha256": "3ba776a6397ce301358d2f324e8fd70c6dacce69baa09a1fa1fb9e51b564a095",
+   "bytes": 365634,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/6dee7ed415e45147ad3915635a70f57be79b4bbd4ead5cab4fd66af8198fe767.json",
+     "sha256": "74e0f5ff200fa4e913c4e8731777694bfe28fc95cc9d34b5fb428c6e37140070",
+     "bytes": 18090
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/6dee7ed415e45147ad3915635a70f57be79b4bbd4ead5cab4fd66af8198fe767.txt",
+     "sha256": "69480c717cb9a60be2bf2601b1a5be3888856d0d2b916be40deb53aa510fae32",
+     "bytes": 2318
+    }
+   ]
+  },
+  {
+   "id": "b753cfe755ebc8234738efa4a85489252cf2982e14ec2dbb102eda1988e91d45",
+   "coco_image_id": 3618,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "cug-complete.pdf",
+   "page_no": 50,
+   "collection": "faa_regulations",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 212,
+   "path": "doclaynet/PNG/b753cfe755ebc8234738efa4a85489252cf2982e14ec2dbb102eda1988e91d45.png",
+   "sha256": "b3a23dfde66c3ad8651fdc104699219340db205e189206fc1c017603db659bfe",
+   "bytes": 479109,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/b753cfe755ebc8234738efa4a85489252cf2982e14ec2dbb102eda1988e91d45.json",
+     "sha256": "4a01022f495b4742be1509bf78884101fad18d43f1eb7f510587d0864b1d8687",
+     "bytes": 14710
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/b753cfe755ebc8234738efa4a85489252cf2982e14ec2dbb102eda1988e91d45.txt",
+     "sha256": "bebf9c2ff51e5f0ba321c28352d65d6c6ba0a31ba435a874efd17e17ceecd437",
+     "bytes": 1272
+    }
+   ]
+  },
+  {
+   "id": "3f0d5ddbb51aa8e57501ab05c2ad89458d927216d00ff09cbc18e803dc0259f3",
+   "coco_image_id": 3621,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "00-80T-80.pdf",
+   "page_no": 361,
+   "collection": "faa_regulations",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 661,
+   "path": "doclaynet/PNG/3f0d5ddbb51aa8e57501ab05c2ad89458d927216d00ff09cbc18e803dc0259f3.png",
+   "sha256": "0eed34a18ebe0cbae32976b3794675dd4d089806aa52efa8497cf5f2a2313f2e",
+   "bytes": 684965,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/3f0d5ddbb51aa8e57501ab05c2ad89458d927216d00ff09cbc18e803dc0259f3.json",
+     "sha256": "c1888786b8fdfe851265a0c9995421a2b41553bdc2f1bb12b1bd7bdfc5b1940a",
+     "bytes": 32934
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/3f0d5ddbb51aa8e57501ab05c2ad89458d927216d00ff09cbc18e803dc0259f3.txt",
+     "sha256": "fe3393f493e7dc40d96a4fe037c8ae8fcad98b9731a34ca1e1d657d5b50e1739",
+     "bytes": 4036
+    }
+   ]
+  },
+  {
+   "id": "a0703529578a7ddfb21fd570dc697b4b94b5a17f7c5b37555e10ae0de79fd4de",
+   "coco_image_id": 3661,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "00-80T-80.pdf",
+   "page_no": 0,
+   "collection": "faa_regulations",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 62,
+   "path": "doclaynet/PNG/a0703529578a7ddfb21fd570dc697b4b94b5a17f7c5b37555e10ae0de79fd4de.png",
+   "sha256": "8850ba5b90d7b9b4ab4db43b086b86237128994dcb5cc051690d95c79b6fde5d",
+   "bytes": 707053,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/a0703529578a7ddfb21fd570dc697b4b94b5a17f7c5b37555e10ae0de79fd4de.json",
+     "sha256": "dbe15062985887e9b2a3c56260ec2caa06fac083793b1387615de373e3909dba",
+     "bytes": 4209
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/a0703529578a7ddfb21fd570dc697b4b94b5a17f7c5b37555e10ae0de79fd4de.txt",
+     "sha256": "2a84d1311e2641c26dd8dbcb987a028c3e74c5c296ac6f288934d49bb8769ed4",
+     "bytes": 433
+    }
+   ]
+  },
+  {
+   "id": "2a3e6180583ad20a36277ad2daaf3df1dd2859050837f41e81c52f15dd3e9ba0",
+   "coco_image_id": 3673,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "00-80T-80.pdf",
+   "page_no": 349,
+   "collection": "faa_regulations",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 595,
+   "path": "doclaynet/PNG/2a3e6180583ad20a36277ad2daaf3df1dd2859050837f41e81c52f15dd3e9ba0.png",
+   "sha256": "06658931b8c721c38b45b53831dc21cca585a349937876c105ad49f49e8d2f96",
+   "bytes": 629641,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/2a3e6180583ad20a36277ad2daaf3df1dd2859050837f41e81c52f15dd3e9ba0.json",
+     "sha256": "f51661d001f93f8d37f5561bfb090bf53b81abe215fb0571a1452ee02560514f",
+     "bytes": 33621
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/2a3e6180583ad20a36277ad2daaf3df1dd2859050837f41e81c52f15dd3e9ba0.txt",
+     "sha256": "6c2f97a74a243b132eaf754aa67a84317bccd47c5ce42d56fbecc18c042c41e6",
+     "bytes": 3668
+    }
+   ]
+  },
+  {
+   "id": "730deaebd0ff265af7e0208105f2886441ef1011e1420f480f882e092378f8cc",
+   "coco_image_id": 3675,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "00-80T-80.pdf",
+   "page_no": 237,
+   "collection": "faa_regulations",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 598,
+   "path": "doclaynet/PNG/730deaebd0ff265af7e0208105f2886441ef1011e1420f480f882e092378f8cc.png",
+   "sha256": "742115501d3dffacd25f148f28135d5e764ae03e37438b51b9afdb1021e18f3d",
+   "bytes": 715268,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/730deaebd0ff265af7e0208105f2886441ef1011e1420f480f882e092378f8cc.json",
+     "sha256": "7d8965497a7046a88a26763839f34587dee860065ccbd0787822cc117596d11d",
+     "bytes": 37743
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/730deaebd0ff265af7e0208105f2886441ef1011e1420f480f882e092378f8cc.txt",
+     "sha256": "cba51b59e8f93877f97e76e3154c133a50f01ae8b18e6bc353079e0f715da489",
+     "bytes": 3909
+    }
+   ]
+  },
+  {
+   "id": "53b89fe952b8c97e62f63bb8731954282904653322a615f3fbd56376b893a505",
+   "coco_image_id": 3681,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "00-80T-80.pdf",
+   "page_no": 13,
+   "collection": "faa_regulations",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 206,
+   "path": "doclaynet/PNG/53b89fe952b8c97e62f63bb8731954282904653322a615f3fbd56376b893a505.png",
+   "sha256": "87c458d5f4f8a989d85629067fdf493a0fb4673f7957c12668276e2bfcc9f486",
+   "bytes": 311550,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/53b89fe952b8c97e62f63bb8731954282904653322a615f3fbd56376b893a505.json",
+     "sha256": "2e482c707c4317bdb5b958b98f19b8ffab4163ee1b89682c24615fa778165290",
+     "bytes": 40031
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/53b89fe952b8c97e62f63bb8731954282904653322a615f3fbd56376b893a505.txt",
+     "sha256": "eabb7c20ec7c7d12ac3dec740125e9da25dc5ef8986075a1ac1de29659e4b87c",
+     "bytes": 2387
+    }
+   ]
+  },
+  {
+   "id": "f9e7b48194a44ae7ef8fe1e6fd22cf01158cd57e753f3f8de03999e4cdf9721f",
+   "coco_image_id": 3772,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "uksi_20210582_en.pdf",
+   "page_no": 48,
+   "collection": "gb_laws",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 620,
+   "path": "doclaynet/PNG/f9e7b48194a44ae7ef8fe1e6fd22cf01158cd57e753f3f8de03999e4cdf9721f.png",
+   "sha256": "46113b798d0fb23da436afdfb5a4028d1ff9597db2fe169834a3d48052741d8c",
+   "bytes": 484467,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/f9e7b48194a44ae7ef8fe1e6fd22cf01158cd57e753f3f8de03999e4cdf9721f.json",
+     "sha256": "99847b56ce6fdb893988400423a763077fa2484c306c12a05590ba36ea3327af",
+     "bytes": 20979
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/f9e7b48194a44ae7ef8fe1e6fd22cf01158cd57e753f3f8de03999e4cdf9721f.txt",
+     "sha256": "59693de0772254abaac12d309d4a3ec7542e2114688fdd39fbae9dba76d6608b",
+     "bytes": 3822
+    }
+   ]
+  },
+  {
+   "id": "209c31da019254691a030b8d05544995f59db0624fbef3119c4b9eca875c1e42",
+   "coco_image_id": 3884,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "s24Bc003781002en13.0_r01C168.pdf",
+   "page_no": 14,
+   "collection": "japanese_laws",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 291,
+   "path": "doclaynet/PNG/209c31da019254691a030b8d05544995f59db0624fbef3119c4b9eca875c1e42.png",
+   "sha256": "f4ca335888efffa941971181d6ed1048d873449f8741f7e3d322d13cc098b961",
+   "bytes": 297177,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/209c31da019254691a030b8d05544995f59db0624fbef3119c4b9eca875c1e42.json",
+     "sha256": "2dcc8b57a4837220519e24c9b957bca73ee51ba06be1d5e55b1241124858e1bb",
+     "bytes": 9259
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/209c31da019254691a030b8d05544995f59db0624fbef3119c4b9eca875c1e42.txt",
+     "sha256": "15218c13c7dbda69cee029ee424617e6be677d8b252a2246e58c9dc3e1489315",
+     "bytes": 1674
+    }
+   ]
+  },
+  {
+   "id": "5359e40c12fb9a6f4975fec138f7ac338787f133ae7e7f5302e41fd202ce3c33",
+   "coco_image_id": 3905,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "s24Bc003781002en13.0_r01C168.pdf",
+   "page_no": 9,
+   "collection": "japanese_laws",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 209,
+   "path": "doclaynet/PNG/5359e40c12fb9a6f4975fec138f7ac338787f133ae7e7f5302e41fd202ce3c33.png",
+   "sha256": "ac6b246f687058bcf5c91d2026aaa715b970df381656d2b8e61ef63664c25293",
+   "bytes": 242937,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/5359e40c12fb9a6f4975fec138f7ac338787f133ae7e7f5302e41fd202ce3c33.json",
+     "sha256": "89508ca67f8433492131d072ad80458eee9b90333567ab40a6adc006d7c8b1fe",
+     "bytes": 8845
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/5359e40c12fb9a6f4975fec138f7ac338787f133ae7e7f5302e41fd202ce3c33.txt",
+     "sha256": "521405ffd475e185a50ef3f1def63a2d1bd0aaecd2083ba38308ad6353495ef7",
+     "bytes": 1270
+    }
+   ]
+  },
+  {
+   "id": "1335767bd2271831e85116a343169dcb0d35a333ac8880ebfcb9da2564e6f9d2",
+   "coco_image_id": 3906,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "s24Bc003781002en13.0_r01C168.pdf",
+   "page_no": 55,
+   "collection": "japanese_laws",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 271,
+   "path": "doclaynet/PNG/1335767bd2271831e85116a343169dcb0d35a333ac8880ebfcb9da2564e6f9d2.png",
+   "sha256": "08651a55adc1330af336856a0a31fe184751809974de6718c8459c32e3194dbf",
+   "bytes": 329428,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/1335767bd2271831e85116a343169dcb0d35a333ac8880ebfcb9da2564e6f9d2.json",
+     "sha256": "e5eab25e29a2b3bba6e9b9971152ad5e40a2ec0df5a0d79624eb0c96a68550b2",
+     "bytes": 21061
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/1335767bd2271831e85116a343169dcb0d35a333ac8880ebfcb9da2564e6f9d2.txt",
+     "sha256": "087cc3e8ce5bccd104965c1591184b8b74cbc9889820a17de8a85d05b801703d",
+     "bytes": 1855
+    }
+   ]
+  },
+  {
+   "id": "0edcc2811ae1a595b24c6b97fcd23f4cff611e38a5ed7f1fb05e93b86f662117",
+   "coco_image_id": 3987,
+   "doc_category": "manuals",
+   "doc_name": "IBM-i-s5445349.pdf",
+   "page_no": 251,
+   "collection": "manuals",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 495,
+   "path": "doclaynet/PNG/0edcc2811ae1a595b24c6b97fcd23f4cff611e38a5ed7f1fb05e93b86f662117.png",
+   "sha256": "c2e4ecd3f72e7a13bcde777938e181237fd5383121c9d75ba43d82a5cc169030",
+   "bytes": 431174,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/0edcc2811ae1a595b24c6b97fcd23f4cff611e38a5ed7f1fb05e93b86f662117.json",
+     "sha256": "c016f91450ddf5b1011812827a2cec26e003f0e719ed6387e79841bfa02732be",
+     "bytes": 16781
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/0edcc2811ae1a595b24c6b97fcd23f4cff611e38a5ed7f1fb05e93b86f662117.txt",
+     "sha256": "8180c68b254735ba7d94c1b06cadbe31a8f74f4c25f548b66bba58350bd89cfd",
+     "bytes": 2830
+    }
+   ]
+  },
+  {
+   "id": "f51338763738ab5fb722db38f712ee01c072f83f1d1e7a56518b144ba9c25016",
+   "coco_image_id": 3994,
+   "doc_category": "manuals",
+   "doc_name": "IBM-i-s5445349.pdf",
+   "page_no": 360,
+   "collection": "manuals",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 203,
+   "path": "doclaynet/PNG/f51338763738ab5fb722db38f712ee01c072f83f1d1e7a56518b144ba9c25016.png",
+   "sha256": "85c278f2b2839fed69a934345408af67303ef6fa3a43ddbfe359110fc3e048a1",
+   "bytes": 198612,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/f51338763738ab5fb722db38f712ee01c072f83f1d1e7a56518b144ba9c25016.json",
+     "sha256": "fc507e086f70405f988ada2d48a3f7194451eb0c185e2fa0962fb07885e533b4",
+     "bytes": 14120
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/f51338763738ab5fb722db38f712ee01c072f83f1d1e7a56518b144ba9c25016.txt",
+     "sha256": "d00f4c6ee3b059d30dbe00a33dd2445d1a0aaa4d69bc0b1035af6ca5600730b5",
+     "bytes": 1304
+    }
+   ]
+  },
+  {
+   "id": "cab1799cbd1a9c44754c7022f369f6b249f72209b0bdbc9908c313fd2c8b2b00",
+   "coco_image_id": 4015,
+   "doc_category": "manuals",
+   "doc_name": "IBM-i-s5445349.pdf",
+   "page_no": 414,
+   "collection": "manuals",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 454,
+   "path": "doclaynet/PNG/cab1799cbd1a9c44754c7022f369f6b249f72209b0bdbc9908c313fd2c8b2b00.png",
+   "sha256": "cfceb7d09b9cb498566964fd4bf7deb85474cbb6e9de6bbf8c14dd87f4c305bd",
+   "bytes": 358801,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/cab1799cbd1a9c44754c7022f369f6b249f72209b0bdbc9908c313fd2c8b2b00.json",
+     "sha256": "cdd3463180d206232d1262d618a0e80d6704e51294f212b5318f75125f2ec7db",
+     "bytes": 19274
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/cab1799cbd1a9c44754c7022f369f6b249f72209b0bdbc9908c313fd2c8b2b00.txt",
+     "sha256": "deaf34f87b3e716aa34ba38aabb05fd7484c8867b30fcd30fd96ffa56f6e2f15",
+     "bytes": 2497
+    }
+   ]
+  },
+  {
+   "id": "9886f44c7fb18f5b2d7879fa0969d843f930379ca6406a6a1ad78bf37cb6e270",
+   "coco_image_id": 4038,
+   "doc_category": "manuals",
+   "doc_name": "IBM-i-s5445349.pdf",
+   "page_no": 51,
+   "collection": "manuals",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 251,
+   "path": "doclaynet/PNG/9886f44c7fb18f5b2d7879fa0969d843f930379ca6406a6a1ad78bf37cb6e270.png",
+   "sha256": "75a0a2fb44c40b2d2c1e77482f9b9d208484755914f5d35ba3762804b34f0291",
+   "bytes": 206625,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/9886f44c7fb18f5b2d7879fa0969d843f930379ca6406a6a1ad78bf37cb6e270.json",
+     "sha256": "022e645aecf2d7f6b190620538e33607cb22d2009fad2d192350d0824795199e",
+     "bytes": 18984
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/9886f44c7fb18f5b2d7879fa0969d843f930379ca6406a6a1ad78bf37cb6e270.txt",
+     "sha256": "0995950da490d3c93cbfbb80d753f0755b22b8389a9c0fa8590506860da2dadd",
+     "bytes": 1428
+    }
+   ]
+  },
+  {
+   "id": "6bf5bb88e24928190f9a23a7d2fdda040436a927cf03edc56b32ffc9b959311f",
+   "coco_image_id": 4051,
+   "doc_category": "manuals",
+   "doc_name": "IBM-i-s5445349.pdf",
+   "page_no": 151,
+   "collection": "manuals",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 110,
+   "path": "doclaynet/PNG/6bf5bb88e24928190f9a23a7d2fdda040436a927cf03edc56b32ffc9b959311f.png",
+   "sha256": "a0063aac71127df500d4f3f1e397e43cdf484d660957cfb54aa8ea306441e6e4",
+   "bytes": 102850,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/6bf5bb88e24928190f9a23a7d2fdda040436a927cf03edc56b32ffc9b959311f.json",
+     "sha256": "accb81a34712949f50b6851879d9a95ba042cc9b031b0d3d5180864ca92779e2",
+     "bytes": 11993
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/6bf5bb88e24928190f9a23a7d2fdda040436a927cf03edc56b32ffc9b959311f.txt",
+     "sha256": "6f39138f272f780b2e17e2083baa0facd3fe464ed54324c3256a43e4f38eaa6e",
+     "bytes": 717
+    }
+   ]
+  },
+  {
+   "id": "905640be70ae0f5eb42db80e628735c34e24cd684362e8c5477147c45c0f70c3",
+   "coco_image_id": 4109,
+   "doc_category": "manuals",
+   "doc_name": "IBM-i-s5445349.pdf",
+   "page_no": 72,
+   "collection": "manuals",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 118,
+   "path": "doclaynet/PNG/905640be70ae0f5eb42db80e628735c34e24cd684362e8c5477147c45c0f70c3.png",
+   "sha256": "90e13c5442d6f653760e9be922aec915108bfd3363112da54bb1eab0a3472484",
+   "bytes": 108209,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/905640be70ae0f5eb42db80e628735c34e24cd684362e8c5477147c45c0f70c3.json",
+     "sha256": "19fd476d5361d98c67c8bf0e61d556d1dfd9454ec6034095f22b6b4175a6dadf",
+     "bytes": 10510
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/905640be70ae0f5eb42db80e628735c34e24cd684362e8c5477147c45c0f70c3.txt",
+     "sha256": "36006ec39cdf9a7528826be86c16e276a732f6034850b81fb5687eb5fca923c3",
+     "bytes": 749
+    }
+   ]
+  },
+  {
+   "id": "412dbd0f3917acd6267bc081aacfb27438e8aa242fed42fc62dfd2135734b1fc",
+   "coco_image_id": 4320,
+   "doc_category": "manuals",
+   "doc_name": "IBM-i-s5445349.pdf",
+   "page_no": 129,
+   "collection": "manuals",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 186,
+   "path": "doclaynet/PNG/412dbd0f3917acd6267bc081aacfb27438e8aa242fed42fc62dfd2135734b1fc.png",
+   "sha256": "2b7ea305be84e3ee2daede22a086026d7e1c73e619ead5317607dc9f27e16c8a",
+   "bytes": 174659,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/412dbd0f3917acd6267bc081aacfb27438e8aa242fed42fc62dfd2135734b1fc.json",
+     "sha256": "82a247a286fa3a703b36188e5d06b84e65aca0f49caa82dbcb29b6324e4853ac",
+     "bytes": 20378
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/412dbd0f3917acd6267bc081aacfb27438e8aa242fed42fc62dfd2135734b1fc.txt",
+     "sha256": "6d2cc04aa5590bd5989d382206dd7e1f2aa48f9052c7e07ae1f31d1194f82f1e",
+     "bytes": 1208
+    }
+   ]
+  },
+  {
+   "id": "4d81280d99f2fe93d8610024d87dcaa90cd3add8381fd5bab254957c8aa7c8f3",
+   "coco_image_id": 4354,
+   "doc_category": "manuals",
+   "doc_name": "IBM-i-s5445349.pdf",
+   "page_no": 210,
+   "collection": "manuals",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 330,
+   "path": "doclaynet/PNG/4d81280d99f2fe93d8610024d87dcaa90cd3add8381fd5bab254957c8aa7c8f3.png",
+   "sha256": "0ce2f677fc17d95d44e5b5226f647fd35c2279ac958112933abcb1c2ffafadb5",
+   "bytes": 290932,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/4d81280d99f2fe93d8610024d87dcaa90cd3add8381fd5bab254957c8aa7c8f3.json",
+     "sha256": "d56eb858df1ba1a5287a66ce96a2719e8d0d6a41400ae2e5cdc9ef3235c0a48d",
+     "bytes": 15902
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/4d81280d99f2fe93d8610024d87dcaa90cd3add8381fd5bab254957c8aa7c8f3.txt",
+     "sha256": "a80da49cebb7328de5167640ad3f6b2c837408f4e344d86acd1f0336a205e692",
+     "bytes": 1879
+    }
+   ]
+  },
+  {
+   "id": "3cb9088df293f5b5721ec21a22211244e1deea470a12ab4ce784f5da1e99dba2",
+   "coco_image_id": 4423,
+   "doc_category": "manuals",
+   "doc_name": "IBM-i-s5445349.pdf",
+   "page_no": 489,
+   "collection": "manuals",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 709,
+   "path": "doclaynet/PNG/3cb9088df293f5b5721ec21a22211244e1deea470a12ab4ce784f5da1e99dba2.png",
+   "sha256": "bd4a0093b68f91325a05e78b4346f584bd153f089fdc32d6a62eed265c1a6ff9",
+   "bytes": 607451,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/3cb9088df293f5b5721ec21a22211244e1deea470a12ab4ce784f5da1e99dba2.json",
+     "sha256": "6c8ea8bdf8add52542f994b7cefdc8a47e3c8fcb8b6b043bfe811c7e7c0605ed",
+     "bytes": 39186
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/3cb9088df293f5b5721ec21a22211244e1deea470a12ab4ce784f5da1e99dba2.txt",
+     "sha256": "5ab488fb1492fe4e298b4ac48c5d9426a85c847a2353b03ea54ac3f6360a8309",
+     "bytes": 4564
+    }
+   ]
+  },
+  {
+   "id": "406c3a019275c31d56ca63d5c797939628f6e4359a28cd012d7d7c06e29b9dd3",
+   "coco_image_id": 4480,
+   "doc_category": "manuals",
+   "doc_name": "IBM-i-s5445349.pdf",
+   "page_no": 390,
+   "collection": "manuals",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 265,
+   "path": "doclaynet/PNG/406c3a019275c31d56ca63d5c797939628f6e4359a28cd012d7d7c06e29b9dd3.png",
+   "sha256": "a2cc2c6a633a76cae657a7695ccd6b382aff0d8aad6c778de9b180008baff97a",
+   "bytes": 248613,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/406c3a019275c31d56ca63d5c797939628f6e4359a28cd012d7d7c06e29b9dd3.json",
+     "sha256": "4eabe9bbb0428b99226212e4bfbfac8554766332cefd3c58139f35b2fbda2fb0",
+     "bytes": 13232
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/406c3a019275c31d56ca63d5c797939628f6e4359a28cd012d7d7c06e29b9dd3.txt",
+     "sha256": "51dd7b36cd4dda598219219ef023f95394998b6fbf8927f5434e035b3f23f251",
+     "bytes": 1584
+    }
+   ]
+  },
+  {
+   "id": "6ce9fc543a3a83f3d24293d111a304b2237a1312c3bf05a0d81dae24e5166df1",
+   "coco_image_id": 4497,
+   "doc_category": "manuals",
+   "doc_name": "IBM-i-s5445349.pdf",
+   "page_no": 69,
+   "collection": "manuals",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 167,
+   "path": "doclaynet/PNG/6ce9fc543a3a83f3d24293d111a304b2237a1312c3bf05a0d81dae24e5166df1.png",
+   "sha256": "b07a8a8bc1a9d011c48cb40053c097ef144f278b65841af3d924e7f8b6dfdc7d",
+   "bytes": 148971,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/6ce9fc543a3a83f3d24293d111a304b2237a1312c3bf05a0d81dae24e5166df1.json",
+     "sha256": "3be19f86676ec8ce205619b3bc1194c410e2633d7e4950c9242088d6c4188797",
+     "bytes": 21063
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/6ce9fc543a3a83f3d24293d111a304b2237a1312c3bf05a0d81dae24e5166df1.txt",
+     "sha256": "0f367896823e6d3d009cc791f28a1e65d97020f17d64aba7c72d3013ad36b024",
+     "bytes": 1075
+    }
+   ]
+  },
+  {
+   "id": "5479a913ce4f32d6d02cba528daf0f8212b2ba74ec572e29754991abd063ea97",
+   "coco_image_id": 4508,
+   "doc_category": "manuals",
+   "doc_name": "IBM-i-s5445349.pdf",
+   "page_no": 126,
+   "collection": "manuals",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 228,
+   "path": "doclaynet/PNG/5479a913ce4f32d6d02cba528daf0f8212b2ba74ec572e29754991abd063ea97.png",
+   "sha256": "743b5f17ba04e208ab822c243e065b61765f0eb0f4887021734a0a6772083bfa",
+   "bytes": 207771,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/5479a913ce4f32d6d02cba528daf0f8212b2ba74ec572e29754991abd063ea97.json",
+     "sha256": "45cccb92c2e569d1ff556f2dc4379d935f9ea90d4a68e623fa5cfab0ad8ab1ef",
+     "bytes": 21675
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/5479a913ce4f32d6d02cba528daf0f8212b2ba74ec572e29754991abd063ea97.txt",
+     "sha256": "148e9640ec12ee36f2fef4fba0c382fc605c1741d1db4705f7305d67947cda1b",
+     "bytes": 1448
+    }
+   ]
+  },
+  {
+   "id": "e0aea1f649646aac84c255901da47c7228409918e869b0682409a0f0d4de9981",
+   "coco_image_id": 4522,
+   "doc_category": "manuals",
+   "doc_name": "IBM-i-s5445349.pdf",
+   "page_no": 326,
+   "collection": "manuals",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 403,
+   "path": "doclaynet/PNG/e0aea1f649646aac84c255901da47c7228409918e869b0682409a0f0d4de9981.png",
+   "sha256": "1289843592a327ab0a08a709134efde24a2eaa5a6d984e82b6b1e3df41396f46",
+   "bytes": 360606,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/e0aea1f649646aac84c255901da47c7228409918e869b0682409a0f0d4de9981.json",
+     "sha256": "811b21817720dc13dffdced766561d6790cc627530864f3c6f2022725c5c98bd",
+     "bytes": 42001
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/e0aea1f649646aac84c255901da47c7228409918e869b0682409a0f0d4de9981.txt",
+     "sha256": "bc32a5cc86043d7bdb9cc3bfb4e15f80c88796f3db42de5b278ce2bef1e73c33",
+     "bytes": 3375
+    }
+   ]
+  },
+  {
+   "id": "88af827f4ff780634a144f2aaec954960beeea57c0a8ddaf409660f100beaaf9",
+   "coco_image_id": 4529,
+   "doc_category": "manuals",
+   "doc_name": "IBM-i-s5445349.pdf",
+   "page_no": 236,
+   "collection": "manuals",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 382,
+   "path": "doclaynet/PNG/88af827f4ff780634a144f2aaec954960beeea57c0a8ddaf409660f100beaaf9.png",
+   "sha256": "e0371258830b7a6c8b2de9f83fde1201575c56fbe9387f29441c82cde5f1870e",
+   "bytes": 299683,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/88af827f4ff780634a144f2aaec954960beeea57c0a8ddaf409660f100beaaf9.json",
+     "sha256": "8e13b2be7ad18e361243d1f3631f11b9ce0b2c86363741220b57b72b085392f0",
+     "bytes": 19207
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/88af827f4ff780634a144f2aaec954960beeea57c0a8ddaf409660f100beaaf9.txt",
+     "sha256": "00394e2c87e2bdafc522f89f18e921ddf53caf0d3f6a7fd94c40ecb30b3fcc09",
+     "bytes": 2278
+    }
+   ]
+  },
+  {
+   "id": "c006c12a54f16d4047da682a595b27698f55f8c189954462b8d975f71fdd7655",
+   "coco_image_id": 4550,
+   "doc_category": "manuals",
+   "doc_name": "basic-english-language-skills.PDF",
+   "page_no": 4,
+   "collection": "manuals",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 211,
+   "path": "doclaynet/PNG/c006c12a54f16d4047da682a595b27698f55f8c189954462b8d975f71fdd7655.png",
+   "sha256": "fbe0cdf824ac3d8efb867359aa380a335444aa92a2f73242236616c10535c141",
+   "bytes": 266772,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/c006c12a54f16d4047da682a595b27698f55f8c189954462b8d975f71fdd7655.json",
+     "sha256": "1c5b16a75e0d6b40f4e7cdb10e6888f8edb50b1e900fb40293c5414da37c27e9",
+     "bytes": 11206
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/c006c12a54f16d4047da682a595b27698f55f8c189954462b8d975f71fdd7655.txt",
+     "sha256": "730d351ed297ad3bdb7be134a5e979c4bb3ec73911133b6341ebc4c19d7a2918",
+     "bytes": 1285
+    }
+   ]
+  },
+  {
+   "id": "870748a9a8d7c8957d02f8b79606ef02921ed32d0fe33bb3023482c97661271e",
+   "coco_image_id": 4592,
+   "doc_category": "patents",
+   "doc_name": "EP1499943B1.pdf",
+   "page_no": 8,
+   "collection": "patents_ep",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 589,
+   "path": "doclaynet/PNG/870748a9a8d7c8957d02f8b79606ef02921ed32d0fe33bb3023482c97661271e.png",
+   "sha256": "61aa8955c89d69d8c8023d9d88024ed9bc5bbfb750d19ed9b3856505c4d72822",
+   "bytes": 489665,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/870748a9a8d7c8957d02f8b79606ef02921ed32d0fe33bb3023482c97661271e.json",
+     "sha256": "2886d04cdb4f59166b2a031cf327f614ce5740fac4016e81d8a8f9fbd6305df6",
+     "bytes": 39510
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/870748a9a8d7c8957d02f8b79606ef02921ed32d0fe33bb3023482c97661271e.txt",
+     "sha256": "470a7e74a3df62d919bb769b0b717b5ba2118d46d0c462e6f7b2b1b47c1ff2f3",
+     "bytes": 4038
+    }
+   ]
+  },
+  {
+   "id": "c74ce194b07edee9cc51c6977f8748d4030b6e34f2e37bc28adc119835aa60be",
+   "coco_image_id": 4600,
+   "doc_category": "patents",
+   "doc_name": "EP2000008B1.pdf",
+   "page_no": 6,
+   "collection": "patents_ep",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 1011,
+   "path": "doclaynet/PNG/c74ce194b07edee9cc51c6977f8748d4030b6e34f2e37bc28adc119835aa60be.png",
+   "sha256": "a6cc9ceb9cea0b06caffd5cb1e19f965c63c678d30db381a6c3389e0f7f04b99",
+   "bytes": 748955,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/c74ce194b07edee9cc51c6977f8748d4030b6e34f2e37bc28adc119835aa60be.json",
+     "sha256": "82b252ad0e58dd0b057c8332aa19cc42d57b8d748bea6ece80e7e16efa5d63b7",
+     "bytes": 47904
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/c74ce194b07edee9cc51c6977f8748d4030b6e34f2e37bc28adc119835aa60be.txt",
+     "sha256": "bc7570adc70647addb85d370510ba08f173a5b2c5b0675d96a0aafc0e0cf2fe1",
+     "bytes": 6382
+    }
+   ]
+  },
+  {
+   "id": "2db0fa751fa229a5d55a53ff93fa7a8d6d07a2cca5257c897f14a8218f20c16b",
+   "coco_image_id": 4601,
+   "doc_category": "patents",
+   "doc_name": "EP1499943B1.pdf",
+   "page_no": 4,
+   "collection": "patents_ep",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 971,
+   "path": "doclaynet/PNG/2db0fa751fa229a5d55a53ff93fa7a8d6d07a2cca5257c897f14a8218f20c16b.png",
+   "sha256": "841f58dc7404682d42669ad5558be2ceca4474229caf154dd8f8f9445e77ade2",
+   "bytes": 724001,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/2db0fa751fa229a5d55a53ff93fa7a8d6d07a2cca5257c897f14a8218f20c16b.json",
+     "sha256": "e2ca18d2e5d197199e82a65bb5fbf6ba27a7d997b7a6b32e91041fdc2658a807",
+     "bytes": 61714
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/2db0fa751fa229a5d55a53ff93fa7a8d6d07a2cca5257c897f14a8218f20c16b.txt",
+     "sha256": "1e99b7a5814e84ac67a7b6151f438fb3bc72ea1042ad11af6aa9c32cfd3ac6b8",
+     "bytes": 6122
+    }
+   ]
+  },
+  {
+   "id": "88e6333ba86fc664529a27c5b801b9447b1ec9aacd6a83244f42d995eeb038fc",
+   "coco_image_id": 4607,
+   "doc_category": "patents",
+   "doc_name": "EP2000008B1.pdf",
+   "page_no": 9,
+   "collection": "patents_ep",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 712,
+   "path": "doclaynet/PNG/88e6333ba86fc664529a27c5b801b9447b1ec9aacd6a83244f42d995eeb038fc.png",
+   "sha256": "6c0b838a87e3d44f7929e888791375be7bafae06f6d6424c2ce239a39ddc23e5",
+   "bytes": 515987,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/88e6333ba86fc664529a27c5b801b9447b1ec9aacd6a83244f42d995eeb038fc.json",
+     "sha256": "53093fc89b89f628676d3b770939f08f9aed6cab339ccc4faf7f5b9f624bbde2",
+     "bytes": 47621
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/88e6333ba86fc664529a27c5b801b9447b1ec9aacd6a83244f42d995eeb038fc.txt",
+     "sha256": "2599c7904abc36e8c0e9e6e56ac1b645508181bc542e9431f15bd57636b381d1",
+     "bytes": 4290
+    }
+   ]
+  },
+  {
+   "id": "46a864eb17eaf7051ebe295eef0f2ad6eb495acf6d8c8f1516e514c552d4dc23",
+   "coco_image_id": 4612,
+   "doc_category": "patents",
+   "doc_name": "EP1499943B1.pdf",
+   "page_no": 16,
+   "collection": "patents_ep",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 55,
+   "path": "doclaynet/PNG/46a864eb17eaf7051ebe295eef0f2ad6eb495acf6d8c8f1516e514c552d4dc23.png",
+   "sha256": "ad713a256f365ddb6438e930780eecae0c9fb080a32f8bd97437091b26decf63",
+   "bytes": 114436,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/46a864eb17eaf7051ebe295eef0f2ad6eb495acf6d8c8f1516e514c552d4dc23.json",
+     "sha256": "aee88a637e98d33c3240857b336b5c382568e075b3c01e2b1c35e98db2ba8e0d",
+     "bytes": 4612
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/46a864eb17eaf7051ebe295eef0f2ad6eb495acf6d8c8f1516e514c552d4dc23.txt",
+     "sha256": "5252c7260941fd2ad949f03dee32e5c05343a5a13aba720e83e9f223adf17667",
+     "bytes": 330
+    }
+   ]
+  },
+  {
+   "id": "f30f528620c61d45c78b8701f8447756f89887410bdbee3ee8ec23e00541c7e3",
+   "coco_image_id": 4622,
+   "doc_category": "patents",
+   "doc_name": "EP2000008B1.pdf",
+   "page_no": 4,
+   "collection": "patents_ep",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 1011,
+   "path": "doclaynet/PNG/f30f528620c61d45c78b8701f8447756f89887410bdbee3ee8ec23e00541c7e3.png",
+   "sha256": "c13b0ce8459ffc2ac386572a3612ece857d893cd69e621d386a66a46e5e474ca",
+   "bytes": 756178,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/f30f528620c61d45c78b8701f8447756f89887410bdbee3ee8ec23e00541c7e3.json",
+     "sha256": "5d1be733b86167d1f52be98683246ebc9e75e6c7e8bc347a6d3873a36fcb57ba",
+     "bytes": 46598
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/f30f528620c61d45c78b8701f8447756f89887410bdbee3ee8ec23e00541c7e3.txt",
+     "sha256": "17122d040fa6009e3b6051cb9cacfb0b3b8a204ee61010da505385ccfe7bddf1",
+     "bytes": 6417
+    }
+   ]
+  },
+  {
+   "id": "9b4d8a094f35fe0d6f05f4bb2505cacd0bc99c3d383d51a904c7f7374db7d422",
+   "coco_image_id": 4942,
+   "doc_category": "patents",
+   "doc_name": "WO2020210020A1.pdf",
+   "page_no": 19,
+   "collection": "patents_wp",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 448,
+   "path": "doclaynet/PNG/9b4d8a094f35fe0d6f05f4bb2505cacd0bc99c3d383d51a904c7f7374db7d422.png",
+   "sha256": "b67ec8d86771385879dc4c5713c8ed00b663564650b86c46ba99f3f75991e481",
+   "bytes": 456723,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/9b4d8a094f35fe0d6f05f4bb2505cacd0bc99c3d383d51a904c7f7374db7d422.json",
+     "sha256": "1320c3555dd95f94431db991466370cf2ee7b755b77725e4e00e95ce3efc8ce5",
+     "bytes": 21596
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/9b4d8a094f35fe0d6f05f4bb2505cacd0bc99c3d383d51a904c7f7374db7d422.txt",
+     "sha256": "d18243bb22b22f6411fc429bf2111f9d980e6b366e363a1f4110fec44e7c1cd8",
+     "bytes": 2757
+    }
+   ]
+  },
+  {
+   "id": "f3c084152fb129a36e9c19c39946b007f0a6acc78272f2b454a1f70515bd7363",
+   "coco_image_id": 4943,
+   "doc_category": "patents",
+   "doc_name": "WO2020081008A1.pdf",
+   "page_no": 14,
+   "collection": "patents_wp",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 380,
+   "path": "doclaynet/PNG/f3c084152fb129a36e9c19c39946b007f0a6acc78272f2b454a1f70515bd7363.png",
+   "sha256": "d49050a46729dd70c5c718f10b63ed595b36a85addf32477f9077edf8d57ad73",
+   "bytes": 423995,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/f3c084152fb129a36e9c19c39946b007f0a6acc78272f2b454a1f70515bd7363.json",
+     "sha256": "4f0a1d47d8dab94eb0a435b0a91022d669dfde853baa16367cf9a6c5221444f7",
+     "bytes": 13861
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/f3c084152fb129a36e9c19c39946b007f0a6acc78272f2b454a1f70515bd7363.txt",
+     "sha256": "9814d5c6a67592c13615ce9dc2f97d37da4f21db82ec3419ba0f6491ed6e0fb5",
+     "bytes": 2259
+    }
+   ]
+  },
+  {
+   "id": "7fe5a0625c19b7033645b40ee5dc39fce8f9c792b2b5c5ec443fd7683a256bd9",
+   "coco_image_id": 4947,
+   "doc_category": "patents",
+   "doc_name": "WO2020081008A1.pdf",
+   "page_no": 23,
+   "collection": "patents_wp",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 364,
+   "path": "doclaynet/PNG/7fe5a0625c19b7033645b40ee5dc39fce8f9c792b2b5c5ec443fd7683a256bd9.png",
+   "sha256": "84b8a08cf74642cf63619a739c18d9daeb2b0ac15757053137419d0591875dba",
+   "bytes": 424005,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/7fe5a0625c19b7033645b40ee5dc39fce8f9c792b2b5c5ec443fd7683a256bd9.json",
+     "sha256": "8f5c18bc42eca5f2f17ebd60fc1920542401c64744a3f9c6a4acf82364e988bd",
+     "bytes": 25730
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/7fe5a0625c19b7033645b40ee5dc39fce8f9c792b2b5c5ec443fd7683a256bd9.txt",
+     "sha256": "58487db53acf3c5d6318b69c215e1a0a8146757abbb59fb794255e45ace4d58d",
+     "bytes": 2249
+    }
+   ]
+  },
+  {
+   "id": "9f01381d03646c250d81556e4a377c4ee5de840a69d3bc6362296469f686d0ea",
+   "coco_image_id": 4951,
+   "doc_category": "patents",
+   "doc_name": "WO2020081008A1.pdf",
+   "page_no": 33,
+   "collection": "patents_wp",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 263,
+   "path": "doclaynet/PNG/9f01381d03646c250d81556e4a377c4ee5de840a69d3bc6362296469f686d0ea.png",
+   "sha256": "2e165dabe9ebde80080ec4301dcd8be04f7e4bcc58d0198fe62077f3c8dc76b5",
+   "bytes": 359949,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/9f01381d03646c250d81556e4a377c4ee5de840a69d3bc6362296469f686d0ea.json",
+     "sha256": "2d75bc59385aba4824853ab7567c539865141b721c66ee90c3e832a35dbc1763",
+     "bytes": 16073
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/9f01381d03646c250d81556e4a377c4ee5de840a69d3bc6362296469f686d0ea.txt",
+     "sha256": "d3020c13c742fe8f2df311950903e7165611fbccb38abfd2925e9af316c3ae4d",
+     "bytes": 1814
+    }
+   ]
+  },
+  {
+   "id": "b9e6d07f36d5c340aebbcc1e7366a3a700595769911d326d276d10faeb60f438",
+   "coco_image_id": 4952,
+   "doc_category": "patents",
+   "doc_name": "WO2020210020A1.pdf",
+   "page_no": 13,
+   "collection": "patents_wp",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 486,
+   "path": "doclaynet/PNG/b9e6d07f36d5c340aebbcc1e7366a3a700595769911d326d276d10faeb60f438.png",
+   "sha256": "32435d770465a2ba74978b97b687349c3800d3576951fec764bd384a36c13c37",
+   "bytes": 464831,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/b9e6d07f36d5c340aebbcc1e7366a3a700595769911d326d276d10faeb60f438.json",
+     "sha256": "7f7e9eeec972d1733a1559d980be97f293bac67796f1245c870e12ad5eb8b831",
+     "bytes": 23262
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/b9e6d07f36d5c340aebbcc1e7366a3a700595769911d326d276d10faeb60f438.txt",
+     "sha256": "03fe450ac9b403a2d4534728709d8fe351ec1b403442c6a397c34a80d935dcc4",
+     "bytes": 2840
+    }
+   ]
+  },
+  {
+   "id": "2de7930ee761ea3a77267310fc59ddf661ee1bd2880582ba98ee061e23b2eeb3",
+   "coco_image_id": 4954,
+   "doc_category": "patents",
+   "doc_name": "WO2020210020A1.pdf",
+   "page_no": 27,
+   "collection": "patents_wp",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 345,
+   "path": "doclaynet/PNG/2de7930ee761ea3a77267310fc59ddf661ee1bd2880582ba98ee061e23b2eeb3.png",
+   "sha256": "b742985e745e6ef546db54e29e1a961680e9b1d386b162b99a0e179b12fd6bfe",
+   "bytes": 372727,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/2de7930ee761ea3a77267310fc59ddf661ee1bd2880582ba98ee061e23b2eeb3.json",
+     "sha256": "3061121daeff9b72f3b353ec0e4c4f9f2eaf8c69c103c50e407a67322c0b9c00",
+     "bytes": 12537
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/2de7930ee761ea3a77267310fc59ddf661ee1bd2880582ba98ee061e23b2eeb3.txt",
+     "sha256": "5088b1daac20d08ca2659d10439270855e72ef9ed6e6d8dcfe3da083014dda90",
+     "bytes": 2194
+    }
+   ]
+  },
+  {
+   "id": "92c8f0a56740042c5251fd7816900f4e3385222241d9972b7d4470bedba092e1",
+   "coco_image_id": 4957,
+   "doc_category": "patents",
+   "doc_name": "WO2020081008A1.pdf",
+   "page_no": 25,
+   "collection": "patents_wp",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 324,
+   "path": "doclaynet/PNG/92c8f0a56740042c5251fd7816900f4e3385222241d9972b7d4470bedba092e1.png",
+   "sha256": "0bc2c222c9d5cee3ac1111feb2c0ebecc16af540f53d3bf09c28c3489a814232",
+   "bytes": 391513,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/92c8f0a56740042c5251fd7816900f4e3385222241d9972b7d4470bedba092e1.json",
+     "sha256": "43dd29c1638352c41ea76e92138a9265e660d3fb65d03490b947e0d4cf31b3e1",
+     "bytes": 17497
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/92c8f0a56740042c5251fd7816900f4e3385222241d9972b7d4470bedba092e1.txt",
+     "sha256": "a6ec413cb9bc276bae6d44d6e86716c928e4bb14bed4b7fdeb0161bccd26238b",
+     "bytes": 2045
+    }
+   ]
+  },
+  {
+   "id": "fedf68d45c1acd279f7c34fd5b4cbae80677138bdc1d03b2869466e0cf4e89e9",
+   "coco_image_id": 4962,
+   "doc_category": "patents",
+   "doc_name": "WO2020210020A1.pdf",
+   "page_no": 58,
+   "collection": "patents_wp",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 203,
+   "path": "doclaynet/PNG/fedf68d45c1acd279f7c34fd5b4cbae80677138bdc1d03b2869466e0cf4e89e9.png",
+   "sha256": "e1458659145408b7e7df64533e28515cd9c20e58fa65d45f9c0d8963833d72a7",
+   "bytes": 287761,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/fedf68d45c1acd279f7c34fd5b4cbae80677138bdc1d03b2869466e0cf4e89e9.json",
+     "sha256": "522f8bc38da745ff777537256eba8e09fabb1213005599a718dd7a1b094dc5ab",
+     "bytes": 11925
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/fedf68d45c1acd279f7c34fd5b4cbae80677138bdc1d03b2869466e0cf4e89e9.txt",
+     "sha256": "78afa4e0f455be2d6d132d4406ab6fa3c5bd2bb5489e4b39624bebe8becefc8a",
+     "bytes": 1414
+    }
+   ]
+  },
+  {
+   "id": "a26cee27d1e480da93c10b3143931daad9e710aa32e2318a55563db61f19ffc9",
+   "coco_image_id": 4968,
+   "doc_category": "patents",
+   "doc_name": "WO2020210020A1.pdf",
+   "page_no": 9,
+   "collection": "patents_wp",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 450,
+   "path": "doclaynet/PNG/a26cee27d1e480da93c10b3143931daad9e710aa32e2318a55563db61f19ffc9.png",
+   "sha256": "8351c6d8deaf5e92f9d13e644717ac856d2e2246852ccc06a9e0d5cc38c030b7",
+   "bytes": 454333,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/a26cee27d1e480da93c10b3143931daad9e710aa32e2318a55563db61f19ffc9.json",
+     "sha256": "a0f3a311515cedb4b657d7bb99dfe06fe67d5e60e85b77e273aadef4e7f9711c",
+     "bytes": 20082
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/a26cee27d1e480da93c10b3143931daad9e710aa32e2318a55563db61f19ffc9.txt",
+     "sha256": "a5eeceb9ac3292d42e7c3a3aeac651c374a9b8f1d1618464eecfe1bcb978e53b",
+     "bytes": 2799
+    }
+   ]
+  },
+  {
+   "id": "c6b278aa67b8ec86325fa33c6af13723ef0d40f2418494fefba32fcd30a289b8",
+   "coco_image_id": 4978,
+   "doc_category": "patents",
+   "doc_name": "WO2020081008A1.pdf",
+   "page_no": 50,
+   "collection": "patents_wp",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 166,
+   "path": "doclaynet/PNG/c6b278aa67b8ec86325fa33c6af13723ef0d40f2418494fefba32fcd30a289b8.png",
+   "sha256": "d881b06300db77bb493a6dec3e8add09e28af84589dbfdb2733e934c9c8098c9",
+   "bytes": 224750,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/c6b278aa67b8ec86325fa33c6af13723ef0d40f2418494fefba32fcd30a289b8.json",
+     "sha256": "98eeb351dea277ed6bd3f7d61d29d84cac8ebd9509495118675161c3a706c71e",
+     "bytes": 13036
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/c6b278aa67b8ec86325fa33c6af13723ef0d40f2418494fefba32fcd30a289b8.txt",
+     "sha256": "99ab177758714d09863816b2fd5ee1598e16dac534b86246a281bd158e388b49",
+     "bytes": 1129
+    }
+   ]
+  },
+  {
+   "id": "12c38f48a5bf4c20a2d5d7beffea2ecbd5076166ba2ce4a9a127038a8ca07b45",
+   "coco_image_id": 4982,
+   "doc_category": "patents",
+   "doc_name": "WO2020081008A1.pdf",
+   "page_no": 17,
+   "collection": "patents_wp",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 360,
+   "path": "doclaynet/PNG/12c38f48a5bf4c20a2d5d7beffea2ecbd5076166ba2ce4a9a127038a8ca07b45.png",
+   "sha256": "ad763bf9a68f0f932c77e772239466bfaaa44126319c4da7018ef00a8268c5bd",
+   "bytes": 428766,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/12c38f48a5bf4c20a2d5d7beffea2ecbd5076166ba2ce4a9a127038a8ca07b45.json",
+     "sha256": "ef62ed1047b8a8ecf9a585b6647faa0b46c3e1758035a5543b71d0ff7747d07e",
+     "bytes": 14358
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/12c38f48a5bf4c20a2d5d7beffea2ecbd5076166ba2ce4a9a127038a8ca07b45.txt",
+     "sha256": "c60f3d08b166c432dd5361bc0feb27f17712132a719acc008e5b2e5fb800c902",
+     "bytes": 2247
+    }
+   ]
+  },
+  {
+   "id": "d555ddc26c696d1c70c74a59e3ae5b158a2599b2e84374c413825bbb620e7a59",
+   "coco_image_id": 4983,
+   "doc_category": "patents",
+   "doc_name": "WO2020081008A1.pdf",
+   "page_no": 8,
+   "collection": "patents_wp",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 376,
+   "path": "doclaynet/PNG/d555ddc26c696d1c70c74a59e3ae5b158a2599b2e84374c413825bbb620e7a59.png",
+   "sha256": "2031269c9c19508e43ab207268f66caa8876067948610c6ffaf89e7edca3103e",
+   "bytes": 420821,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/d555ddc26c696d1c70c74a59e3ae5b158a2599b2e84374c413825bbb620e7a59.json",
+     "sha256": "cb1f34eb31837e935198cb8d025ce552ac90c4e130d6efd7c4fb9455df0efce7",
+     "bytes": 17127
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/d555ddc26c696d1c70c74a59e3ae5b158a2599b2e84374c413825bbb620e7a59.txt",
+     "sha256": "95b61284cd478b3316f7402b97cd520f770ac4e76093d5f34f21d9a913538c7a",
+     "bytes": 2312
+    }
+   ]
+  },
+  {
+   "id": "b830e2c816039d03df81ec8203ef1857df7565203dc2bd8d4fbb484a19988515",
+   "coco_image_id": 4984,
+   "doc_category": "patents",
+   "doc_name": "WO2020210020A1.pdf",
+   "page_no": 4,
+   "collection": "patents_wp",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 428,
+   "path": "doclaynet/PNG/b830e2c816039d03df81ec8203ef1857df7565203dc2bd8d4fbb484a19988515.png",
+   "sha256": "09135ec5018c8ac36e927e8c01fd3764b047dde08ea259710762c55e20e10675",
+   "bytes": 462305,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/b830e2c816039d03df81ec8203ef1857df7565203dc2bd8d4fbb484a19988515.json",
+     "sha256": "a3d36c892261f5898569ee074cadc85fdf1ba573acb131e3eb14cf00458ac3f5",
+     "bytes": 19987
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/b830e2c816039d03df81ec8203ef1857df7565203dc2bd8d4fbb484a19988515.txt",
+     "sha256": "da96c29d0938c1a599ebdeef364355f9b7911b81d8955260d73048ba49f72fee",
+     "bytes": 2773
+    }
+   ]
+  },
+  {
+   "id": "a689ed7a5de152e539aa121003daa17f78f5d054439d939dd193287739714a95",
+   "coco_image_id": 5003,
+   "doc_category": "patents",
+   "doc_name": "WO2020081008A1.pdf",
+   "page_no": 3,
+   "collection": "patents_wp",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 249,
+   "path": "doclaynet/PNG/a689ed7a5de152e539aa121003daa17f78f5d054439d939dd193287739714a95.png",
+   "sha256": "9df9678c17e9bfe6d630431b8b93d3f224b96a4f3b521bd67f1a6395f9527cf6",
+   "bytes": 323600,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/a689ed7a5de152e539aa121003daa17f78f5d054439d939dd193287739714a95.json",
+     "sha256": "492fa4dda400ebbdda0f9ec78bbec220ceaf83bb5ad3f5187a009213c2bcd561",
+     "bytes": 15074
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/a689ed7a5de152e539aa121003daa17f78f5d054439d939dd193287739714a95.txt",
+     "sha256": "af47dd5e6cc6b05c5d7852ddd8178e9b631216f110b0c9994651dcc4239ba2e8",
+     "bytes": 1622
+    }
+   ]
+  },
+  {
+   "id": "2d751131078b6aff33d90543d8789b8308221234e0adf6a32d8c95e04481f609",
+   "coco_image_id": 5008,
+   "doc_category": "patents",
+   "doc_name": "WO2020081008A1.pdf",
+   "page_no": 27,
+   "collection": "patents_wp",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 292,
+   "path": "doclaynet/PNG/2d751131078b6aff33d90543d8789b8308221234e0adf6a32d8c95e04481f609.png",
+   "sha256": "4cd51ca71bcbe9cbb9a82654d17ff3592570d43c64b2b6ca83ab4592a3147153",
+   "bytes": 376519,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/2d751131078b6aff33d90543d8789b8308221234e0adf6a32d8c95e04481f609.json",
+     "sha256": "14392d00785bcadd505aaea2e55f6828b64ffd41eb3daeeaeb4e8590eeb86b61",
+     "bytes": 13270
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/2d751131078b6aff33d90543d8789b8308221234e0adf6a32d8c95e04481f609.txt",
+     "sha256": "419dadbbef6510092303ec08a0027c03d998ed2755334c11a2a70e079907405a",
+     "bytes": 1928
+    }
+   ]
+  },
+  {
+   "id": "487ce504c9ec8a6a18e606fb473b1744d0abacb8afb44e12610ff1228ac364a7",
+   "coco_image_id": 5017,
+   "doc_category": "patents",
+   "doc_name": "WO2020081008A1.pdf",
+   "page_no": 40,
+   "collection": "patents_wp",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 285,
+   "path": "doclaynet/PNG/487ce504c9ec8a6a18e606fb473b1744d0abacb8afb44e12610ff1228ac364a7.png",
+   "sha256": "b69c21747e1dc4ca44b36ec7e505d12b0e0e010e49e9842d44ba5c90157bde7c",
+   "bytes": 364702,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/487ce504c9ec8a6a18e606fb473b1744d0abacb8afb44e12610ff1228ac364a7.json",
+     "sha256": "73d5eda8dc12996bfbd6c2911561ecfbfabbba185e405aa6d8e1c3c395b0911e",
+     "bytes": 12421
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/487ce504c9ec8a6a18e606fb473b1744d0abacb8afb44e12610ff1228ac364a7.txt",
+     "sha256": "3d67265d9417a42e205d0e8a218f5dfa7573a3fb13742aee94069d457b571dcd",
+     "bytes": 1877
+    }
+   ]
+  },
+  {
+   "id": "dff407e88780bf9dc315280e030c82c88d60233c96a2e3f17d8b2cda13b4dc10",
+   "coco_image_id": 5018,
+   "doc_category": "patents",
+   "doc_name": "WO2020210020A1.pdf",
+   "page_no": 23,
+   "collection": "patents_wp",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 399,
+   "path": "doclaynet/PNG/dff407e88780bf9dc315280e030c82c88d60233c96a2e3f17d8b2cda13b4dc10.png",
+   "sha256": "6755b16f0464eeeeed4ea71eb0603a021cbf85291ff4d4d37e411a5f6a52972b",
+   "bytes": 439341,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/dff407e88780bf9dc315280e030c82c88d60233c96a2e3f17d8b2cda13b4dc10.json",
+     "sha256": "a47a62d260630dc2150e469711af9b9b535d50a547ebd8351fc9453f2c177f4b",
+     "bytes": 15080
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/dff407e88780bf9dc315280e030c82c88d60233c96a2e3f17d8b2cda13b4dc10.txt",
+     "sha256": "683d679b27c9033dcd727cecc24f78fca8041b1e7c53ad9ccdf9517e8bcd2c43",
+     "bytes": 2596
+    }
+   ]
+  },
+  {
+   "id": "325843b9a882302e4a72a5adf0e870160924b11a0eb173f6e1230600a97618a1",
+   "coco_image_id": 5020,
+   "doc_category": "patents",
+   "doc_name": "WO2020081008A1.pdf",
+   "page_no": 43,
+   "collection": "patents_wp",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 246,
+   "path": "doclaynet/PNG/325843b9a882302e4a72a5adf0e870160924b11a0eb173f6e1230600a97618a1.png",
+   "sha256": "a34b66b2c7dbaddad5c1382d5b89331a553f1cfadad4f5329f1ffb471fe42eb1",
+   "bytes": 337431,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/325843b9a882302e4a72a5adf0e870160924b11a0eb173f6e1230600a97618a1.json",
+     "sha256": "4b738d18fd902f07c7dd469bd6d1ac069d4c1dd6d9c701e5826e906e46937b84",
+     "bytes": 14874
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/325843b9a882302e4a72a5adf0e870160924b11a0eb173f6e1230600a97618a1.txt",
+     "sha256": "2e9a7efa31e9fd2d3193f7c6b467220edb17124af056da16b70e42448797b7e1",
+     "bytes": 1683
+    }
+   ]
+  },
+  {
+   "id": "c4a218233c63a69579697cebb98b304045a14069a94c6eb60a923cef91a918eb",
+   "coco_image_id": 5023,
+   "doc_category": "patents",
+   "doc_name": "WO2020081008A1.pdf",
+   "page_no": 48,
+   "collection": "patents_wp",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 303,
+   "path": "doclaynet/PNG/c4a218233c63a69579697cebb98b304045a14069a94c6eb60a923cef91a918eb.png",
+   "sha256": "f13f9e71fe4e078b4584f9245b76b41df40b8a6414f5844373a63da5c5e554a8",
+   "bytes": 394839,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/c4a218233c63a69579697cebb98b304045a14069a94c6eb60a923cef91a918eb.json",
+     "sha256": "67696b1f990beccc36deb32d3c3485e697960115f3a02778d078941f71d01054",
+     "bytes": 26515
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/c4a218233c63a69579697cebb98b304045a14069a94c6eb60a923cef91a918eb.txt",
+     "sha256": "4ebcac3ecdd53cc3d709cb8d7872ed7eae761e4c3af594f0385c843301fc1a5f",
+     "bytes": 2023
+    }
+   ]
+  },
+  {
+   "id": "ed2cd2e18c6da5c2d67dae4de32d3557d477bfe84d0644d607cc0ac6317bae1f",
+   "coco_image_id": 5036,
+   "doc_category": "laws_and_regulations",
+   "doc_name": "Presidential Decree No. 1067, s. 1976 | Official Gazette of the Republic of the Philippines.pdf",
+   "page_no": 12,
+   "collection": "philippine_laws",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 385,
+   "path": "doclaynet/PNG/ed2cd2e18c6da5c2d67dae4de32d3557d477bfe84d0644d607cc0ac6317bae1f.png",
+   "sha256": "eece72f7182d0781cd24e84d31e15206f9a8b27fcdf1f5d96ad67747ac115d72",
+   "bytes": 423715,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/ed2cd2e18c6da5c2d67dae4de32d3557d477bfe84d0644d607cc0ac6317bae1f.json",
+     "sha256": "aa7041dcdd13346e3fb5357c822f015c3c824d149cad2d30040c3bf506ba55e0",
+     "bytes": 11326
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/ed2cd2e18c6da5c2d67dae4de32d3557d477bfe84d0644d607cc0ac6317bae1f.txt",
+     "sha256": "a618b72a0bcab77447b9cebf22109ca2f15b0bea020aa25630f3558e0aa3104d",
+     "bytes": 2551
+    }
+   ]
+  },
+  {
+   "id": "6f8681eeddd5e664dbf23de0a76a290e89d534933605fbbe0960781be8bbbf82",
+   "coco_image_id": 5059,
+   "doc_category": "manuals",
+   "doc_name": "sg248459.pdf",
+   "page_no": 142,
+   "collection": "redbooks",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 241,
+   "path": "doclaynet/PNG/6f8681eeddd5e664dbf23de0a76a290e89d534933605fbbe0960781be8bbbf82.png",
+   "sha256": "d808b07de7f9b0df40115527be43fdcd9a0937ea9696fe284edd8e658a305854",
+   "bytes": 357247,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/6f8681eeddd5e664dbf23de0a76a290e89d534933605fbbe0960781be8bbbf82.json",
+     "sha256": "973c559eca7da17f0d53932feb80f0453475c6d42ccbbc75c173a679821c923f",
+     "bytes": 18111
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/6f8681eeddd5e664dbf23de0a76a290e89d534933605fbbe0960781be8bbbf82.txt",
+     "sha256": "5df4cee3caaef5a74535b4ddb63ef0bba9750a5b7c3256826508eb185d7d856b",
+     "bytes": 2489
+    }
+   ]
+  },
+  {
+   "id": "29e31b0db79320b92758a2355a803a55a50fe2ff546002f8f36409b789c42f97",
+   "coco_image_id": 5071,
+   "doc_category": "manuals",
+   "doc_name": "sg247938.pdf",
+   "page_no": 573,
+   "collection": "redbooks",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 502,
+   "path": "doclaynet/PNG/29e31b0db79320b92758a2355a803a55a50fe2ff546002f8f36409b789c42f97.png",
+   "sha256": "b5e4c0afb3177521d56c0ead1d2d69a08cc6ed566f3244a32d48bd914dbe3183",
+   "bytes": 466050,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/29e31b0db79320b92758a2355a803a55a50fe2ff546002f8f36409b789c42f97.json",
+     "sha256": "e9e220520c5d16946cd29245cd6d46db3309e462f58d9ba182db7742a9fc6b25",
+     "bytes": 16132
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/29e31b0db79320b92758a2355a803a55a50fe2ff546002f8f36409b789c42f97.txt",
+     "sha256": "359cb353c3db688793ce44d0ab1e8146ddc4f8ae842e471f771bbc63ddd56c0b",
+     "bytes": 3173
+    }
+   ]
+  },
+  {
+   "id": "2fdd5c6a495b782ab31c30ef4bf7e7993c2e589aae5fb1b63bf09b6155aa991e",
+   "coco_image_id": 5101,
+   "doc_category": "manuals",
+   "doc_name": "sg247938.pdf",
+   "page_no": 96,
+   "collection": "redbooks",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 447,
+   "path": "doclaynet/PNG/2fdd5c6a495b782ab31c30ef4bf7e7993c2e589aae5fb1b63bf09b6155aa991e.png",
+   "sha256": "4800b9c62856d422582d26edbe8a5396aed50c461d82916eddf42a5e2a846c3f",
+   "bytes": 426196,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/2fdd5c6a495b782ab31c30ef4bf7e7993c2e589aae5fb1b63bf09b6155aa991e.json",
+     "sha256": "f8f2fd649c43d0f7487649420ad8c96b7c58ecc0a5298c0f6ace7ff60960b928",
+     "bytes": 16448
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/2fdd5c6a495b782ab31c30ef4bf7e7993c2e589aae5fb1b63bf09b6155aa991e.txt",
+     "sha256": "56a84f9b251440eccb1e156edba981cae4b9e06804c0588352f91359d1baf64f",
+     "bytes": 2993
+    }
+   ]
+  },
+  {
+   "id": "e4c04c4d86259a2dc3b6ef3fd23af93d09b17e315ecf536c3c1366298dd40b37",
+   "coco_image_id": 5114,
+   "doc_category": "manuals",
+   "doc_name": "sg247938.pdf",
+   "page_no": 705,
+   "collection": "redbooks",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 301,
+   "path": "doclaynet/PNG/e4c04c4d86259a2dc3b6ef3fd23af93d09b17e315ecf536c3c1366298dd40b37.png",
+   "sha256": "b2f89f1ab66d14ffdec5edfb82ec395dc87284e57de4b30e8503bafd26bc4d85",
+   "bytes": 304723,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/e4c04c4d86259a2dc3b6ef3fd23af93d09b17e315ecf536c3c1366298dd40b37.json",
+     "sha256": "1c7c7aed2c91f34f25ffd87072334d2e64dfdeeea712847b6587176e2bce6dc0",
+     "bytes": 26615
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/e4c04c4d86259a2dc3b6ef3fd23af93d09b17e315ecf536c3c1366298dd40b37.txt",
+     "sha256": "7e6e0cea267838af6cb9a03ab3a101aafa92524b9c76ba8f4f9694e2e3b990a0",
+     "bytes": 2002
+    }
+   ]
+  },
+  {
+   "id": "dcf70e0296bea7689e8708aaaab3d47efef8574d9041a29701f212c7a4df9072",
+   "coco_image_id": 5131,
+   "doc_category": "manuals",
+   "doc_name": "sg247938.pdf",
+   "page_no": 113,
+   "collection": "redbooks",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 197,
+   "path": "doclaynet/PNG/dcf70e0296bea7689e8708aaaab3d47efef8574d9041a29701f212c7a4df9072.png",
+   "sha256": "83d903f054aa86fb1d459280e93c35245aa462c827cb73727ce7a0846fb0c73a",
+   "bytes": 201962,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/dcf70e0296bea7689e8708aaaab3d47efef8574d9041a29701f212c7a4df9072.json",
+     "sha256": "0433344acf58cf6a0a8b94724bbf390a6d475fda81ab91203140290523ed2339",
+     "bytes": 6760
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/dcf70e0296bea7689e8708aaaab3d47efef8574d9041a29701f212c7a4df9072.txt",
+     "sha256": "d5c4b2a7a0913ef4ede09083aad64bbedbcaf14397de5e0282cf5ff3f0df9de8",
+     "bytes": 1226
+    }
+   ]
+  },
+  {
+   "id": "4f176d825c98081707672db73f1a41a8728eb3ad90eefafa5114b9a8964148ad",
+   "coco_image_id": 5208,
+   "doc_category": "manuals",
+   "doc_name": "sg248459.pdf",
+   "page_no": 97,
+   "collection": "redbooks",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 83,
+   "path": "doclaynet/PNG/4f176d825c98081707672db73f1a41a8728eb3ad90eefafa5114b9a8964148ad.png",
+   "sha256": "927527ad87f8971a315f27e9050d953b8e0bb4ff03e26e60a8776a2506710ef4",
+   "bytes": 295035,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/4f176d825c98081707672db73f1a41a8728eb3ad90eefafa5114b9a8964148ad.json",
+     "sha256": "a10b9a586af6c0886b4e3d3be6f3ea4a100549c20609b634a5ae8b4d978909c0",
+     "bytes": 3327
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/4f176d825c98081707672db73f1a41a8728eb3ad90eefafa5114b9a8964148ad.txt",
+     "sha256": "2f9509890d13629c5e2c682f5a326610fbad1863628ad090a8bd50a6e5807719",
+     "bytes": 544
+    }
+   ]
+  },
+  {
+   "id": "704da5f20484be7bbe3bac0eb9db59d2fa2409a014096edd6d37ce4099a4aeb4",
+   "coco_image_id": 5210,
+   "doc_category": "manuals",
+   "doc_name": "sg247938.pdf",
+   "page_no": 126,
+   "collection": "redbooks",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 83,
+   "path": "doclaynet/PNG/704da5f20484be7bbe3bac0eb9db59d2fa2409a014096edd6d37ce4099a4aeb4.png",
+   "sha256": "a953dbc1f937bd1becda402c350568bdfcea67889da69febc8bac9a5c923c600",
+   "bytes": 178811,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/704da5f20484be7bbe3bac0eb9db59d2fa2409a014096edd6d37ce4099a4aeb4.json",
+     "sha256": "ab4267fced82a028ccc2203224f0a974e1b3a48c9f45dd73cca2558c2dc29809",
+     "bytes": 3808
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/704da5f20484be7bbe3bac0eb9db59d2fa2409a014096edd6d37ce4099a4aeb4.txt",
+     "sha256": "6ca848a8a82db5e725a678c73fe3fa7b71a41b11196cd6104c080d63c0d28852",
+     "bytes": 519
+    }
+   ]
+  },
+  {
+   "id": "eaaf226201cb1fae829e1d41fc7030b2a6cb541a2f76bc7dd036d285186a814e",
+   "coco_image_id": 5213,
+   "doc_category": "manuals",
+   "doc_name": "sg247938.pdf",
+   "page_no": 796,
+   "collection": "redbooks",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 427,
+   "path": "doclaynet/PNG/eaaf226201cb1fae829e1d41fc7030b2a6cb541a2f76bc7dd036d285186a814e.png",
+   "sha256": "0acb1ab4a508fa1e10cc74eb591255fbc260e80b742b72f1ca90c5e5b8168343",
+   "bytes": 375021,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/eaaf226201cb1fae829e1d41fc7030b2a6cb541a2f76bc7dd036d285186a814e.json",
+     "sha256": "8cefab9dcaa916ca1bfefda2144e0f490c4372a22e0f796237cb661a6adaa762",
+     "bytes": 14072
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/eaaf226201cb1fae829e1d41fc7030b2a6cb541a2f76bc7dd036d285186a814e.txt",
+     "sha256": "20e1170eec04fe74b9459adda1355ddcc986d82d8cf2dbf5b8c97b5770c03b17",
+     "bytes": 2545
+    }
+   ]
+  },
+  {
+   "id": "7264966ae365d28dd8e7171d742fe94905a4339cbfacce20e6a0577af6a61c12",
+   "coco_image_id": 5236,
+   "doc_category": "manuals",
+   "doc_name": "sg247938.pdf",
+   "page_no": 95,
+   "collection": "redbooks",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 388,
+   "path": "doclaynet/PNG/7264966ae365d28dd8e7171d742fe94905a4339cbfacce20e6a0577af6a61c12.png",
+   "sha256": "0264041872e0eb8e285764299e2cc05b1acccdfc1f0ced8ebee29fbd0b016085",
+   "bytes": 317118,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/7264966ae365d28dd8e7171d742fe94905a4339cbfacce20e6a0577af6a61c12.json",
+     "sha256": "74ede0afcd5085654d4df55896ffd37a464d10476c7b43f564a36f1e14da27a9",
+     "bytes": 28032
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/7264966ae365d28dd8e7171d742fe94905a4339cbfacce20e6a0577af6a61c12.txt",
+     "sha256": "867d3e919134e1e45492ad7abe8b89332c9343bf7f06e1be81ba6a9ca9be805e",
+     "bytes": 2149
+    }
+   ]
+  },
+  {
+   "id": "d11f99d0c19d3d77d4c6331005033d55c4e87e395093179dc986fe20eabc5623",
+   "coco_image_id": 5299,
+   "doc_category": "manuals",
+   "doc_name": "sg247938.pdf",
+   "page_no": 717,
+   "collection": "redbooks",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 124,
+   "path": "doclaynet/PNG/d11f99d0c19d3d77d4c6331005033d55c4e87e395093179dc986fe20eabc5623.png",
+   "sha256": "07fce5de30c1e2ccf43488799dfcf4e6f65c1e3bde8de9f078c61320592854fe",
+   "bytes": 212767,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/d11f99d0c19d3d77d4c6331005033d55c4e87e395093179dc986fe20eabc5623.json",
+     "sha256": "148b530b0b9cec8c946af8607c706b1fdfae2f6af47960a1f8689e915081e9f9",
+     "bytes": 6045
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/d11f99d0c19d3d77d4c6331005033d55c4e87e395093179dc986fe20eabc5623.txt",
+     "sha256": "fa69ba66066a0ac2204799da873551653751909add273239298b95da7b95c1fb",
+     "bytes": 786
+    }
+   ]
+  },
+  {
+   "id": "e9406220ee68e340b904f33d7f3d5f03544db865ccd26fdaf07e5ae44f6a59d5",
+   "coco_image_id": 5412,
+   "doc_category": "financial_reports",
+   "doc_name": "0000006951-20-000048_20201211x10k.pdf",
+   "page_no": 92,
+   "collection": "sec_filings",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 856,
+   "path": "doclaynet/PNG/e9406220ee68e340b904f33d7f3d5f03544db865ccd26fdaf07e5ae44f6a59d5.png",
+   "sha256": "d9899e7a2203008dfc192a152174d1d64846476723f3a0f01402b46620d3b5ee",
+   "bytes": 546012,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/e9406220ee68e340b904f33d7f3d5f03544db865ccd26fdaf07e5ae44f6a59d5.json",
+     "sha256": "9135248d6188956953ef0f5739a8cabf678a0dc3449ecfa569f5c071a868de98",
+     "bytes": 17890
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/e9406220ee68e340b904f33d7f3d5f03544db865ccd26fdaf07e5ae44f6a59d5.txt",
+     "sha256": "63a85a19bf0f5face1601165b8d4778ee684466ae765ef45dc010c830a7fb93c",
+     "bytes": 5482
+    }
+   ]
+  },
+  {
+   "id": "99ea6f2ebb9f33deabb53d37ad8ef7f97d83f8fa6d4b59cc56b3eda8ca660856",
+   "coco_image_id": 5415,
+   "doc_category": "financial_reports",
+   "doc_name": "0000030625-21-000034_20210223x10k.pdf",
+   "page_no": 99,
+   "collection": "sec_filings",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 183,
+   "path": "doclaynet/PNG/99ea6f2ebb9f33deabb53d37ad8ef7f97d83f8fa6d4b59cc56b3eda8ca660856.png",
+   "sha256": "2a5aada7b2b94eeb2ff952ff46f53f8a6333b119e0abe0645d2c8d1aa9dbcce0",
+   "bytes": 140017,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/99ea6f2ebb9f33deabb53d37ad8ef7f97d83f8fa6d4b59cc56b3eda8ca660856.json",
+     "sha256": "123ed7698c0defeff84325bde5e80136bae7efb1a22b9cb96c6d7c6c7ce26cbc",
+     "bytes": 17429
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/99ea6f2ebb9f33deabb53d37ad8ef7f97d83f8fa6d4b59cc56b3eda8ca660856.txt",
+     "sha256": "b9349c6909f2ee088da85187d1a8e7638b64a513b842e412556012e1c76e4466",
+     "bytes": 1204
+    }
+   ]
+  },
+  {
+   "id": "ab715cc4a4dc994d57724a307d68b726def636129ba0346b826ab71cc09b819d",
+   "coco_image_id": 5532,
+   "doc_category": "financial_reports",
+   "doc_name": "0000030625-21-000034_20210223x10k.pdf",
+   "page_no": 84,
+   "collection": "sec_filings",
+   "width": 1025,
+   "height": 1025,
+   "gt_words": 332,
+   "path": "doclaynet/PNG/ab715cc4a4dc994d57724a307d68b726def636129ba0346b826ab71cc09b819d.png",
+   "sha256": "b9390bdc59bb7e3cac89f7c45a4cb67d9ad25297818af068d903973174801c0c",
+   "bytes": 275673,
+   "files": [
+    {
+     "role": "cells_json",
+     "path": "doclaynet/JSON/ab715cc4a4dc994d57724a307d68b726def636129ba0346b826ab71cc09b819d.json",
+     "sha256": "92b76741413eb4b883cf1e1a316807b0cdd3bf0a4ce93a978145ff7a7fb7d12f",
+     "bytes": 36001
+    },
+    {
+     "role": "gt_text",
+     "path": "doclaynet/gt/ab715cc4a4dc994d57724a307d68b726def636129ba0346b826ab71cc09b819d.txt",
+     "sha256": "529c827254040d826082393b9452b2f0a415645aadcb3027816f778c2b15f02f",
+     "bytes": 2252
+    }
+   ]
+  }
+ ]
+}

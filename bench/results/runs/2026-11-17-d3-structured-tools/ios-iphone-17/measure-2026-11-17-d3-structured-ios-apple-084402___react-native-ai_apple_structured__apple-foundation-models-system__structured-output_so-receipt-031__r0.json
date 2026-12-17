@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-17-d3-structured-ios-apple-084402___react-native-ai_apple_structured__apple-foundation-models-system__structured-output_so-receipt-031__r0",
+  "planId": "measure-2026-11-17-d3-structured-ios-apple-084402",
+  "adapterId": "@react-native-ai/apple/structured",
+  "tool": "@react-native-ai/apple",
+  "toolVersion": "0.12.0",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "apple-foundation-models-system",
+    "name": "Apple Foundation Models (on-device, ~3B)",
+    "file": "",
+    "sha256": "unverified",
+    "bytes": 0,
+    "quant": null,
+    "files": []
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "system",
+    "threads": null,
+    "evidence": "config",
+    "detail": "FoundationModels SystemLanguageModel.default, guided generation (OS-managed; compute unit not exposed by @react-native-ai/apple 0.12.0)"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "structured-output:so-receipt-031",
+    "dataset": "structured-output",
+    "params": {
+      "temperature": 0,
+      "maxOutputTokens": 512,
+      "method": "ai.generateText + Output.object(jsonSchema) -> native generation schema (constrained); jsonschema re-validate",
+      "schema": {
+        "type": "object",
+        "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+        "properties": {
+          "merchant": {
+            "type": "string",
+            "description": "Store or business name as printed"
+          },
+          "date": {
+            "type": "string",
+            "description": "Purchase date as YYYY-MM-DD"
+          },
+          "time": {
+            "type": "string",
+            "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "EUR",
+              "GBP",
+              "PLN",
+              "CHF",
+              "CAD",
+              "AUD",
+              "JPY",
+              "SEK"
+            ],
+            "description": "ISO 4217 code of the amounts; a bare $ means USD"
+          },
+          "items": {
+            "type": "array",
+            "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Item name as printed, without quantity or price"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "description": "Number of units bought; 1 if not shown"
+                },
+                "price": {
+                  "type": "number",
+                  "description": "Line total for this item as printed (all units)"
+                }
+              },
+              "required": [
+                "name",
+                "quantity",
+                "price"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Final amount paid as printed, after tax, discounts and tip"
+          },
+          "payment_method": {
+            "type": "string",
+            "enum": [
+              "cash",
+              "card",
+              "mobile",
+              "unknown"
+            ],
+            "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+          }
+        },
+        "required": [
+          "merchant",
+          "date",
+          "time",
+          "currency",
+          "items",
+          "total",
+          "payment_method"
+        ],
+        "additionalProperties": false
+      },
+      "schemaTitles": "added by the adapter (withObjectTitles): the package names generation-schema objects after `title`",
+      "maxNewTokens": 512,
+      "thinking": "n/a",
+      "thinkingDetail": "Apple Foundation Models (no thinking mode)",
+      "ttftBasis": "none",
+      "ttftNote": "the package cannot stream structured output (\"Streaming JSON responses is not yet supported\")"
+    }
+  },
+  "timing": {
+    "e2eMs": 1851.5885000228882,
+    "clock": "performance.now",
+    "loadColdMs": 1.2611249685287476,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-17T08:18:10.796Z",
+  "memory": {
+    "baselineMb": 36.46965026855469,
+    "loadedMb": 38.42277526855469,
+    "peakMb": 75.95404815673828,
+    "metric": "phys_footprint",
+    "peakSamples": 10,
+    "disposedMb": 83.82907104492188,
+    "disposeWaitMs": 0
+  },
+  "output": {
+    "raw": "{\"payment_method\": \"mobile\", \"items\": [{\"price\": 39, \"quantity\": 1, \"name\": \"Monthly membership\"}, {\"name\": \"Towel rental\", \"price\": 2, \"quantity\": 1}], \"currency\": \"USD\", \"time\": \"10:00\", \"total\": 41, \"date\": \"2027-10-01\", \"merchant\": \"Peakform Gym\"}",
+    "json": {
+      "payment_method": "mobile",
+      "items": [
+        {
+          "price": 39,
+          "quantity": 1,
+          "name": "Monthly membership"
+        },
+        {
+          "name": "Towel rental",
+          "price": 2,
+          "quantity": 1
+        }
+      ],
+      "currency": "USD",
+      "time": "10:00",
+      "total": 41,
+      "date": "2027-10-01",
+      "merchant": "Peakform Gym"
+    },
+    "parse": "native",
+    "valid": true,
+    "validationErrors": [],
+    "finishReason": "stop"
+  }
+}

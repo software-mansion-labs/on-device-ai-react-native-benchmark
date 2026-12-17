@@ -1,0 +1,342 @@
+{
+  "schemaVersion": "1.0.0",
+  "tool": "react-native-sherpa-onnx",
+  "toolVersion": "0.4.4",
+  "platform": "android",
+  "snapshotDate": "2026-11-20",
+  "assessor": "the benchmark authors during adapter work (AI assisted)",
+  "secondChecker": null,
+  "notes": [
+    "Snapshot 2026-11-20 from the B6 adapter work (2026-11-06/09/10) and D3 3.3/3.4 runs; Android = Galaxy S23, debug APK in B6 and release APK (R8, keep rules) from 2026-11-10; the package was in an APK without onnxruntime-react-native.",
+    "Catalogue counted from the package's shipped licence table (asset list of the sherpa-onnx release tags the download manager reads)."
+  ],
+  "readiness": {
+    "readyModels": {
+      "value": {
+        "llm": {
+          "count": 0,
+          "observed": []
+        },
+        "vlm": {
+          "count": 0,
+          "observed": []
+        },
+        "stt": {
+          "count": 352,
+          "observed": [
+            "whisper-base.en-sherpa-int8 (csukuangfj/sherpa-onnx-whisper-base.en)",
+            "zipformer-streaming-en-2023-06-21-sherpa-int8 (live)"
+          ]
+        },
+        "tts": {
+          "count": 259,
+          "observed": [
+            "kokoro-en-v0_19-sherpa (csukuangfj/kokoro-en-v0_19)"
+          ]
+        },
+        "embed": {
+          "count": 0,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "The package's download manager lists the k2-fsa/sherpa-onnx GitHub release tags asr-models and tts-models (src/download/paths.ts); the package ships a table of those assets (ios/Resources/model_licenses, 410 ASR / 595 TTS rows). Counted distinct models after removing int8/fp16 variant suffixes and non-model assets (Silero/TEN VAD, test wavs, espeak-ng-data): 352 STT (offline and streaming; dated releases and language variants count separately) and 259 TTS (each Piper/VITS voice counts). QNN-compiled ASR binaries (694 rows) are backend variants, not counted. The list includes Zipformer2 streaming models, which kill the app in 0.4.4 (finding 1).",
+      "evidence": [
+        "node_modules/react-native-sherpa-onnx/src/download/paths.ts (CATEGORY_CONFIG)",
+        "node_modules/react-native-sherpa-onnx/src/download/constants.ts",
+        "node_modules/react-native-sherpa-onnx/ios/Resources/model_licenses/asr-models-license-status.csv",
+        "node_modules/react-native-sherpa-onnx/ios/Resources/model_licenses/tts-models-license-status.csv",
+        "bench/docs/tools/react-native-sherpa-onnx.md finding 1"
+      ]
+    },
+    "readyModelsCommercial": {
+      "value": {
+        "llm": {
+          "count": 0,
+          "observed": []
+        },
+        "vlm": {
+          "count": 0,
+          "observed": []
+        },
+        "stt": {
+          "count": 303,
+          "observed": [
+            "whisper-base.en-sherpa-int8 (MIT)",
+            "zipformer-streaming-en-2023-06-21-sherpa-int8 (Apache-2.0)"
+          ]
+        },
+        "tts": {
+          "count": 185,
+          "observed": [
+            "kokoro-en-v0_19-sherpa (Apache-2.0; espeak-ng-data GPL-3.0 data)"
+          ]
+        },
+        "embed": {
+          "count": 0,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "From the package's own licence table: distinct models whose every variant has commercial_use 'yes', plus AGPL-3.0 rows ('conditional', counted by the plan rule): 303 STT, 185 TTS (181 without AGPL). Not counted: 'no' (CC-BY-NC*, research-only, proprietary, no licence) and other 'conditional' rows (NVIDIA open model licence, CC-BY-SA, GPL-2.0). Table values not re-checked model by model.",
+      "evidence": [
+        "node_modules/react-native-sherpa-onnx/ios/Resources/model_licenses/asr-models-license-status.csv",
+        "node_modules/react-native-sherpa-onnx/ios/Resources/model_licenses/tts-models-license-status.csv",
+        "bench/data/models/manifest.json"
+      ]
+    },
+    "bringYourOwnModel": {
+      "value": "generic-format",
+      "note": "Loads sherpa-onnx ONNX layouts (encoder/decoder/joiner/tokens, model + metadata) from a directory, with model-type auto-detection. The package docs have no export guide; sherpa-onnx's own docs document export scripts per model type.",
+      "evidence": [
+        "node_modules/react-native-sherpa-onnx/README.md (Supported Model Types)",
+        "https://k2-fsa.github.io/sherpa/onnx/pretrained_models/whisper/export-onnx.html",
+        "https://k2-fsa.github.io/sherpa/onnx/tts/piper.html"
+      ]
+    },
+    "conversionEffort": {
+      "value": {
+        "stt": {
+          "referenceModel": "Whisper small fine-tune (Hugging Face safetensors)",
+          "possible": null,
+          "toolchain": "sherpa-onnx scripts/whisper/export-onnx.py (PyTorch + openai-whisper)",
+          "steps": null
+        },
+        "tts": {
+          "referenceModel": "Piper voice trained by the developer",
+          "possible": true,
+          "toolchain": "Python onnx + the add-metadata script in sherpa-onnx docs, espeak-ng-data",
+          "steps": 4
+        }
+      },
+      "note": "stt: export-onnx.py takes only openai-whisper names (--model tiny ... large-v3, distil-*), a path for a Hugging Face fine-tune is not documented. tts (Piper): install onnx/onnxruntime, take the voice's .onnx + .onnx.json, run the metadata script (writes tokens.txt), download espeak-ng-data (4 steps). Kokoro voices not checked. Not executed.",
+      "evidence": [
+        "https://k2-fsa.github.io/sherpa/onnx/pretrained_models/whisper/export-onnx.html",
+        "https://k2-fsa.github.io/sherpa/onnx/tts/piper.html"
+      ]
+    },
+    "featuresOutOfTheBox": {
+      "value": {
+        "streaming": "not-available",
+        "cancellation": "works",
+        "structuredOutput": "not-available",
+        "toolCalling": "not-available",
+        "imageInput": "not-available",
+        "sttFile": "works",
+        "liveStt": "works",
+        "tts": "works",
+        "ttsStreaming": "works",
+        "embeddings": "not-available",
+        "batchEmbeddings": "not-available",
+        "rag": "not-available",
+        "modelDownload": "extra-code",
+        "imageDecoding": "not-available",
+        "visionTaskApi": "not-available",
+        "unload": "works"
+      },
+      "note": "Speech-only tool (no llm/embed/vision). sttFile: createSTT + transcribeFile works, but offline Whisper keeps only the first 30 s of a file (finding 13). liveStt: createStreamingSTT + processAudioChunk, transducer models only (Whisper is offline-only, finding 2). tts: Kokoro via createTTS/generateSpeech. ttsStreaming (createStreamingTTS), TTS cancel()/cancelSpeechStream() and the download manager (/download subpath, needs the background-downloader peer) exist but were not exercised. unload: destroy()/release() used by the adapters. Features present in the package API but not exercised by the bench are scored from the API (D4 protocol). cancellation = TTS cancel() / cancelSpeechStream(); an offline transcribeFile cannot be cancelled. modelDownload is extra-code because the /download subpath needs the @kesha-antonov/react-native-background-downloader peer package.",
+      "evidence": [
+        "bench/docs/tools/react-native-sherpa-onnx.md API used per family, findings 2 and 13",
+        "node_modules/react-native-sherpa-onnx/lib/typescript/src/tts/streamingTypes.d.ts",
+        "node_modules/react-native-sherpa-onnx/lib/typescript/src/download/downloadTask.d.ts"
+      ]
+    },
+    "backendsReady": {
+      "value": {
+        "cpu": true,
+        "nnapi": false,
+        "xnnpack": null,
+        "npu": null
+      },
+      "note": "CPU produced every result (740 on the S23). NNAPI is advertised and reported as available but never runs: the bundled libs are built for API 21, NNAPI needs 27, every session logs 'Fallback to cpu!'; the S23 also exposes no NNAPI accelerator. XNNPACK and QNN (npu, needs QNN libraries and QNN models) advertised, not tried.",
+      "evidence": [
+        "bench/docs/tools/react-native-sherpa-onnx.md findings 4 and 12",
+        "https://raw.githubusercontent.com/XDcobra/react-native-sherpa-onnx/v0.4.4/docs/execution-providers.md",
+        "bench/data/developer-level/_snapshot/backends-observed.json (react-native-sherpa-onnx android)"
+      ]
+    },
+    "installSteps": {
+      "value": {
+        "total": 1,
+        "outsideAppCode": 2
+      },
+      "note": "README (Android): npm install, 'no additional setup required'; the runtime peer @dr.pogodin/react-native-fs is listed only in package.json. Outside app code: (1) BENCH_EXCLUDE in app.config.ts/scripts/variant.js because the package's libonnxruntime.so (VERS_1.25.0) cannot share an APK with onnxruntime-react-native (blocker 2); (2) R8 keep rules in extraProguardRules (Room WorkDatabase_Impl constructor, androidx.work.impl, com.k2fsa.sherpa.onnx.**, com.sherpaonnx.**; finding 11), not covered by the package's consumer rules.",
+      "evidence": [
+        "bench/docs/tools/react-native-sherpa-onnx.md Install log rows 5-6, blocker 2, finding 11",
+        "node_modules/react-native-sherpa-onnx/android/proguard-rules.pro"
+      ]
+    },
+    "expoCompatibility": {
+      "value": "needs-prebuild",
+      "note": "Works in a development/release build after expo prebuild. The README says Expo users can use the library's config plugin, but no app.plugin.js is in the 0.4.4 tarball.",
+      "evidence": [
+        "bench/docs/tools/react-native-sherpa-onnx.md Install log, finding 10",
+        "node_modules/react-native-sherpa-onnx/package.json"
+      ]
+    },
+    "exampleAppRuns": {
+      "value": "yes",
+      "note": "Package's own example app (https://github.com/XDcobra/react-native-sherpa-onnx at v0.4.4 (67ca2e5122ecb3972bbb58f4bd1fdc510496e692), example/ (VoiceLabOfflineTools); bare React Native 0.83.0 CLI app (committed ios/ + android/, New Architecture, Hermes), Yarn 4.11 workspace), built on 2026-11-23. Checked on Android emulator Pixel_9_Pro_XL arm64 API 36 (arm64 APK), not on the phone (deviation from the plan: a free Apple team cannot sign a dozen extra apps). Built and launched with no changes to the checkout. Undocumented steps: (1) Ran the documented yarn android with CLI flags for the shared machine: --deviceId emulator-5554 --active-arch-only --port 8091 --no-packager, Metro started separately with yarn start --port 8091; ANDROID_SERIAL=emulator-5554 and…. Library version the example built against: 0.4.4 from source: example/react-native.config.js autolinks the repo root (package.json version 0.4.4); Podfile.lock after pod install lists SherpaOnnx (0.4.4). Native prebuilts downloaded at build time: sherpa_onnx.xcframework sherpa-onnx-ios-v1.12.35-1, lib… Notes: Debug build (app:installDebug, arm64-v8a only) succeeded in 4 min 53 s; AGP auto-installed the missing NDK 29.0.14206865 (build.gradle default) through the SDK manager, no change needed. preBuild ran downloadSherpaModels (models go into the :sherpa_models Play Asset Delivery pack, which a plain installDebug does not deliver). Two earlier attempts failed for environment reasons only: Gradle distribution download timeout (10 s) and the shared emulator being offline. App asks for microphone permis…",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/examples/react-native-sherpa-onnx.json",
+        "bench/docs/data/d4-examples/react-native-sherpa-onnx.android.jpg",
+        "bench/docs/data/D4-examples-research.md"
+      ]
+    },
+    "modelManagement": {
+      "value": "download-cache-progress",
+      "note": "From source: /download subpath with downloadModel/ensureModel, progress events, pause/resume, release-list cache (24 h TTL) and extraction. Not exercised: the bench pre-seeded files and did not link the background downloader.",
+      "evidence": [
+        "node_modules/react-native-sherpa-onnx/lib/typescript/src/download/downloadTask.d.ts",
+        "node_modules/react-native-sherpa-onnx/src/download/constants.ts",
+        "bench/docs/tools/react-native-sherpa-onnx.md header"
+      ]
+    },
+    "buildTimeClean": {
+      "value": 70.4,
+      "note": "Clean Release build of a probe app = the bench app with only react-native-sherpa-onnx, @dr.pogodin/react-native-fs linked (2026-11-20/23; gradlew assembleRelease, arm64-v8a only, no build cache, daemon stopped, library build dirs cleared; warm global Gradle / CocoaPods caches, prebuilt React Native core). 70.4 s against 75.05 s for the same app with no AI library (2 runs, stdev 1.9 s): the library adds -4.6 s; differences within about 5 s are noise. One build per library.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/react-native-sherpa-onnx.android.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md"
+      ]
+    },
+    "appSizeDelta": {
+      "value": 38.382,
+      "note": "arm64-v8a release APK (not an AAB) of the probe app with only react-native-sherpa-onnx, @dr.pogodin/react-native-fs linked, minus the same app with no AI library (26.48 MB): +38.382 MB. Native libraries inside the APK, uncompressed: +37.837 MB. Models are not included (downloaded at runtime). Size repeats to a few bytes. Earlier observation: arm64 release APK 63 MB (B6) / 74 MB (2026-11-10, with fast-tflite) without onnxruntime-react-native; the package's libonnxruntime.so is 21.5 MB; it also ships FFmpeg, libarchive, zstd and MMKV .so files.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/react-native-sherpa-onnx.android.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md",
+        "bench/docs/tools/react-native-sherpa-onnx.md blocker 2, Toolchain notes, Android release build"
+      ]
+    },
+    "platformParity": {
+      "value": {
+        "onlyOnThisPlatform": [
+          "nnapi (falls back to CPU)",
+          "xnnpack",
+          "npu (QNN)",
+          "Play Asset Delivery"
+        ],
+        "missingOnThisPlatform": [
+          "coreml"
+        ]
+      },
+      "note": "Same JS API on both; on Android the package cannot share an APK with onnxruntime-react-native, on iOS both link but onnxruntime-react-native then runs on sherpa's ORT 1.24.2 (finding 3).",
+      "evidence": [
+        "bench/docs/tools/react-native-sherpa-onnx.md findings 3-4",
+        "https://raw.githubusercontent.com/XDcobra/react-native-sherpa-onnx/v0.4.4/docs/execution-providers.md"
+      ]
+    },
+    "maintenance": {
+      "value": {
+        "releasesLast12Months": 17,
+        "issuesOpened90d": 1,
+        "issuesClosed90d": 0,
+        "medianFirstResponseHours": 40.2,
+        "newArchitecture": true,
+        "minOs": "Android API 24 (build.gradle, README)"
+      },
+      "note": "From _snapshot/maintenance-2026-11-20.json (scope repo XDcobra/react-native-sherpa-onnx): 17 stable, 0 pre-releases, single maintainer repo; the one new issue was answered. newArchitecture: TurboModule codegenConfig, ran on RN 0.88.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json (react-native-sherpa-onnx)",
+        "node_modules/react-native-sherpa-onnx/package.json (codegenConfig)",
+        "node_modules/react-native-sherpa-onnx/android/build.gradle"
+      ]
+    },
+    "licenceClarity": {
+      "value": "partly",
+      "note": "Package MIT with THIRD_PARTY_LICENSES and a per-model licence table (good). Unclear or restrictive: bundled LGPL FFmpeg and Shine (app must meet LGPL), espeak-ng-data is GPL-3.0 data for Kokoro/Piper, 46 table rows have no licence, many voices are CC-BY-NC or research-only, QNN is proprietary.",
+      "evidence": [
+        "node_modules/react-native-sherpa-onnx/LICENSE",
+        "node_modules/react-native-sherpa-onnx/README.md (Third-Party Libraries, LGPL Notice)",
+        "node_modules/react-native-sherpa-onnx/ios/Resources/model_licenses/",
+        "bench/data/models/manifest.json (kokoro-en-v0_19-sherpa)"
+      ]
+    }
+  },
+  "rubric": {
+    "docs": {
+      "score": 1,
+      "note": "README plus 20 docs pages (on GitHub at v0.4.4, not in the tarball) cover STT, streaming STT, TTS, providers and model setup. Gaps: required peers not in the README; README promises an Expo config plugin that is not shipped; NNAPI documented as supported but dead in this build; the Zipformer/Transducer row does not say streaming works only with first-generation Zipformer; the 30 s offline Whisper limit is not documented.",
+      "evidence": [
+        "bench/docs/tools/react-native-sherpa-onnx.md findings 1, 4, 10, 13",
+        "node_modules/react-native-sherpa-onnx/README.md",
+        "https://raw.githubusercontent.com/XDcobra/react-native-sherpa-onnx/v0.4.4/docs/execution-providers.md"
+      ]
+    },
+    "types": {
+      "score": 2,
+      "note": "Full .d.ts for every subpath export; no any on the public surface (unknown only in an error type guard and download metadata). Platform caveats are in the typings (dither ignored on iOS). No type/runtime mismatch found in the bench.",
+      "evidence": [
+        "node_modules/react-native-sherpa-onnx/lib/typescript/src",
+        "node_modules/react-native-sherpa-onnx/package.json (exports)",
+        "bench/docs/tools/react-native-sherpa-onnx.md finding 10"
+      ]
+    },
+    "errors": {
+      "score": 1,
+      "note": "Some errors reach JS with the native message (Core ML Kokoro load error, error.phase load), but several failures kill the process with no JS error: Zipformer2 streaming model (exit(-1), 'attention_dims' missing) and a stray ._tokens.txt; NNAPI silently falls back to CPU while getNnapiSupport/getAvailableProviders report it available; getAvailableProviders on iOS omits Core ML although it works.",
+      "evidence": [
+        "bench/docs/tools/react-native-sherpa-onnx.md findings 1, 4, 5, 6"
+      ]
+    },
+    "apiShape": {
+      "score": 1,
+      "note": "Live STT (createStreamingSTT, processAudioChunk) and unload (destroy, release) exist and worked; TTS has cancel()/cancelSpeechStream() and createStreamingTTS (not exercised). Missing: no way to cancel an offline transcribeFile/transcribeSamples call, and offline Whisper silently keeps only 30 s with no chunking option. Imperative engine objects, no hooks.",
+      "evidence": [
+        "bench/docs/tools/react-native-sherpa-onnx.md API used per family, finding 13",
+        "node_modules/react-native-sherpa-onnx/lib/typescript/src/stt/types.d.ts (SttEngine)",
+        "node_modules/react-native-sherpa-onnx/lib/typescript/src/tts/types.d.ts"
+      ]
+    }
+  },
+  "devTime": {
+    "assistant": null,
+    "priorExperience": null,
+    "features": {
+      "llmChatStreaming": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run in this snapshot; adaptation-log times are bench adapter work (see _adaptation).",
+        "blockers": []
+      },
+      "sttFromFile": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run in this snapshot; adaptation-log times are bench adapter work (see _adaptation).",
+        "blockers": []
+      },
+      "visionFromPhoto": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run in this snapshot; adaptation-log times are bench adapter work (see _adaptation).",
+        "blockers": []
+      }
+    }
+  },
+  "evidence": [
+    {
+      "label": "react-native-sherpa-onnx install and adaptation log",
+      "href": "bench/docs/tools/react-native-sherpa-onnx.md"
+    },
+    {
+      "label": "Installed package 0.4.4",
+      "href": "node_modules/react-native-sherpa-onnx"
+    },
+    {
+      "label": "D3 3.3 STT and 3.4 TTS results",
+      "href": "bench/results/runs/"
+    }
+  ]
+}

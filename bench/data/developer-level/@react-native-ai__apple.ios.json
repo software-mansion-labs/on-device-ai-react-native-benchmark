@@ -1,0 +1,352 @@
+{
+  "schemaVersion": "1.0.0",
+  "tool": "@react-native-ai/apple",
+  "toolVersion": "0.12.0",
+  "platform": "ios",
+  "snapshotDate": "2026-11-20",
+  "assessor": "the benchmark authors during adapter work (AI assisted)",
+  "secondChecker": null,
+  "notes": [
+    "iOS = iPhone 17 (iOS 26.5.2) Release build of variant main and the iOS 27 simulator (Foundation Models, SpeechTranscriber and NLContextualEmbedding fail there, finding 1 and 5). No Android file: the package has no Android code and nothing was attempted there beyond checking that variant main still builds."
+  ],
+  "readiness": {
+    "readyModels": {
+      "value": {
+        "llm": {
+          "count": 1,
+          "observed": [
+            "apple-foundation-models-system"
+          ]
+        },
+        "vlm": {
+          "count": 0,
+          "observed": []
+        },
+        "stt": {
+          "count": 1,
+          "observed": [
+            "apple-speech-transcriber-system"
+          ]
+        },
+        "tts": {
+          "count": 1,
+          "observed": [
+            "apple-avspeechsynthesizer-system"
+          ]
+        },
+        "embed": {
+          "count": 1,
+          "observed": [
+            "apple-nlcontextualembedding-system"
+          ]
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "System models, 1 per family the OS serves through the package: Foundation Models (llm and structured), SpeechTranscriber (stt), AVSpeechSynthesizer (tts, default system voice per locale), NLContextualEmbedding (embed). No vision API; image parts are dropped (finding 8), so vlm 0. All four loaded on the iPhone 17.",
+      "evidence": [
+        "bench/docs/tools/react-native-ai-apple.md, Status per family and Manifest and schema",
+        "node_modules/@react-native-ai/apple/src/index.ts",
+        "node_modules/@react-native-ai/apple/src/ai-sdk.ts (prepareMessages)",
+        "bench/data/models/manifest.json"
+      ]
+    },
+    "readyModelsCommercial": {
+      "value": {
+        "llm": {
+          "count": null,
+          "observed": []
+        },
+        "vlm": {
+          "count": 0,
+          "observed": []
+        },
+        "stt": {
+          "count": null,
+          "observed": []
+        },
+        "tts": {
+          "count": null,
+          "observed": []
+        },
+        "embed": {
+          "count": null,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "All models are Apple system models (manifest licence: ships with the OS, not redistributed, Apple SLA). The plan section 3 rule lists open model licences and does not classify OS platform terms, so these are not counted; null = not classified, not a finding that commercial use is forbidden.",
+      "evidence": [
+        "bench/data/models/manifest.json (apple-*-system entries)",
+        "bench/docs/PLAN.md, section 3 licence rule"
+      ]
+    },
+    "bringYourOwnModel": {
+      "value": "not-supported",
+      "note": "The package only wraps OS models; no API loads a developer model file.",
+      "evidence": [
+        "node_modules/@react-native-ai/apple/src/index.ts",
+        "node_modules/@react-native-ai/apple/src/ai-sdk.ts"
+      ]
+    },
+    "conversionEffort": {
+      "value": {
+        "llm": {
+          "referenceModel": "Qwen3 1.7B fine-tune (safetensors)",
+          "possible": false,
+          "toolchain": null,
+          "steps": null
+        },
+        "stt": {
+          "referenceModel": "Whisper small fine-tune (safetensors)",
+          "possible": false,
+          "toolchain": null,
+          "steps": null
+        },
+        "tts": {
+          "referenceModel": "Kokoro or Piper voice trained by the developer",
+          "possible": false,
+          "toolchain": null,
+          "steps": null
+        },
+        "embed": {
+          "referenceModel": "BAAI/bge-small-en-v1.5 fine-tune (PyTorch)",
+          "possible": false,
+          "toolchain": null,
+          "steps": null
+        }
+      },
+      "note": "Not possible: the package serves only the OS models, so no developer model can be converted for it. Apple's own adapter training for Foundation Models is not exposed by 0.12.0.",
+      "evidence": [
+        "node_modules/@react-native-ai/apple/src/ai-sdk.ts",
+        "node_modules/@react-native-ai/apple/ios/AppleLLMImpl.swift"
+      ]
+    },
+    "featuresOutOfTheBox": {
+      "value": {
+        "streaming": "works",
+        "cancellation": "works",
+        "structuredOutput": "extra-code",
+        "toolCalling": "works",
+        "imageInput": "not-available",
+        "sttFile": "works",
+        "liveStt": "not-available",
+        "tts": "works",
+        "ttsStreaming": "not-available",
+        "embeddings": "works",
+        "batchEmbeddings": "works",
+        "rag": "not-available",
+        "modelDownload": "not-available",
+        "imageDecoding": "not-available",
+        "visionTaskApi": "not-available",
+        "unload": "not-available"
+      },
+      "note": "streaming: AI SDK streamText fullStream (text only; structured throws `Streaming JSON responses is not yet supported.`). cancellation: the ReadableStream cancel() calls native cancelStream; the provider does not read abortSignal itself; not exercised. structured: guided generation works for flat schemas, nested objects need a `title` on every object (finding 10), the adapter adds them. tool calling: createAppleProvider({ availableTools }) per README and source, not exercised. stt whole file only; tts one WAV per call; embedMany one native call; image parts dropped with console.warn (finding 8). Models are OS-managed (no download API) and a native session is created per call, so there is nothing to unload.",
+      "evidence": [
+        "bench/docs/tools/react-native-ai-apple.md findings 4, 7, 8, 10; API used per family; Known limitations",
+        "node_modules/@react-native-ai/apple/src/ai-sdk.ts (doStream, cancel, prepareMessages)",
+        "node_modules/@react-native-ai/apple/src/NativeAppleLLM.ts",
+        "node_modules/@react-native-ai/apple/README.md"
+      ]
+    },
+    "backendsReady": {
+      "value": {
+        "system": true
+      },
+      "note": "Only OS scheduling; the package exposes no compute unit (finding 6). Results on the iPhone 17 for llm, structured, stt, tts and embed, recorded as backend system with evidence config.",
+      "evidence": [
+        "bench/docs/tools/react-native-ai-apple.md finding 6",
+        "bench/data/developer-level/_snapshot/backends-observed.json (5 rows @react-native-ai/apple ios)"
+      ]
+    },
+    "installSteps": {
+      "value": {
+        "total": 4,
+        "outsideAppCode": 0
+      },
+      "note": "Official guide (read 2026-11-06, describes 0.13+): npm install with `ai`; AI SDK polyfills; New Architecture; iOS 26 with Apple Intelligence. No edits outside app code. The polyfill guide crashed the bundle on Expo 58 (blocker 1, fixed in app code `bench/apps/rn/polyfills.ts`); `ai` major (v6) had to be taken from the package dependencies because the README says v5 and the docs v7 (finding 3). Android: the module throws at import, so the bench requires it lazily on iOS only.",
+      "evidence": [
+        "bench/docs/tools/react-native-ai-apple.md, Install log (steps 1-6, blockers 1-3), finding 3",
+        "bench/apps/rn/polyfills.ts",
+        "https://www.react-native-ai.dev/docs/apple/getting-started"
+      ]
+    },
+    "expoCompatibility": {
+      "value": "needs-prebuild",
+      "note": "No config plugin and no native settings needed; autolinked pod in a development build (no Expo Go). Closest enum value is needs-prebuild.",
+      "evidence": [
+        "bench/docs/tools/react-native-ai-apple.md, Install log steps 3-5",
+        "node_modules/@react-native-ai/apple/package.json (codegenConfig)"
+      ]
+    },
+    "exampleAppRuns": {
+      "value": "after-fixes",
+      "note": "Package's own example app (https://github.com/callstackincubator/ai at v0.12.0 (f3e484f27ac7539b18a2ca9282aed20cd771fe36), apps/expo-example (shared with @react-native-ai/llama); Expo prebuild / CNG app (Expo 54.0.10, RN 0.81.4, New Architecture), bun workspaces), built on 2026-11-23. Checked on iOS simulator iPhone 16 Pro, iOS 18.6 (22G86). The same build crashes at launch on the iOS 27.0 simulator (iPhone 17 Pro) plus an unsigned arm64 device build (ok), not on the phone (deviation from the plan: a free Apple team cannot sign a dozen extra apps). Built and launched only after changes. Fixes: (1) bun install exits 1: prepare script of the unused workspace package @react-native-ai/dev-tools-plugin fails ('Cannot find module ajv/dist/core'); continued with the installed tree; (2) IPHONEOS_DEPLOYMENT_TARGET=15.1 on the xcodebuild command line (Xcode 27 rejects pods targeting 9.0/11.0); (3) node_modules/react-native-audio-api (0.7.2) Constants.h: added #include <cstddef> ('unknown type name size_t' with Xcode 27); (4) Ran on an iOS 18.6 simulator: on iOS 27.0 the app aborts at launch (EXC_BREAKPOINT in _UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption, Expo 54 AppDelegate has no UIScene lifecycle). Undocumented steps: (1) Skipped the documented (stale) MLC runtime build; (2) bun run ios (expo run:ios) fails after prebuild + pod install with 'Can't determine id of Simulator app' (Xcode 27); built with xcodebuild and installed with xcrun simctl install; (3) Metro on port 8092 (shared machine); bundler location set with defaults write com.callstack.ai.example RCT_jsLocation localhost:8092 in the simulator. Inference in the example: no generation possible on the simulator used: the Chat tab with 'Apple Foundation Model' selected shows 'Provider is not available on this device' (iOS 18.6 has no FoundationModels; the iOS 27 simulator, which has them, cannot launch this build). TTS/transcription tabs not tried. Library version the example built against: @react-native-ai/apple 0.12.0 from source (workspace:* -> packages/apple-llm; JS from src/, native AppleLLM pod compiled from packages/apple-llm/ios via autolinking; Podfile.lock built at prebuild). Notes: Built and launched: the app's first screen renders with Apple Foundation Model as the default provider and reports it unavailable. The actual Apple features (Foundation Models chat, SpeechTranscriber, NLContextualEmbedding) can only be exercised on an iOS 26+ phone with Apple Intelligence enabled and its model downloaded (the bench saw LanguageModelError -1 on the iOS 27 simulator on this host anyway). The UIScene launch crash on iOS 27 would also hit an iOS 27 phone with this Xcode 27 build.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/examples/@react-native-ai__apple.json",
+        "bench/docs/data/d4-examples/@react-native-ai__apple.ios.png",
+        "bench/docs/data/D4-examples-research.md"
+      ]
+    },
+    "modelManagement": {
+      "value": null,
+      "note": "Not applicable: all models are OS-managed (Apple Intelligence download in Settings, speech and embedding assets requested by prepare()). The package has no download or file API.",
+      "evidence": [
+        "bench/docs/tools/react-native-ai-apple.md blocker 3",
+        "bench/data/models/manifest.json (apple-*-system notes)"
+      ]
+    },
+    "buildTimeClean": {
+      "value": 53.6,
+      "note": "Clean Release build of a probe app = the bench app with only @react-native-ai/apple linked (2026-11-20/23; unsigned arm64 Release xcodebuild, empty DerivedData, pod install timed separately; warm global Gradle / CocoaPods caches, prebuilt React Native core). 53.6 s against 52.9 s for the same app with no AI library (2 runs, stdev 1.6 s): the library adds +0.7 s; differences within about 5 s are noise. pod install 20.1 s (base 20.2 s), not included. One build per library.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/@react-native-ai__apple.ios.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md"
+      ]
+    },
+    "appSizeDelta": {
+      "value": 0.141,
+      "note": "Zip of Payload/<App>.app (unsigned IPA equivalent, arm64) of the probe app with only @react-native-ai/apple linked, minus the same app with no AI library (11.63 MB): +0.141 MB. Models are not included (downloaded at runtime). Size repeats to a few bytes.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/@react-native-ai__apple.ios.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md",
+        "node_modules/@react-native-ai/apple/AppleLLM.podspec"
+      ]
+    },
+    "platformParity": {
+      "value": {
+        "onlyOnThisPlatform": [
+          "llm",
+          "structured output",
+          "stt",
+          "tts",
+          "embeddings"
+        ],
+        "missingOnThisPlatform": []
+      },
+      "note": "iOS only: no android folder, codegen config is iOS-only, and the JS module throws at import on Android.",
+      "evidence": [
+        "bench/docs/tools/react-native-ai-apple.md, Install log step 6; Known limitations",
+        "node_modules/@react-native-ai/apple/package.json"
+      ]
+    },
+    "maintenance": {
+      "value": {
+        "releasesLast12Months": 2,
+        "issuesOpened90d": 11,
+        "issuesClosed90d": 9,
+        "medianFirstResponseHours": null,
+        "newArchitecture": true,
+        "minOs": "iOS 26 for Foundation Models and SpeechTranscriber (README); pod platform = React Native min_ios_version_supported"
+      },
+      "note": "Monorepo callstackincubator/ai: issue numbers are filtered by the regex `apple` (rough lower bound). medianFirstResponseHours is null because all 11 issues opened in 90 days are unanswered. 2 stable releases in 12 months, none pre-release; the npm line moved to 0.13+ (latest 2026-11-11), pinned 0.12.0 is from 2026-01-28. New Architecture: TurboModule codegen, README requires it.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json (tools.@react-native-ai/apple)",
+        "node_modules/@react-native-ai/apple/README.md",
+        "node_modules/@react-native-ai/apple/AppleLLM.podspec",
+        "node_modules/@react-native-ai/apple/package.json (codegenConfig)"
+      ]
+    },
+    "licenceClarity": {
+      "value": "partly",
+      "note": "package.json says MIT but the tarball has no LICENSE file; the models are Apple system models whose use terms the package does not state.",
+      "evidence": [
+        "node_modules/@react-native-ai/apple/package.json",
+        "node_modules/@react-native-ai/apple (file list: no LICENSE)",
+        "bench/data/models/manifest.json"
+      ]
+    }
+  },
+  "rubric": {
+    "docs": {
+      "score": 1,
+      "note": "Main APIs documented, but the docs site describes 0.13+ with AI SDK v7 (getModelInfo() availability reasons do not exist in 0.12.0), the README says AI SDK v5 while 0.12.0 depends on v6, the README docs link points to react-native-ai.com, and the polyfill guide crashes on Expo 58. The 0.12.0 TypeScript source was the real reference.",
+      "evidence": [
+        "bench/docs/tools/react-native-ai-apple.md findings 2, 3, 9; Install log blocker 1; Adaptation log notes",
+        "node_modules/@react-native-ai/apple/README.md",
+        "https://www.react-native-ai.dev/docs/apple/getting-started"
+      ]
+    },
+    "types": {
+      "score": 1,
+      "note": "Types ship (AI SDK V3 model classes), but the exported native specs type `schema` and `tools` as UnsafeObject (= Object) and AppleSpeech generate options as UnsafeObject; `imageModel()` is typed `never` and throws at runtime.",
+      "evidence": [
+        "node_modules/@react-native-ai/apple/lib/typescript/NativeAppleLLM.d.ts",
+        "node_modules/@react-native-ai/apple/lib/typescript/NativeAppleSpeech.d.ts",
+        "node_modules/@react-native-ai/apple/lib/typescript/ai-sdk.d.ts"
+      ]
+    },
+    "errors": {
+      "score": 1,
+      "note": "Native errors name the cause (AppleLLMError cases), but availability is a bare boolean with no reason (finding 2), the first transcription can resolve empty because of a native race and surfaces as AI_NoTranscriptGeneratedError (finding 4), nested schemas without `title` fail with a generic `Failed to deserialize a Generable type` (finding 10), and image parts are dropped with only a console.warn (finding 8).",
+      "evidence": [
+        "bench/docs/tools/react-native-ai-apple.md findings 2, 4, 8, 10",
+        "node_modules/@react-native-ai/apple/ios/AppleLLMError.swift"
+      ]
+    },
+    "apiShape": {
+      "score": 1,
+      "note": "Idiomatic AI SDK provider (streamText, generateText, embedMany, transcribe, generateSpeech). Text streaming works; structured output cannot stream (no TTFT); cancellation only through the stream's cancel() (abortSignal not read by the provider, not exercised); no unload needed (session per call). No usage counts (0/0 hard-coded).",
+      "evidence": [
+        "bench/docs/tools/react-native-ai-apple.md findings 7, 8; API used per family",
+        "node_modules/@react-native-ai/apple/src/ai-sdk.ts"
+      ]
+    }
+  },
+  "devTime": {
+    "assistant": null,
+    "priorExperience": null,
+    "features": {
+      "llmChatStreaming": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run (D4 protocol, section 4.3 and 4.4). Session times in the adaptation log are bench adapter work.",
+        "blockers": []
+      },
+      "sttFromFile": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run.",
+        "blockers": []
+      },
+      "visionFromPhoto": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run.",
+        "blockers": []
+      }
+    }
+  },
+  "evidence": [
+    {
+      "label": "Tool log",
+      "href": "bench/docs/tools/react-native-ai-apple.md"
+    },
+    {
+      "label": "Installed package",
+      "href": "node_modules/@react-native-ai/apple"
+    },
+    {
+      "label": "Getting started (read 2026-11-20)",
+      "href": "https://www.react-native-ai.dev/docs/apple/getting-started"
+    },
+    {
+      "label": "Maintenance data",
+      "href": "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json"
+    },
+    {
+      "label": "Backends observed",
+      "href": "bench/data/developer-level/_snapshot/backends-observed.json"
+    }
+  ]
+}

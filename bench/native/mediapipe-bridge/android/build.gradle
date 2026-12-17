@@ -1,0 +1,29 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.mediapipebridge'
+version = '0.1.0'
+
+// MediaPipe Tasks, latest 1.2.x on Maven (2026-11-03). tasks-vision has no .so of its own: the vision graphs live in
+// tasks-core's libmediapipe_tasks_jni.so; tasks-audio carries libmediapipe_tasks_audio_jni.so (LiteRT-LM Omni ASR/TTS).
+def mediapipeVersion = '1.2.2'
+
+android {
+  namespace "expo.modules.mediapipebridge"
+  defaultConfig {
+    versionCode 1
+    versionName '0.1.0'
+    buildConfigField "String", "MEDIAPIPE_VERSION", "\"${mediapipeVersion}\""
+    consumerProguardFiles 'consumer-rules.pro'
+  }
+  buildFeatures { buildConfig true }
+}
+
+dependencies {
+  implementation "com.google.mediapipe:tasks-vision:${mediapipeVersion}"
+  implementation "com.google.mediapipe:tasks-audio:${mediapipeVersion}"
+  // TextEmbedder. In variant `native` this lifts expo-ai-kit's tasks-text 1.0.0 (its androidEmbeddings option) to 1.2.2.
+  implementation "com.google.mediapipe:tasks-text:${mediapipeVersion}"
+}

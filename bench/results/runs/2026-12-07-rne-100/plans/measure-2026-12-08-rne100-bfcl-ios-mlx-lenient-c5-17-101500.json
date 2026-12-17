@@ -1,0 +1,535 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-08-rne100-bfcl-ios-mlx-lenient-c5-17-101500",
+ "mode": "measure",
+ "description": "RNE 1.0.0, Qwen3 MLX in chunks of 5 cases with an app restart between them (memory grows per new input length, the full plan is killed): cases 81-85 of measure-2026-12-07-rne100-bfcl-ios-mlx-lenient-231500",
+ "createdAt": "2026-12-01T09:30:00Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-executorch/tools-lenient",
+   "modelId": "qwen3-1.7b-rne-mlx-int4-v100",
+   "inputs": [
+    {
+     "id": "bfcl:multiple_109",
+     "dataset": "bfcl",
+     "text": "What are the names of proteins found in the plasma membrane?",
+     "payload": {
+      "tools": [
+       {
+        "name": "find_exhibition",
+        "description": "Locate the most popular exhibitions based on criteria like location, time, art form, and user ratings.",
+        "parameters": {
+         "properties": {
+          "art_form": {
+           "description": "The form of art the exhibition is displaying e.g., sculpture.",
+           "type": "string"
+          },
+          "location": {
+           "description": "The city where the exhibition is held, e.g., New York, NY.",
+           "type": "string"
+          },
+          "month": {
+           "description": "The month of exhibition. Default value will return upcoming events.",
+           "type": "string"
+          },
+          "user_ratings": {
+           "description": "Select exhibitions with user rating threshold. Default is 'high'",
+           "enum": [
+            "low",
+            "average",
+            "high"
+           ],
+           "type": "string"
+          }
+         },
+         "required": [
+          "location",
+          "art_form"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "mutation_type.find",
+        "description": "Finds the type of a genetic mutation based on its SNP (Single Nucleotide Polymorphism) ID.",
+        "parameters": {
+         "properties": {
+          "snp_id": {
+           "description": "The ID of the Single Nucleotide Polymorphism (SNP) mutation.",
+           "type": "string"
+          },
+          "species": {
+           "description": "Species in which the SNP occurs, default is 'Homo sapiens' (Humans).",
+           "type": "string"
+          }
+         },
+         "required": [
+          "snp_id"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "cellbio.get_proteins",
+        "description": "Get the list of proteins in a specific cell compartment.",
+        "parameters": {
+         "properties": {
+          "cell_compartment": {
+           "description": "The specific cell compartment.",
+           "type": "string"
+          },
+          "include_description": {
+           "default": "false",
+           "description": "Set true if you want a brief description of each protein.",
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "cell_compartment"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_111",
+     "dataset": "bfcl",
+     "text": "What is the genotype frequency of AA genotype in a population, given that allele frequency of A is 0.3?",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_genotype_frequency",
+        "description": "Calculate the frequency of homozygous dominant genotype based on the allele frequency using Hardy Weinberg Principle.",
+        "parameters": {
+         "properties": {
+          "allele_frequency": {
+           "description": "The frequency of the dominant allele in the population.",
+           "type": "number"
+          },
+          "genotype": {
+           "description": "The genotype which frequency is needed, default is homozygous dominant. ",
+           "enum": [
+            "AA",
+            "Aa",
+            "aa"
+           ],
+           "type": "string"
+          }
+         },
+         "required": [
+          "allele_frequency",
+          "genotype"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "math.factorial",
+        "description": "Calculate the factorial of a given number.",
+        "parameters": {
+         "properties": {
+          "number": {
+           "description": "The number for which factorial needs to be calculated.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "number"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "find_flute",
+        "description": "Locate a flute for sale based on specific requirements.",
+        "parameters": {
+         "properties": {
+          "brand": {
+           "description": "The brand of the flute. Example, 'Yamaha'",
+           "type": "string"
+          },
+          "specs": {
+           "description": "The specifications of the flute desired.",
+           "items": {
+            "enum": [
+             "open hole",
+             "C foot",
+             "silver headjoint"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          }
+         },
+         "required": [
+          "brand",
+          "specs"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_115",
+     "dataset": "bfcl",
+     "text": "I want to find 5 restaurants nearby my location, Manhattan, offering Thai food and a vegan menu.",
+     "payload": {
+      "tools": [
+       {
+        "name": "find_instrument",
+        "description": "Search for a musical instrument within specified budget and of specific type.",
+        "parameters": {
+         "properties": {
+          "budget": {
+           "description": "Your budget for the instrument.",
+           "type": "number"
+          },
+          "make": {
+           "description": "Maker of the instrument, Optional parameter. Default is 'all'",
+           "type": "string"
+          },
+          "type": {
+           "description": "Type of the instrument",
+           "type": "string"
+          }
+         },
+         "required": [
+          "budget",
+          "type"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "get_stock_info",
+        "description": "Retrieves information about a specific stock based on company's name.",
+        "parameters": {
+         "properties": {
+          "company_name": {
+           "description": "The name of the company.",
+           "type": "string"
+          },
+          "detail_level": {
+           "description": "Level of detail for stock information. Can be 'summary' or 'detailed'.",
+           "type": "string"
+          },
+          "market": {
+           "description": "The stock market of interest. Default is 'NASDAQ'",
+           "type": "string"
+          }
+         },
+         "required": [
+          "company_name",
+          "detail_level"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "find_restaurants",
+        "description": "Locate nearby restaurants based on location and food preferences.",
+        "parameters": {
+         "properties": {
+          "dietary_requirements": {
+           "default": "None",
+           "description": "Special dietary requirements, e.g. vegan, gluten-free.",
+           "items": {
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "food_type": {
+           "description": "The type of food preferred.",
+           "type": "string"
+          },
+          "location": {
+           "description": "The specific location or area.",
+           "type": "string"
+          },
+          "number": {
+           "description": "Number of results to return.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "location",
+          "food_type",
+          "number"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "sports.match_schedule",
+        "description": "Retrieve the match schedule for a specific sports team.",
+        "parameters": {
+         "properties": {
+          "league": {
+           "description": "The sports league of the team. This is an optional parameter. Default 'all'",
+           "type": "string"
+          },
+          "num_matches": {
+           "description": "The number of upcoming matches you want to get.",
+           "type": "integer"
+          },
+          "team_name": {
+           "description": "The name of the sports team.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "team_name",
+          "num_matches"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_119",
+     "dataset": "bfcl",
+     "text": "Find records in database in user table where age is greater than 25 and job is 'engineer'.",
+     "payload": {
+      "tools": [
+       {
+        "name": "average_batting_score",
+        "description": "Get the average batting score of a cricketer for specified past matches.",
+        "parameters": {
+         "properties": {
+          "match_format": {
+           "description": "Format of the cricket matches considered (e.g., 'T20', 'ODI', 'Test'). Default is 'T20'.",
+           "type": "string"
+          },
+          "matches": {
+           "description": "Number of past matches to consider for average calculation.",
+           "type": "integer"
+          },
+          "player_name": {
+           "description": "Name of the cricket player.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "player_name",
+          "matches"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "calculate_return_on_investment",
+        "description": "Calculate the return on investment for a given stock based on its purchase price, sale price, and any dividends received.",
+        "parameters": {
+         "properties": {
+          "dividend": {
+           "default": 0,
+           "description": "Any dividends received from the stock.",
+           "type": "number"
+          },
+          "purchase_price": {
+           "description": "The price the stock was bought at.",
+           "type": "number"
+          },
+          "sale_price": {
+           "description": "The price the stock was sold at.",
+           "type": "number"
+          }
+         },
+         "required": [
+          "purchase_price",
+          "sale_price"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "database.query",
+        "description": "Query the database based on certain conditions.",
+        "parameters": {
+         "properties": {
+          "conditions": {
+           "description": "Conditions for the query.",
+           "items": {
+            "properties": {
+             "field": {
+              "description": "The field to apply the condition.",
+              "type": "string"
+             },
+             "operation": {
+              "description": "The operation to be performed.",
+              "enum": [
+               "<",
+               ">",
+               "=",
+               ">=",
+               "<="
+              ],
+              "type": "string"
+             },
+             "value": {
+              "description": "The value to be compared.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "field",
+             "operation",
+             "value"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          },
+          "table": {
+           "description": "Name of the table to query.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "table",
+          "conditions"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "probability_of_event",
+        "description": "Calculates the probability of an event.",
+        "parameters": {
+         "properties": {
+          "format_as_ratio": {
+           "description": "When true, formats the output as a ratio instead of a decimal. Default is false.",
+           "type": "boolean"
+          },
+          "success_outcomes": {
+           "description": "The number of successful outcomes.",
+           "type": "integer"
+          },
+          "total_outcomes": {
+           "description": "The total number of possible outcomes.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "success_outcomes",
+          "total_outcomes"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_123",
+     "dataset": "bfcl",
+     "text": "Calculate the probability of drawing a king from a deck of cards.",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_probability",
+        "description": "Calculate the probability of an event.",
+        "parameters": {
+         "properties": {
+          "favorable_outcomes": {
+           "description": "Number of outcomes considered as 'successful'.",
+           "type": "integer"
+          },
+          "round_to": {
+           "default": 2,
+           "description": "Number of decimal places to round the result to.",
+           "type": "integer"
+          },
+          "total_outcomes": {
+           "description": "Total number of possible outcomes.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "total_outcomes",
+          "favorable_outcomes"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "lawsuit_search",
+        "description": "Retrieve all lawsuits involving a particular entity from specified jurisdiction.",
+        "parameters": {
+         "properties": {
+          "county": {
+           "description": "The jurisdiction for the lawsuit search.",
+           "type": "string"
+          },
+          "entity": {
+           "description": "The entity involved in lawsuits.",
+           "type": "string"
+          },
+          "state": {
+           "description": "The state for the lawsuit search. Default is California.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "entity",
+          "county"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "predict_house_price",
+        "description": "Predict house price based on area, number of rooms and year of construction.",
+        "parameters": {
+         "properties": {
+          "area": {
+           "description": "Area of the house in square feet.",
+           "type": "integer"
+          },
+          "location": {
+           "description": "The location or city of the house.",
+           "type": "string"
+          },
+          "rooms": {
+           "description": "Number of rooms in the house.",
+           "type": "integer"
+          },
+          "year": {
+           "description": "Year when the house was constructed.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "area",
+          "rooms",
+          "year",
+          "location"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

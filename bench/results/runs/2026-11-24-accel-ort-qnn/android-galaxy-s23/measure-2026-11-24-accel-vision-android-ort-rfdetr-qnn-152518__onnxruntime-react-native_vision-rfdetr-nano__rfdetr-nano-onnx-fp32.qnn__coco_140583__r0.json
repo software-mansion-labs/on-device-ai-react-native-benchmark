@@ -1,0 +1,1173 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.qnn__coco_140583__r0",
+  "planId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "qnn",
+    "requested": "qnn",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"qnn\",\"backendType\":\"htp\",\"enableFp16Precision\":true}, cpu]; registered EPs [cpu, xnnpack, qnn]; intraOpNumThreads 4; ORT profiler (probe run 82 ms): QNNExecutionProvider 3 kernels 93% time, CPUExecutionProvider 18 kernels 7% time; CPU ops: Mulx6 Reshapex2 Divx2 Addx2 Subx2 Gatherx2 Unsqueezex1 Splitx1"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:140583",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "qnn",
+          "backendType": "htp",
+          "enableFp16Precision": true
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "QNNExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "QNNExecutionProvider": 3,
+          "CPUExecutionProvider": 18
+        },
+        "kernelUs": {
+          "QNNExecutionProvider": 73817,
+          "CPUExecutionProvider": 5651
+        },
+        "cpuOps": {
+          "Unsqueeze": 1,
+          "Split": 1,
+          "Reshape": 2,
+          "Div": 2,
+          "Mul": 6,
+          "Add": 2,
+          "Sub": 2,
+          "Gather": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "qnn",
+            "backendType": "htp",
+            "enableFp16Precision": true
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 640,
+      "inputH": 478,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 367,
+      "preprocessMs": 31,
+      "sessionRunMs": 80,
+      "postprocessMs": 60
+    }
+  },
+  "timing": {
+    "e2eMs": 170.456875000149,
+    "clock": "performance.now",
+    "loadColdMs": 5996.1023419983685,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-24T14:26:43.551Z",
+  "memory": {
+    "baselineMb": 107.0908203125,
+    "loadedMb": 578.984375,
+    "peakMb": 771.8955078125,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1055.2373046875,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "sheep",
+        "score": 0.6306,
+        "box": [
+          0.7419,
+          0.6125,
+          0.7708,
+          0.7078
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.5647,
+        "box": [
+          0.8139,
+          0.6196,
+          0.856,
+          0.7242
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.5495,
+        "box": [
+          0.7121,
+          0.6149,
+          0.741,
+          0.7064
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.4705,
+        "box": [
+          0.6039,
+          0.6164,
+          0.6363,
+          0.7166
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.4644,
+        "box": [
+          0.6438,
+          0.6172,
+          0.6794,
+          0.705
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.4468,
+        "box": [
+          0.6039,
+          0.6164,
+          0.6363,
+          0.7166
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.4201,
+        "box": [
+          0.2535,
+          0.5428,
+          0.2865,
+          0.5979
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.4184,
+        "box": [
+          0.2764,
+          0.5436,
+          0.3159,
+          0.598
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.4006,
+        "box": [
+          0.5065,
+          0.6089,
+          0.5375,
+          0.6812
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.3941,
+        "box": [
+          0.5534,
+          0.6175,
+          0.5823,
+          0.7096
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.3926,
+        "box": [
+          0.7727,
+          0.6052,
+          0.8152,
+          0.7102
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.3765,
+        "box": [
+          0.7727,
+          0.6052,
+          0.8152,
+          0.7102
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.3525,
+        "box": [
+          0.6438,
+          0.6172,
+          0.6794,
+          0.705
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.3519,
+        "box": [
+          0.2764,
+          0.5436,
+          0.3159,
+          0.598
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.3485,
+        "box": [
+          0.5065,
+          0.6089,
+          0.5375,
+          0.6812
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.3429,
+        "box": [
+          0.7419,
+          0.6125,
+          0.7708,
+          0.7078
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.3404,
+        "box": [
+          0.7019,
+          0.572,
+          0.7434,
+          0.6233
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.338,
+        "box": [
+          0.5534,
+          0.6175,
+          0.5823,
+          0.7096
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.3239,
+        "box": [
+          0.4735,
+          0.5936,
+          0.5015,
+          0.6358
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.3112,
+        "box": [
+          0.8139,
+          0.6196,
+          0.856,
+          0.7242
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.2977,
+        "box": [
+          0.6705,
+          0.6061,
+          0.6996,
+          0.6976
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.2942,
+        "box": [
+          0.4971,
+          0.5504,
+          0.5292,
+          0.6068
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.2711,
+        "box": [
+          0.6705,
+          0.6061,
+          0.6996,
+          0.6976
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.258,
+        "box": [
+          0.5063,
+          0.6117,
+          0.5279,
+          0.6774
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.2578,
+        "box": [
+          0.4735,
+          0.5936,
+          0.5015,
+          0.6358
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.2552,
+        "box": [
+          0.7563,
+          0.5729,
+          0.7926,
+          0.6195
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.2544,
+        "box": [
+          0.2535,
+          0.5428,
+          0.2865,
+          0.5979
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.2526,
+        "box": [
+          0.5063,
+          0.6117,
+          0.5279,
+          0.6774
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.2513,
+        "box": [
+          0.7121,
+          0.6149,
+          0.741,
+          0.7064
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.2438,
+        "box": [
+          0.7452,
+          0.5711,
+          0.7744,
+          0.6174
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.2429,
+        "box": [
+          0.6655,
+          0.5813,
+          0.6968,
+          0.616
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.2334,
+        "box": [
+          0.5909,
+          0.5901,
+          0.622,
+          0.6218
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.2261,
+        "box": [
+          0.7019,
+          0.572,
+          0.7434,
+          0.6233
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.2234,
+        "box": [
+          0.2764,
+          0.5436,
+          0.3159,
+          0.598
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.223,
+        "box": [
+          0.2868,
+          0.5497,
+          0.3157,
+          0.5987
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.2188,
+        "box": [
+          0.5587,
+          0.6178,
+          0.5829,
+          0.7093
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.2154,
+        "box": [
+          0.4767,
+          0.5951,
+          0.5037,
+          0.6373
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.2139,
+        "box": [
+          0.5587,
+          0.6178,
+          0.5829,
+          0.7093
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.2111,
+        "box": [
+          0.6835,
+          0.5662,
+          0.7149,
+          0.6066
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.2095,
+        "box": [
+          0.4509,
+          0.5487,
+          0.4725,
+          0.6036
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.2093,
+        "box": [
+          0.549,
+          0.6139,
+          0.576,
+          0.6781
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.2069,
+        "box": [
+          0.7041,
+          0.6143,
+          0.7246,
+          0.705
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.2055,
+        "box": [
+          0.7563,
+          0.5729,
+          0.7926,
+          0.6195
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1993,
+        "box": [
+          0.4121,
+          0.5877,
+          0.4307,
+          0.6173
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.1993,
+        "box": [
+          0.254,
+          0.5423,
+          0.29,
+          0.5984
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.199,
+        "box": [
+          0.6056,
+          0.5879,
+          0.6356,
+          0.622
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1979,
+        "box": [
+          0.4174,
+          0.5726,
+          0.4405,
+          0.6178
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.1916,
+        "box": [
+          0.6655,
+          0.5813,
+          0.6968,
+          0.616
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1892,
+        "box": [
+          0.4533,
+          0.5936,
+          0.4744,
+          0.6281
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.1879,
+        "box": [
+          0.618,
+          0.5983,
+          0.6447,
+          0.6302
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.1843,
+        "box": [
+          0.5909,
+          0.5901,
+          0.622,
+          0.6218
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1836,
+        "box": [
+          0.7041,
+          0.6143,
+          0.7246,
+          0.705
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.1834,
+        "box": [
+          0.4533,
+          0.5936,
+          0.4744,
+          0.6281
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1826,
+        "box": [
+          0.7334,
+          0.6172,
+          0.7588,
+          0.708
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1814,
+        "box": [
+          0.6545,
+          0.6145,
+          0.6843,
+          0.7029
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.1813,
+        "box": [
+          0.7452,
+          0.5711,
+          0.7744,
+          0.6174
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1795,
+        "box": [
+          0.6544,
+          0.5777,
+          0.6796,
+          0.6127
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1771,
+        "box": [
+          0.5988,
+          0.5754,
+          0.6317,
+          0.6082
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1762,
+        "box": [
+          0.618,
+          0.5983,
+          0.6447,
+          0.6302
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.1762,
+        "box": [
+          0.6056,
+          0.5879,
+          0.6356,
+          0.622
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.176,
+        "box": [
+          0.7209,
+          0.5719,
+          0.7498,
+          0.6185
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1753,
+        "box": [
+          0.7572,
+          0.5872,
+          0.7906,
+          0.7048
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.173,
+        "box": [
+          0.7251,
+          0.6181,
+          0.7495,
+          0.7071
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1706,
+        "box": [
+          0.4509,
+          0.5487,
+          0.4725,
+          0.6036
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.1664,
+        "box": [
+          0.5688,
+          0.6147,
+          0.5963,
+          0.6852
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1649,
+        "box": [
+          0.6544,
+          0.5786,
+          0.6795,
+          0.6069
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.164,
+        "box": [
+          0.4378,
+          0.5888,
+          0.4577,
+          0.6221
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.1628,
+        "box": [
+          0.5308,
+          0.612,
+          0.5512,
+          0.6858
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.1615,
+        "box": [
+          0.4767,
+          0.5951,
+          0.5037,
+          0.6373
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.158,
+        "box": [
+          0.7251,
+          0.6181,
+          0.7495,
+          0.7071
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1577,
+        "box": [
+          0.5688,
+          0.6147,
+          0.5963,
+          0.6852
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.1564,
+        "box": [
+          0.4121,
+          0.5877,
+          0.4307,
+          0.6173
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.1553,
+        "box": [
+          0.7334,
+          0.6172,
+          0.7588,
+          0.708
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.1544,
+        "box": [
+          0.4378,
+          0.5888,
+          0.4577,
+          0.6221
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.153,
+        "box": [
+          0.4528,
+          0.582,
+          0.4725,
+          0.6241
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.152,
+        "box": [
+          0.6835,
+          0.5662,
+          0.7149,
+          0.6066
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1517,
+        "box": [
+          0.7802,
+          0.5968,
+          0.8302,
+          0.7128
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.1512,
+        "box": [
+          0.7802,
+          0.5968,
+          0.8302,
+          0.7128
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.151,
+        "box": [
+          0.4894,
+          0.535,
+          0.5193,
+          0.5998
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.15,
+        "box": [
+          0.6783,
+          0.5675,
+          0.6977,
+          0.5976
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1495,
+        "box": [
+          0.549,
+          0.6139,
+          0.576,
+          0.6781
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1474,
+        "box": [
+          0.4509,
+          0.5487,
+          0.4725,
+          0.6036
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1469,
+        "box": [
+          0.5487,
+          0.5843,
+          0.5792,
+          0.613
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.1469,
+        "box": [
+          0.6942,
+          0.6064,
+          0.714,
+          0.6974
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1455,
+        "box": [
+          0.5515,
+          0.5782,
+          0.5803,
+          0.6054
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.1455,
+        "box": [
+          0.6544,
+          0.5777,
+          0.6796,
+          0.6127
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1454,
+        "box": [
+          0.5089,
+          0.5739,
+          0.537,
+          0.6097
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1452,
+        "box": [
+          0.5082,
+          0.5962,
+          0.5367,
+          0.6343
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.1449,
+        "box": [
+          0.4982,
+          0.6033,
+          0.5164,
+          0.6584
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.1439,
+        "box": [
+          0.2868,
+          0.5497,
+          0.3157,
+          0.5987
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1439,
+        "box": [
+          0.6925,
+          0.5628,
+          0.7167,
+          0.5925
+        ]
+      },
+      {
+        "label": "elephant",
+        "score": 0.1435,
+        "box": [
+          0.4735,
+          0.5936,
+          0.5015,
+          0.6358
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.1431,
+        "box": [
+          0.7693,
+          0.5806,
+          0.8039,
+          0.6216
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.1431,
+        "box": [
+          0.7572,
+          0.5872,
+          0.7906,
+          0.7048
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1402,
+        "box": [
+          0.429,
+          0.5912,
+          0.4455,
+          0.6207
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.1375,
+        "box": [
+          0.6544,
+          0.5786,
+          0.6795,
+          0.6069
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.136,
+        "box": [
+          0.5993,
+          0.6202,
+          0.6234,
+          0.7167
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1353,
+        "box": [
+          0.4982,
+          0.6033,
+          0.5164,
+          0.6584
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.1343,
+        "box": [
+          0.5224,
+          0.5863,
+          0.5459,
+          0.6139
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.1327,
+        "box": [
+          0.4971,
+          0.5504,
+          0.5292,
+          0.6068
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 1
+  }
+}

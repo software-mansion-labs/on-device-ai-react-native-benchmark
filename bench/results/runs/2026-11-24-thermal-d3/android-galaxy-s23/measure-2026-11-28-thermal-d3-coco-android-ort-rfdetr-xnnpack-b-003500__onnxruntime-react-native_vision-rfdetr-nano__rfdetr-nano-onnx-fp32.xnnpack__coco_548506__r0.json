@@ -1,0 +1,1193 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-28-thermal-d3-coco-android-ort-rfdetr-xnnpack-b-003500__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.xnnpack__coco_548506__r0",
+  "planId": "measure-2026-11-28-thermal-d3-coco-android-ort-rfdetr-xnnpack-b-003500",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "xnnpack",
+    "requested": "xnnpack",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"xnnpack\"}, cpu]; registered EPs [cpu, xnnpack, nnapi]; intraOpNumThreads 4; ORT profiler (probe run 716 ms): CPUExecutionProvider 676 kernels 18% time, XnnpackExecutionProvider 127 kernels 82% time; CPU ops: Reshapex238 Transposex79 Mulx75 Addx51 LayerNormalizationx29 MatMulx26 ReduceMeanx18 Slicex17 Unsqueezex16 Divx15 Concatx13 Gelux12"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:548506",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "xnnpack"
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider",
+        "XnnpackExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 676,
+          "XnnpackExecutionProvider": 127
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 124557,
+          "XnnpackExecutionProvider": 578241
+        },
+        "cpuOps": {
+          "Transpose": 79,
+          "Reshape": 238,
+          "Concat": 13,
+          "Add": 51,
+          "Split": 7,
+          "Tile": 2,
+          "LayerNormalization": 29,
+          "Mul": 75,
+          "Squeeze": 5,
+          "MatMul": 26,
+          "Gelu": 12,
+          "SkipLayerNormalization": 7,
+          "Slice": 17,
+          "ReduceMean": 18,
+          "Sub": 11,
+          "Pow": 9,
+          "Sqrt": 9,
+          "Div": 15,
+          "QuickGelu": 8,
+          "Where": 1,
+          "Relu": 7,
+          "Exp": 2,
+          "ReduceMax": 1,
+          "TopK": 1,
+          "Unsqueeze": 16,
+          "GatherElements": 1,
+          "Cos": 4,
+          "Sin": 4,
+          "FusedMatMul": 2,
+          "Gather": 2,
+          "GridSample": 2,
+          "ReduceSum": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "xnnpack"
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 640,
+      "inputH": 425,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 247,
+      "preprocessMs": 27,
+      "sessionRunMs": 589,
+      "postprocessMs": 26
+    }
+  },
+  "timing": {
+    "e2eMs": 642.0281769931316,
+    "clock": "performance.now",
+    "loadColdMs": 1324.8616140186787,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-27T23:41:36.919Z",
+  "memory": {
+    "baselineMb": 95.8828125,
+    "loadedMb": 366.2060546875,
+    "peakMb": 1173.8779296875,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1097.7109375,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "apple",
+        "score": 0.6776,
+        "box": [
+          0.0909,
+          0.0012,
+          0.5683,
+          0.408
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.6376,
+        "box": [
+          0.1288,
+          0.3968,
+          0.4768,
+          0.773
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.5741,
+        "box": [
+          0.0007,
+          0.135,
+          0.1156,
+          0.5375
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.5442,
+        "box": [
+          0.5556,
+          0.002,
+          0.9144,
+          0.7003
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.4776,
+        "box": [
+          0,
+          0.4445,
+          0.4036,
+          0.9933
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.4621,
+        "box": [
+          0.6959,
+          0.0026,
+          0.9999,
+          0.5016
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.375,
+        "box": [
+          0.7657,
+          0.4943,
+          1,
+          0.8923
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.3304,
+        "box": [
+          0.4677,
+          0.0023,
+          0.998,
+          0.8952
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.3282,
+        "box": [
+          0.001,
+          0.1437,
+          0.4907,
+          0.7623
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.2561,
+        "box": [
+          0.4683,
+          0.0022,
+          1,
+          0.7139
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.2553,
+        "box": [
+          0.4666,
+          0.1731,
+          0.6398,
+          0.5846
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.2502,
+        "box": [
+          0.0569,
+          0.1552,
+          0.2023,
+          0.4507
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.2017,
+        "box": [
+          0.6884,
+          0.0048,
+          1,
+          0.8931
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.1907,
+        "box": [
+          0.0009,
+          0.144,
+          0.4765,
+          0.9912
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.1696,
+        "box": [
+          0.0967,
+          0.2971,
+          0.2045,
+          0.4505
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.1696,
+        "box": [
+          0.0009,
+          0.146,
+          0.5006,
+          0.7785
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1594,
+        "box": [
+          0.469,
+          0.1523,
+          0.9968,
+          0.8883
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.1542,
+        "box": [
+          0.0039,
+          0.1445,
+          0.4754,
+          0.5403
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.1514,
+        "box": [
+          0.3712,
+          0.4895,
+          0.8292,
+          0.9905
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.1434,
+        "box": [
+          0.0001,
+          0.1389,
+          0.2095,
+          0.5337
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.1294,
+        "box": [
+          0.0073,
+          0.3891,
+          0.4787,
+          0.7737
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1271,
+        "box": [
+          0.7608,
+          0.3952,
+          0.9997,
+          0.8937
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.1252,
+        "box": [
+          0.8238,
+          0.8347,
+          0.9988,
+          0.9981
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.1246,
+        "box": [
+          0,
+          0.0059,
+          0.5638,
+          0.7761
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.1228,
+        "box": [
+          0,
+          0,
+          0.5645,
+          0.9846
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1212,
+        "box": [
+          0.4759,
+          0.1782,
+          0.9962,
+          0.89
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.12,
+        "box": [
+          0.3792,
+          0.1767,
+          0.6448,
+          0.5951
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1186,
+        "box": [
+          0.4718,
+          0.0029,
+          0.9151,
+          0.7019
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.1105,
+        "box": [
+          0.0031,
+          0.1391,
+          0.5039,
+          0.7776
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1103,
+        "box": [
+          0.6907,
+          0.0035,
+          1,
+          0.972
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.1067,
+        "box": [
+          0,
+          0.0023,
+          0.5424,
+          0.7649
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.1064,
+        "box": [
+          0.0822,
+          0.0031,
+          0.565,
+          0.7667
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.1046,
+        "box": [
+          0.0862,
+          0.0024,
+          0.558,
+          0.7731
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.1031,
+        "box": [
+          0.002,
+          0.1007,
+          0.8297,
+          0.9955
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.1005,
+        "box": [
+          0.136,
+          0.3959,
+          0.4614,
+          0.5305
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0954,
+        "box": [
+          0.5538,
+          0.0036,
+          1,
+          0.5052
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0942,
+        "box": [
+          0.0041,
+          0.1392,
+          0.6109,
+          0.559
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0937,
+        "box": [
+          0.0343,
+          0.0011,
+          0.9976,
+          0.8935
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0931,
+        "box": [
+          0.5572,
+          0.0038,
+          0.9986,
+          0.5153
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0916,
+        "box": [
+          0.698,
+          0.0074,
+          1,
+          0.6853
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0905,
+        "box": [
+          0.4718,
+          0.0092,
+          0.6513,
+          0.6018
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.09,
+        "box": [
+          0.4703,
+          0.1667,
+          0.9027,
+          0.7011
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0876,
+        "box": [
+          0.6868,
+          0.0055,
+          0.9993,
+          0.6662
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0872,
+        "box": [
+          0.0343,
+          0.0011,
+          0.9976,
+          0.8935
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0871,
+        "box": [
+          0.3563,
+          0.003,
+          1,
+          0.9848
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0851,
+        "box": [
+          0.3734,
+          0.2296,
+          0.5026,
+          0.5247
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0848,
+        "box": [
+          0.0053,
+          0.1598,
+          0.8537,
+          0.9789
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0848,
+        "box": [
+          0.1332,
+          0.3993,
+          0.3431,
+          0.5054
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0843,
+        "box": [
+          0.1364,
+          0.3979,
+          0.3429,
+          0.5173
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0805,
+        "box": [
+          0.4701,
+          0.1772,
+          0.6789,
+          0.6218
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0791,
+        "box": [
+          0.3168,
+          0.4443,
+          0.4752,
+          0.7771
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0788,
+        "box": [
+          0.905,
+          0.4772,
+          1,
+          0.5569
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.0777,
+        "box": [
+          0.7657,
+          0.4943,
+          1,
+          0.8923
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0765,
+        "box": [
+          0.0024,
+          0.1416,
+          0.4862,
+          0.9831
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0762,
+        "box": [
+          0.1327,
+          0.3977,
+          0.4773,
+          0.772
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0761,
+        "box": [
+          0.3657,
+          0.2149,
+          0.8313,
+          0.9877
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.076,
+        "box": [
+          0.5518,
+          0,
+          0.9994,
+          0.8895
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0756,
+        "box": [
+          0.8128,
+          0.5097,
+          1,
+          0.9922
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0743,
+        "box": [
+          0.56,
+          0.0038,
+          0.898,
+          0.5055
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0727,
+        "box": [
+          0.0574,
+          0.1527,
+          0.1404,
+          0.3197
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0726,
+        "box": [
+          0.5073,
+          0.0096,
+          0.9983,
+          0.9714
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0725,
+        "box": [
+          0.4389,
+          0.0046,
+          0.9992,
+          0.8909
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0725,
+        "box": [
+          0,
+          0,
+          0.4898,
+          0.9849
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0714,
+        "box": [
+          0.0111,
+          0.0001,
+          0.8318,
+          0.9811
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0709,
+        "box": [
+          0.7648,
+          0.3286,
+          0.9998,
+          0.896
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0705,
+        "box": [
+          0.5556,
+          0.0006,
+          1,
+          0.5015
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0694,
+        "box": [
+          0.4688,
+          0.0172,
+          0.6396,
+          0.5675
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.069,
+        "box": [
+          0.3401,
+          0.0017,
+          0.9105,
+          0.7093
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0686,
+        "box": [
+          0.7534,
+          0.1363,
+          1,
+          0.8916
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0684,
+        "box": [
+          0.0015,
+          0.1438,
+          0.3402,
+          0.5377
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0668,
+        "box": [
+          0.0016,
+          0.3931,
+          0.4829,
+          0.9911
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0664,
+        "box": [
+          0.5193,
+          0.472,
+          0.9948,
+          0.8983
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.066,
+        "box": [
+          0.696,
+          0.0099,
+          0.9148,
+          0.6977
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0658,
+        "box": [
+          0.8739,
+          0.5085,
+          1,
+          0.8902
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0653,
+        "box": [
+          0.0066,
+          0.004,
+          1,
+          0.9927
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0652,
+        "box": [
+          0.4684,
+          0.1764,
+          0.5732,
+          0.537
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0649,
+        "box": [
+          0.0813,
+          0.0047,
+          0.8979,
+          0.7182
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0644,
+        "box": [
+          0.5586,
+          0.1464,
+          0.9087,
+          0.7005
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0641,
+        "box": [
+          0.0031,
+          0.0064,
+          0.9995,
+          0.9853
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0633,
+        "box": [
+          0.0929,
+          0.0038,
+          0.5692,
+          0.4079
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0628,
+        "box": [
+          0,
+          0.1424,
+          0.1996,
+          0.5365
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0623,
+        "box": [
+          0.0085,
+          0.1392,
+          0.9717,
+          0.9916
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0623,
+        "box": [
+          0.0057,
+          0.1655,
+          0.9843,
+          0.9816
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0609,
+        "box": [
+          0.8223,
+          0.7337,
+          0.9996,
+          0.9964
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0605,
+        "box": [
+          0.552,
+          0.0032,
+          1,
+          0.8027
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.06,
+        "box": [
+          0.4934,
+          0,
+          1,
+          0.8798
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0586,
+        "box": [
+          0.7446,
+          0.1309,
+          0.9993,
+          0.8894
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0579,
+        "box": [
+          0.4618,
+          0.0996,
+          0.6565,
+          0.6877
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0576,
+        "box": [
+          0.2947,
+          0.0069,
+          0.9966,
+          0.7091
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0569,
+        "box": [
+          0.9057,
+          0.4807,
+          1,
+          0.5542
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0568,
+        "box": [
+          0.0031,
+          0.0064,
+          0.9995,
+          0.9853
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0552,
+        "box": [
+          0.5613,
+          0.0024,
+          0.8933,
+          0.5489
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0551,
+        "box": [
+          0.0003,
+          0.4461,
+          0.4061,
+          0.993
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0546,
+        "box": [
+          0.7657,
+          0.4943,
+          1,
+          0.8923
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0541,
+        "box": [
+          0.0013,
+          0.1382,
+          0.1155,
+          0.5362
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0538,
+        "box": [
+          0.3659,
+          0.0042,
+          1,
+          0.9852
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0537,
+        "box": [
+          0.0011,
+          0.0036,
+          0.4819,
+          0.9908
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0537,
+        "box": [
+          0.0813,
+          0.0047,
+          0.8979,
+          0.7182
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0526,
+        "box": [
+          0.0583,
+          0.1523,
+          0.1981,
+          0.4446
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0525,
+        "box": [
+          0.0063,
+          0.0033,
+          0.668,
+          0.7718
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 0
+  }
+}

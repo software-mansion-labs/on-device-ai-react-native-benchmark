@@ -1,0 +1,71 @@
+{
+  "tool": "@react-native-ai/llama",
+  "pinnedVersion": "0.12.0",
+  "repo": "https://github.com/callstackincubator/ai",
+  "ref": "v0.12.0 (f3e484f27ac7539b18a2ca9282aed20cd771fe36)",
+  "examplePath": "apps/expo-example (shared with @react-native-ai/apple)",
+  "projectType": "Expo prebuild / CNG app (Expo 54.0.10, RN 0.81.4, New Architecture), bun workspaces",
+  "libraryVersionInExample": "@react-native-ai/llama 0.12.0 from source (workspace:* -> packages/llama, Metro reads src/). Native engine llama.rn 0.10.1 (node_modules/llama.rn/package.json, resolved by bun.lock), not the 0.13.0-rc.9 the bench uses.",
+  "documentedSteps": "partly: apps/expo-example/README.md (build the MLC runtime first, then bun run ios / bun run android) and CONTRIBUTING.md (bun install; cd apps/expo-example; bun run start; bun run android/ios). The MLC runtime step is stale: the example at v0.12.0 no longer depends on @react-native-ai/mlc, so it was skipped. CONTRIBUTING also lists a 'bun run prestart' script that does not exist.",
+  "date": "2026-11-23",
+  "machine": "macOS 26.7.3 (25G342); Xcode 27.2 (27B52), iOS SDK 27.2; JDK zulu 17.0.20.1 (JAVA_HOME for Gradle 8.14.3); Node 22.23.2; bun 1.2.19 (packageManager pin, from npm into /tmp/d4-toolchain; bun 1.3.14 tried first with the same result); CocoaPods 1.17.0",
+  "ios": {
+    "value": "after-fixes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "ok",
+    "launched": true,
+    "ranOn": "iOS simulator iPhone 16 Pro, iOS 18.6 (22G86). The same build crashes at launch on the iOS 27.0 simulator (iPhone 17 Pro)",
+    "fixes": [
+      "bun install exits 1: prepare script of the unused workspace package @react-native-ai/dev-tools-plugin fails ('Cannot find module ajv/dist/core', ajv 6 hoisted for ajv-draft-04 which needs ajv 8, as resolved by the committed bun.lock); continued with the installed tree (same with bun 1.2.19 and 1.3.14)",
+      "IPHONEOS_DEPLOYMENT_TARGET=15.1 on the xcodebuild command line (Xcode 27 rejects pods targeting 9.0/11.0, e.g. SDWebImage, react-native-blob-util)",
+      "node_modules/react-native-audio-api (0.7.2) common/cpp/audioapi/core/Constants.h: added #include <cstddef> ('unknown type name size_t' with the Xcode 27 libc++)",
+      "Ran on an iOS 18.6 simulator: on iOS 27.0 the Expo 54 app (no UIScene lifecycle) aborts at launch with EXC_BREAKPOINT in _UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption"
+    ],
+    "undocumentedSteps": [
+      "Skipped the documented (stale) MLC runtime build",
+      "bun run ios (expo run:ios) ran prebuild and pod install, then failed: 'CommandError: Can't determine id of Simulator app; the Simulator is most likely not installed' (Xcode 27 moved Simulator.app); built with xcodebuild -workspace ios/reactnativeaiexample.xcworkspace -scheme reactnativeaiexample -configuration Debug and installed with xcrun simctl install",
+      "Metro on port 8092 (shared machine); RCT_METRO_PORT on the xcodebuild line did not reach the bundle URL, so the dev bundler location was set with 'defaults write com.callstack.ai.example RCT_jsLocation localhost:8092' in the simulator (equivalent of the dev-menu 'Configure bundler')"
+    ],
+    "blocker": null,
+    "inferenceTried": "no: llama models are 1.6-1.9 GB Hugging Face downloads (not cheap); the default provider is Apple Foundation Model, shown as 'Provider is not available on this device' on iOS 18.6",
+    "screenshot": "bench/docs/data/d4-examples/@react-native-ai__llama.ios.png",
+    "commands": [
+      "git clone --depth 1 --branch v0.12.0 https://github.com/callstackincubator/ai repo",
+      "bun install   (root; exits 1 in dev-tools-plugin prepare)",
+      "cd apps/expo-example && CI=1 bun run ios --device <sim> --port 8092   (prebuild + pod install ok, then Simulator app error)",
+      "xcodebuild -workspace reactnativeaiexample.xcworkspace -scheme reactnativeaiexample -configuration Debug -sdk iphonesimulator -destination id=<sim> -derivedDataPath /tmp/d4-examples/react-native-ai/dd/sim RCT_METRO_PORT=8092 IPHONEOS_DEPLOYMENT_TARGET=15.1 build",
+      "bun run start --port 8092",
+      "xcrun simctl install <iOS 18.6 sim> reactnativeaiexample.app; argent launch-app com.callstack.ai.example",
+      "xcodebuild ... -configuration Debug -sdk iphoneos -destination generic/platform=iOS IPHONEOS_DEPLOYMENT_TARGET=15.1 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build"
+    ],
+    "notes": "Chat screen rendered with the provider picker (Apple Foundation Model, Llama SmolLM3-3B, Llama Qwen2.5-3B) and tabs Chat / Playground / Transcribe / Speech; stayed up > 3 min. Expo warns react-native 0.81.4 (expected 0.81.5) and react-native-worklets 0.6.1 (expected 0.5.1). The assigned simulator (BA6EC756..., iOS 26.5 runtime) no longer exists on this host; a new iPhone 17 Pro (iOS 27.0) and iPhone 16 Pro (iOS 18.6) were created. Phone needed only for Metal acceleration / realistic speed."
+  },
+  "android": {
+    "value": "after-fixes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "not-tried",
+    "launched": true,
+    "ranOn": "Android emulator Pixel_9_Pro_XL arm64 API 36",
+    "fixes": [
+      "bun install exits 1 in the dev-tools-plugin prepare script (see iOS); continued with the installed tree",
+      "Native build: expo run:android fails in :react-native-reanimated:buildCMakeDebug ('ninja: error: .../react-native-worklets/android/build/intermediates/cmake/debug/obj/arm64-v8a/libworklets.so ... missing and no known rule to make it'; reanimated 4.1.2 with worklets 0.6.1 from bun.lock, Expo 54 expects 0.5.1; reproduced twice). Copied libworklets.so from intermediates/cxx/Debug/<hash>/obj/arm64-v8a into that path and ran ./gradlew app:assembleDebug -PreactNativeArchitectures=arm64-v8a -PreactNativeDevServerPort=8092 directly; then adb install",
+      "JS: the app rendered a blank white screen on Android because importing @react-native-ai/apple at module scope throws ('Invariant Violation: TurboModuleRegistry.getEnforcing(...): NativeAppleEmbeddings could not be found', then 'Cannot read property getVoices of null', then 'getCurrentLocale of null'). Edited packages/apple-llm/src: TurboModuleRegistry.getEnforcing -> get in 5 Native*.ts files, optional chaining in NativeAppleSpeech.ts / NativeAppleTranscription.ts, and a locale fallback (NativeAppleUtils?.getCurrentLocale() ?? 'en-US') in ai-sdk.ts; after that the Chat screen rendered"
+    ],
+    "undocumentedSteps": [
+      "Skipped the documented (stale) MLC runtime build",
+      "Metro on port 8092 (shared machine), adb reverse tcp:8092; JAVA_HOME = JDK 17 (default java 25 unsupported)",
+      "Metro first ran with CI=1, which disables file watching, so the JS fixes needed a Metro restart"
+    ],
+    "blocker": "Without fixes: native build stops at reanimated/worklets (libworklets.so missing); after the native fix the first screen stays blank (Invariant Violation: 'NativeAppleEmbeddings' could not be found, from @react-native-ai/apple imported on Android)",
+    "inferenceTried": "no (models are 1.6-1.9 GB downloads); with the fixes the Chat tab defaults to 'Apple Foundation Model' and shows 'Loading models...'",
+    "screenshot": "bench/docs/data/d4-examples/@react-native-ai__llama.android.jpg",
+    "commands": [
+      "cd apps/expo-example && ANDROID_SERIAL=emulator-5554 JAVA_HOME=zulu-17 CI=1 bun run android --device Pixel_9_Pro_XL --port 8092   (prebuild ok, Gradle fails twice at reanimated)",
+      "cp .../react-native-worklets/android/build/intermediates/cxx/Debug/*/obj/arm64-v8a/libworklets.so .../intermediates/cmake/debug/obj/arm64-v8a/",
+      "cd android && ./gradlew app:assembleDebug -x lint -x test -PreactNativeDevServerPort=8092 -PreactNativeArchitectures=arm64-v8a",
+      "adb -s emulator-5554 install -r app/build/outputs/apk/debug/app-debug.apk; adb reverse tcp:8092 tcp:8092; bun run start --port 8092",
+      "adb -s emulator-5554 shell am start -n com.callstack.ai.example/.MainActivity"
+    ],
+    "notes": "The README documents bun run android, so the example is meant to work on Android, but at v0.12.0 the shared example imports the iOS-only @react-native-ai/apple unconditionally. The emulator was heavily loaded by other agents (repeated system ANR dialogs); argent's screenshot server could not attach to it, so screenshots were taken with adb exec-out screencap after confirming com.callstack.ai.example was the resumed activity."
+  }
+}

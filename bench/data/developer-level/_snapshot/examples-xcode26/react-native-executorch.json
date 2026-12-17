@@ -1,0 +1,77 @@
+{
+  "tool": "react-native-executorch",
+  "pinnedVersion": "0.11.0",
+  "repo": "https://github.com/software-mansion/react-native-executorch",
+  "ref": "v0.11.0 (182f231651acee34a84d33d6f9965acdd10c0767)",
+  "examplePath": "apps/nlp",
+  "date": "2026-12-08",
+  "machine": "macOS 26.7.3 (25G342), Xcode 26.2 (17C52) via DEVELOPER_DIR, SDKs iphonesimulator26.2 / iphoneos26.2, CocoaPods 1.17.0 (private CP_HOME_DIR), Node 22.23.2 (the earlier run used Node 24.22.3, as the repo's .nvmrc asks), Yarn 4.1.1 (repo yarnPath)",
+  "ios": {
+    "value": "after-fixes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "ok",
+    "launchedOn": {
+      "iOS 18.6": {
+        "launched": true,
+        "note": "iPhone 16 Pro 18.6 D4-B (672EB0A4-6F7B-435B-A88C-50580F9D5E2C): first screen 'Main Menu: Select a demo' with Tokenizer, Text Embeddings, ColBERT Retrieval, Privacy Filter, LLM, Potion Lab rendered"
+      },
+      "iOS 27.0": {
+        "launched": true,
+        "note": "iPhone 17 Pro D4-B (0FE6B4D0-011C-4786-8DBF-3B9A52A43F82): same .app (built with the iOS 26.2 SDK, window-based AppDelegate from the Expo template, no UIApplicationSceneManifest in Info.plist) rendered the same first screen; process still alive about 3 min later (launchctl list shows UIKitApplication:com.anonymous.nlp)"
+      }
+    },
+    "fixes": [
+      "`git submodule update --init --depth 1 packages/react-native-executorch/third-party/common/phonemis` and `pod install` again (not documented for the examples). Without it the build fails with \"cpp/extensions/speech/phonemizer.h:10:10: fatal error: 'phonemis/base/pipeline.h' file not found\" (target react-native-executorch in Pods)"
+    ],
+    "undocumentedSteps": [
+      "phonemis submodule init",
+      "no documented example steps at all (standard Expo flow used: root `yarn install`, `npx expo prebuild --platform ios`, xcodebuild)"
+    ],
+    "environmentWorkarounds": [],
+    "blocker": null,
+    "inferenceTried": "yes, on the iOS 18.6 simulator: Tokenizer demo downloaded the all-MiniLM-L6-v2 tokenizer and ran it through the native HFTokenizer: 'Hello world' -> [7592, 2088] -> 'hello world', vocab 30522; the three assertions visible on screen show PASS. Not tried on iOS 27.0. LLM demo (model download) not tried.",
+    "screenshot": "bench/docs/data/d4-examples/react-native-executorch.ios.xcode26.png (iOS 18.6 simulator, first screen)",
+    "commands": [
+      "git clone --depth 1 -b v0.11.0 https://github.com/software-mansion/react-native-executorch repo",
+      "node .yarn/releases/yarn-4.1.1.cjs install (root, Node 22.23.2; postinstall ok; exit 0)",
+      "cd apps/nlp && CP_HOME_DIR=<private> npx expo prebuild --platform ios (ok, including its pod install on the first try)",
+      "xcodebuild -workspace nlp.xcworkspace -scheme nlp -configuration Release -sdk iphonesimulator -destination id=672EB0A4-6F7B-435B-A88C-50580F9D5E2C -derivedDataPath dd/sim build -> BUILD FAILED (phonemis header missing); the scheme build itself was accepted",
+      "git submodule update --init --depth 1 packages/react-native-executorch/third-party/common/phonemis; pod install; same xcodebuild -> BUILD SUCCEEDED",
+      "argent reinstall-app + launch-app com.anonymous.nlp on the iOS 18.6 simulator -> Main Menu; Tokenizer demo passes",
+      "argent reinstall-app + launch-app of the same .app on the iOS 27.0 simulator -> Main Menu",
+      "xcodebuild -workspace nlp.xcworkspace -scheme nlp -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath dd/dev CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build -> BUILD SUCCEEDED (arm64, DTSDKName iphoneos26.2, 99 MB .app)"
+    ],
+    "notes": "Two attempts in total (one failure, one fix). Release configuration with the JS bundle embedded, no Metro, as in the earlier run; `expo run:ios` (the app's package.json script) was not tried, the earlier run did not report it broken. The generated project was not edited: AppDelegate.swift and Info.plist are the prebuild output. Built app: DTSDKName iphonesimulator26.2, DTXcode 2620, MinimumOSVersion 17.0, arm64. Logs kept in /tmp/d4-x26/react-native-executorch/logs/."
+  },
+  "comparedWithXcode27": [
+    {
+      "earlierFix": "phonemis submodule init (`git submodule update --init packages/react-native-executorch/third-party/common/phonemis`) and `pod install` again",
+      "stillNeeded": true,
+      "evidence": "Observed: first build under Xcode 26.2 failed with \"phonemizer.h:10:10: fatal error: 'phonemis/base/pipeline.h' file not found\"; after the submodule init and pod install the same command succeeded. Independent of the Xcode version (missing sources in the checkout)."
+    },
+    {
+      "earlierFix": "UIScene life cycle patch of the generated AppDelegate.swift + Info.plist (UIApplicationSceneManifest + SceneDelegate)",
+      "stillNeeded": false,
+      "evidence": "Observed: built and launched without it. The unpatched app built with the iOS 26.2 SDK rendered its first screen on iOS 18.6 and on iOS 27.0 and stayed alive. So the launch failure of the earlier run (\"UIScene life cycle is required for apps built with this SDK\") is tied to building with the iOS 27 SDK, not to running on iOS 27.0."
+    },
+    {
+      "earlierFix": "undocumented step: phonemis submodule init",
+      "stillNeeded": true,
+      "evidence": "Same as the first entry: build fails on the missing phonemis header without it."
+    },
+    {
+      "earlierFix": "undocumented step: no documented example steps at all (standard Expo prebuild flow used)",
+      "stillNeeded": true,
+      "evidence": "Unchanged at the same tag: apps/nlp has no README and no run section; the same standard Expo steps were used. Not related to Xcode."
+    }
+  ],
+  "newIssues": [
+    "Not blocking: the successful simulator build log contains two lines \"Internal Error: DecodingError.dataCorrupted: Data was corrupted. Debug description: Corrupted JSON. Underlying error: unexpected end of file\" during Swift compilation of the ExpoSymbols and ExpoRouter pods (x86_64 slice). The build still ended with BUILD SUCCEEDED and the app runs; the device build log has none. Cause not investigated."
+  ],
+  "notChecked": [
+    "`expo run:ios` (Debug + Metro) under Xcode 26.2",
+    "inference on the iOS 27.0 simulator",
+    "whether Node 22 instead of Node 24 changes anything (install, prebuild, bundle and build all passed on Node 22)",
+    "install on a physical phone (unsigned build only)"
+  ]
+}

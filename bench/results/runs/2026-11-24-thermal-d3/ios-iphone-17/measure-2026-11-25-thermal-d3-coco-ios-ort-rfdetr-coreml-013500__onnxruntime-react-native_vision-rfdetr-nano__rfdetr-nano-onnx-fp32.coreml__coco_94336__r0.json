@@ -1,0 +1,1180 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-25-thermal-d3-coco-ios-ort-rfdetr-coreml-013500__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.coreml__coco_94336__r0",
+  "planId": "measure-2026-11-25-thermal-d3-coco-ios-ort-rfdetr-coreml-013500",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "coreml",
+    "requested": "coreml",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.2); requested [{\"name\":\"coreml\",\"coreMlFlags\":16}, cpu]; registered EPs [cpu, xnnpack, coreml]; intraOpNumThreads 4; ORT profiler (probe run 164 ms): CoreMLExecutionProvider 11 kernels 99% time, CPUExecutionProvider 51 kernels 1% time; CPU ops: Reshapex12 Gatherx6 Mulx6 Transposex5 Cosx4 Sinx4 Tilex2 Divx2 Addx2 Subx2 Wherex1 TopKx1"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:94336",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "coreml",
+          "coreMlFlags": 16
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CoreMLExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CoreMLExecutionProvider": 11,
+          "CPUExecutionProvider": 51
+        },
+        "kernelUs": {
+          "CoreMLExecutionProvider": 162535,
+          "CPUExecutionProvider": 1059
+        },
+        "cpuOps": {
+          "Reshape": 12,
+          "Transpose": 5,
+          "Tile": 2,
+          "Where": 1,
+          "TopK": 1,
+          "GatherElements": 1,
+          "Concat": 1,
+          "Gather": 6,
+          "Cos": 4,
+          "Sin": 4,
+          "Unsqueeze": 1,
+          "Split": 1,
+          "Div": 2,
+          "Mul": 6,
+          "Add": 2,
+          "Sub": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "coreml",
+            "coreMlFlags": 16
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 500,
+      "inputH": 336,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 120,
+      "preprocessMs": 22,
+      "sessionRunMs": 44,
+      "postprocessMs": 10
+    }
+  },
+  "timing": {
+    "e2eMs": 75.56641590595245,
+    "clock": "performance.now",
+    "loadColdMs": 29153.55054104328,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-25T02:48:17.507Z",
+  "memory": {
+    "baselineMb": 24.469558715820312,
+    "loadedMb": 215.45459747314453,
+    "peakMb": 1414.361557006836,
+    "metric": "phys_footprint",
+    "peakSamples": 119,
+    "disposedMb": 470.03295135498047,
+    "disposeWaitMs": 750
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "cat",
+        "score": 0.9218,
+        "box": [
+          0.2769,
+          0.0378,
+          0.7787,
+          0.86
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.7263,
+        "box": [
+          0.0486,
+          0.3664,
+          0.9496,
+          0.9464
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.4009,
+        "box": [
+          0.3829,
+          0.0414,
+          0.4564,
+          0.1647
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.2202,
+        "box": [
+          0.0287,
+          0.041,
+          0.9591,
+          0.9519
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.2091,
+        "box": [
+          0.7329,
+          0.6742,
+          0.9741,
+          0.9634
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.1656,
+        "box": [
+          0.0288,
+          0.044,
+          0.9726,
+          0.9594
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.1578,
+        "box": [
+          0.2223,
+          0.3377,
+          0.2935,
+          0.5397
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.1332,
+        "box": [
+          0.2267,
+          0.3863,
+          0.8826,
+          0.8576
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.129,
+        "box": [
+          0.0391,
+          0.1054,
+          0.9576,
+          0.9512
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.1206,
+        "box": [
+          0.0322,
+          0.1071,
+          0.9744,
+          0.9575
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.1148,
+        "box": [
+          0.2223,
+          0.3377,
+          0.2935,
+          0.5397
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.1084,
+        "box": [
+          0.0343,
+          0.1153,
+          0.948,
+          0.9537
+        ]
+      },
+      {
+        "label": "cat",
+        "score": 0.0955,
+        "box": [
+          0.0263,
+          0.0949,
+          0.1112,
+          0.2096
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0938,
+        "box": [
+          0.7329,
+          0.6742,
+          0.9741,
+          0.9634
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0925,
+        "box": [
+          0.3878,
+          0.0982,
+          0.427,
+          0.16
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0922,
+        "box": [
+          0.3875,
+          0.0959,
+          0.4266,
+          0.1703
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0894,
+        "box": [
+          0.2614,
+          0.0462,
+          0.297,
+          0.1427
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0785,
+        "box": [
+          0.3798,
+          0.0463,
+          0.4586,
+          0.3819
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0775,
+        "box": [
+          0.0324,
+          0.1178,
+          0.9715,
+          0.9586
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.076,
+        "box": [
+          0.0365,
+          0.1856,
+          0.9556,
+          0.95
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0752,
+        "box": [
+          0.0263,
+          0.0949,
+          0.1112,
+          0.2096
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0703,
+        "box": [
+          0.0305,
+          0.0854,
+          0.9642,
+          0.9518
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0684,
+        "box": [
+          0.0486,
+          0.3664,
+          0.9496,
+          0.9464
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0666,
+        "box": [
+          0.0459,
+          0.1203,
+          0.9542,
+          0.9512
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0646,
+        "box": [
+          0.0264,
+          0.1891,
+          0.2987,
+          0.5147
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0629,
+        "box": [
+          0.0345,
+          0.082,
+          0.9595,
+          0.9344
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0616,
+        "box": [
+          0.2147,
+          0.5299,
+          0.7808,
+          0.8584
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.061,
+        "box": [
+          0.2183,
+          0.381,
+          0.9033,
+          0.8878
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0606,
+        "box": [
+          0.3829,
+          0.0414,
+          0.4564,
+          0.1647
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "score": 0.0541,
+        "box": [
+          0.3829,
+          0.0414,
+          0.4564,
+          0.1647
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0539,
+        "box": [
+          0.0263,
+          0.0949,
+          0.1112,
+          0.2096
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.0531,
+        "box": [
+          0.7329,
+          0.6742,
+          0.9741,
+          0.9634
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.053,
+        "box": [
+          0.2329,
+          0.3801,
+          0.9365,
+          0.8746
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0523,
+        "box": [
+          0.0512,
+          0.3771,
+          0.9435,
+          0.9339
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.0513,
+        "box": [
+          0.0263,
+          0.0949,
+          0.1112,
+          0.2096
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0502,
+        "box": [
+          0.0282,
+          0.0433,
+          0.9834,
+          0.9619
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.048,
+        "box": [
+          0.6747,
+          0.3838,
+          0.9519,
+          0.8875
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0478,
+        "box": [
+          0.0314,
+          0.1012,
+          0.9528,
+          0.9303
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0449,
+        "box": [
+          0.2267,
+          0.3863,
+          0.8826,
+          0.8576
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0445,
+        "box": [
+          0.0477,
+          0.4601,
+          0.3786,
+          0.9263
+        ]
+      },
+      {
+        "label": "dog",
+        "score": 0.0444,
+        "box": [
+          0.0263,
+          0.0949,
+          0.1112,
+          0.2096
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0442,
+        "box": [
+          0.0444,
+          0.3663,
+          0.9519,
+          0.9447
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0441,
+        "box": [
+          0.044,
+          0.369,
+          0.9486,
+          0.9427
+        ]
+      },
+      {
+        "label": "cat",
+        "score": 0.044,
+        "box": [
+          0.2792,
+          0.0519,
+          0.7788,
+          0.8542
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0413,
+        "box": [
+          0.0357,
+          0.0687,
+          0.8208,
+          0.8951
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.041,
+        "box": [
+          0.3766,
+          0.0785,
+          0.4541,
+          0.2071
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0404,
+        "box": [
+          0.027,
+          0.175,
+          0.5577,
+          0.5318
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0404,
+        "box": [
+          0.0411,
+          0.0254,
+          0.9541,
+          0.9556
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0398,
+        "box": [
+          0.7329,
+          0.6742,
+          0.9741,
+          0.9634
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0394,
+        "box": [
+          0.2792,
+          0.0519,
+          0.7788,
+          0.8542
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0394,
+        "box": [
+          0.2614,
+          0.0462,
+          0.297,
+          0.1427
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0391,
+        "box": [
+          0.5065,
+          0.0396,
+          0.979,
+          0.7056
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0382,
+        "box": [
+          0.3823,
+          0.0393,
+          0.4562,
+          0.1624
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.038,
+        "box": [
+          0.7329,
+          0.6742,
+          0.9741,
+          0.9634
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0378,
+        "box": [
+          0.0273,
+          0.1733,
+          0.9543,
+          0.9521
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0373,
+        "box": [
+          0.5762,
+          0.3867,
+          0.9476,
+          0.8933
+        ]
+      },
+      {
+        "label": "bed",
+        "score": 0.0371,
+        "box": [
+          0.7329,
+          0.6742,
+          0.9741,
+          0.9634
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "score": 0.0369,
+        "box": [
+          0.3878,
+          0.0982,
+          0.427,
+          0.16
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0368,
+        "box": [
+          0.039,
+          0.0507,
+          0.9539,
+          0.9556
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0367,
+        "box": [
+          0.2377,
+          0.398,
+          0.7756,
+          0.8507
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0367,
+        "box": [
+          0.0267,
+          0.0441,
+          0.7024,
+          0.5033
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0365,
+        "box": [
+          0.2041,
+          0.5554,
+          0.4419,
+          0.8466
+        ]
+      },
+      {
+        "label": "toilet",
+        "score": 0.0363,
+        "box": [
+          0.0263,
+          0.0949,
+          0.1112,
+          0.2096
+        ]
+      },
+      {
+        "label": "cat",
+        "score": 0.0358,
+        "box": [
+          0.0166,
+          0.025,
+          0.1129,
+          0.2237
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.0356,
+        "box": [
+          0.2792,
+          0.0519,
+          0.7788,
+          0.8542
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0355,
+        "box": [
+          0.2602,
+          0.051,
+          0.2805,
+          0.1406
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0351,
+        "box": [
+          0.0254,
+          0.2141,
+          0.2845,
+          0.5108
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0348,
+        "box": [
+          0.0442,
+          0.4499,
+          0.3464,
+          0.93
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0339,
+        "box": [
+          0.0221,
+          0.0216,
+          0.1119,
+          0.2105
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0334,
+        "box": [
+          0.1774,
+          0.5007,
+          0.5477,
+          0.88
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0331,
+        "box": [
+          0.0379,
+          0.3467,
+          0.9484,
+          0.953
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0324,
+        "box": [
+          0.8842,
+          0.6759,
+          0.9753,
+          0.9596
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0321,
+        "box": [
+          0.0273,
+          0.1798,
+          0.5101,
+          0.5191
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.032,
+        "box": [
+          0.0413,
+          0.4416,
+          0.354,
+          0.8815
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0319,
+        "box": [
+          0.0474,
+          0.4523,
+          0.4471,
+          0.9366
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0319,
+        "box": [
+          0.0434,
+          0.4421,
+          0.777,
+          0.9361
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0318,
+        "box": [
+          0.0497,
+          0.4611,
+          0.7718,
+          0.9311
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0317,
+        "box": [
+          0.2055,
+          0.3777,
+          0.7874,
+          0.8484
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0314,
+        "box": [
+          0.2223,
+          0.3377,
+          0.2935,
+          0.5397
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0312,
+        "box": [
+          0.7297,
+          0.416,
+          0.9789,
+          0.9601
+        ]
+      },
+      {
+        "label": "teddy bear",
+        "score": 0.0311,
+        "box": [
+          0.0263,
+          0.0949,
+          0.1112,
+          0.2096
+        ]
+      },
+      {
+        "label": "toilet",
+        "score": 0.031,
+        "box": [
+          0.7329,
+          0.6742,
+          0.9741,
+          0.9634
+        ]
+      },
+      {
+        "label": "couch",
+        "score": 0.0306,
+        "box": [
+          0.7329,
+          0.6742,
+          0.9741,
+          0.9634
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.0304,
+        "box": [
+          0.0263,
+          0.0949,
+          0.1112,
+          0.2096
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0302,
+        "box": [
+          0.0263,
+          0.0949,
+          0.1112,
+          0.2096
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0301,
+        "box": [
+          0.0455,
+          0.1188,
+          0.9537,
+          0.9526
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.03,
+        "box": [
+          0.0166,
+          0.025,
+          0.1129,
+          0.2237
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.03,
+        "box": [
+          0.1116,
+          0.4349,
+          0.8799,
+          0.8871
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "score": 0.0299,
+        "box": [
+          0.0231,
+          0.0328,
+          0.679,
+          0.2436
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0298,
+        "box": [
+          0.0389,
+          0,
+          0.953,
+          0.9458
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0295,
+        "box": [
+          0.0232,
+          0.1632,
+          0.7972,
+          0.5562
+        ]
+      },
+      {
+        "label": "toilet",
+        "score": 0.0293,
+        "box": [
+          0.0231,
+          0.0328,
+          0.679,
+          0.2436
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0293,
+        "box": [
+          0.0277,
+          0.0914,
+          0.2651,
+          0.2062
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0292,
+        "box": [
+          0.2792,
+          0.0519,
+          0.7788,
+          0.8542
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0292,
+        "box": [
+          0.0231,
+          0.0328,
+          0.679,
+          0.2436
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.029,
+        "box": [
+          0.2377,
+          0.398,
+          0.7756,
+          0.8507
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "score": 0.0289,
+        "box": [
+          0.2614,
+          0.0462,
+          0.297,
+          0.1427
+        ]
+      },
+      {
+        "label": "toilet",
+        "score": 0.0287,
+        "box": [
+          0.2614,
+          0.0462,
+          0.297,
+          0.1427
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0285,
+        "box": [
+          0.0261,
+          0.1796,
+          0.3505,
+          0.9258
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0282,
+        "box": [
+          0.0456,
+          0.6726,
+          0.9696,
+          0.9554
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 3
+  }
+}

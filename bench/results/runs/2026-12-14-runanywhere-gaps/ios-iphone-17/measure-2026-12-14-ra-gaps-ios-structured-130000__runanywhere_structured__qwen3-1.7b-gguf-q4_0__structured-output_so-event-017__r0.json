@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-14-ra-gaps-ios-structured-130000__runanywhere_structured__qwen3-1.7b-gguf-q4_0__structured-output_so-event-017__r0",
+  "planId": "measure-2026-12-14-ra-gaps-ios-structured-130000",
+  "adapterId": "runanywhere/structured",
+  "tool": "runanywhere",
+  "toolVersion": "0.20.27",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "qwen3-1.7b-gguf-q4_0",
+    "name": "Qwen3 1.7B",
+    "file": "Qwen3-1.7B-Q4_0.gguf",
+    "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+    "bytes": 1056782912,
+    "quant": "Q4_0",
+    "files": [
+      {
+        "name": "Qwen3-1.7B-Q4_0.gguf",
+        "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+        "bytes": 1056782912
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "unknown",
+    "requested": "default (no accelerator option in the RN load ABI)",
+    "threads": null,
+    "evidence": "config",
+    "detail": "runanywhere 0.20.27 llama.cpp backend; actualBackend=n/a actualDevice=n/a; iOS: check the llama.cpp offload log line"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "structured-output:so-event-017",
+    "dataset": "structured-output",
+    "params": {
+      "api": "RunAnywhere.llm.generateStructured(prompt, schema, LlmOptions, mode)",
+      "method": "schema added to the prompt by the SDK, free generation, SDK-side extraction + validation; not constrained decoding (mode \"constrained\" throws notImplemented in 0.20.27)",
+      "structuredMode": "validationOnly",
+      "prompt": "Extract the event from the text below as JSON.\n\nText:\nFootball: \"Eastvale Rovers vs Kingsmoor United\", Saturday 16 October 2027, kick-off 15:00, Eastvale Community Stadium. /no_think",
+      "options": {
+        "temperature": 0,
+        "topK": 1,
+        "topP": 1,
+        "model": "bench-qwen3-1.7b-gguf-q4_0",
+        "reasoning": {
+          "mode": "off",
+          "includeInOutput": false
+        },
+        "maxOutputTokens": 512
+      },
+      "schema": {
+        "type": "object",
+        "description": "One calendar event. Every field is required; write \"\" for a text field the text does not state.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Event name as written (the quoted or headed name), without quotes"
+          },
+          "date": {
+            "type": "string",
+            "description": "Date the event takes place (start date) as YYYY-MM-DD"
+          },
+          "start_time": {
+            "type": "string",
+            "description": "When the event itself starts, 24-hour HH:MM, or \"\" if no time is stated"
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End or arrival time as 24-hour HH:MM if stated; \"\" otherwise (do not compute it from a duration)"
+          },
+          "location": {
+            "type": "string",
+            "description": "Place as written (for travel: the departure place); \"\" if none is stated or the event is online only (a video platform or website is not a location)"
+          },
+          "online": {
+            "type": "boolean",
+            "description": "true only if the event takes place online (video call, stream or website)"
+          },
+          "attendees": {
+            "type": "array",
+            "description": "Names of people explicitly listed as attendees, invitees, guests, players or participants, as written; [] if none",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "meeting",
+              "appointment",
+              "social",
+              "class",
+              "sports",
+              "performance",
+              "travel",
+              "other"
+            ],
+            "description": "meeting = work or school meeting; appointment = personal booking with a professional (doctor, dentist, vet, hairdresser, mechanic); social = party, dinner, wedding, gala, club gathering; class = lesson, course, workshop, lecture, talk, webinar; sports = match, race, training; performance = concert, play, film screening; travel = flight, train, ferry, bus trip; other = anything else"
+          }
+        },
+        "required": [
+          "title",
+          "date",
+          "start_time",
+          "end_time",
+          "location",
+          "online",
+          "attendees",
+          "category"
+        ],
+        "additionalProperties": false
+      },
+      "maxNewTokens": 512,
+      "libraryTtftMs": 0,
+      "sdk": {
+        "llamaRegistered": true,
+        "onnxRegistered": true,
+        "initMs": 3,
+        "isReady": true,
+        "version": "0.20.27",
+        "environment": "development (default, no apiKey)"
+      },
+      "registryId": "bench-qwen3-1.7b-gguf-q4_0",
+      "manifestId": "qwen3-1.7b-gguf-q4_0",
+      "download": {
+        "ms": 756,
+        "events": 4,
+        "last": {
+          "type": "completed",
+          "operationId": "bench-qwen3-1.7b-gguf-q4_0",
+          "sequence": 3,
+          "model": {
+            "id": "bench-qwen3-1.7b-gguf-q4_0",
+            "name": "Qwen3 1.7B",
+            "category": 1,
+            "format": 1,
+            "framework": 2,
+            "downloadUrl": "https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/d7f544eead698dbd1f15126ef60b45a1e1933222/Qwen3-1.7B-Q4_0.gguf",
+            "localPath": "/var/mobile/Containers/Data/Application/1B809F7E-99CB-4E5C-B0EF-789BE28BD868/Documents/RunAnywhere/Models/LlamaCpp/bench-qwen3-1.7b-gguf-q4_0/Qwen3-1.7B-Q4_0.gguf",
+            "downloadSizeBytes": 0,
+            "contextLength": 2048,
+            "supportsThinking": false,
+            "supportsLora": false,
+            "source": 1,
+            "createdAtUnixMs": 1797260275914,
+            "updatedAtUnixMs": 1797269098774,
+            "singleFile": {},
+            "registryStatus": 3,
+            "isAvailable": true
+          }
+        },
+        "localPath": "/var/mobile/Containers/Data/Application/1B809F7E-99CB-4E5C-B0EF-789BE28BD868/Documents/RunAnywhere/Models/LlamaCpp/bench-qwen3-1.7b-gguf-q4_0/Qwen3-1.7B-Q4_0.gguf",
+        "registryStatus": 3,
+        "downloadSizeBytes": 0
+      },
+      "sdkLoadMs": 394,
+      "loaded": {
+        "category": 1,
+        "actualBackend": 2,
+        "actualDevice": "unknown"
+      },
+      "thinking": "off:prompt",
+      "thinkingDetail": "LlmOptions.reasoning.mode off does not stop Qwen3 (B12), so Qwen3 /no_think is appended as well",
+      "thinkStrip": {
+        "blocks": 0,
+        "emptyBlocks": 0,
+        "chars": 0,
+        "inTokensOut": false
+      },
+      "ttftBasis": "none",
+      "ttftNote": "generateStructured does not stream"
+    }
+  },
+  "timing": {
+    "e2eMs": 3176.567500114441,
+    "clock": "performance.now",
+    "loadColdMs": 2203.6790838241577,
+    "loadWarmMs": 1151.006166934967,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+ra",
+  "ts": "2026-12-14T17:29:49.784Z",
+  "memory": {
+    "baselineMb": 350.65758514404297,
+    "loadedMb": 312.75206756591797,
+    "peakMb": 413.14278411865234,
+    "metric": "phys_footprint",
+    "peakSamples": 19,
+    "disposedMb": 387.22017669677734,
+    "disposeWaitMs": 0
+  },
+  "tokens": {
+    "in": 62,
+    "out": 95,
+    "source": "library"
+  },
+  "output": {
+    "raw": "{\n\n\n\"attendees\": [\n    \"Eastvale Rovers\",\n    \"Kingsmoor United\"\n],\n\"category\": \"sports\",\n\"date\": \"2027-10-16\",\n\"end_time\": \"15:00\",\n\"location\": \"Eastvale Community Stadium\",\n\"online\": false,\n\"start_time\": \"15:00\",\n\"title\": \"Eastvale Rovers vs Kingsmoor United\"\n}",
+    "json": {
+      "attendees": [
+        "Eastvale Rovers",
+        "Kingsmoor United"
+      ],
+      "category": "sports",
+      "date": "2027-10-16",
+      "end_time": "15:00",
+      "location": "Eastvale Community Stadium",
+      "online": false,
+      "start_time": "15:00",
+      "title": "Eastvale Rovers vs Kingsmoor United"
+    },
+    "parse": "validated",
+    "valid": true,
+    "validationErrors": [],
+    "finishReason": "stop",
+    "libraryValid": true
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "tool": "whisper.rn",
+  "pinnedVersion": "0.7.4",
+  "repo": "https://github.com/mybigday/whisper.rn",
+  "ref": "v0.7.4 (4d750cb7917973c2528a46cd3902dfe4ebbcbe7f)",
+  "examplePath": "example/",
+  "projectType": "bare React Native app (RN 0.84.1, New Arch, Hermes, yarn 1), whisper.cpp built from source on both platforms",
+  "libraryVersionInExample": "0.7.4: example imports ../../src and react-native.config.js links whisper.rn root '..'; pod install resolved whisper-rn (0.7.4) from ../.. (committed Podfile.lock said 0.6.0); the app shows 'whisper.cpp version: 1.9.3' (submodule pinned at 978113305b2e)",
+  "documentedSteps": "yes: CONTRIBUTING.md 'Development workflow' (`yarn`, `yarn bootstrap`, `yarn example start`, `yarn example android`, `yarn example pods`, `yarn example ios`, Release via `--mode Release` / `--mode release`)",
+  "date": "2026-11-23",
+  "machine": "macOS 26.7.3 (25G342), Xcode 27.2 (27B52), CocoaPods 1.17.0, JDK zulu 17.0.20.1, Node 22.23.2, yarn 1.22.22",
+  "ios": {
+    "value": "after-fixes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "ok",
+    "launched": true,
+    "ranOn": "iOS simulator iPhone 17 iOS 27.0",
+    "fixes": [
+      "example/ios/RNWhisperExample/AppDelegate.swift + Info.plist: adopt the UIScene life cycle (UIApplicationSceneManifest + SceneDelegate creating the window and calling startReactNative). The unmodified Release build compiles but exits immediately on the iOS 27 simulator (home screen stays in front); the same RN template in fast-tflite logged \"Application failed to launch: UIScene life cycle is required for apps built with this SDK.\""
+    ],
+    "undocumentedSteps": [],
+    "blocker": null,
+    "inferenceTried": "yes: Transcribe File -> 'Initialize (Use Asset base.bin)' (model loaded in 17.3 s, release mode) -> 'Transcribe File' on the bundled jfk.wav: 'And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.' in 993 ms",
+    "screenshot": "bench/docs/data/d4-examples/whisper.rn.ios.png",
+    "commands": [
+      "git clone --depth 1 -b v0.7.4 https://github.com/mybigday/whisper.rn repo",
+      "YARN_CACHE_FOLDER=<private> yarn && yarn bootstrap && yarn example pods  (submodule clone, cpp sync + patches, example install, ggml-base.bin 148 MB + silero VAD + jfk.wav + Core ML encoder downloads, pods)",
+      "xcodebuild -workspace RNWhisperExample.xcworkspace -scheme RNWhisperExample -configuration Release -sdk iphonesimulator -destination id=IOS_SIMULATOR_UDID -derivedDataPath dd/sim build (ok); install + launch -> app exits at launch",
+      "UIScene patch to AppDelegate.swift + Info.plist, rebuild (ok), install, launch-app org.reactjs.native.example.RNWhisperExample -> home screen, transcription works",
+      "xcodebuild ... -configuration Release -sdk iphoneos -destination generic/platform=iOS CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build (ok, with the UIScene patch)"
+    ],
+    "notes": "Release configuration = the documented `yarn example ios --mode Release` without the CLI wrapper. The UIScene requirement comes from building with the iOS 27 SDK and running on iOS 27; it would likely not appear with Xcode 26 / older runtimes (not tested). A separate YARN_CACHE_FOLDER was used only because concurrent yarn installs by other agents corrupted the shared cache. Pod install also rewrote Podfile.lock and dropped empty inputPaths/outputPaths in project.pbxproj (CocoaPods 1.17 cosmetics). Hard-coded DEVELOPMENT_TEAM 5427S6C58K would need overriding for a signed phone build; realtime (microphone) transcription is best checked on a phone."
+  },
+  "android": {
+    "value": "yes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "not-tried",
+    "launched": true,
+    "ranOn": "Android emulator Pixel_9_Pro_XL arm64 API 36",
+    "fixes": [],
+    "undocumentedSteps": [],
+    "blocker": null,
+    "inferenceTried": "yes (debug build + Metro): 'Initialize (Use Asset base.bin)' loaded the model in 508 ms, 'Transcribe File' gave the correct JFK sentence in 1671 ms (debug mode). An earlier attempt froze when the emulator's hang detector killed qemu under ~300 host load (environment).",
+    "screenshot": "bench/docs/data/d4-examples/whisper.rn.android.png",
+    "commands": [
+      "JAVA_HOME=zulu-17 ./gradlew assembleDebug -PreactNativeArchitectures=arm64-v8a -PreactNativeDevServerPort=8097 (example/android, ok, 6 min 31 s)",
+      "yarn example start --port 8097; adb reverse tcp:8097 tcp:8097; adb install -r app-debug.apk; am start -n com.rnwhisperexample/.MainActivity (microphone permission prompt, home screen, transcription)"
+    ],
+    "notes": "Equivalent of the documented `yarn example android` (debug + Metro); arm64-v8a only and a non-default Metro port (to avoid clashing with other agents on the shared emulator) are build-command choices, not changes to the project. Asked for RECORD_AUDIO at start (granted)."
+  }
+}

@@ -1,0 +1,353 @@
+{
+  "schemaVersion": "1.0.0",
+  "tool": "runanywhere",
+  "toolVersion": "0.20.27",
+  "platform": "ios",
+  "snapshotDate": "2026-11-20",
+  "assessor": "the benchmark authors during adapter work (AI assisted)",
+  "secondChecker": null,
+  "notes": [
+    "Snapshot 2026-11-20 from B12 and D2/D3 runs. iOS: install attempted; the published pods needed three patches to compile and the app did not link next to react-native-executorch, so RunAnywhere is excluded from iOS main. This file records that failure; nothing ran on the iPhone.",
+    "@runanywhere/core + @runanywhere/llamacpp + @runanywhere/onnx 0.20.27, patched with patch-package (bench/apps/rn/patches/@runanywhere+core+0.20.27.patch)."
+  ],
+  "readiness": {
+    "readyModels": {
+      "value": {
+        "llm": {
+          "count": 17,
+          "observed": []
+        },
+        "vlm": {
+          "count": 4,
+          "observed": []
+        },
+        "stt": {
+          "count": 1,
+          "observed": []
+        },
+        "tts": {
+          "count": 3,
+          "observed": []
+        },
+        "embed": {
+          "count": 4,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "The npm packages ship no catalogue (models.list() returns what the app registers; a remote 'model assignment' catalogue needs an API key and was not seen in keyless mode). Counted the vendor's curated catalogue in the RN example app at tag v0.20.27, rows for the installed llama.cpp and ONNX/Sherpa backends: llm 17 GGUF (SmolLM2, Qwen2.5 x2, Qwen3 x3, LFM2/2.5 x4, Llama 3.2 3B, Llama 2 7B, Mistral 7B, Gemma 4 E2B/E4B, Granite 4.1 3B, Bonsai 27B), vlm 4 (SmolVLM 500M, Qwen2-VL 2B, LFM2-VL 450M, Fara1.5 4B), stt 1 (sherpa Whisper tiny.en), tts 3 (Piper lessac, Piper alba, Supertonic 3), embed 4 (3 Nemotron GGUF + all-MiniLM-L6-v2 ONNX). Not counted: 7 MLX rows (iOS, @runanywhere/mlx not installed), QHexRT NPU bundles (Android, @runanywhere/qhexrt not installed), Silero VAD, LoRA, Core ML diffusion. Nothing was loaded on iOS.",
+      "evidence": [
+        "https://github.com/RunanywhereAI/runanywhere-sdks/blob/v0.20.27/bindings/react-native/example/src/services/ModelCatalogBootstrap.ts",
+        "https://github.com/RunanywhereAI/runanywhere-sdks/blob/v0.20.27/bindings/react-native/example/src/services/EmbeddingCatalogPolicy.ts",
+        "node_modules/@runanywhere/core/src/Public/Api/Models.ts (list, register)",
+        "node_modules/@runanywhere/core/src/specs/RunAnywhereCore.nitro.ts (refreshModelRegistry includeRemoteCatalog)",
+        "https://docs.runanywhere.ai/react-native/models.md",
+        "bench/docs/tools/runanywhere.md finding 4"
+      ]
+    },
+    "readyModelsCommercial": {
+      "value": {
+        "llm": {
+          "count": null,
+          "observed": []
+        },
+        "vlm": {
+          "count": null,
+          "observed": []
+        },
+        "stt": {
+          "count": null,
+          "observed": []
+        },
+        "tts": {
+          "count": null,
+          "observed": []
+        },
+        "embed": {
+          "count": null,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "Catalogue licences not checked model by model (the catalogue states none; it mixes Apache-2.0, LFM Open License with a revenue cap, Llama community licences and others). Observed licences from the manifest. The SDK itself is under the RunAnywhere License 1.0, which requires a commercial licence for organisations above 1 M USD funding or revenue.",
+      "evidence": [
+        "bench/data/models/manifest.json",
+        "node_modules/@runanywhere/core/LICENSE",
+        "https://github.com/RunanywhereAI/runanywhere-sdks/blob/v0.20.27/bindings/react-native/example/src/services/ModelCatalogBootstrap.ts"
+      ]
+    },
+    "bringYourOwnModel": {
+      "value": "generic-format",
+      "note": "models.register takes https URLs of GGUF files, multi-file sets or archives (sherpa/ONNX layouts); file:// is rejected and the RN surface exposes no local import (importModel exists in an internal module but not in RunAnywhere.models or the package exports), so own models must be hosted. No conversion guide in the RunAnywhere docs.",
+      "evidence": [
+        "bench/docs/tools/runanywhere.md finding 4",
+        "node_modules/@runanywhere/core/src/Public/Api/Models.ts",
+        "node_modules/@runanywhere/core/src/Public/Extensions/Models/RunAnywhere+ModelRegistry.ts (importModel)",
+        "https://docs.runanywhere.ai/react-native/models.md (Registering your own model)"
+      ]
+    },
+    "conversionEffort": {
+      "value": {
+        "llm": {
+          "referenceModel": "Qwen3 1.7B fine-tune (Hugging Face safetensors)",
+          "possible": true,
+          "toolchain": "llama.cpp convert_hf_to_gguf.py + llama-quantize, then https hosting",
+          "steps": 5
+        },
+        "vlm": {
+          "referenceModel": "Gemma 4 E2B fine-tune (safetensors)",
+          "possible": true,
+          "toolchain": "llama.cpp convert_hf_to_gguf.py (+ --mmproj) + llama-quantize, then https hosting",
+          "steps": 6
+        },
+        "stt": {
+          "referenceModel": "Whisper small fine-tune (safetensors)",
+          "possible": null,
+          "toolchain": "sherpa-onnx scripts/whisper/export-onnx.py",
+          "steps": null
+        },
+        "tts": {
+          "referenceModel": "Piper voice trained by the developer",
+          "possible": true,
+          "toolchain": "sherpa-onnx Piper metadata script, packaged as an archive on https",
+          "steps": null
+        },
+        "embed": {
+          "referenceModel": "BAAI/bge-small-en-v1.5 fine-tune (PyTorch)",
+          "possible": null,
+          "toolchain": null,
+          "steps": null
+        }
+      },
+      "note": "Paths come from the engines' docs, not RunAnywhere's. llm: build llama.cpp, install its requirements, convert, quantize (llama.cpp quantize README), host over https (SDK rule) = 5; vlm adds the mmproj conversion = 6. stt: sherpa-onnx's export script takes openai-whisper names only, a HF fine-tune path is undocumented. tts: sherpa-onnx Piper conversion is documented (4 steps) but the archive layout RunAnywhere expects is not, so steps null. embed: no documented path. Not executed.",
+      "evidence": [
+        "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/tools/quantize/README.md",
+        "https://k2-fsa.github.io/sherpa/onnx/pretrained_models/whisper/export-onnx.html",
+        "https://k2-fsa.github.io/sherpa/onnx/tts/piper.html",
+        "bench/docs/tools/runanywhere.md finding 4"
+      ]
+    },
+    "featuresOutOfTheBox": {
+      "value": {
+        "streaming": null,
+        "cancellation": null,
+        "structuredOutput": null,
+        "toolCalling": null,
+        "imageInput": null,
+        "sttFile": null,
+        "liveStt": null,
+        "tts": null,
+        "ttsStreaming": null,
+        "embeddings": null,
+        "batchEmbeddings": null,
+        "rag": null,
+        "modelDownload": null,
+        "imageDecoding": null,
+        "visionTaskApi": null,
+        "unload": null
+      },
+      "note": "Not established on iOS: the package did not link next to react-native-executorch in the bench app (finding 3), so no feature ran. The JS surface is the same as on Android (see runanywhere.android.json).",
+      "evidence": [
+        "bench/docs/tools/runanywhere.md finding 3, Status per family"
+      ]
+    },
+    "backendsReady": {
+      "value": {
+        "cpu": null,
+        "mlx": null
+      },
+      "note": "Not tried: no RunAnywhere build ran on iOS. MLX is a separate package (@runanywhere/mlx, physical iOS only per docs), not installed.",
+      "evidence": [
+        "bench/docs/tools/runanywhere.md finding 3",
+        "https://docs.runanywhere.ai/react-native/models.md (MLX and QHexRT)"
+      ]
+    },
+    "installSteps": {
+      "value": {
+        "total": 6,
+        "outsideAppCode": 6
+      },
+      "note": "Official guide: 6 steps. The published iOS pods do not compile with Xcode 27.1; edits: patch-package postinstall, regenerated nitrogen code (hunk A, both platforms), podspec swift_version 5.0, public_header_files, NS_SWIFT_NAME header fix (hunks B-D), deployment target 17.5. Pods then compile but the app does not link: 791 duplicate XNNPACK/cpuinfo/KleidiAI symbols with react-native-executorch; the bench dropped RunAnywhere from iOS (variants.json _ios_exclude). Links without RNE (link test only).",
+      "evidence": [
+        "bench/docs/tools/runanywhere.md Install log rows 3-10, findings 2-3",
+        "bench/apps/rn/patches/@runanywhere+core+0.20.27.patch",
+        "https://docs.runanywhere.ai/react-native/installation.md"
+      ]
+    },
+    "expoCompatibility": {
+      "value": "needs-prebuild",
+      "note": "No config plugin; runs only in a development/release build after expo prebuild, and at 0.20.27 only with a package patch (on iOS the pods compiled after patching, but no app ran).",
+      "evidence": [
+        "bench/docs/tools/runanywhere.md Install log",
+        "node_modules/@runanywhere/core/package.json"
+      ]
+    },
+    "exampleAppRuns": {
+      "value": "no",
+      "note": "Package's own example app (https://github.com/RunanywhereAI/runanywhere-sdks at v0.20.27 (0b95af9ae12cadfe9df5c9445dec1b083ab62f87), bindings/react-native/example (runanywhere-ai-example, 'RunAnywhereAI'); bare React Native 0.85.3 app (committed ios/ + android/, Nitro modules), Yarn 3.6.1 workspaces (bindings/react-native), native C++ core built from source with CMake), built on 2026-11-23. Checked on no device (did not get that far) plus an unsigned arm64 device build (not-tried), not on the phone (deviation from the plan: a free Apple team cannot sign a dozen extra apps). Did not build or launch within the time box. Undocumented steps: (1) yarn install --ignore-scripts (documented) is rejected by Yarn 3 ('Unknown Syntax Error: Unsupported option name (\"--ignore-scripts\")'); used yarn install --mode=skip-build; (2) build-core-xcframework.sh (documented) exits unless NeuRT slices exist ('packaging the Swift SDK requires all three complete NeuRT slices ... needs NEURUN_TOKEN'); used RAC_ALLOW_NEURT_STUB=1; (3) build-core-xcframework.sh also needs core/scripts/ios/download-onnx.sh and download-sherpa-onnx.sh first (not in the README); sherpa download worked. Blocker: core/scripts/ios/download-onnx.sh: 'curl: (60) SSL: no alternative certificate subject name matches target host name download.onnxruntime.ai' for https://download.onnxruntime.ai/pod-archive-onnxruntime-c-1.28.0.zip (host now serves a *.azureedge.net certificate; the Azure storage behind it returns 404/403), so 'error: ONNX Runtime iOS xcframework not found' and the XCFramework build stops before… Library version the example built against: 0.20.27 from source: @runanywhere/{core,llamacpp,onnx,mlx,qhexrt} are workspace:* packages at 0.20.27; the Android JNI libraries (librac_commons, rac_backend_llamacpp/onnx/sherpa) were built from core/ at the tag by scripts/build/build-core-android.sh and use… Notes: Stopped after 3 attempts: without the ONNX Runtime 1.28.0 iOS archive the documented XCFramework step cannot complete, and the RN onnx podspec vendors RABackendONNX.xcframework, so RAC_BACKEND_ONNX=OFF would not give a buildable example either (not tried). A second iOS problem is already visible: scripts/pod-install.sh runs CocoaPods through the example's Gemfile.lock (bundler 1.17.2), which does not run on Ruby 3.4. The research also expected Swift 6 / Xcode 27 compile errors (bench finding 2)…",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/examples/runanywhere.json",
+        "bench/docs/data/D4-examples-research.md"
+      ]
+    },
+    "modelManagement": {
+      "value": "download-cache-progress",
+      "note": "models.download yields progress events (bytes, fraction, ETA, retries), files are stored in the SDK's own directory and partial files resume.",
+      "evidence": [
+        "node_modules/@runanywhere/core/src/Public/Api/Models.ts (download)",
+        "https://docs.runanywhere.ai/react-native/models.md",
+        "bench/docs/tools/runanywhere.md finding 4, Status per family"
+      ]
+    },
+    "buildTimeClean": {
+      "value": null,
+      "note": "Probe build 2026-11-20 of the bench app linking only @runanywhere/core, @runanywhere/llamacpp, @runanywhere/onnx, react-native-nitro-modules: failed at the link step (the staged librac_commons.a of the vendored RACommons.xcframework was not found in XCFrameworkIntermediates, although the xcframework is in the package). Not investigated further, so no value.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/runanywhere.ios.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md"
+      ]
+    },
+    "appSizeDelta": {
+      "value": null,
+      "note": "Probe build 2026-11-20 of the bench app linking only @runanywhere/core, @runanywhere/llamacpp, @runanywhere/onnx, react-native-nitro-modules: failed at the link step (the staged librac_commons.a of the vendored RACommons.xcframework was not found in XCFrameworkIntermediates, although the xcframework is in the package). Not investigated further, so no value.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/runanywhere.ios.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md",
+        "bench/docs/tools/runanywhere.md header"
+      ]
+    },
+    "platformParity": {
+      "value": {
+        "onlyOnThisPlatform": [
+          "mlx (separate package)"
+        ],
+        "missingOnThisPlatform": [
+          "llm",
+          "tools",
+          "vlm",
+          "stt",
+          "tts (none ran: link conflict with react-native-executorch)"
+        ]
+      },
+      "note": "iOS result of this snapshot is the link failure next to RNE; whether the families work on iOS was not established.",
+      "evidence": [
+        "bench/docs/tools/runanywhere.md finding 3",
+        "https://docs.runanywhere.ai/react-native/models.md"
+      ]
+    },
+    "maintenance": {
+      "value": {
+        "releasesLast12Months": 30,
+        "issuesOpened90d": 42,
+        "issuesClosed90d": 13,
+        "medianFirstResponseHours": 3.8,
+        "newArchitecture": true,
+        "minOs": "iOS 17.5 (podspecs)"
+      },
+      "note": "Copied from _snapshot/maintenance-2026-11-20.json: monorepo RunanywhereAI/runanywhere-sdks, issues filtered by the regex react[- ]native|\\bRN\\b (rough lower bound); releases = @runanywhere/core stable versions (30, 0 pre-releases, latest 2026-08-24); 32 of the 42 issues unanswered. newArchitecture: Nitro modules, ran on RN 0.88.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json (runanywhere)",
+        "node_modules/@runanywhere/core/RunAnywhereCore.podspec"
+      ]
+    },
+    "licenceClarity": {
+      "value": "partly",
+      "note": "Licence file present (RunAnywhere License 1.0): Apache-2.0 terms only for individuals, organisations under 1 M USD funding and revenue, education, non-profits, government and OSI projects; others must buy a commercial licence. Catalogue entries state no licences. Telemetry is on in every environment (finding 8).",
+      "evidence": [
+        "node_modules/@runanywhere/core/LICENSE",
+        "https://github.com/RunanywhereAI/runanywhere-sdks/blob/v0.20.27/bindings/react-native/example/src/services/ModelCatalogBootstrap.ts",
+        "bench/docs/tools/runanywhere.md finding 8"
+      ]
+    }
+  },
+  "rubric": {
+    "docs": {
+      "score": 1,
+      "note": "Docs site covers every family with examples, but at 0.20.27 they differ from the code: ModelCategory imported from core (not exported), ToolDefinition.parameters shown as an array (code: one JSON Schema string), stream events 'textDelta' (code: 'token'), for-await loops while the core README says Hermes needs manual iterators, load options (contextLength, threads) shown that throw, core README pins 0.20.11, 'no arm64 libraries for the emulator' is wrong.",
+      "evidence": [
+        "bench/docs/tools/runanywhere.md finding 11",
+        "https://docs.runanywhere.ai/react-native/llm/stream.md",
+        "https://docs.runanywhere.ai/react-native/models.md (Loading)",
+        "node_modules/@runanywhere/core/README.md",
+        "node_modules/@runanywhere/core/src/Public/Api/LoadOptionsSupport.ts"
+      ]
+    },
+    "types": {
+      "score": 1,
+      "note": "Types are the shipped TS sources (types: src/index.ts), no any found on the public surface, but enums the public API needs (ModelCategory, InferenceFramework) are not exported from @runanywhere/core, and core's sources import a nitro-modules 0.33 internal path (TS2307 with nitro 0.37).",
+      "evidence": [
+        "bench/docs/tools/runanywhere.md Install log row 13, API used per family",
+        "node_modules/@runanywhere/core/src/index.ts",
+        "node_modules/@runanywhere/core/src/native/NitroModulesGlobalInit.ts",
+        "node_modules/@runanywhere/core/package.json (types)"
+      ]
+    },
+    "errors": {
+      "score": null,
+      "note": "Not scored on iOS: nothing ran; the observed iOS failures are compile (Swift 6) and link (duplicate symbols) errors, not runtime errors. See runanywhere.android.json.",
+      "evidence": [
+        "bench/docs/tools/runanywhere.md findings 2-3"
+      ]
+    },
+    "apiShape": {
+      "score": null,
+      "note": "Not scored on iOS: nothing ran. The JS surface is the same as on Android (see runanywhere.android.json).",
+      "evidence": [
+        "bench/docs/tools/runanywhere.md finding 3"
+      ]
+    }
+  },
+  "devTime": {
+    "assistant": null,
+    "priorExperience": null,
+    "features": {
+      "llmChatStreaming": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run in this snapshot; adaptation-log times are bench adapter work (see _adaptation).",
+        "blockers": []
+      },
+      "sttFromFile": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run in this snapshot; adaptation-log times are bench adapter work (see _adaptation).",
+        "blockers": []
+      },
+      "visionFromPhoto": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run in this snapshot; adaptation-log times are bench adapter work (see _adaptation).",
+        "blockers": []
+      }
+    }
+  },
+  "evidence": [
+    {
+      "label": "RunAnywhere install and adaptation log",
+      "href": "bench/docs/tools/runanywhere.md"
+    },
+    {
+      "label": "Installed package @runanywhere/core 0.20.27",
+      "href": "node_modules/@runanywhere/core"
+    },
+    {
+      "label": "Bench patch",
+      "href": "bench/apps/rn/patches/@runanywhere+core+0.20.27.patch"
+    },
+    {
+      "label": "Example catalogue at v0.20.27",
+      "href": "https://github.com/RunanywhereAI/runanywhere-sdks/blob/v0.20.27/bindings/react-native/example/src/services/ModelCatalogBootstrap.ts"
+    }
+  ]
+}

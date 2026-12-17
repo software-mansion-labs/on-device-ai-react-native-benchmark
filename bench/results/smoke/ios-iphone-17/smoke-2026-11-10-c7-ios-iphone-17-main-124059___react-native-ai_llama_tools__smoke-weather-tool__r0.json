@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "smoke-2026-11-10-c7-ios-iphone-17-main-124059___react-native-ai_llama_tools__smoke-weather-tool__r0",
+  "planId": "smoke-2026-11-10-c7-ios-iphone-17-main-124059",
+  "adapterId": "@react-native-ai/llama/tools",
+  "tool": "@react-native-ai/llama",
+  "toolVersion": "0.12.0",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "qwen3-1.7b-gguf-q4_0",
+    "name": "Qwen3 1.7B",
+    "file": "Qwen3-1.7B-Q4_0.gguf",
+    "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+    "bytes": 1056782912,
+    "quant": "Q4_0",
+    "files": [
+      {
+        "name": "Qwen3-1.7B-Q4_0.gguf",
+        "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+        "bytes": 1056782912
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false
+  },
+  "backend": {
+    "kind": "metal",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "@react-native-ai/llama 0.12.0 on llama.rn 0.13.0-rc.9 (build 11960 8642541); n_threads 4; requested gpu; used devices [MTL0]; available [MTL0(MTL/gpu), BLAS(BLAS/accel), CPU(CPU/cpu)]; context.gpu = true; native log: offloaded 29/29 layers to GPU"
+  },
+  "mode": "smoke",
+  "input": {
+    "id": "smoke-weather-tool",
+    "params": {
+      "temperature": 0,
+      "topK": 1,
+      "maxOutputTokens": 256,
+      "tools": [
+        "get_weather"
+      ],
+      "mode": "gpu",
+      "providerOptions": {
+        "contextParams": {
+          "n_threads": 4,
+          "use_mlock": false
+        },
+        "effectiveContextParams": {
+          "n_ctx": 2048,
+          "n_gpu_layers": 99,
+          "n_threads": 4,
+          "use_mlock": false
+        }
+      },
+      "initLog": [
+        "llama_prepare_model_devices: using device MTL0 (Apple A19 GPU) (unknown id) - 5460 MiB free",
+        "load_tensors: offloading output layer to GPU",
+        "load_tensors: offloading 27 repeating layers to GPU",
+        "load_tensors: offloaded 29/29 layers to GPU",
+        "load_all_data: device MTL0 does not support async, host buffers or events",
+        "load_all_data: no device found for buffer type CPU for async uploads",
+        "ggml_metal_init: allocating",
+        "ggml_metal_init: picking default device: Apple A19 GPU",
+        "ggml_metal_init: use fusion         = true",
+        "ggml_metal_init: use concurrency    = true",
+        "ggml_metal_init: use graph optimize = true",
+        "llama_context: enumerating backends",
+        "llama_context: backend_ptrs.size() = 3"
+      ],
+      "availableDevices": [
+        {
+          "backend": "MTL",
+          "type": "gpu",
+          "deviceName": "MTL0"
+        },
+        {
+          "backend": "BLAS",
+          "type": "accel",
+          "deviceName": "BLAS"
+        },
+        {
+          "backend": "CPU",
+          "type": "cpu",
+          "deviceName": "CPU"
+        }
+      ],
+      "thinking": "Qwen3 soft switch \"/no_think\" appended to the user turn (no enable_thinking passthrough in the provider)",
+      "maxSteps": 3,
+      "toolSchemaFix": false,
+      "loop": "AI SDK generateText multi-step (stopWhen: stepCountIs(3)); provider maps tools/tool_calls",
+      "perStep": [
+        {
+          "finishReason": "tool-calls",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "input": {},
+              "id": "9wKyBHOrlt6TLbn7"
+            }
+          ],
+          "prefillMs": 142.70000000000002,
+          "prefillTokens": 139,
+          "outTokens": 18
+        },
+        {
+          "finishReason": "stop",
+          "toolCalls": [],
+          "prefillMs": 74.867,
+          "prefillTokens": 44,
+          "outTokens": 19
+        }
+      ]
+    }
+  },
+  "timing": {
+    "e2eMs": 997.7149579524994,
+    "clock": "performance.now",
+    "loadWarmMs": 1274.0457909703255,
+    "ttftMs": null,
+    "engineMs": 1162.288,
+    "prefillMs": 217.567,
+    "decodeMs": 944.721,
+    "firstAudioMs": null
+  },
+  "sanity": "fail",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-10T11:41:07.491Z",
+  "tokens": {
+    "in": 183,
+    "out": 37,
+    "source": "library"
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "get_weather",
+        "arguments": {},
+        "result": {
+          "temperature": 18,
+          "unit": "celsius",
+          "condition": "cloudy"
+        }
+      }
+    ],
+    "text": "The current weather in Paris is 18°C, and it's cloudy.",
+    "finishReason": "stop",
+    "toolTurns": 2,
+    "stepTexts": [
+      "",
+      "The current weather in Paris is 18°C, and it's cloudy."
+    ],
+    "toolSchemaFix": false
+  },
+  "sanityNote": "call={}; answer mentions 18: true; text: The current weather in Paris is 18°C, and it's cloudy."
+}

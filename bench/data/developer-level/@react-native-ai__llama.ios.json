@@ -1,0 +1,369 @@
+{
+  "schemaVersion": "1.0.0",
+  "tool": "@react-native-ai/llama",
+  "toolVersion": "0.12.0",
+  "platform": "ios",
+  "snapshotDate": "2026-11-20",
+  "assessor": "the benchmark authors during adapter work (AI assisted)",
+  "secondChecker": null,
+  "notes": [
+    "ios: iPhone 17 (iOS 26.5.2, Release) and the iOS 27 simulator. JS-only Vercel AI SDK provider over llama.rn; run against llama.rn 0.13.0-rc.9 although its peer range is ^0.10.1 (finding 1). Every native behaviour here is llama.rn's (see llama.rn.ios.json).",
+    "Version 0.13.0 was published on 2026-11-11 (peer llama.rn >=0.13.0-rc.8, AI SDK v7); this snapshot keeps the pinned 0.12.0. The docs site describes 0.13.0."
+  ],
+  "readiness": {
+    "readyModels": {
+      "value": {
+        "llm": {
+          "count": 2,
+          "observed": [
+            "qwen3-1.7b-gguf-q4_0"
+          ]
+        },
+        "vlm": {
+          "count": 1,
+          "observed": [
+            "gemma-4-e2b-it-qat-gguf-q4_0 (+ mmproj; iOS simulator only; Jetsam kill on the iPhone 17 in D3 3.6)"
+          ]
+        },
+        "stt": {
+          "count": 0,
+          "observed": []
+        },
+        "tts": {
+          "count": 1,
+          "observed": []
+        },
+        "embed": {
+          "count": 1,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "No catalogue in the package; downloadModel() takes any Hugging Face `owner/repo/file.gguf`. Counted from the docs: the 0.12.0 README example (ggml-org/SmolLM3-3B-GGUF Q4_K_M) and the docs site model-management list (Qwen3.5 2B Q4_K_M, Gemma 4 E2B Q4_0 GGUF with projector, nomic-embed-text v1.5 Q8_0, OuteTTS 0.3 500M; plus a bge-reranker, not a family). The docs site describes 0.13.0, but downloadModel() in 0.12.0 accepts the same ids. `observed` = files this bench loaded (embed was not run through this provider).",
+      "evidence": [
+        "node_modules/@react-native-ai/llama/README.md",
+        "https://react-native-ai.dev/docs/llama/model-management",
+        "node_modules/@react-native-ai/llama/src/storage.ts (downloadModel)",
+        "bench/docs/tools/react-native-ai-llama.md, Manifest"
+      ]
+    },
+    "readyModelsCommercial": {
+      "value": {
+        "llm": {
+          "count": 2,
+          "observed": [
+            "qwen3-1.7b-gguf-q4_0 (Apache-2.0)"
+          ]
+        },
+        "vlm": {
+          "count": 1,
+          "observed": [
+            "gemma-4-e2b-it-qat-gguf-q4_0 (Apache-2.0)"
+          ]
+        },
+        "stt": {
+          "count": 0,
+          "observed": []
+        },
+        "tts": {
+          "count": 1,
+          "observed": []
+        },
+        "embed": {
+          "count": 1,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "Cards: SmolLM3-3B-GGUF Apache-2.0, Qwen3.5-2B-GGUF Apache-2.0, gemma-4-E2B-it-GGUF Apache-2.0, nomic-embed-text-v1.5-GGUF Apache-2.0, OuteTTS-0.3-500M-GGUF CC-BY-SA-4.0 (commercial use allowed, share-alike).",
+      "evidence": [
+        "https://huggingface.co/ggml-org/SmolLM3-3B-GGUF",
+        "https://huggingface.co/bartowski/Qwen_Qwen3.5-2B-GGUF",
+        "https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF",
+        "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF",
+        "https://huggingface.co/OuteAI/OuteTTS-0.3-500M-GGUF",
+        "bench/data/models/manifest.json"
+      ]
+    },
+    "bringYourOwnModel": {
+      "value": "generic-format",
+      "note": "Takes any local GGUF path or Hugging Face GGUF id through llama.rn. Neither the README nor the docs site describes conversion; that is llama.cpp's documentation.",
+      "evidence": [
+        "node_modules/@react-native-ai/llama/lib/typescript/ai-sdk.d.ts (languageModel(modelPath))",
+        "https://react-native-ai.dev/docs/llama/getting-started"
+      ]
+    },
+    "conversionEffort": {
+      "value": {
+        "llm": {
+          "referenceModel": "Qwen3 1.7B fine-tune (HF safetensors)",
+          "possible": true,
+          "toolchain": "llama.cpp convert_hf_to_gguf.py + llama-quantize",
+          "steps": 3
+        },
+        "vlm": {
+          "referenceModel": "Gemma 4 E2B fine-tune (safetensors)",
+          "possible": true,
+          "toolchain": "llama.cpp convert_hf_to_gguf.py (text model and --mmproj) + llama-quantize",
+          "steps": 4
+        },
+        "embed": {
+          "referenceModel": "BAAI/bge-small-en-v1.5 fine-tune (PyTorch)",
+          "possible": true,
+          "toolchain": "llama.cpp convert_hf_to_gguf.py (+ optional llama-quantize)",
+          "steps": 3
+        },
+        "tts": {
+          "referenceModel": "own Kokoro or Piper voice",
+          "possible": false,
+          "toolchain": null,
+          "steps": null
+        }
+      },
+      "note": "Not executed. Same path as llama.rn (the provider loads what llama.rn loads); steps from the llama.cpp quantize README and the mtmd page, not from this package's docs. Kokoro / Piper are not llama.rn TTS families.",
+      "evidence": [
+        "https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md",
+        "https://github.com/ggml-org/llama.cpp/tree/master/tools/mtmd",
+        "node_modules/llama.rn/README.md, Text-to-Speech / Supported models"
+      ]
+    },
+    "featuresOutOfTheBox": {
+      "value": {
+        "streaming": "works",
+        "cancellation": "extra-code",
+        "structuredOutput": "extra-code",
+        "toolCalling": "extra-code",
+        "imageInput": "works",
+        "sttFile": "not-available",
+        "liveStt": "not-available",
+        "tts": "works",
+        "ttsStreaming": "not-available",
+        "embeddings": "works",
+        "batchEmbeddings": "works",
+        "rag": "extra-code",
+        "modelDownload": "works",
+        "imageDecoding": "works",
+        "visionTaskApi": "not-available",
+        "unload": "works"
+      },
+      "note": "streaming: streamText fullStream. cancellation: the language model never reads the AI SDK abortSignal; only cancelling the returned ReadableStream calls llama.rn stopCompletion(), and doGenerate has no stop at all (source, not exercised). structured: grammar-constrained, but Output.object throws NoObjectGeneratedError on the `<|im_start|>assistant` prefix, so the app extracts the JSON (finding 4). tools: the provider passes `inputSchema` where llama.cpp reads `parameters`, so the model sees no arguments; a 12-line middleware fixes it (finding 3). image: file:// and data: URLs. tts (speechModel with a vocoder) and embeddings (textEmbeddingModel; embedMany loops one value at a time) exist in the source, not exercised. rag: rerankModel only, no vector store. modelDownload: downloadModel() with percentage progress, skips files already present (source, not exercised).",
+      "evidence": [
+        "node_modules/@react-native-ai/llama/src/ai-sdk.ts (doStream cancel -> stopCompletion; abortSignal only in doEmbed, line 781; maxEmbeddingsPerCall)",
+        "node_modules/@react-native-ai/llama/src/storage.ts",
+        "bench/docs/tools/react-native-ai-llama.md, findings 3, 4, API used per family"
+      ]
+    },
+    "backendsReady": {
+      "value": {
+        "cpu": true,
+        "gpu-metal": true
+      },
+      "note": "The provider advertises only `GPU acceleration support`; it defaults to n_gpu_layers 99, so Metal is used (29/29 layers on the iPhone) and CPU via contextParams. Measured results: llm metal 366 / cpu 47, structured metal 100, tools metal 100. The provider reports no backend; the bench read llama.rn's context through getContext() and the native offload log (finding 6).",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/backends-observed.json (@react-native-ai/llama rows)",
+        "bench/docs/tools/react-native-ai-llama.md, Status per family, finding 6",
+        "node_modules/@react-native-ai/llama/README.md, Features"
+      ]
+    },
+    "installSteps": {
+      "value": {
+        "total": 3,
+        "outsideAppCode": 1
+      },
+      "note": "Docs site: npm install @react-native-ai/llama llama.rn ai, the llama.rn Expo plugin, the AI SDK polyfills (3); the 0.12.0 README has only the install line and a docs link that does not resolve. npm refused the ^0.10.1 llama.rn peer (ERESOLVE); fix: --legacy-peer-deps plus a hand-merged package-lock.json (1 edit outside app code). The llama.rn plugin and ProGuard rule were already in place from llama.rn and would be 2 more edits in a fresh app.",
+      "evidence": [
+        "bench/docs/tools/react-native-ai-llama.md, Install log steps 1-13, blocker 1",
+        "https://react-native-ai.dev/docs/llama/getting-started",
+        "node_modules/@react-native-ai/llama/README.md"
+      ]
+    },
+    "expoCompatibility": {
+      "value": "needs-prebuild",
+      "note": "No config plugin of its own (JS only); relies on llama.rn's plugin plus a hand-set ProGuard rule; development build required.",
+      "evidence": [
+        "node_modules/@react-native-ai/llama/package.json (files: src, lib)",
+        "bench/docs/tools/react-native-ai-llama.md, Install log step 8"
+      ]
+    },
+    "exampleAppRuns": {
+      "value": "after-fixes",
+      "note": "Package's own example app (https://github.com/callstackincubator/ai at v0.12.0 (f3e484f27ac7539b18a2ca9282aed20cd771fe36), apps/expo-example (shared with @react-native-ai/apple); Expo prebuild / CNG app (Expo 54.0.10, RN 0.81.4, New Architecture), bun workspaces), built on 2026-11-23. Checked on iOS simulator iPhone 16 Pro, iOS 18.6 (22G86). The same build crashes at launch on the iOS 27.0 simulator (iPhone 17 Pro) plus an unsigned arm64 device build (ok), not on the phone (deviation from the plan: a free Apple team cannot sign a dozen extra apps). Built and launched only after changes. Fixes: (1) bun install exits 1: prepare script of the unused workspace package @react-native-ai/dev-tools-plugin fails ('Cannot find module ajv/dist/core', ajv 6 hoisted for ajv-draft-04 which needs ajv 8, as resolved by the committed bun.l…; (2) IPHONEOS_DEPLOYMENT_TARGET=15.1 on the xcodebuild command line (Xcode 27 rejects pods targeting 9.0/11.0, e.g. SDWebImage, react-native-blob-util); (3) node_modules/react-native-audio-api (0.7.2) common/cpp/audioapi/core/Constants.h: added #include <cstddef> ('unknown type name size_t' with the Xcode 27 libc++); (4) Ran on an iOS 18.6 simulator: on iOS 27.0 the Expo 54 app (no UIScene lifecycle) aborts at launch with EXC_BREAKPOINT in _UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption. Undocumented steps: (1) Skipped the documented (stale) MLC runtime build; (2) bun run ios (expo run:ios) ran prebuild and pod install, then failed: 'CommandError: Can't determine id of Simulator app; the Simulator is most likely not installed' (Xcode 27 moved Simulator.app); built with xcodebuild -workspac…; (3) Metro on port 8092 (shared machine); RCT_METRO_PORT on the xcodebuild line did not reach the bundle URL, so the dev bundler location was set with 'defaults write com.callstack.ai.example RCT_jsLocation localhost:8092' in the simu…. Inference in the example: no: llama models are 1.6-1.9 GB Hugging Face downloads (not cheap); the default provider is Apple Foundation Model, shown as 'Provider is not available on this device' on iOS 18.6 Library version the example built against: @react-native-ai/llama 0.12.0 from source (workspace:* -> packages/llama, Metro reads src/). Native engine llama.rn 0.10.1 (node_modules/llama.rn/package.json, resolved by bun.lock), not the 0.13.0-rc.9 the bench uses. Notes: Chat screen rendered with the provider picker (Apple Foundation Model, Llama SmolLM3-3B, Llama Qwen2.5-3B) and tabs Chat / Playground / Transcribe / Speech; stayed up > 3 min. Expo warns react-native 0.81.4 (expected 0.81.5) and react-native-worklets 0.6.1 (expected 0.5.1). The assigned simulator (BA6EC756..., iOS 26.5 runtime) no longer exists on this host; a new iPhone 17 Pro (iOS 27.0) and iPhone 16 Pro (iOS 18.6) were created. Phone needed only for Metal acceleration / realistic speed.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/examples/@react-native-ai__llama.json",
+        "bench/docs/data/d4-examples/@react-native-ai__llama.ios.png",
+        "bench/docs/data/D4-examples-research.md"
+      ]
+    },
+    "modelManagement": {
+      "value": "download-cache-progress",
+      "note": "downloadModel(id, progress) fetches from huggingface.co into the documents dir, returns at once if the file exists; isModelDownloaded, getDownloadedModels, removeModel, getModelPath. No resume or checksum. Not exercised: the bench pre-seeded files.",
+      "evidence": [
+        "node_modules/@react-native-ai/llama/src/storage.ts",
+        "bench/docs/tools/react-native-ai-llama.md, Manifest"
+      ]
+    },
+    "buildTimeClean": {
+      "value": 56.3,
+      "note": "Clean Release build of a probe app = the bench app with only @react-native-ai/llama, llama.rn, react-native-blob-util linked (2026-11-20/23; unsigned arm64 Release xcodebuild, empty DerivedData, pod install timed separately; warm global Gradle / CocoaPods caches, prebuilt React Native core). 56.3 s against 52.9 s for the same app with no AI library (2 runs, stdev 1.6 s): the library adds +3.4 s; differences within about 5 s are noise. pod install 20.4 s (base 20.2 s), not included. One build per library.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/@react-native-ai__llama.ios.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md",
+        "node_modules/@react-native-ai/llama/package.json",
+        "bench/docs/tools/react-native-ai-llama.md, header"
+      ]
+    },
+    "appSizeDelta": {
+      "value": 5.765,
+      "note": "Zip of Payload/<App>.app (unsigned IPA equivalent, arm64) of the probe app with only @react-native-ai/llama, llama.rn, react-native-blob-util linked, minus the same app with no AI library (11.63 MB): +5.765 MB. Models are not included (downloaded at runtime). Size repeats to a few bytes.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/@react-native-ai__llama.ios.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md",
+        "bench/docs/tools/react-native-ai-llama.md, Install log step 6, finding 9"
+      ]
+    },
+    "platformParity": {
+      "value": {
+        "onlyOnThisPlatform": [
+          "gpu-metal"
+        ],
+        "missingOnThisPlatform": [
+          "gpu-opencl"
+        ]
+      },
+      "note": "Same JS on both platforms; backend differs as in llama.rn. Tools failed as shipped and passed with the middleware on all four targets; VLM not run on either phone (memory, llama.rn finding 6 / 14).",
+      "evidence": [
+        "bench/docs/tools/react-native-ai-llama.md, Status per family",
+        "bench/docs/tools/llama-rn.md, findings 6, 14"
+      ]
+    },
+    "maintenance": {
+      "value": {
+        "releasesLast12Months": 3,
+        "issuesOpened90d": 1,
+        "issuesClosed90d": 2,
+        "medianFirstResponseHours": null,
+        "newArchitecture": null,
+        "minOs": null
+      },
+      "note": "Monorepo callstackincubator/ai: issue numbers are filtered to issues matching `llama` (rough lower bound); the one issue opened in 90 days has no answer, so the median response time is null. 3 stable versions in 12 months (0.10.0, 0.12.0, 0.13.0 on 2026-11-11), no pre-releases. newArchitecture and minOs: the JS-only package states neither; it inherits llama.rn's (New Architecture, iOS 13.0 / minSdk 23); peer react-native >=0.76.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json (@react-native-ai/llama)",
+        "https://registry.npmjs.org/@react-native-ai/llama",
+        "node_modules/@react-native-ai/llama/package.json (peerDependencies)"
+      ]
+    },
+    "licenceClarity": {
+      "value": "partly",
+      "note": "MIT is stated in package.json and the README, but the npm tarball has no LICENSE file. The docs model list does not state licences; on the cards all are Apache-2.0 except OuteTTS 0.3 500M (CC-BY-SA-4.0, share-alike).",
+      "evidence": [
+        "node_modules/@react-native-ai/llama/package.json (license)",
+        "node_modules/@react-native-ai/llama (file list: README.md, lib, src, package.json)",
+        "https://react-native-ai.dev/docs/llama/model-management",
+        "https://huggingface.co/OuteAI/OuteTTS-0.3-500M-GGUF"
+      ]
+    }
+  },
+  "rubric": {
+    "docs": {
+      "score": 0,
+      "note": "No usable docs for the pinned version: the 0.12.0 README shows llama.languageModel('owner/repo/file.gguf') + model.download(), but no download method exists (languageModel takes a local path; downloadModel is a separate export), says AI SDK v5 while the code implements v6, and links to react-native-ai.com/docs/llama, which does not resolve. The docs site documents 0.13.0 (llama.rn >=0.13.0-rc.8, AI SDK v7, embeddingModel / rerankingModel names, projectorImageMaxTokens) (finding 2).",
+      "evidence": [
+        "node_modules/@react-native-ai/llama/README.md",
+        "https://react-native-ai.dev/docs/llama/getting-started",
+        "bench/docs/tools/react-native-ai-llama.md, finding 2",
+        "node_modules/@react-native-ai/llama/lib/typescript/ai-sdk.d.ts (createLlamaProvider)"
+      ]
+    },
+    "types": {
+      "score": 1,
+      "note": "Declarations ship and type-check against llama.rn 0.13. Loose spots on the public surface: rawCall.rawSettings typed `{}`, warnings `never[]`, imageModel(): never; re-exported llama.rn types (ContextParams, LlamaContext) carry Record<string, any> / Object (see llama.rn); LlamaModelOptions has no field for completion parameters, so enable_thinking cannot be typed or passed (finding 5). Internally tool_calls is any[].",
+      "evidence": [
+        "node_modules/@react-native-ai/llama/lib/typescript/ai-sdk.d.ts lines 8-24, 102, 263-281",
+        "node_modules/@react-native-ai/llama/lib/typescript/index.d.ts",
+        "node_modules/@react-native-ai/llama/src/ai-sdk.ts line 45",
+        "bench/docs/tools/react-native-ai-llama.md, finding 5"
+      ]
+    },
+    "errors": {
+      "score": 0,
+      "note": "Failures were mostly silent or misleading: the tool parameter schema is dropped with no warning and execute() runs with {} (finding 3); valid constrained JSON raises NoObjectGeneratedError `could not parse the response` (finding 4); providerOptions and thinking settings are ignored silently (finding 5); the Gemma 4 E2B load is a Jetsam SIGKILL with no JS error (install log row 10); stream errors are rethrown as `Llama stream failed: ${error}`.",
+      "evidence": [
+        "bench/docs/tools/react-native-ai-llama.md, findings 3, 4, 5, Install log row 10 (D3 3.6)",
+        "node_modules/@react-native-ai/llama/src/ai-sdk.ts line 657"
+      ]
+    },
+    "apiShape": {
+      "score": 1,
+      "note": "Streaming (streamText) and unload (model.unload() -> context.release()) exist and worked; the AI SDK provider shape (generateText / streamText / embed / rerank / speech) is idiomatic. Cancellation is incomplete: the provider ignores the AI SDK abortSignal for text generation (only cancelling the returned stream calls stopCompletion; doGenerate cannot be stopped); not exercised. Thinking cannot be switched off through the API (finding 5).",
+      "evidence": [
+        "node_modules/@react-native-ai/llama/src/ai-sdk.ts (doStream cancel, unload, abortSignal line 781)",
+        "bench/docs/tools/react-native-ai-llama.md, API used per family, finding 5"
+      ]
+    }
+  },
+  "devTime": {
+    "assistant": null,
+    "priorExperience": null,
+    "features": {
+      "llmChatStreaming": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run in this snapshot; the adaptation log times are bench adapter work, not the 4.3 protocol.",
+        "blockers": []
+      },
+      "sttFromFile": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run.",
+        "blockers": []
+      },
+      "visionFromPhoto": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run.",
+        "blockers": []
+      }
+    }
+  },
+  "evidence": [
+    {
+      "label": "Tool log @react-native-ai/llama",
+      "href": "bench/docs/tools/react-native-ai-llama.md"
+    },
+    {
+      "label": "Installed package",
+      "href": "node_modules/@react-native-ai/llama"
+    },
+    {
+      "label": "Docs site (describes 0.13.0)",
+      "href": "https://react-native-ai.dev/docs/llama/getting-started"
+    },
+    {
+      "label": "Docs model list",
+      "href": "https://react-native-ai.dev/docs/llama/model-management"
+    },
+    {
+      "label": "npm registry",
+      "href": "https://registry.npmjs.org/@react-native-ai/llama"
+    },
+    {
+      "label": "Backends observed",
+      "href": "bench/data/developer-level/_snapshot/backends-observed.json"
+    },
+    {
+      "label": "Maintenance 2026-11-20",
+      "href": "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json"
+    }
+  ]
+}

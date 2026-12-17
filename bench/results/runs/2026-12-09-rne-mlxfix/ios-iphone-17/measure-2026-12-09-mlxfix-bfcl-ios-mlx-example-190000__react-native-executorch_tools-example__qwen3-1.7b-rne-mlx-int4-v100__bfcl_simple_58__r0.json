@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-09-mlxfix-bfcl-ios-mlx-example-190000__react-native-executorch_tools-example__qwen3-1.7b-rne-mlx-int4-v100__bfcl_simple_58__r0",
+  "planId": "measure-2026-12-09-mlxfix-bfcl-ios-mlx-example-190000",
+  "adapterId": "react-native-executorch/tools-example",
+  "tool": "react-native-executorch",
+  "toolVersion": "1.0.0",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "qwen3-1.7b-rne-mlx-int4-v100",
+    "name": "Qwen3 1.7B",
+    "file": "qwen_3_1_7b_mlx_int4.pte",
+    "sha256": "35f250d4821bba47f5cd1c4fb1742e4101393746ce157bc532b4184ddf07c531",
+    "bytes": 1548251048,
+    "quant": "int4",
+    "files": [
+      {
+        "name": "qwen_3_1_7b_mlx_int4.pte",
+        "sha256": "35f250d4821bba47f5cd1c4fb1742e4101393746ce157bc532b4184ddf07c531",
+        "bytes": 1536819968
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "bytes": 11422654
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "40baaad5ff41e28668add0a761c0e004fc7d79ff4b3c37e83762363f1cabae03",
+        "bytes": 8426
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "mlx",
+    "threads": null,
+    "evidence": "config",
+    "detail": "pte exported for mlx; linked backends: [XnnpackBackend, CoreMLBackend, MLXBackend]"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "bfcl:simple_58",
+    "dataset": "bfcl",
+    "params": {
+      "temperature": 0,
+      "topK": 1,
+      "enableThinking": false,
+      "maxNewTokens": 512,
+      "freshSessionPerRun": true,
+      "maxToolTurns": 1,
+      "tools": [
+        "cell_biology.function_lookup"
+      ],
+      "toolSource": "payload.tools",
+      "singleTurn": true,
+      "toolExecution": "none (first model turn only, BFCL)",
+      "singleTurnNote": "maxToolTurns 1: RNE still runs execute() (stub) and prefills the assistant + tool messages at the end of the turn, inside the timed run",
+      "parser": "RNE example app (apps/nlp/constants/llm.ts, v0.11.0): parseQwenToolCalls + QWEN_TOOL_STOP_REGEX",
+      "stopRegex": "/(?:<\\/tool_call>|<\\|im_end\\|>)/",
+      "statsSummedOverSteps": 1,
+      "thinking": "off:api",
+      "thinkingDetail": "RNE generationConfig enableThinking: false (chat template)",
+      "thinkStrip": {
+        "blocks": 0,
+        "emptyBlocks": 0,
+        "chars": 0,
+        "inTokensOut": false
+      },
+      "ttftBasis": "stream",
+      "ttftNote": "first token of the first turn",
+      "perStep": [
+        {
+          "prefillMs": 494,
+          "prefillTokens": 247,
+          "decodeMs": 744,
+          "outTokens": 42
+        }
+      ]
+    }
+  },
+  "timing": {
+    "e2eMs": 1405.4302079677582,
+    "clock": "performance.now",
+    "loadColdMs": 412.5895001888275,
+    "loadWarmMs": null,
+    "ttftMs": 530.4405829906464,
+    "engineMs": 1238,
+    "prefillMs": 494,
+    "decodeMs": 744,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-09T17:30:18.073Z",
+  "memory": {
+    "baselineMb": 47.96967315673828,
+    "loadedMb": 1048.7824249267578,
+    "peakMb": 1555.4545288085938,
+    "metric": "phys_footprint",
+    "peakSamples": 9,
+    "disposedMb": 386.9703140258789,
+    "disposeWaitMs": 0
+  },
+  "tokens": {
+    "in": 247,
+    "out": 42,
+    "source": "library"
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "cell_biology.function_lookup",
+        "arguments": {
+          "molecule": "ATP synthase",
+          "organelle": "mitochondria",
+          "specific_function": true
+        },
+        "result": null
+      }
+    ],
+    "text": "",
+    "finishReason": "maxToolTurns",
+    "toolTurns": 1,
+    "rawSteps": [
+      "<tool_call>\n{\"name\": \"cell_biology.function_lookup\", \"arguments\": {\"molecule\": \"ATP synthase\", \"organelle\": \"mitochondria\", \"specific_function\": true}}\n</tool_call>"
+    ],
+    "parseErrors": []
+  }
+}

@@ -1,0 +1,1173 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.qnn__coco_29393__r0",
+  "planId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "qnn",
+    "requested": "qnn",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"qnn\",\"backendType\":\"htp\",\"enableFp16Precision\":true}, cpu]; registered EPs [cpu, xnnpack, qnn]; intraOpNumThreads 4; ORT profiler (probe run 82 ms): QNNExecutionProvider 3 kernels 93% time, CPUExecutionProvider 18 kernels 7% time; CPU ops: Mulx6 Reshapex2 Divx2 Addx2 Subx2 Gatherx2 Unsqueezex1 Splitx1"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:29393",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "qnn",
+          "backendType": "htp",
+          "enableFp16Precision": true
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "QNNExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "QNNExecutionProvider": 3,
+          "CPUExecutionProvider": 18
+        },
+        "kernelUs": {
+          "QNNExecutionProvider": 73817,
+          "CPUExecutionProvider": 5651
+        },
+        "cpuOps": {
+          "Unsqueeze": 1,
+          "Split": 1,
+          "Reshape": 2,
+          "Div": 2,
+          "Mul": 6,
+          "Add": 2,
+          "Sub": 2,
+          "Gather": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "qnn",
+            "backendType": "htp",
+            "enableFp16Precision": true
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 500,
+      "inputH": 375,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 233,
+      "preprocessMs": 30,
+      "sessionRunMs": 81,
+      "postprocessMs": 30
+    }
+  },
+  "timing": {
+    "e2eMs": 140.9176039993763,
+    "clock": "performance.now",
+    "loadColdMs": 5996.1023419983685,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-24T14:25:49.894Z",
+  "memory": {
+    "baselineMb": 107.0908203125,
+    "loadedMb": 578.984375,
+    "peakMb": 655.4912109375,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1055.2373046875,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "dog",
+        "score": 0.9023,
+        "box": [
+          0.3409,
+          0.4182,
+          0.7284,
+          0.9021
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.3968,
+        "box": [
+          0.713,
+          0.4438,
+          0.7392,
+          0.4786
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.2215,
+        "box": [
+          0.713,
+          0.4438,
+          0.7392,
+          0.4786
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.2144,
+        "box": [
+          0.6487,
+          0.6206,
+          0.6658,
+          0.6489
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.2067,
+        "box": [
+          0.0051,
+          0.7217,
+          0.9958,
+          0.9941
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.1625,
+        "box": [
+          0.6882,
+          0.6478,
+          0.7044,
+          0.6735
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.1439,
+        "box": [
+          0.6882,
+          0.6478,
+          0.7044,
+          0.6735
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.1428,
+        "box": [
+          0.6487,
+          0.6206,
+          0.6658,
+          0.6489
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0962,
+        "box": [
+          0.6162,
+          0.7288,
+          0.999,
+          0.9949
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.0924,
+        "box": [
+          0.6676,
+          0.6437,
+          0.6878,
+          0.6747
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0899,
+        "box": [
+          0.6676,
+          0.6437,
+          0.6878,
+          0.6747
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0825,
+        "box": [
+          0.6882,
+          0.6478,
+          0.7044,
+          0.6735
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0768,
+        "box": [
+          0.7114,
+          0.4443,
+          0.7398,
+          0.48
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0744,
+        "box": [
+          0.0051,
+          0.7217,
+          0.9958,
+          0.9941
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0737,
+        "box": [
+          0.6487,
+          0.6206,
+          0.6658,
+          0.6489
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0704,
+        "box": [
+          0.7124,
+          0.4409,
+          0.7397,
+          0.478
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0693,
+        "box": [
+          0.0054,
+          0.7321,
+          0.7026,
+          0.9945
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.0674,
+        "box": [
+          0.6525,
+          0.6237,
+          0.7001,
+          0.6693
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0656,
+        "box": [
+          0.713,
+          0.4438,
+          0.7392,
+          0.4786
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0605,
+        "box": [
+          0.6485,
+          0.4473,
+          0.665,
+          0.4706
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0576,
+        "box": [
+          0.0051,
+          0.7217,
+          0.9958,
+          0.9941
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0558,
+        "box": [
+          0.0059,
+          0.7311,
+          0.6885,
+          0.9945
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0554,
+        "box": [
+          0.6487,
+          0.6206,
+          0.6658,
+          0.6489
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0543,
+        "box": [
+          0.7114,
+          0.4443,
+          0.7398,
+          0.48
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.0539,
+        "box": [
+          0.6531,
+          0.6173,
+          0.6751,
+          0.6542
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0517,
+        "box": [
+          0.713,
+          0.4438,
+          0.7392,
+          0.4786
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.051,
+        "box": [
+          0.6873,
+          0.5146,
+          0.7092,
+          0.5567
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0503,
+        "box": [
+          0.6487,
+          0.6206,
+          0.6658,
+          0.6489
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0494,
+        "box": [
+          0.6882,
+          0.6478,
+          0.7044,
+          0.6735
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.0477,
+        "box": [
+          0.7114,
+          0.4443,
+          0.7398,
+          0.48
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.047,
+        "box": [
+          0.6487,
+          0.6206,
+          0.6658,
+          0.6489
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0466,
+        "box": [
+          0.6676,
+          0.6437,
+          0.6878,
+          0.6747
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0459,
+        "box": [
+          0.0782,
+          0.3289,
+          0.3429,
+          0.6277
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0455,
+        "box": [
+          0.6487,
+          0.6206,
+          0.6658,
+          0.6489
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0432,
+        "box": [
+          0.6882,
+          0.6478,
+          0.7044,
+          0.6735
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.0427,
+        "box": [
+          0.6574,
+          0.6309,
+          0.6746,
+          0.6532
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.0424,
+        "box": [
+          0.6485,
+          0.4473,
+          0.665,
+          0.4706
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0407,
+        "box": [
+          0.6487,
+          0.6206,
+          0.6658,
+          0.6489
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0405,
+        "box": [
+          0.001,
+          0.4731,
+          1,
+          0.9917
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0402,
+        "box": [
+          0.7124,
+          0.4409,
+          0.7397,
+          0.478
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0385,
+        "box": [
+          0.6882,
+          0.6478,
+          0.7044,
+          0.6735
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0384,
+        "box": [
+          0.6873,
+          0.5146,
+          0.7092,
+          0.5567
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.0374,
+        "box": [
+          0.7124,
+          0.4409,
+          0.7397,
+          0.478
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0364,
+        "box": [
+          0,
+          0.7195,
+          0.7061,
+          0.9934
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.036,
+        "box": [
+          0.0015,
+          0.4448,
+          0.998,
+          0.9907
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0354,
+        "box": [
+          0.5098,
+          0.7272,
+          1,
+          0.9955
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0346,
+        "box": [
+          0.6882,
+          0.6478,
+          0.7044,
+          0.6735
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0343,
+        "box": [
+          0.713,
+          0.4438,
+          0.7392,
+          0.4786
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0339,
+        "box": [
+          0.5767,
+          0.7341,
+          0.603,
+          0.7698
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0337,
+        "box": [
+          0.5767,
+          0.7341,
+          0.603,
+          0.7698
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0328,
+        "box": [
+          0.0077,
+          0.8018,
+          0.4222,
+          0.9941
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0327,
+        "box": [
+          0.7275,
+          0.4466,
+          0.749,
+          0.4758
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0323,
+        "box": [
+          0.0054,
+          0.7321,
+          0.7026,
+          0.9945
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0311,
+        "box": [
+          0.8509,
+          0.4891,
+          0.8688,
+          0.5128
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.031,
+        "box": [
+          0.133,
+          0.5126,
+          0.1571,
+          0.5343
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.031,
+        "box": [
+          0.6676,
+          0.6437,
+          0.6878,
+          0.6747
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0307,
+        "box": [
+          0.6676,
+          0.6437,
+          0.6878,
+          0.6747
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0303,
+        "box": [
+          0.0044,
+          0.5686,
+          1,
+          0.9949
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.03,
+        "box": [
+          0.7114,
+          0.4443,
+          0.7398,
+          0.48
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0294,
+        "box": [
+          0.6882,
+          0.6478,
+          0.7044,
+          0.6735
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0294,
+        "box": [
+          0.3213,
+          0.7275,
+          0.9961,
+          0.9951
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0294,
+        "box": [
+          0.6485,
+          0.4473,
+          0.665,
+          0.4706
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0292,
+        "box": [
+          0.6574,
+          0.6309,
+          0.6746,
+          0.6532
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0288,
+        "box": [
+          0.7114,
+          0.4443,
+          0.7398,
+          0.48
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0287,
+        "box": [
+          0.6574,
+          0.6309,
+          0.6746,
+          0.6532
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0285,
+        "box": [
+          0.6873,
+          0.5146,
+          0.7092,
+          0.5567
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0283,
+        "box": [
+          0.0015,
+          0.4448,
+          0.998,
+          0.9907
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0283,
+        "box": [
+          0.7114,
+          0.4443,
+          0.7398,
+          0.48
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.0281,
+        "box": [
+          0.5527,
+          0.5797,
+          0.584,
+          0.6136
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0278,
+        "box": [
+          0.0051,
+          0.7217,
+          0.9958,
+          0.9941
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.0275,
+        "box": [
+          0.6919,
+          0.6439,
+          0.7095,
+          0.6677
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0274,
+        "box": [
+          0.6676,
+          0.6437,
+          0.6878,
+          0.6747
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0274,
+        "box": [
+          0.6704,
+          0.709,
+          0.6899,
+          0.7441
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0271,
+        "box": [
+          0.7114,
+          0.4443,
+          0.7398,
+          0.48
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0269,
+        "box": [
+          0.001,
+          0.4731,
+          1,
+          0.9917
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.0269,
+        "box": [
+          0.699,
+          0.4946,
+          0.7229,
+          0.5308
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0268,
+        "box": [
+          0.6882,
+          0.6478,
+          0.7044,
+          0.6735
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0267,
+        "box": [
+          0.6574,
+          0.6309,
+          0.6746,
+          0.6532
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0262,
+        "box": [
+          0.6525,
+          0.6237,
+          0.7001,
+          0.6693
+        ]
+      },
+      {
+        "label": "frisbee",
+        "score": 0.0262,
+        "box": [
+          0.6873,
+          0.5146,
+          0.7092,
+          0.5567
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.0262,
+        "box": [
+          0.5767,
+          0.7341,
+          0.603,
+          0.7698
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.0261,
+        "box": [
+          0.6704,
+          0.709,
+          0.6899,
+          0.7441
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.026,
+        "box": [
+          0.5335,
+          0.6744,
+          0.5632,
+          0.7142
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.026,
+        "box": [
+          0.699,
+          0.4946,
+          0.7229,
+          0.5308
+        ]
+      },
+      {
+        "label": "frisbee",
+        "score": 0.0259,
+        "box": [
+          0.6487,
+          0.6206,
+          0.6658,
+          0.6489
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0258,
+        "box": [
+          0.0059,
+          0.7311,
+          0.6885,
+          0.9945
+        ]
+      },
+      {
+        "label": "bed",
+        "score": 0.0257,
+        "box": [
+          0.0051,
+          0.7217,
+          0.9958,
+          0.9941
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0257,
+        "box": [
+          0.6525,
+          0.6237,
+          0.7001,
+          0.6693
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0257,
+        "box": [
+          0.6873,
+          0.5146,
+          0.7092,
+          0.5567
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0257,
+        "box": [
+          0.6531,
+          0.6173,
+          0.6751,
+          0.6542
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0256,
+        "box": [
+          0.3745,
+          0.7244,
+          1,
+          0.9934
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0254,
+        "box": [
+          0.6487,
+          0.6206,
+          0.6658,
+          0.6489
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0253,
+        "box": [
+          0.0051,
+          0.7217,
+          0.9958,
+          0.9941
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0253,
+        "box": [
+          0.0015,
+          0.4448,
+          0.998,
+          0.9907
+        ]
+      },
+      {
+        "label": "cake",
+        "score": 0.025,
+        "box": [
+          0.7114,
+          0.4443,
+          0.7398,
+          0.48
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0249,
+        "box": [
+          0.6704,
+          0.709,
+          0.6899,
+          0.7441
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0249,
+        "box": [
+          0.7114,
+          0.4443,
+          0.7398,
+          0.48
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0245,
+        "box": [
+          0.6531,
+          0.6173,
+          0.6751,
+          0.6542
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0241,
+        "box": [
+          0.6676,
+          0.6437,
+          0.6878,
+          0.6747
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.0239,
+        "box": [
+          0.6908,
+          0.6592,
+          0.7086,
+          0.6787
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 0
+  }
+}

@@ -1,0 +1,434 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-20-d3-vision-android-ort-yolo-xnnpack-112739__onnxruntime-react-native_vision-yolo__yolo26n-640-onnx-fp32.xnnpack__coco_535306__r0",
+  "planId": "measure-2026-11-20-d3-vision-android-ort-yolo-xnnpack-112739",
+  "adapterId": "onnxruntime-react-native/vision-yolo",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "yolo26n-640-onnx-fp32",
+    "name": "YOLO26n (640)",
+    "file": "yolo26n.onnx",
+    "sha256": "2e947b787d9e787b93a16772a5f55b1d4d8c4d86f53146149c5d6a642442d6f7",
+    "bytes": 9941957,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "yolo26n.onnx",
+        "sha256": "2e947b787d9e787b93a16772a5f55b1d4d8c4d86f53146149c5d6a642442d6f7",
+        "bytes": 9941957
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "xnnpack",
+    "requested": "xnnpack",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"xnnpack\"}, cpu]; registered EPs [cpu, xnnpack, nnapi]; intraOpNumThreads 4; ORT profiler (probe run 152 ms): CPUExecutionProvider 197 kernels 19% time, XnnpackExecutionProvider 107 kernels 81% time; CPU ops: QuickGelux87 Concatx24 Addx21 Transposex15 Splitx13 Reshapex12 FusedMatMulx4 Unsqueezex3 Resizex2 TopKx2 Tilex2 GatherElementsx2"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:535306",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        640,
+        640
+      ],
+      "resizeMode": "letterbox",
+      "padValue": 114,
+      "normalisation": "/255",
+      "mean": null,
+      "std": null,
+      "tensor": "float32 1x3x640x640 NCHW RGB",
+      "head": "YOLO26 end2end output0 [1,300,6] = x1,y1,x2,y2,score,class (letterbox px)",
+      "labels": "COCO80",
+      "postprocess": "@bench/vision-pre-post decodeYoloEnd2End (JS)",
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "xnnpack"
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider",
+        "XnnpackExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 197,
+          "XnnpackExecutionProvider": 107
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 28228,
+          "XnnpackExecutionProvider": 119308
+        },
+        "cpuOps": {
+          "Transpose": 15,
+          "QuickGelu": 87,
+          "Split": 13,
+          "Add": 21,
+          "Concat": 24,
+          "Reshape": 12,
+          "FusedMatMul": 4,
+          "Resize": 2,
+          "Sigmoid": 1,
+          "Sub": 1,
+          "Mul": 1,
+          "ReduceMax": 1,
+          "TopK": 2,
+          "Unsqueeze": 3,
+          "Tile": 2,
+          "GatherElements": 2,
+          "Flatten": 2,
+          "Div": 1,
+          "Gather": 1,
+          "Mod": 1,
+          "Cast": 1
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "xnnpack"
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4
+      },
+      "inputW": 500,
+      "inputH": 333,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 235,
+      "preprocessMs": 71,
+      "sessionRunMs": 131,
+      "postprocessMs": 0
+    }
+  },
+  "timing": {
+    "e2eMs": 202.38630199432373,
+    "clock": "performance.now",
+    "loadColdMs": 103.33963498473167,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-20T11:34:43.637Z",
+  "memory": {
+    "baselineMb": 106.732421875,
+    "loadedMb": 156.7119140625,
+    "peakMb": 760.5341796875,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 954.7568359375,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "skateboard",
+        "score": 0.9235,
+        "box": [
+          0.2926,
+          0.3566,
+          0.7442,
+          0.7089
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.8982,
+        "box": [
+          0.2245,
+          0.0004,
+          0.6787,
+          0.6257
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0522,
+        "box": [
+          0.0739,
+          0.5434,
+          0.3156,
+          0.6933
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0428,
+        "box": [
+          0.0002,
+          0.5456,
+          0.1345,
+          0.6576
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0176,
+        "box": [
+          0.0016,
+          0.5395,
+          0.3839,
+          0.7093
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0155,
+        "box": [
+          0.0595,
+          0.5274,
+          0.5146,
+          0.7109
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0129,
+        "box": [
+          0.7242,
+          0.7975,
+          0.7341,
+          0.817
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0056,
+        "box": [
+          0,
+          0.5437,
+          0.1381,
+          0.7634
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0044,
+        "box": [
+          0.0005,
+          0.5455,
+          0.1722,
+          0.9894
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0032,
+        "box": [
+          0,
+          0.6144,
+          0.0112,
+          0.6435
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0031,
+        "box": [
+          0.8797,
+          0.7877,
+          0.9993,
+          0.8528
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0029,
+        "box": [
+          0.7388,
+          0.8561,
+          0.7587,
+          0.8822
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0027,
+        "box": [
+          0.7397,
+          0.8573,
+          0.7589,
+          0.8811
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0019,
+        "box": [
+          0.0089,
+          0.5488,
+          0.4045,
+          0.7202
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0019,
+        "box": [
+          0.0327,
+          0.9829,
+          0.0539,
+          1
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0018,
+        "box": [
+          0.018,
+          0.5473,
+          0.7455,
+          0.9882
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0018,
+        "box": [
+          0.9926,
+          0.7393,
+          0.9996,
+          0.7643
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0017,
+        "box": [
+          0.0371,
+          0.62,
+          0.0526,
+          0.6475
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0013,
+        "box": [
+          0.7608,
+          0.7619,
+          0.8095,
+          0.7918
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0013,
+        "box": [
+          0.0547,
+          0.9503,
+          0.1,
+          0.9982
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0012,
+        "box": [
+          0.9574,
+          0.7375,
+          0.9993,
+          0.7859
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0012,
+        "box": [
+          0,
+          0.7217,
+          0.0091,
+          0.7478
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0011,
+        "box": [
+          0.719,
+          0.8004,
+          0.7302,
+          0.8165
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0011,
+        "box": [
+          0.7388,
+          0.8561,
+          0.7587,
+          0.8822
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0011,
+        "box": [
+          0,
+          0.6197,
+          0.0107,
+          0.6445
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.001,
+        "box": [
+          0.7562,
+          0.7668,
+          0.8099,
+          0.8159
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.001,
+        "box": [
+          0.9084,
+          0.8054,
+          0.9988,
+          0.8553
+        ]
+      }
+    ],
+    "count": 27,
+    "persons": 11
+  }
+}

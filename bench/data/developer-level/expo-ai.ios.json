@@ -1,0 +1,327 @@
+{
+  "schemaVersion": "1.0.0",
+  "tool": "expo-ai",
+  "toolVersion": "0.1.2",
+  "platform": "ios",
+  "snapshotDate": "2026-11-20",
+  "assessor": "the benchmark authors during adapter work (AI assisted)",
+  "secondChecker": null,
+  "notes": [
+    "iOS = iPhone 17 (iOS 26.5.2) Release build of variant main; on the iOS 27 simulator generation fails (finding 7)."
+  ],
+  "readiness": {
+    "bringYourOwnModel": {
+      "value": "not-supported",
+      "note": "OS models only; the README says \"Third-party model backends are not included\".",
+      "evidence": [
+        "node_modules/expo-ai/README.md"
+      ]
+    },
+    "conversionEffort": {
+      "value": {
+        "llm": {
+          "referenceModel": "Qwen3 1.7B fine-tune (safetensors)",
+          "possible": false,
+          "toolchain": null,
+          "steps": null
+        }
+      },
+      "note": "Not possible: the package serves only the OS model (no model choice).",
+      "evidence": [
+        "node_modules/expo-ai/README.md",
+        "bench/docs/tools/expo-ai.md, header (Engines)"
+      ]
+    },
+    "exampleAppRuns": {
+      "value": "after-fixes",
+      "note": "Package's own example app (https://github.com/expo/expo at no tag; branch sdk-58 commit fdf7ef1fcd819ab0bdfabde5df15b47062138247 (merge of PR #52278 'Version packages (sdk-58)', which published expo-ai 0.1.2), apps/bare-expo (host app) + apps/native-component-list/src/screens/AI (the expo-ai demo screens: Availability & Requirements, Text Generation, Structured Output, Session, Streaming, Reminders), reached via APIs -> AI; bare RN 0.88 app with tracked ios/ + android/ inside the Expo pnpm monorepo (New Architecture, Hermes)), built on 2026-11-23. Checked on iOS simulator iPhone 17 Pro Max (D4-C, created for this run) iOS 27.0 (24A434) plus an unsigned arm64 device build (ok), not on the phone (deviation from the plan: a free Apple team cannot sign a dozen extra apps). Built and launched only after changes. Fixes: (1) Patched packages/expo-modules-core/ios/Core/Functions/AsyncFunctionDefinition.swift line 200: `case .failure(let error as any Error):` -> `case .failure(let error):`. Without it the Swift 6.4.2 compiler (Xcode 27.2) crashes in SI…. Undocumented steps: (1) direnv is not installed: the .envrc variables were exported by hand (EXPO_ROOT_DIR, EXPO_USE_SOURCE=1, CCACHE_BASEDIR, PATH += bin, ANDROID_HOME/ANDROID_SDK_ROOT); (2) `pod install` (run by scripts/setup-ios-project.sh) failed with 'bundler: failed to load command: pod ... Could not find fastlane-2.232.2, cocoapods-1.16.2, xcpretty-0.4.1 ...': the repo Gemfile's gems had to be installed (`gem i…; (3) Built with xcodebuild (Release, JS bundled) instead of `pnpm ios` (= expo run:ios Debug + Metro on 8081), to avoid a Metro server on the port shared with other agents. Inference in the example: Not tried beyond availability: APIs -> AI -> Availability & Requirements shows 'available' on the iOS 27 simulator (the bench found that generation then fails with LanguageModelError -1 on the simulator; Apple Intelligence iPhone needed). Library version the example built against: 0.1.2: apps/bare-expo/package.json has \"expo-ai\": \"workspace:*\" and packages/expo-ai/package.json at fdf7ef1 says 0.1.2 (the package README still calls it an unpublished private preview) Notes: The research expected the monorepo bootstrap to be the main risk; pnpm install + turbo build actually took only 3 min. The real blocker was a Swift 6.4.2 compiler crash in ExpoModulesCore built from source; the published expo-modules-core 58.0.19 (used by expo-local-llm's example) has the same source line but is consumed as a prebuilt xcframework, so normal apps do not hit it. `pod install` also rewrote the tracked apps/bare-expo/ios/Podfile.lock (side effect of the documented step). Device ins…",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/examples/expo-ai.json",
+        "bench/docs/data/d4-examples/expo-ai.ios.png",
+        "bench/docs/data/D4-examples-research.md"
+      ]
+    },
+    "buildTimeClean": {
+      "value": 46.1,
+      "note": "Clean Release build of a probe app = the bench app with only expo-ai linked (2026-11-20/23; unsigned arm64 Release xcodebuild, empty DerivedData, pod install timed separately; warm global Gradle / CocoaPods caches, prebuilt React Native core). 46.1 s against 52.9 s for the same app with no AI library (2 runs, stdev 1.6 s): the library adds -6.8 s; differences within about 5 s are noise. pod install 18.5 s (base 20.2 s), not included. One build per library.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/expo-ai.ios.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md"
+      ]
+    },
+    "appSizeDelta": {
+      "value": 0.118,
+      "note": "Zip of Payload/<App>.app (unsigned IPA equivalent, arm64) of the probe app with only expo-ai linked, minus the same app with no AI library (11.63 MB): +0.118 MB. Models are not included (downloaded at runtime). Size repeats to a few bytes. Earlier observation: iPhone .app 151 MB and Android release APK 188 MB, the same as before expo-ai after rounding (B10), i.e. a small addition.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/expo-ai.ios.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md",
+        "bench/docs/tools/expo-ai.md, Definition of Done"
+      ]
+    },
+    "licenceClarity": {
+      "value": "partly",
+      "note": "MIT LICENSE file present; the package states no terms for the OS models it calls (Apple Foundation Models; Gemini Nano through ML Kit / AICore).",
+      "evidence": [
+        "node_modules/expo-ai/LICENSE",
+        "bench/data/models/manifest.json (apple-foundation-models-system, mlkit-genai-prompt-gemini-nano-system)"
+      ]
+    },
+    "readyModels": {
+      "value": {
+        "llm": {
+          "count": 1,
+          "observed": [
+            "apple-foundation-models-system"
+          ]
+        },
+        "vlm": {
+          "count": null,
+          "observed": []
+        },
+        "stt": {
+          "count": 0,
+          "observed": []
+        },
+        "tts": {
+          "count": 0,
+          "observed": []
+        },
+        "embed": {
+          "count": 0,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "One OS model: Apple Foundation Models (SystemLanguageModel.default). vlm null: general image understanding is documented only for iOS 27 with an Xcode 27 build and \"a system model with vision support\"; the phone runs iOS 26.5, so it could not be established. Apple OCR/barcode image tools are LLM tools, not a vision family.",
+      "evidence": [
+        "bench/docs/tools/expo-ai.md, header and Status per family",
+        "node_modules/expo-ai/README.md",
+        "node_modules/expo-ai/ios/FoundationModelsBackend.swift (makePrompt, iOS 27 images)"
+      ]
+    },
+    "readyModelsCommercial": {
+      "value": {
+        "llm": {
+          "count": null,
+          "observed": []
+        },
+        "vlm": {
+          "count": null,
+          "observed": []
+        },
+        "stt": {
+          "count": 0,
+          "observed": []
+        },
+        "tts": {
+          "count": 0,
+          "observed": []
+        },
+        "embed": {
+          "count": 0,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "Apple system model under Apple terms (manifest: Apple SLA); the plan section 3 rule does not classify OS platform terms, so not counted.",
+      "evidence": [
+        "bench/data/models/manifest.json (apple-foundation-models-system)",
+        "bench/docs/PLAN.md, section 3 licence rule"
+      ]
+    },
+    "featuresOutOfTheBox": {
+      "value": {
+        "streaming": "works",
+        "cancellation": "works",
+        "structuredOutput": "works",
+        "toolCalling": "works",
+        "imageInput": null,
+        "sttFile": "not-available",
+        "liveStt": "not-available",
+        "tts": "not-available",
+        "ttsStreaming": "not-available",
+        "embeddings": "not-available",
+        "batchEmbeddings": "not-available",
+        "rag": "not-available",
+        "modelDownload": "not-available",
+        "imageDecoding": "works",
+        "visionTaskApi": "not-available",
+        "unload": "works"
+      },
+      "note": "streaming: generateStream, cumulative text snapshots (llm and structured both streamed on the iPhone). cancellation: AbortSignal `signal` option (documented, not exercised). structured: constrained DynamicGenerationSchema for a closed JSON Schema subset (`additionalProperties: false` required; finding 3). tools: ToolDefinition list with beforeTool (not exercised). imageInput null: model vision needs iOS 27 + Xcode 27. imageDecoding: ImageInput takes local file URIs (Apple OCR/barcode tools, iOS 26; not exercised). No sampling options at all (finding 2). Model preparation is done by iOS in Settings; session.dispose() frees the session.",
+      "evidence": [
+        "bench/docs/tools/expo-ai.md findings 2, 3; API used per family",
+        "node_modules/expo-ai/build/LanguageModels.types.d.ts (RequestOptions, ImageInput, ToolDefinition)",
+        "node_modules/expo-ai/build/LanguageModelSession.d.ts",
+        "https://docs.expo.dev/versions/unversioned/sdk/ai/"
+      ]
+    },
+    "backendsReady": {
+      "value": {
+        "system": true
+      },
+      "note": "Apple Foundation Models only; provider and model id are reported (`apple-foundation-models`, model null), no compute unit (finding 11). llm 314 and structured 98 results on the iPhone 17.",
+      "evidence": [
+        "bench/docs/tools/expo-ai.md finding 11",
+        "bench/data/developer-level/_snapshot/backends-observed.json (expo-ai ios rows)"
+      ]
+    },
+    "installSteps": {
+      "value": {
+        "total": 4,
+        "outsideAppCode": 0
+      },
+      "note": "Docs: npx expo install expo-ai; development build (Xcode 26.4+, iOS target 16.4+, iOS 26 at runtime); Android: expo-build-properties; minSdkVersion 26 and kotlinVersion 2.2.21. On iOS nothing outside app code was needed (no Podfile, Info.plist or entitlement change).",
+      "evidence": [
+        "bench/docs/tools/expo-ai.md, Install log",
+        "https://docs.expo.dev/versions/unversioned/sdk/ai/"
+      ]
+    },
+    "expoCompatibility": {
+      "value": "needs-prebuild",
+      "note": "No config plugin; development build only (not in Expo Go). Nothing to set by hand on iOS.",
+      "evidence": [
+        "bench/docs/tools/expo-ai.md, Install log",
+        "node_modules/expo-ai/expo-module.config.json"
+      ]
+    },
+    "modelManagement": {
+      "value": null,
+      "note": "Not applicable on iOS: Apple manages model preparation in Settings; getAvailabilityAsync never downloads.",
+      "evidence": [
+        "bench/docs/tools/expo-ai.md, API used per family",
+        "https://docs.expo.dev/versions/unversioned/sdk/ai/"
+      ]
+    },
+    "platformParity": {
+      "value": {
+        "onlyOnThisPlatform": [
+          "constrained structured output (Android: library validation with repairs)",
+          "Apple image tools (Tools.ocr, Tools.barcode)",
+          "measured token counts on iOS 27 + Xcode 27 builds"
+        ],
+        "missingOnThisPlatform": [
+          "explicit model download with progress (prepareAsync on Android)"
+        ]
+      },
+      "note": "From the package source and docs; on the bench phones only iOS produced results.",
+      "evidence": [
+        "bench/docs/tools/expo-ai.md findings 4, 8; Comparison with B1 and B8",
+        "node_modules/expo-ai/src/compatibility.ts",
+        "https://docs.expo.dev/versions/unversioned/sdk/ai/"
+      ]
+    },
+    "maintenance": {
+      "value": {
+        "releasesLast12Months": 4,
+        "issuesOpened90d": 2,
+        "issuesClosed90d": 2,
+        "medianFirstResponseHours": null,
+        "newArchitecture": true,
+        "minOs": "iOS 16.4 (podspec), generation needs iOS 26"
+      },
+      "note": "Monorepo expo/expo: issue numbers filtered by the regex `expo-ai(?!-kit)\\b|@expo/ai\\b` (rough lower bound). medianFirstResponseHours is null because both issues opened in 90 days are unanswered. 4 stable releases in 12 months (npm name first published 2023-12-07; latest 2026-11-17, already past the pinned 0.1.2). newArchitecture true: Expo module, ran in the New Architecture app (Expo 58).",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json (tools.expo-ai)",
+        "node_modules/expo-ai/ios/ExpoAI.podspec",
+        "node_modules/expo-ai/expo-module.config.json"
+      ]
+    }
+  },
+  "rubric": {
+    "docs": {
+      "score": 1,
+      "note": "One API page (getAvailabilityAsync, prepareAsync, createSessionAsync, generateAsync, generateStream, dispose, signal, timeoutMs) and the install steps match 0.1.2, but the package homepage (versions/latest/sdk/ai) is 404, the page exists only under `unversioned` (it follows the main branch and describes Android image input that 0.1.2's Kotlin reports as unsupported), the README still says \"This package is unpublished\" / private preview and links docs as a repo-relative .mdx path, and an alpha banner warns of frequent breaking changes (0.2.0 a week later).",
+      "evidence": [
+        "bench/docs/tools/expo-ai.md finding 9; Install log",
+        "node_modules/expo-ai/README.md",
+        "node_modules/expo-ai/package.json (homepage)",
+        "node_modules/expo-ai/android/src/main/java/expo/modules/ai/LanguageModelBackend.kt (images unsupported)",
+        "https://docs.expo.dev/versions/unversioned/sdk/ai/"
+      ]
+    },
+    "types": {
+      "score": 1,
+      "note": "Full TypeScript types with schema inference (InferSchema<S> for structured results), no `any` in build/*.d.ts; `unknown` on the public surface in ToolCall.arguments (the validated arguments passed to beforeTool are not typed per tool) and in ToolDefinition.execute's return (acceptable for serialized tool output).",
+      "evidence": [
+        "node_modules/expo-ai/build/LanguageModels.types.d.ts",
+        "node_modules/expo-ai/build/index.d.ts",
+        "bench/docs/tools/expo-ai.md Adaptation log (tsc passed first time)"
+      ]
+    },
+    "errors": {
+      "score": 2,
+      "note": "Availability returns status + reason (`unsupported-device`, `intelligence-disabled`, `not-ready`, `unsupported-language`, `unsupported-os`, `model-unavailable`, `module-unavailable`) with plain-language text, and the JS import is safe without the native module (finding 10). The only failure without a cause was the iOS 27 simulator host-inference fault (`ERR_GENERATION_FAILED`, `LanguageModelError -1`), an OS defect that all three Foundation Models wrappers report the same way.",
+      "evidence": [
+        "bench/docs/tools/expo-ai.md findings 7, 10",
+        "node_modules/expo-ai/build/LanguageModelError.d.ts"
+      ]
+    },
+    "apiShape": {
+      "score": 2,
+      "note": "Session object with generateStream (async iterable, also for structured output), AbortSignal cancellation and deadlines, and dispose(); one-shot generateAsync and task helpers. Streaming and dispose worked on the iPhone; cancellation documented, not exercised. Not counted here but relevant: no sampling control (finding 2).",
+      "evidence": [
+        "bench/docs/tools/expo-ai.md findings 1, 2; API used per family",
+        "node_modules/expo-ai/build/LanguageModelSession.d.ts",
+        "https://docs.expo.dev/versions/unversioned/sdk/ai/"
+      ]
+    }
+  },
+  "devTime": {
+    "assistant": null,
+    "priorExperience": null,
+    "features": {
+      "llmChatStreaming": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run (D4 protocol, section 4.3 and 4.4). Session times in the adaptation log are bench adapter work.",
+        "blockers": []
+      },
+      "sttFromFile": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run.",
+        "blockers": []
+      },
+      "visionFromPhoto": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run.",
+        "blockers": []
+      }
+    }
+  },
+  "evidence": [
+    {
+      "label": "Tool log",
+      "href": "bench/docs/tools/expo-ai.md"
+    },
+    {
+      "label": "Installed package",
+      "href": "node_modules/expo-ai"
+    },
+    {
+      "label": "Expo SDK docs, unversioned page (read 2026-11-20)",
+      "href": "https://docs.expo.dev/versions/unversioned/sdk/ai/"
+    },
+    {
+      "label": "Maintenance data",
+      "href": "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json"
+    },
+    {
+      "label": "Backends observed",
+      "href": "bench/data/developer-level/_snapshot/backends-observed.json"
+    }
+  ]
+}

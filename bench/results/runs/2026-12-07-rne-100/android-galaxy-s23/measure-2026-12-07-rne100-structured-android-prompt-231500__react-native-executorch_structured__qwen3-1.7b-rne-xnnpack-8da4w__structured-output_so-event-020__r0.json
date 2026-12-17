@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-07-rne100-structured-android-prompt-231500__react-native-executorch_structured__qwen3-1.7b-rne-xnnpack-8da4w__structured-output_so-event-020__r0",
+  "planId": "measure-2026-12-07-rne100-structured-android-prompt-231500",
+  "adapterId": "react-native-executorch/structured",
+  "tool": "react-native-executorch",
+  "toolVersion": "1.0.0",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "qwen3-1.7b-rne-xnnpack-8da4w",
+    "name": "Qwen3 1.7B",
+    "file": "qwen_3_1_7b_xnnpack_8da4w.pte",
+    "sha256": "c2ae1a4ec67602badb0cfd4156177d7c4a619abd73b398a8e6653b041e1a314b",
+    "bytes": 1319364648,
+    "quant": "8da4w",
+    "files": [
+      {
+        "name": "qwen_3_1_7b_xnnpack_8da4w.pte",
+        "sha256": "c2ae1a4ec67602badb0cfd4156177d7c4a619abd73b398a8e6653b041e1a314b",
+        "bytes": 1307933568
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "bytes": 11422654
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "40baaad5ff41e28668add0a761c0e004fc7d79ff4b3c37e83762363f1cabae03",
+        "bytes": 8426
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "xnnpack",
+    "threads": null,
+    "evidence": "config",
+    "detail": "pte exported for xnnpack; linked backends: [XnnpackBackend, VulkanBackend, QnnBackend]"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "structured-output:so-event-020",
+    "dataset": "structured-output",
+    "params": {
+      "temperature": 0,
+      "topK": 1,
+      "enableThinking": false,
+      "maxNewTokens": 512,
+      "freshSessionPerRun": true,
+      "method": "prompt (RNE legacy DEFAULT_STRUCTURED_OUTPUT_PROMPT wording + schema) -> strip think/fences -> JSON.parse -> extract {..} -> jsonrepair -> jsonschema validate; no constrained decoding",
+      "schema": {
+        "type": "object",
+        "description": "One calendar event. Every field is required; write \"\" for a text field the text does not state.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Event name as written (the quoted or headed name), without quotes"
+          },
+          "date": {
+            "type": "string",
+            "description": "Date the event takes place (start date) as YYYY-MM-DD"
+          },
+          "start_time": {
+            "type": "string",
+            "description": "When the event itself starts, 24-hour HH:MM, or \"\" if no time is stated"
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End or arrival time as 24-hour HH:MM if stated; \"\" otherwise (do not compute it from a duration)"
+          },
+          "location": {
+            "type": "string",
+            "description": "Place as written (for travel: the departure place); \"\" if none is stated or the event is online only (a video platform or website is not a location)"
+          },
+          "online": {
+            "type": "boolean",
+            "description": "true only if the event takes place online (video call, stream or website)"
+          },
+          "attendees": {
+            "type": "array",
+            "description": "Names of people explicitly listed as attendees, invitees, guests, players or participants, as written; [] if none",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "meeting",
+              "appointment",
+              "social",
+              "class",
+              "sports",
+              "performance",
+              "travel",
+              "other"
+            ],
+            "description": "meeting = work or school meeting; appointment = personal booking with a professional (doctor, dentist, vet, hairdresser, mechanic); social = party, dinner, wedding, gala, club gathering; class = lesson, course, workshop, lecture, talk, webinar; sports = match, race, training; performance = concert, play, film screening; travel = flight, train, ferry, bus trip; other = anything else"
+          }
+        },
+        "required": [
+          "title",
+          "date",
+          "start_time",
+          "end_time",
+          "location",
+          "online",
+          "attendees",
+          "category"
+        ],
+        "additionalProperties": false
+      },
+      "rawCleanup": {
+        "chatPrefix": false,
+        "thinkBlocks": 0
+      },
+      "thinking": "off:api",
+      "thinkingDetail": "RNE generationConfig enableThinking: false (chat template)",
+      "ttftBasis": "stream"
+    }
+  },
+  "timing": {
+    "e2eMs": 9715.761090010405,
+    "clock": "performance.now",
+    "loadColdMs": 5387.638174980879,
+    "loadWarmMs": null,
+    "ttftMs": 4354.1802580058575,
+    "engineMs": 8850,
+    "prefillMs": 4252,
+    "decodeMs": 4598,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-07T23:55:40.467Z",
+  "memory": {
+    "baselineMb": 141.5673828125,
+    "loadedMb": 2247.7802734375,
+    "peakMb": 2281.6494140625,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 160.5849609375,
+    "disposeWaitMs": 1250
+  },
+  "tokens": {
+    "in": 592,
+    "out": 90,
+    "source": "library"
+  },
+  "output": {
+    "raw": "{\n  \"title\": \"Promotion Review 1:1\",\n  \"date\": \"2027-11-09\",\n  \"start_time\": \"15:00\",\n  \"end_time\": \"15:30\",\n  \"location\": \"Room 4.12\",\n  \"online\": false,\n  \"attendees\": [\"Rita Gomez\"],\n  \"category\": \"other\"\n}",
+    "json": {
+      "title": "Promotion Review 1:1",
+      "date": "2027-11-09",
+      "start_time": "15:00",
+      "end_time": "15:30",
+      "location": "Room 4.12",
+      "online": false,
+      "attendees": [
+        "Rita Gomez"
+      ],
+      "category": "other"
+    },
+    "parse": "direct",
+    "valid": true,
+    "validationErrors": [],
+    "finishReason": "stop"
+  }
+}

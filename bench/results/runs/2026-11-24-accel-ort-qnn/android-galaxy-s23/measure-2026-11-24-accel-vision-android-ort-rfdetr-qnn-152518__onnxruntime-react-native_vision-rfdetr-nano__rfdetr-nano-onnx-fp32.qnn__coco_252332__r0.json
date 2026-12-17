@@ -1,0 +1,1173 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.qnn__coco_252332__r0",
+  "planId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "qnn",
+    "requested": "qnn",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"qnn\",\"backendType\":\"htp\",\"enableFp16Precision\":true}, cpu]; registered EPs [cpu, xnnpack, qnn]; intraOpNumThreads 4; ORT profiler (probe run 82 ms): QNNExecutionProvider 3 kernels 93% time, CPUExecutionProvider 18 kernels 7% time; CPU ops: Mulx6 Reshapex2 Divx2 Addx2 Subx2 Gatherx2 Unsqueezex1 Splitx1"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:252332",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "qnn",
+          "backendType": "htp",
+          "enableFp16Precision": true
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "QNNExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "QNNExecutionProvider": 3,
+          "CPUExecutionProvider": 18
+        },
+        "kernelUs": {
+          "QNNExecutionProvider": 73817,
+          "CPUExecutionProvider": 5651
+        },
+        "cpuOps": {
+          "Unsqueeze": 1,
+          "Split": 1,
+          "Reshape": 2,
+          "Div": 2,
+          "Mul": 6,
+          "Add": 2,
+          "Sub": 2,
+          "Gather": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "qnn",
+            "backendType": "htp",
+            "enableFp16Precision": true
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 640,
+      "inputH": 480,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 400,
+      "preprocessMs": 34,
+      "sessionRunMs": 78,
+      "postprocessMs": 10
+    }
+  },
+  "timing": {
+    "e2eMs": 121.6983339972794,
+    "clock": "performance.now",
+    "loadColdMs": 5996.1023419983685,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-24T14:27:35.269Z",
+  "memory": {
+    "baselineMb": 107.0908203125,
+    "loadedMb": 578.984375,
+    "peakMb": 850.685546875,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1055.2373046875,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "stop sign",
+        "score": 0.9729,
+        "box": [
+          0.1201,
+          0.0015,
+          0.8359,
+          0.9429
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0608,
+        "box": [
+          0.5035,
+          0.3808,
+          0.6127,
+          0.6065
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0471,
+        "box": [
+          0.126,
+          0.0122,
+          0.8281,
+          0.9448
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0454,
+        "box": [
+          0.4357,
+          0.9275,
+          0.5311,
+          0.9983
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0448,
+        "box": [
+          0.5005,
+          0.3694,
+          0.6177,
+          0.6027
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0417,
+        "box": [
+          0.1245,
+          0.0107,
+          0.8276,
+          0.9424
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0356,
+        "box": [
+          0.1287,
+          0.0015,
+          0.8323,
+          0.9419
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.034,
+        "box": [
+          0.6574,
+          0.3773,
+          0.7557,
+          0.5417
+        ]
+      },
+      {
+        "label": "fire hydrant",
+        "score": 0.0336,
+        "box": [
+          0.1201,
+          0.0015,
+          0.8359,
+          0.9429
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0323,
+        "box": [
+          0.2523,
+          0.3657,
+          0.3741,
+          0.5421
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.028,
+        "box": [
+          0.4357,
+          0.9275,
+          0.5311,
+          0.9983
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0275,
+        "box": [
+          0.197,
+          0.347,
+          0.388,
+          0.7477
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0274,
+        "box": [
+          0.6662,
+          0.3547,
+          0.7703,
+          0.4676
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0264,
+        "box": [
+          0.24,
+          0.478,
+          0.3645,
+          0.6167
+        ]
+      },
+      {
+        "label": "parking meter",
+        "score": 0.0259,
+        "box": [
+          0.4357,
+          0.9275,
+          0.5311,
+          0.9983
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.024,
+        "box": [
+          0.2285,
+          0.3049,
+          0.7646,
+          0.824
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0236,
+        "box": [
+          0.5152,
+          0.3716,
+          0.6,
+          0.5806
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0232,
+        "box": [
+          0.2019,
+          0.2062,
+          0.803,
+          0.6898
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0231,
+        "box": [
+          0.5142,
+          0.3714,
+          0.6401,
+          0.5886
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0228,
+        "box": [
+          0.2529,
+          0.363,
+          0.3799,
+          0.5691
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0224,
+        "box": [
+          0.1877,
+          0.1255,
+          0.823,
+          0.7046
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0213,
+        "box": [
+          0.1809,
+          0.3469,
+          0.8191,
+          0.9412
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0206,
+        "box": [
+          0.4847,
+          0.3555,
+          0.6686,
+          0.6699
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0205,
+        "box": [
+          0.3086,
+          0.0316,
+          0.7119,
+          0.5236
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0196,
+        "box": [
+          0.1978,
+          0.1768,
+          0.7881,
+          0.8701
+        ]
+      },
+      {
+        "label": "clock",
+        "score": 0.0192,
+        "box": [
+          0.4357,
+          0.9275,
+          0.5311,
+          0.9983
+        ]
+      },
+      {
+        "label": "train",
+        "score": 0.019,
+        "box": [
+          0.1201,
+          0.0015,
+          0.8359,
+          0.9429
+        ]
+      },
+      {
+        "label": "parking meter",
+        "score": 0.0188,
+        "box": [
+          0.1201,
+          0.0015,
+          0.8359,
+          0.9429
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0187,
+        "box": [
+          0.4357,
+          0.9275,
+          0.5311,
+          0.9983
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0187,
+        "box": [
+          0.1245,
+          0.0107,
+          0.8276,
+          0.9424
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0186,
+        "box": [
+          0.6672,
+          0.1989,
+          0.7957,
+          0.5995
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0182,
+        "box": [
+          0.2334,
+          0.1277,
+          0.5762,
+          0.6956
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0182,
+        "box": [
+          0.4603,
+          0.0229,
+          0.7711,
+          0.6226
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0178,
+        "box": [
+          0.4357,
+          0.9275,
+          0.5311,
+          0.9983
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0178,
+        "box": [
+          0.126,
+          0.0122,
+          0.8281,
+          0.9448
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0178,
+        "box": [
+          0.183,
+          0.2493,
+          0.3931,
+          0.6785
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0172,
+        "box": [
+          0.1763,
+          0.2371,
+          0.3945,
+          0.7249
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0171,
+        "box": [
+          0.5685,
+          0.009,
+          0.6845,
+          0.1676
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.017,
+        "box": [
+          0.261,
+          0.3347,
+          0.7878,
+          0.7278
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0168,
+        "box": [
+          0.1799,
+          0.0044,
+          0.8093,
+          0.6465
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0168,
+        "box": [
+          0.2283,
+          0.3374,
+          0.8176,
+          0.9399
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0165,
+        "box": [
+          0.2767,
+          0.0015,
+          0.7584,
+          0.363
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0165,
+        "box": [
+          0.2312,
+          0,
+          0.7756,
+          0.351
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0165,
+        "box": [
+          0.2263,
+          0.3694,
+          0.7864,
+          0.9187
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0164,
+        "box": [
+          0.2419,
+          0.3602,
+          0.7805,
+          0.7931
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0162,
+        "box": [
+          0.337,
+          0.0028,
+          0.6864,
+          0.2147
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0159,
+        "box": [
+          0.2195,
+          0.3541,
+          0.3831,
+          0.6976
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0157,
+        "box": [
+          0.126,
+          0.0122,
+          0.8281,
+          0.9448
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0156,
+        "box": [
+          0.2428,
+          0.4863,
+          0.3636,
+          0.6182
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0156,
+        "box": [
+          0.2777,
+          0.0559,
+          0.714,
+          0.6096
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0154,
+        "box": [
+          0.1757,
+          0.1938,
+          0.547,
+          0.8462
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0153,
+        "box": [
+          0.2986,
+          0.2258,
+          0.678,
+          0.5808
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0152,
+        "box": [
+          0.2806,
+          0.3268,
+          0.7101,
+          0.7357
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0151,
+        "box": [
+          0.3021,
+          0.0137,
+          0.6691,
+          0.5151
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.015,
+        "box": [
+          0.1477,
+          0.0562,
+          0.6702,
+          0.9009
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.015,
+        "box": [
+          0.1804,
+          0.1975,
+          0.7947,
+          0.8669
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0148,
+        "box": [
+          0.4196,
+          0.0376,
+          0.6615,
+          0.3105
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0147,
+        "box": [
+          0.1201,
+          0.0015,
+          0.8359,
+          0.9429
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0147,
+        "box": [
+          0.208,
+          0.0261,
+          0.79,
+          0.7131
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0146,
+        "box": [
+          0.4282,
+          0.0435,
+          0.6948,
+          0.6494
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0146,
+        "box": [
+          0.2344,
+          0.0906,
+          0.7695,
+          0.9221
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0144,
+        "box": [
+          0.4,
+          0.0378,
+          0.6898,
+          0.676
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0143,
+        "box": [
+          0.3143,
+          0.379,
+          0.6783,
+          0.6874
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0142,
+        "box": [
+          0.1245,
+          0.0107,
+          0.8276,
+          0.9424
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0138,
+        "box": [
+          0.4357,
+          0.9275,
+          0.5311,
+          0.9983
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0136,
+        "box": [
+          0.668,
+          0.4045,
+          0.7411,
+          0.5388
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0135,
+        "box": [
+          0.7003,
+          0.4722,
+          0.7714,
+          0.6459
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0134,
+        "box": [
+          0.179,
+          0.2737,
+          0.3972,
+          0.7722
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0132,
+        "box": [
+          0.4357,
+          0.9275,
+          0.5311,
+          0.9983
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0132,
+        "box": [
+          0.1694,
+          0.1086,
+          0.7925,
+          0.9099
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0131,
+        "box": [
+          0.1865,
+          0.4093,
+          0.3589,
+          0.7264
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0131,
+        "box": [
+          0.4851,
+          0.2797,
+          0.6076,
+          0.6036
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0131,
+        "box": [
+          0.2579,
+          0.0022,
+          0.7489,
+          0.3257
+        ]
+      },
+      {
+        "label": "parking meter",
+        "score": 0.013,
+        "box": [
+          0.126,
+          0.0122,
+          0.8281,
+          0.9448
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0127,
+        "box": [
+          0.4482,
+          0.0254,
+          0.8145,
+          0.748
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0127,
+        "box": [
+          0.4978,
+          0.135,
+          0.6897,
+          0.7302
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0127,
+        "box": [
+          0.5107,
+          0.2935,
+          0.7432,
+          0.5977
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0125,
+        "box": [
+          0.4487,
+          0.158,
+          0.6978,
+          0.8762
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0124,
+        "box": [
+          0.3535,
+          0,
+          0.6621,
+          0.1323
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.0124,
+        "box": [
+          0.126,
+          0.0122,
+          0.8281,
+          0.9448
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0124,
+        "box": [
+          0.1851,
+          0,
+          0.8149,
+          0.3192
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0124,
+        "box": [
+          0.536,
+          0.28,
+          0.6642,
+          0.6106
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0123,
+        "box": [
+          0.182,
+          0.2535,
+          0.506,
+          0.7391
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0123,
+        "box": [
+          0.3196,
+          0.0216,
+          0.741,
+          0.4323
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0123,
+        "box": [
+          0.4081,
+          0.0161,
+          0.7706,
+          0.4946
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0122,
+        "box": [
+          0.2922,
+          0,
+          0.6633,
+          0.1479
+        ]
+      },
+      {
+        "label": "clock",
+        "score": 0.0121,
+        "box": [
+          0.2523,
+          0.3657,
+          0.3741,
+          0.5421
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.0121,
+        "box": [
+          0.1245,
+          0.0107,
+          0.8276,
+          0.9424
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0121,
+        "box": [
+          0.2236,
+          0.0146,
+          0.7754,
+          0.5435
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.012,
+        "box": [
+          0.4357,
+          0.9275,
+          0.5311,
+          0.9983
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.012,
+        "box": [
+          0.1846,
+          0.3253,
+          0.3989,
+          0.7118
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.012,
+        "box": [
+          0.4464,
+          0.4486,
+          0.6494,
+          0.7526
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0119,
+        "box": [
+          0.1882,
+          0.4989,
+          0.5916,
+          0.9435
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.0118,
+        "box": [
+          0.1201,
+          0.0015,
+          0.8359,
+          0.9429
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0118,
+        "box": [
+          0.6659,
+          0.465,
+          0.7472,
+          0.6805
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0118,
+        "box": [
+          0.515,
+          0.3834,
+          0.7057,
+          0.7885
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0117,
+        "box": [
+          0.3316,
+          0.0128,
+          0.5151,
+          0.2195
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0117,
+        "box": [
+          0.1822,
+          0.1496,
+          0.3539,
+          0.3475
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0116,
+        "box": [
+          0.1201,
+          0.0015,
+          0.8359,
+          0.9429
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0116,
+        "box": [
+          0.2978,
+          0.0294,
+          0.4327,
+          0.2982
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 1
+  }
+}

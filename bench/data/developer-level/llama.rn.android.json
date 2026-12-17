@@ -1,0 +1,366 @@
+{
+  "schemaVersion": "1.0.0",
+  "tool": "llama.rn",
+  "toolVersion": "0.13.0-rc.9",
+  "platform": "android",
+  "snapshotDate": "2026-11-20",
+  "assessor": "the benchmark authors during adapter work (AI assisted)",
+  "secondChecker": null,
+  "notes": [
+    "android: Galaxy S23 (Android 16, release APK with R8, arm64) and the arm64 Android emulator. Filled from the tool log (session B3 and D1-D3 findings), the installed package at 0.13.0-rc.9, the llama.cpp docs linked from its README and the D4 generated files.",
+    "llama.rn ships no model files and no catalogue; every model in the bench is a third-party GGUF from Hugging Face."
+  ],
+  "readiness": {
+    "readyModels": {
+      "value": {
+        "llm": {
+          "count": 0,
+          "observed": [
+            "qwen3-1.7b-gguf-q4_0",
+            "qwen3-1.7b-gguf-q4_k_m"
+          ]
+        },
+        "vlm": {
+          "count": 0,
+          "observed": [
+            "gemma-4-e2b-it-qat-gguf-q4_0 (+ mmproj; Android emulator only, reaped by lmkd on the Galaxy S23)"
+          ]
+        },
+        "stt": {
+          "count": 0,
+          "observed": []
+        },
+        "tts": {
+          "count": 0,
+          "observed": []
+        },
+        "embed": {
+          "count": 1,
+          "observed": [
+            "all-minilm-l6-v2-gguf-f16"
+          ]
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "No own catalogue: the README says to search Hugging Face for GGUF files or quantize with llama.cpp. The only model the README names for a counted family is nomic-ai/nomic-embed-text-v1.5-GGUF (embed = 1; rerankers it names are not a family). The TTS section lists 9 supported model families (OuteTTS, Soprano, NeuTTS, CSM, Qwen3-TTS, MOSS-TTSD, MOSS-TTS-Realtime, Chatterbox, BlueMagpie) but no files, so tts = 0. `observed` = third-party GGUFs this bench loaded.",
+      "evidence": [
+        "node_modules/llama.rn/README.md, sections Obtain the model, Embedding, Text-to-Speech",
+        "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF",
+        "bench/docs/tools/llama-rn.md, Manifest and Status per family"
+      ]
+    },
+    "readyModelsCommercial": {
+      "value": {
+        "llm": {
+          "count": 0,
+          "observed": [
+            "qwen3-1.7b-gguf-q4_0 (Apache-2.0)",
+            "qwen3-1.7b-gguf-q4_k_m (Apache-2.0)"
+          ]
+        },
+        "vlm": {
+          "count": 0,
+          "observed": [
+            "gemma-4-e2b-it-qat-gguf-q4_0 (Apache-2.0)"
+          ]
+        },
+        "stt": {
+          "count": 0,
+          "observed": []
+        },
+        "tts": {
+          "count": 0,
+          "observed": []
+        },
+        "embed": {
+          "count": 1,
+          "observed": [
+            "all-minilm-l6-v2-gguf-f16 (Apache-2.0)"
+          ]
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "nomic-embed-text-v1.5-GGUF is Apache-2.0 on its card. Licences of observed models from bench/data/models/manifest.json.",
+      "evidence": [
+        "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF",
+        "bench/data/models/manifest.json (qwen3-1.7b-gguf-*, gemma-4-e2b-it-qat-gguf-q4_0, all-minilm-l6-v2-gguf-f16)"
+      ]
+    },
+    "bringYourOwnModel": {
+      "value": "generic-format",
+      "note": "Loads any GGUF; the README sends developers to Hugging Face and to llama.cpp's quantize and mtmd (mmproj) docs. Conversion is llama.cpp's documentation, not the package's.",
+      "evidence": [
+        "node_modules/llama.rn/README.md, sections Obtain the model and Multimodal / Setup",
+        "https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md"
+      ]
+    },
+    "conversionEffort": {
+      "value": {
+        "llm": {
+          "referenceModel": "Qwen3 1.7B fine-tune (HF safetensors)",
+          "possible": true,
+          "toolchain": "llama.cpp convert_hf_to_gguf.py + llama-quantize",
+          "steps": 3
+        },
+        "vlm": {
+          "referenceModel": "Gemma 4 E2B fine-tune (safetensors)",
+          "possible": true,
+          "toolchain": "llama.cpp convert_hf_to_gguf.py (text model and --mmproj) + llama-quantize",
+          "steps": 4
+        },
+        "embed": {
+          "referenceModel": "BAAI/bge-small-en-v1.5 fine-tune (PyTorch)",
+          "possible": true,
+          "toolchain": "llama.cpp convert_hf_to_gguf.py (+ optional llama-quantize)",
+          "steps": 3
+        },
+        "tts": {
+          "referenceModel": "own Kokoro or Piper voice",
+          "possible": false,
+          "toolchain": null,
+          "steps": null
+        }
+      },
+      "note": "Not executed. llm: llama.cpp quantize README path = pip install requirements, convert_hf_to_gguf.py to bf16 GGUF, llama-quantize (3 steps; its example is gemma-4-E2B-it). vlm: same plus the --mmproj conversion from the mtmd page (which lists Gemma 3, not Gemma 4; the bench's Gemma 4 GGUF + mmproj from Google loads, so the architecture is supported). embed: bge-small is BERT, the architecture of the MiniLM GGUF the bench loaded; same 3-step path. tts: Kokoro and Piper are not among the README's TTS families.",
+      "evidence": [
+        "https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md",
+        "https://github.com/ggml-org/llama.cpp/tree/master/tools/mtmd",
+        "node_modules/llama.rn/README.md, Text-to-Speech / Supported models",
+        "bench/docs/tools/llama-rn.md, Manifest"
+      ]
+    },
+    "featuresOutOfTheBox": {
+      "value": {
+        "streaming": "works",
+        "cancellation": "works",
+        "structuredOutput": "extra-code",
+        "toolCalling": "works",
+        "imageInput": "works",
+        "sttFile": "not-available",
+        "liveStt": "not-available",
+        "tts": "works",
+        "ttsStreaming": null,
+        "embeddings": "works",
+        "batchEmbeddings": "not-available",
+        "rag": "extra-code",
+        "modelDownload": "not-available",
+        "imageDecoding": "works",
+        "visionTaskApi": "not-available",
+        "unload": "works"
+      },
+      "note": "streaming: completion() token callback (used for TTFT). cancellation: stopCompletion() (and per-request stop() in parallel mode), from the types, not exercised. structured: response_format json_schema becomes a GBNF grammar and the JSON is always valid, but text starts with `<|im_start|>assistant` and `content` is empty, so the app strips the prefix (finding 3). tools: native parsing into result.tool_calls, but ids are null for Qwen3 and the second turn fails until the app fills them; the tool loop is the caller's (blocker 3, finding 7). image input: file:// decoded natively (mtmd); Gemma 4 E2B worked on the simulator/emulator only (finding 6). STT: audio parts exist for multimodal LLMs but no speech-to-text API (not a family of this tool). tts: experimental codec.cpp TTS, documented, not exercised; streamed audio could not be established from the docs. embeddings: embedding() one text per call, no batch (Known limitations). rag: rerank() exists, the README points to op-sqlite for the vector store. modelDownload: none, the app supplies paths.",
+      "evidence": [
+        "bench/docs/tools/llama-rn.md, API used per family, findings 3, 6, 7, blocker 3, Known limitations",
+        "node_modules/llama.rn/lib/typescript/index.d.ts (LlamaContext.completion, stopCompletion, embedding, rerank, release; parallel.completion stop)",
+        "node_modules/llama.rn/README.md, sections Multimodal, Tool Calling, Grammar Sampling, Embedding, Rerank, Text-to-Speech"
+      ]
+    },
+    "backendsReady": {
+      "value": {
+        "cpu": true,
+        "gpu-opencl": true,
+        "npu": null
+      },
+      "note": "OpenCL (Adreno 740) is picked by default when n_gpu_layers > 0 and produced results (llm 220 measured on OpenCL, 29/29 layers), but it is slower than CPU in every family (finding 5; D2: prefill 2x slower at 1024 tokens), so measurements used CPU for structured, tools and embed. Hexagon NPU (experimental, devices ['HTP0'], libcdsprpc.so) was not tried. The emulator has no GPU device.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/backends-observed.json (llama.rn rows)",
+        "bench/docs/tools/llama-rn.md, findings 5, 13, Known limitations",
+        "node_modules/llama.rn/README.md, Android / OpenCL and Hexagon"
+      ]
+    },
+    "installSteps": {
+      "value": {
+        "total": 4,
+        "outsideAppCode": 2
+      },
+      "note": "README guide: npm install (postinstall downloads the native artifacts), pod-install, ProGuard keep rule (plus the OpenCL / Hexagon manifest entries the plugin writes), Expo config plugin. The bench needed 2 edits outside app code, both in app.config.ts: the llama.rn config plugin and the ProGuard rule through expo-build-properties. No patch. Android release builds were limited to arm64-v8a after the disk filled up during the from-source CMake build (blocker 5).",
+      "evidence": [
+        "bench/docs/tools/llama-rn.md, Install log (steps 1-9, blockers 5)",
+        "node_modules/llama.rn/README.md, Installation"
+      ]
+    },
+    "expoCompatibility": {
+      "value": "needs-prebuild",
+      "note": "Ships a config plugin (app.plugin.js: C++20, Podfile post_install, OpenCL/cdsprpc manifest entries, entitlements), but the ProGuard keep rule has to be added by hand or through expo-build-properties; development build required.",
+      "evidence": [
+        "node_modules/llama.rn/app.plugin.js",
+        "node_modules/llama.rn/src/expo-plugin",
+        "bench/docs/tools/llama-rn.md, Install log steps 2-3"
+      ]
+    },
+    "exampleAppRuns": {
+      "value": "after-fixes",
+      "note": "Package's own example app (https://github.com/mybigday/llama.rn at v0.13.0-rc.9 (27783c86cea93ac534fba303d9be5cf335d2e945), example/; bare React Native app (RN 0.82.0, New Arch, Hermes, npm), llama.cpp built from source (RNLLAMA_BUILD_FROM_SOURCE=1 / rnllamaBuildFromSource=true)), built on 2026-11-23. Checked on Android emulator Pixel_9_Pro_XL arm64 API 36 (arm64 APK), not on the phone (deviation from the plan: a free Apple team cannot sign a dozen extra apps). Built and launched only after changes. Fixes: (1) skipped the Gradle task :app:prepareHTP (`-x prepareHTP`): with rnllamaBuildFromSource=true it always runs scripts/build-hexagon-htp.sh, which on macOS needs a running Docker daemon (\"macOS detected - Docker is required for Hexag…; (2) built CPU-only by not exposing the bootstrap-downloaded Hexagon SDK to Gradle: with the SDK present (documented state, ~/.hexagon-sdk/6.7.0.0) and prepareHTP skipped, CMake fails: \"Hexagon host QAIC artifacts are missing. Run scr…. Undocumented steps: (1) -x prepareHTP on the gradle command line; (2) Hexagon SDK hidden from Gradle (HEXAGON_SDK_ROOT unset and SDK outside ~/.hexagon-sdk) so the HTP variants build without DSP support. Library version the example built against: 0.13.0-rc.9: example/react-native.config.js links llama.rn root '..' and babel aliases llama.rn -> ../src; pod install resolved llama-rn (0.13.0-rc.9) from ../.. (committed Podfile.lock said rc.3); Android :llama.rn project is the repo android/ dir Notes: Debug APK + Metro = the documented `npm run android`; release is blocked anyway by the missing rnllama-release.keystore (not tried). Port 8096 only avoids other agents' Metro on the shared emulator. The documented path cannot produce an Android build on a Mac without Docker running (and then an amd64 Linux toolchain image under emulation); not tried with Docker Desktop because starting it and pulling ghcr.io/snapdragon-toolchain/arm64-android:v0.8 is outside the time box. The Hexagon SDK downlo…",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/examples/llama.rn.json",
+        "bench/docs/data/d4-examples/llama.rn.android.png",
+        "bench/docs/data/D4-examples-research.md"
+      ]
+    },
+    "modelManagement": {
+      "value": "developer-handles-files",
+      "note": "No download or cache API in the package; initLlama takes a local path (or an asset with is_model_asset). The bench pre-seeded files.",
+      "evidence": [
+        "node_modules/llama.rn/lib/typescript/index.d.ts (initLlama, loadLlamaModelInfo)",
+        "bench/docs/tools/llama-rn.md, Manifest"
+      ]
+    },
+    "buildTimeClean": {
+      "value": 162.2,
+      "note": "Clean Release build of a probe app = the bench app with only llama.rn linked (2026-11-20/23; gradlew assembleRelease, arm64-v8a only, no build cache, daemon stopped, library build dirs cleared; warm global Gradle / CocoaPods caches, prebuilt React Native core). 162.2 s against 75.05 s for the same app with no AI library (2 runs, stdev 1.9 s): the library adds +87.1 s; differences within about 5 s are noise. One build per library. Earlier observation: 4-ABI debug build of the main variant 11 min 14 s, with android/.cxx/Debug reaching 6.7 GB (llama.rn compiled per CPU variant).",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/llama.rn.android.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md",
+        "bench/docs/tools/llama-rn.md, Install log step 7, finding 10"
+      ]
+    },
+    "appSizeDelta": {
+      "value": 95.594,
+      "note": "arm64-v8a release APK (not an AAB) of the probe app with only llama.rn linked, minus the same app with no AI library (26.48 MB): +95.594 MB. Native libraries inside the APK, uncompressed: +91.15 MB. Models are not included (downloaded at runtime). Size repeats to a few bytes. Earlier observation: 120 MB of prebuilt .so downloaded (7 arm64 CPU variants, 2 x86_64); main-variant APK 459 MB debug (4 ABIs) / 161 MB release (arm64) with llama.rn and other libraries.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/llama.rn.android.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md",
+        "bench/docs/tools/llama-rn.md, Install log step 1, finding 10"
+      ]
+    },
+    "platformParity": {
+      "value": {
+        "onlyOnThisPlatform": [
+          "gpu-opencl",
+          "npu (Hexagon, experimental)"
+        ],
+        "missingOnThisPlatform": [
+          "gpu-metal"
+        ]
+      },
+      "note": "Same JS API on both platforms; backends differ (Android arm64-v8a / x86_64 only). The S23 hit a no-error hang in a warm reload after another engine (D1) and once in structured output (finding 12); not seen on the iPhone.",
+      "evidence": [
+        "node_modules/llama.rn/README.md, Android and NOTE sections",
+        "bench/docs/tools/llama-rn.md, finding 12"
+      ]
+    },
+    "maintenance": {
+      "value": {
+        "releasesLast12Months": 26,
+        "issuesOpened90d": 11,
+        "issuesClosed90d": 15,
+        "medianFirstResponseHours": 39.5,
+        "newArchitecture": true,
+        "minOs": "Android minSdk 23"
+      },
+      "note": "Whole repo mybigday/llama.rn (scope repo). 39 pre-releases in the 12 months besides the 26 stable ones (the pinned version is an rc); 6 of the 11 issues opened in 90 days had no answer. New Architecture required since v0.10 (README); minOs from android/gradle.properties RNLlama_minSdkVersion.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json (llama.rn)",
+        "node_modules/llama.rn/README.md (New Architecture note)",
+        "node_modules/llama.rn/android/gradle.properties"
+      ]
+    },
+    "licenceClarity": {
+      "value": "yes",
+      "note": "MIT LICENSE file in the package; the package ships no default models, and the one model its README names (nomic-embed-text-v1.5) is Apache-2.0. The llama.cpp code it vendors is MIT.",
+      "evidence": [
+        "node_modules/llama.rn/LICENSE",
+        "node_modules/llama.rn/package.json (license MIT)",
+        "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF"
+      ]
+    }
+  },
+  "rubric": {
+    "docs": {
+      "score": 1,
+      "note": "README covers install, completion, multimodal, tools, grammar, parallel, embedding, rerank, TTS with examples, and the GitHub docs/API folder is a type reference (LlamaContext, LlamaSpeaker) without examples per method; the install guide worked as written for the pinned rc. Gaps: README says Metal is not supported in the simulator, but the package attaches the simulator Metal device (0 layers offloaded) and multimodal crashes there (finding 1, blocker 2); OpenCL is said to be limited to Q4_0 / Q6_K, yet Q4_K_M reports 29/29 offloaded (finding 5); README says Android uses prebuilt libraries by default, but the package's android/gradle.properties sets rnllamaBuildFromSource=true; null tool-call ids and the role prefix in structured text are not documented.",
+      "evidence": [
+        "node_modules/llama.rn/README.md",
+        "https://github.com/mybigday/llama.rn/tree/main/docs/API",
+        "node_modules/llama.rn/android/gradle.properties",
+        "bench/docs/tools/llama-rn.md, findings 1, 3, 5, blockers 2, 3"
+      ]
+    },
+    "types": {
+      "score": 1,
+      "note": "Full TypeScript declarations ship (lib/typescript). Loose or wrong spots on the public surface: loadLlamaModelInfo() returns Promise<Object>; NativeBackendDeviceInfo.metadata is Record<string, any>; tools and response_format schema are typed `object`; model metadata is `Object`; tool_calls[].id is typed optional string but arrives as null; `content` is typed string but is missing for grammar output (finding 3). The JSI globals in jsi.d.ts use `any`.",
+      "evidence": [
+        "node_modules/llama.rn/lib/typescript/index.d.ts lines 60-74, 222, 392",
+        "node_modules/llama.rn/lib/typescript/types.d.ts lines 468-479, 689, 802",
+        "node_modules/llama.rn/lib/typescript/jsi.d.ts",
+        "bench/docs/tools/llama-rn.md, finding 3, blocker 3"
+      ]
+    },
+    "errors": {
+      "score": 0,
+      "note": "Every failure seen in the bench was a crash, an OS kill, a hang or a generic message: initMultimodal on the simulator ends the process with SIGTRAP and no JS error (blocker 2); Gemma 4 E2B loads are killed by Jetsam / lmkd with no JS error and no pre-check (findings 6, 14); D1 interleaved loads failed with a generic `Failed to load model`, the cause (posix_memalign / buffer allocation) only in the console; the S23 hung at 300 % CPU with no error in a warm reload and in structured output (finding 12, D1); null tool-call ids surface as `[json.exception.type_error.302] type must be string, but is null` (blocker 3); context.gpu reports GPU for CPU runs (finding 1).",
+      "evidence": [
+        "bench/docs/tools/llama-rn.md, blockers 2, 3, findings 1, 6, 12, 14"
+      ]
+    },
+    "apiShape": {
+      "score": 2,
+      "note": "Streaming (token callback) works and gives TTFT; cancellation exists (stopCompletion, per-request stop in parallel mode; present in the types, not exercised by the bench); unload exists (release(), releaseAllLlama()) and frees memory, on the S23 with 275-304 MB left over the baseline after unload (RNE 64 MB). No hooks; the promise-based context object is the idiomatic equivalent. Parameter passthrough is complete (enable_thinking, chat_template_kwargs, grammar).",
+      "evidence": [
+        "node_modules/llama.rn/lib/typescript/index.d.ts (completion, stopCompletion, release, releaseAllLlama, parallel)",
+        "bench/docs/tools/llama-rn.md, API used per family, Measurement settings"
+      ]
+    }
+  },
+  "devTime": {
+    "assistant": null,
+    "priorExperience": null,
+    "features": {
+      "llmChatStreaming": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run in this snapshot; the adaptation log times are bench adapter work, not the 4.3 protocol.",
+        "blockers": []
+      },
+      "sttFromFile": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run.",
+        "blockers": []
+      },
+      "visionFromPhoto": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run.",
+        "blockers": []
+      }
+    }
+  },
+  "evidence": [
+    {
+      "label": "Tool log llama.rn",
+      "href": "bench/docs/tools/llama-rn.md"
+    },
+    {
+      "label": "Installed package",
+      "href": "node_modules/llama.rn"
+    },
+    {
+      "label": "llama.rn API docs",
+      "href": "https://github.com/mybigday/llama.rn/tree/main/docs/API"
+    },
+    {
+      "label": "llama.cpp quantize README",
+      "href": "https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md"
+    },
+    {
+      "label": "Backends observed",
+      "href": "bench/data/developer-level/_snapshot/backends-observed.json"
+    },
+    {
+      "label": "Maintenance 2026-11-20",
+      "href": "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json"
+    }
+  ]
+}

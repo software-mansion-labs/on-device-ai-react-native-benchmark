@@ -1,0 +1,236 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-08-rne100-bfcl-ios-mlx-lenient-c5-10-101500",
+ "mode": "measure",
+ "description": "RNE 1.0.0, Qwen3 MLX in chunks of 5 cases with an app restart between them (memory grows per new input length, the full plan is killed): cases 46-50 of measure-2026-12-07-rne100-bfcl-ios-mlx-lenient-231500",
+ "createdAt": "2026-12-01T09:30:00Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-executorch/tools-lenient",
+   "modelId": "qwen3-1.7b-rne-mlx-int4-v100",
+   "inputs": [
+    {
+     "id": "bfcl:simple_380",
+     "dataset": "bfcl",
+     "text": "Book a single room at a pet friendly hotel near Manhattan, New York for 3 nights starting from March 10th, 2023.",
+     "payload": {
+      "tools": [
+       {
+        "name": "hotel_booking",
+        "description": "Books a hotel room given the location, room type, stay duration and any additional preferences.",
+        "parameters": {
+         "properties": {
+          "duration": {
+           "description": "The number of nights you want to book the hotel for.",
+           "type": "integer"
+          },
+          "location": {
+           "description": "The city where you want to book the hotel.",
+           "type": "string"
+          },
+          "preferences": {
+           "description": "Optional preferences of stay at the hotel. Default to use all if not specified.",
+           "items": {
+            "enum": [
+             "pet_friendly",
+             "gym",
+             "swimming_pool",
+             "free_breakfast",
+             "parking"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "room_type": {
+           "description": "Type of the room required. Options: 'single', 'double', 'deluxe', etc.",
+           "type": "string"
+          },
+          "start_date": {
+           "description": "The date when your stay begins.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "location",
+          "room_type",
+          "duration",
+          "start_date"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_385",
+     "dataset": "bfcl",
+     "text": "Book a hotel room with king size bed in Los Angeles for 2 nights starting from 15th October,2023.",
+     "payload": {
+      "tools": [
+       {
+        "name": "hotel_bookings.book_room",
+        "description": "Book a hotel room based on specific criteria like location, room type, and check-in and check-out dates.",
+        "parameters": {
+         "properties": {
+          "check_in_date": {
+           "description": "Check-in date for the hotel. Format - DD-MM-YYYY.",
+           "type": "string"
+          },
+          "location": {
+           "description": "The city and state where you want to book the hotel, e.g. Los Angeles, CA",
+           "type": "string"
+          },
+          "no_of_nights": {
+           "description": "Number of nights for the stay.",
+           "type": "integer"
+          },
+          "no_of_rooms": {
+           "default": 1,
+           "description": "Number of rooms to book. Default is 1.",
+           "type": "integer"
+          },
+          "room_type": {
+           "description": "Preferred type of room in the hotel, e.g. king size, queen size, deluxe, suite etc.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "location",
+          "room_type",
+          "check_in_date",
+          "no_of_nights"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_390",
+     "dataset": "bfcl",
+     "text": "Convert 150 Euros to Canadian dollars.",
+     "payload": {
+      "tools": [
+       {
+        "name": "currency_conversion.convert",
+        "description": "Convert a value from one currency to another.",
+        "parameters": {
+         "properties": {
+          "amount": {
+           "description": "The amount to be converted.",
+           "type": "integer"
+          },
+          "from_currency": {
+           "description": "The currency to convert from.",
+           "type": "string"
+          },
+          "to_currency": {
+           "description": "The currency to convert to.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "amount",
+          "from_currency",
+          "to_currency"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_394",
+     "dataset": "bfcl",
+     "text": "Get me the travel distance and duration from the Eiffel Tower to the Louvre Museum",
+     "payload": {
+      "tools": [
+       {
+        "name": "maps.get_distance_duration",
+        "description": "Retrieve the travel distance and estimated travel time from one location to another via car",
+        "parameters": {
+         "properties": {
+          "end_location": {
+           "description": "Ending point of the journey",
+           "type": "string"
+          },
+          "start_location": {
+           "description": "Starting point of the journey",
+           "type": "string"
+          },
+          "traffic": {
+           "description": "If true, considers current traffic. Default is false.",
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "start_location",
+          "end_location"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_396",
+     "dataset": "bfcl",
+     "text": "Find a hospital within 5 km radius around Denver, Colorado with pediatrics department.",
+     "payload": {
+      "tools": [
+       {
+        "name": "hospital.locate",
+        "description": "Locate nearby hospitals based on location and radius. Options to include specific departments are available.",
+        "parameters": {
+         "properties": {
+          "department": {
+           "description": "Specific department within the hospital. Default is 'General Medicine'.",
+           "enum": [
+            "General Medicine",
+            "Emergency",
+            "Pediatrics",
+            "Cardiology",
+            "Orthopedics"
+           ],
+           "type": "string"
+          },
+          "location": {
+           "description": "The city and state, e.g. Denver, CO",
+           "type": "string"
+          },
+          "radius": {
+           "description": "The radius within which you want to find the hospital in kms.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "location",
+          "radius"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

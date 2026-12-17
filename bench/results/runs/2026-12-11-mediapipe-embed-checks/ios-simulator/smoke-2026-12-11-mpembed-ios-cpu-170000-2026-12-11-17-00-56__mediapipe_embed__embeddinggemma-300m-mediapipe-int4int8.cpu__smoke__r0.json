@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "smoke-2026-12-11-mpembed-ios-cpu-170000-2026-12-11-17-00-56__mediapipe_embed__embeddinggemma-300m-mediapipe-int4int8.cpu__smoke__r0",
+  "planId": "smoke-2026-12-11-mpembed-ios-cpu-170000-2026-12-11-17-00-56",
+  "adapterId": "mediapipe/embed",
+  "tool": "mediapipe",
+  "toolVersion": "1.2.2",
+  "variant": "native",
+  "family": "embed",
+  "model": {
+    "id": "embeddinggemma-300m-mediapipe-int4int8",
+    "name": "EmbeddingGemma 300M (MediaPipe .task, int4/int8)",
+    "file": "embedding_gemma.task",
+    "sha256": "913b7a1edc7c7c3d1da3979ec1d0648ed9e0a370f181bb59ab177ca4b97707ad",
+    "bytes": 183816181,
+    "quant": "int4/int8",
+    "files": [
+      {
+        "name": "embedding_gemma.task",
+        "sha256": "913b7a1edc7c7c3d1da3979ec1d0648ed9e0a370f181bb59ab177ca4b97707ad",
+        "bytes": 183816181
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "Simulator iOS",
+    "os": "iOS",
+    "osVersion": "27.0",
+    "isSimulator": true,
+    "marketingName": "iPhone 17",
+    "modelId": "arm64",
+    "manufacturer": "Apple",
+    "osBuild": "25G342"
+  },
+  "backend": {
+    "kind": "cpu",
+    "requested": "cpu",
+    "threads": null,
+    "evidence": "config",
+    "detail": "MediaPipe 1.2.2 ios delegate CPU; TextEmbedder, EmbeddingGemma 300M int4/int8 .task (LiteRT)"
+  },
+  "mode": "smoke",
+  "input": {
+    "id": "smoke",
+    "params": {
+      "api": "TextEmbedder.createFromOptions(baseOptions) + embed(text, TextFormatContext) per text",
+      "batch": 3,
+      "apiBatching": false,
+      "task": "semantic-similarity",
+      "role": "query",
+      "l2Normalize": false,
+      "nativePerTextMs": [
+        130.350125,
+        124.560375,
+        122.552375
+      ],
+      "nativePostMs": 0.068458,
+      "jsLoadMs": 89.91833293437958,
+      "timingSources": {
+        "e2eMs": "JS performance.now around adapter.run() (bridge round trip + native file I/O + MediaPipe call + marshalling)",
+        "loadWarmMs": "native monotonic clock around the MediaPipe task constructor (+ prewarm for STT)",
+        "engineMs": "native monotonic clock, sum over the TextEmbedder.embed calls of the batch (one per text)"
+      },
+      "nativeMediapipeVersion": "1.2.2",
+      "nativeAbi": "arm64-simulator"
+    }
+  },
+  "timing": {
+    "e2eMs": 404.21654200553894,
+    "clock": "monotonic-native",
+    "loadWarmMs": 89.598209,
+    "ttftMs": null,
+    "engineMs": 377.462875,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "pass",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+native",
+  "ts": "2026-12-11T16:01:01.627Z",
+  "output": {
+    "dim": 768,
+    "count": 3,
+    "cosine01": 0.8573162478331068,
+    "cosine02": 0.1859885431265888,
+    "head": [
+      -0.06625786423683167,
+      0.07191383838653564,
+      0.053493682295084,
+      -0.012625876814126968,
+      -0.026041220873594284,
+      0.007668001111596823,
+      0.026712125167250633,
+      0.024870220571756363
+    ],
+    "norm0": 1.0000000182589444
+  },
+  "sanityNote": "dim 768, cos(para) 0.857 > cos(unrelated) 0.186"
+}

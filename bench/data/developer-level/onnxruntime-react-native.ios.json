@@ -1,0 +1,328 @@
+{
+  "schemaVersion": "1.0.0",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "platform": "ios",
+  "snapshotDate": "2026-11-20",
+  "assessor": "the benchmark authors during adapter work (AI assisted)",
+  "secondChecker": null,
+  "notes": [
+    "Platform iOS = iPhone 17 (iOS 26.5.2) Release build of variant onnx.",
+    "Native ORT pinned to 1.24.3 by the bench's own plugin; the package itself does not pin it (podspec unversioned onnxruntime-c, Gradle latest.integration). On iOS, react-native-sherpa-onnx in the same binary replaced it with ORT 1.24.2; on Android the two packages cannot share one APK (libonnxruntime.so VERS_1.24.3 vs VERS_1.25.0, B6 a).",
+    "The tool log's install step 4 says `ios: null` in react-native.config.js; that entry was removed in B6 (the current file has only the Android entry)."
+  ],
+  "readiness": {
+    "readyModels": {
+      "value": {
+        "llm": {
+          "count": 0,
+          "observed": []
+        },
+        "vlm": {
+          "count": 0,
+          "observed": []
+        },
+        "stt": {
+          "count": 0,
+          "observed": []
+        },
+        "tts": {
+          "count": 0,
+          "observed": []
+        },
+        "embed": {
+          "count": 0,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": [
+            "yolo26n-640-onnx-fp32 (ultralytics/assets v8.4.0 yolo26n.onnx)",
+            "rfdetr-nano-onnx-fp32 (onnx-community/rfdetr_nano-ONNX @ eae21cee)"
+          ]
+        }
+      },
+      "note": "Bare tensor runner with no own catalogue: count 0 in every family. Developers find ONNX files on Hugging Face (e.g. onnx-community), in the ONNX Model Zoo or as vendor exports (Ultralytics). `observed` = the two ONNX files this bench downloaded and loaded unchanged.",
+      "evidence": [
+        "bench/docs/tools/onnxruntime-react-native.md Manifest",
+        "node_modules/onnxruntime-react-native/README.md",
+        "https://onnxruntime.ai/docs/tutorials/mobile/"
+      ]
+    },
+    "readyModelsCommercial": {
+      "value": {
+        "llm": {
+          "count": 0,
+          "observed": []
+        },
+        "vlm": {
+          "count": 0,
+          "observed": []
+        },
+        "stt": {
+          "count": 0,
+          "observed": []
+        },
+        "tts": {
+          "count": 0,
+          "observed": []
+        },
+        "embed": {
+          "count": 0,
+          "observed": []
+        },
+        "vision": {
+          "count": 0,
+          "observed": [
+            "yolo26n-640-onnx-fp32 (AGPL-3.0)",
+            "rfdetr-nano-onnx-fp32 (Apache-2.0)"
+          ]
+        }
+      },
+      "note": "No catalogue, so count 0. Licences of the observed files from bench/data/models/manifest.json: YOLO26n AGPL-3.0 (counts as commercial with published source under the plan section 3 rule), RF-DETR Nano Apache-2.0.",
+      "evidence": [
+        "bench/data/models/manifest.json (yolo26n-640-onnx-fp32, rfdetr-nano-onnx-fp32)"
+      ]
+    },
+    "bringYourOwnModel": {
+      "value": "generic-format",
+      "note": "Loads any ONNX or ORT-format file by path. The package README and the onnxruntime.ai React Native page describe no export; the ORT mobile tutorial only says models can be converted from PyTorch or TensorFlow and gives no steps on that page. Export is the model vendor's or PyTorch's documentation.",
+      "evidence": [
+        "node_modules/onnxruntime-react-native/README.md",
+        "https://onnxruntime.ai/docs/get-started/with-javascript/react-native.html",
+        "https://onnxruntime.ai/docs/tutorials/mobile/"
+      ]
+    },
+    "conversionEffort": {
+      "value": {
+        "vision": {
+          "referenceModel": "YOLO26n checkpoint trained on own data (.pt)",
+          "possible": true,
+          "toolchain": "Ultralytics `yolo export format=onnx` (torch.onnx)",
+          "steps": 1
+        }
+      },
+      "note": "Executed in C4 for YOLO26n: `yolo export model=yolo26n.pt format=onnx opset=17 imgsz=640` (< 1 s, host detections identical to the opset 20 asset; not run on a phone). The opset 20 export that the bench ran fails on NNAPI (finding 1). RF-DETR Nano: the bench used the onnx-community ONNX file and did not export from PyTorch, so its path was not executed.",
+      "evidence": [
+        "bench/docs/data/C4-log.md (Result, item 5)",
+        "bench/tools/export/README.md (ONNX opset 17)",
+        "bench/docs/tools/onnxruntime-react-native.md finding 1"
+      ]
+    },
+    "featuresOutOfTheBox": {
+      "value": {
+        "streaming": "not-available",
+        "cancellation": "not-available",
+        "structuredOutput": "not-available",
+        "toolCalling": "not-available",
+        "imageInput": "not-available",
+        "sttFile": "not-available",
+        "liveStt": "not-available",
+        "tts": "not-available",
+        "ttsStreaming": "not-available",
+        "embeddings": "not-available",
+        "batchEmbeddings": "not-available",
+        "rag": "not-available",
+        "modelDownload": "not-available",
+        "imageDecoding": "extra-code",
+        "visionTaskApi": "extra-code",
+        "unload": "works"
+      },
+      "note": "Only vision is in this tool's scope here. The API takes tensors: image decoding, letterbox / normalisation and the YOLO / DETR head decode were written by the bench (bench/packages/vision-pre-post, 437 lines). unload = session.release(). No download helper: create() takes a path or bytes. llm, stt, tts and embedding features are outside the tool's families.",
+      "evidence": [
+        "bench/docs/tools/onnxruntime-react-native.md API used",
+        "bench/packages/vision-pre-post/src/",
+        "node_modules/onnxruntime-react-native/lib/backend.ts"
+      ]
+    },
+    "backendsReady": {
+      "value": {
+        "cpu": true,
+        "xnnpack": null,
+        "coreml": true
+      },
+      "note": "listSupportedBackends() on iOS returns [cpu, xnnpack, coreml]. CPU and Core ML EP (ML Program, coreMlFlags 0x010) produced results on the iPhone 17 (D3 3.7: 1004 cpu and 1000 coreml results, 0 errors; EP split from the ORT profiler, evidence library-reported); the Core ML EP takes 4 / 11 partitions and 100 % of kernel time, but the first RF-DETR load compiles for 31.5 s. XNNPACK EP is registered on iOS but was not tried.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/backends-observed.json (onnxruntime-react-native rows)",
+        "bench/docs/tools/onnxruntime-react-native.md findings 3, 6, 11; API used (other)"
+      ]
+    },
+    "installSteps": {
+      "value": {
+        "total": 1,
+        "outsideAppCode": 5
+      },
+      "note": "README install guide is one step (npm install); nothing about pods, Gradle, Expo or execution providers. Edits outside app code (via an own config plugin and react-native.config.js): Podfile pin of onnxruntime-c 1.24.3, Gradle resolutionStrategy pin of onnxruntime-android 1.24.3, Gradle 9 ext.VersionNumber shim, prebuild patch of ios/OnnxruntimeModule.mm for bridgeless RN 0.88 (RCTCxxBridge), explicit Android autolinking entry (legacy unimodule.json). The package's app.plugin.js was not used (hardcodes ../node_modules).",
+      "evidence": [
+        "bench/docs/tools/onnxruntime-react-native.md Install log, blockers 1-4",
+        "bench/apps/rn/plugins/withOnnxruntimeFixes.js",
+        "bench/apps/rn/react-native.config.js",
+        "node_modules/onnxruntime-react-native/README.md"
+      ]
+    },
+    "expoCompatibility": {
+      "value": "needs-prebuild",
+      "note": "Works in an Expo SDK 58 development build only after the bench's own config plugin and autolinking fix. The tarball ships an app.plugin.js that the README does not mention; it only adds Gradle / Podfile lines and its Podfile path does not exist in an npm workspace.",
+      "evidence": [
+        "bench/docs/tools/onnxruntime-react-native.md Install log steps 3-5",
+        "node_modules/onnxruntime-react-native/app.plugin.js"
+      ]
+    },
+    "exampleAppRuns": {
+      "value": "after-fixes",
+      "note": "Package's own example app (https://github.com/microsoft/onnxruntime (404 / asks for credentials on 2026-11-23, as on 2026-11-20); source taken from the Software Heritage archive at v1.24.3 (3a728b75062256951b6e19ce718907cf1a1d4cf0); js/ directory swh:1:dir:aa1edcc9deed176eb52c9977de0ccdd391baad43 fetched as a Software Heritage vault tarball (status done on 2026-11-23), js/react_native/e2e (OnnxruntimeModuleExample, the Detox e2e app; there is no js/react_native/example at this tag); bare React Native 0.73 CLI app (old architecture, Hermes, use_frameworks!, Flipper), npm; built from the js/ tree (js/common packed into the app by npm run bootstrap)), built on 2026-11-23. Checked on iOS simulator iPhone 16 Pro, iOS 18.6 (22G86). On the iOS 27.0 simulator (iPhone 17 Pro) the app aborts at launch plus an unsigned arm64 device build (ok), not on the phone (deviation from the plan: a free Apple team cannot sign a dozen extra apps). Built and launched only after changes. Fixes: (1) Source obtained from the Software Heritage vault instead of git clone (GitHub repository unavailable); (2) npm run bootstrap fails in its pods step: CocoaPods resolves onnxruntime-c 1.30.0 and 'curl: (60) SSL: no alternative certificate subject name matches target host name download.onnxruntime.ai' (the host now serves a *.azureedge.n…; (3) IPHONEOS_DEPLOYMENT_TARGET=15.1 on the xcodebuild command line (Xcode 27 minimum is 15.0); (4) e2e/ios/Podfile post_install: OTHER_LDFLAGS += -Wl,-no_fixup_chains for the RCT-Folly target. With deployment target >= 13.4 the linker uses chained fixups, which bind RCT-Folly's '-U _jump_fcontext / _make_fcontext' undefined sy…; (5) Ran on an iOS 18.6 simulator: on iOS 27.0 the RN 0.73 app (no UIScene lifecycle) aborts with EXC_BREAKPOINT in _UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption. Undocumented steps: (1) Used the exact Detox build command from e2e/.detoxrc.js (xcodebuild ARCHS=arm64 ONLY_ACTIVE_ARCH=NO -workspace ios/OnnxruntimeModuleExample.xcworkspace -scheme OnnxruntimeModuleExample -configuration Debug -sdk iphonesimulator) i…; (2) Metro on port 8093 (npm start -- --port 8093, RCT_METRO_PORT=8093 at build) because the machine was shared. Inference in the example: yes: 'MNIST Test' on the iOS 18.6 simulator -> 'Result: 3' for the bundled digit image (ORT 1.24.3 native, CPU) Library version the example built against: JS: onnxruntime-react-native 1.24.3 and onnxruntime-common 1.24.3 packed from the archived source by npm run bootstrap. Native runtime is NOT pinned by the example: iOS podspec depends on unversioned 'onnxruntime-c' (CocoaPods resolved 1.30.0, whose download… Notes: Contrary to the research guess, RN 0.73 compiled under Xcode 27.2 without fmt/folly source patches; the problems were the deployment target and the resulting dyld binding failure. Without the bench's local copy of the 1.24.3 pod there is currently no public source for the iOS ONNX Runtime binary (download.onnxruntime.ai broken), so a fresh machine could not build this example for iOS at all. Home screen (MNIST Test, Basic Types Test) rendered and stayed up > 30 s. Nothing needs a phone.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/examples/onnxruntime-react-native.json",
+        "bench/docs/data/d4-examples/onnxruntime-react-native.ios.png",
+        "bench/docs/data/D4-examples-research.md"
+      ]
+    },
+    "modelManagement": {
+      "value": "developer-handles-files",
+      "note": "InferenceSession.create takes a file path or a Uint8Array; there is no download, cache or progress API. The bench pre-seeds files.",
+      "evidence": [
+        "node_modules/onnxruntime-react-native/lib/backend.ts (createInferenceSessionHandler)",
+        "bench/docs/tools/onnxruntime-react-native.md Manifest"
+      ]
+    },
+    "buildTimeClean": {
+      "value": 54.1,
+      "note": "Clean Release build of a probe app = the bench app with only onnxruntime-react-native linked (2026-11-20/23; unsigned arm64 Release xcodebuild, empty DerivedData, pod install timed separately; warm global Gradle / CocoaPods caches, prebuilt React Native core). 54.1 s against 52.9 s for the same app with no AI library (2 runs, stdev 1.6 s): the library adds +1.2 s; differences within about 5 s are noise. pod install 19.9 s (base 20.2 s), not included. One build per library.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/onnxruntime-react-native.ios.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md"
+      ]
+    },
+    "appSizeDelta": {
+      "value": 8.353,
+      "note": "Zip of Payload/<App>.app (unsigned IPA equivalent, arm64) of the probe app with only onnxruntime-react-native linked, minus the same app with no AI library (11.63 MB): +8.353 MB. Models are not included (downloaded at runtime). Size repeats to a few bytes.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/onnxruntime-react-native.ios.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md"
+      ]
+    },
+    "platformParity": {
+      "value": {
+        "onlyOnThisPlatform": [
+          "coreml execution provider"
+        ],
+        "missingOnThisPlatform": [
+          "nnapi execution provider",
+          "qnn execution provider (Android build flag)"
+        ]
+      },
+      "note": "Core ML EP is iOS only; NNAPI (and QNN behind the onnxruntimeUseQnn flag) are Android only. CPU and XNNPACK EPs are registered on both. On the bench models the iOS accelerator works (Core ML) while the Android one (NNAPI) fails at load.",
+      "evidence": [
+        "bench/docs/tools/onnxruntime-react-native.md API used (other), findings 1-3",
+        "bench/data/developer-level/_snapshot/backends-observed.json (onnxruntime-react-native rows)"
+      ]
+    },
+    "maintenance": {
+      "value": {
+        "releasesLast12Months": 3,
+        "issuesOpened90d": null,
+        "issuesClosed90d": null,
+        "medianFirstResponseHours": null,
+        "newArchitecture": false,
+        "minOs": "iOS 15.1"
+      },
+      "note": "3 stable npm releases in the 12 months before 2026-11-20 (0 pre-releases, latest 2026-03-05). Issue statistics are null: the microsoft/onnxruntime GitHub repository returned 404 on the snapshot date, so the monorepo filter (react native) could not be applied. newArchitecture false: legacy NativeModules module with a JSI install that casts to RCTCxxBridge and does not build on bridgeless RN 0.88 without a source patch (blocker 4). minOs from the podspec (spec.platforms ios 15.1).",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json (onnxruntime-react-native)",
+        "bench/docs/tools/onnxruntime-react-native.md blocker 4",
+        "node_modules/onnxruntime-react-native/onnxruntime-react-native.podspec"
+      ]
+    },
+    "licenceClarity": {
+      "value": "partly",
+      "note": "package.json declares MIT, but the npm tarball has no LICENSE file (README links to the repository). No default models; the licence of each ONNX file is the developer's to check (YOLO26n AGPL-3.0 in this bench).",
+      "evidence": [
+        "node_modules/onnxruntime-react-native/package.json",
+        "node_modules/onnxruntime-react-native/README.md (License)",
+        "bench/data/models/manifest.json"
+      ]
+    }
+  },
+  "rubric": {
+    "docs": {
+      "score": 1,
+      "note": "README (44 lines) shows only npm install and InferenceSession.create / run, with run() not awaited; nothing on pods, Gradle, Expo or EPs, and the shipped app.plugin.js is undocumented. The onnxruntime.ai React Native page has only install and import. README says model loading from ArrayBuffer is not supported, but lib/backend.ts accepts a Uint8Array. Main API documented through the shared onnxruntime-common typings and JS API docs.",
+      "evidence": [
+        "node_modules/onnxruntime-react-native/README.md",
+        "node_modules/onnxruntime-react-native/lib/backend.ts",
+        "https://onnxruntime.ai/docs/get-started/with-javascript/react-native.html",
+        "bench/docs/tools/onnxruntime-react-native.md Install log"
+      ]
+    },
+    "types": {
+      "score": 1,
+      "note": "Full typings from onnxruntime-common, no `any` found in the session / tensor declarations, but SessionOptions / RunOptions carry `extra?: Record<string, unknown>` and the Core ML options useCPUOnly / enableOnSubgraph / onlyEnableDeviceWithANE are typed as react-native options while the native code reads only coreMlFlags (finding 8).",
+      "evidence": [
+        "node_modules/onnxruntime-common/dist/esm/inference-session.d.ts (lines 160, 300-337, 392)",
+        "node_modules/onnxruntime-react-native/cpp/SessionUtils.cpp (coreml branch)",
+        "bench/docs/tools/onnxruntime-react-native.md finding 8"
+      ]
+    },
+    "errors": {
+      "score": 1,
+      "note": "NNAPI load failures throw with the ORT op-builder message (cause named, no fix); unknown EPs throw 'Unsupported execution provider'. But the Android autolinking failure surfaces as the generic 'Cannot read property install of null', the documented Core ML booleans are silently ignored, CPU fallback per node is silent without the profiler, and the bridgeless incompatibility is a compile error.",
+      "evidence": [
+        "bench/docs/tools/onnxruntime-react-native.md findings 1, 6, 8; blockers 2, 4",
+        "node_modules/onnxruntime-react-native/cpp/SessionUtils.cpp",
+        "node_modules/onnxruntime-react-native/lib/binding.ts"
+      ]
+    },
+    "apiShape": {
+      "score": 2,
+      "note": "Bare tensor runner: InferenceSession.create and session.run return promises and run on native worker threads (AsyncWorker), session.release() frees the session, inputs/outputs metadata are exposed. No hook, which the protocol does not require for a tensor runner. Minor: endProfiling() drops the profile file name.",
+      "evidence": [
+        "node_modules/onnxruntime-react-native/cpp/InferenceSessionHostObject.cpp (LoadModelAsyncWorker, RunAsyncWorker, dispose)",
+        "node_modules/onnxruntime-react-native/lib/backend.ts",
+        "bench/docs/tools/onnxruntime-react-native.md API used, finding 6"
+      ]
+    }
+  },
+  "devTime": {
+    "assistant": null,
+    "priorExperience": null,
+    "features": {
+      "llmChatStreaming": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run in this snapshot (D4 protocol, 4.3).",
+        "blockers": []
+      },
+      "sttFromFile": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run in this snapshot (D4 protocol, 4.3).",
+        "blockers": []
+      },
+      "visionFromPhoto": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass from a fresh template not run in this snapshot (D4 protocol, 4.3).",
+        "blockers": []
+      }
+    }
+  },
+  "evidence": [
+    {
+      "label": "Tool log",
+      "href": "bench/docs/tools/onnxruntime-react-native.md"
+    },
+    {
+      "label": "Package README",
+      "href": "node_modules/onnxruntime-react-native/README.md"
+    },
+    {
+      "label": "ORT React Native docs",
+      "href": "https://onnxruntime.ai/docs/get-started/with-javascript/react-native.html"
+    }
+  ]
+}

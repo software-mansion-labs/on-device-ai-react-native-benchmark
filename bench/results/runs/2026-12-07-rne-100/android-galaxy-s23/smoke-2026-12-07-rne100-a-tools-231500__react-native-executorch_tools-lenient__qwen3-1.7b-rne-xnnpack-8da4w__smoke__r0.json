@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "smoke-2026-12-07-rne100-a-tools-231500__react-native-executorch_tools-lenient__qwen3-1.7b-rne-xnnpack-8da4w__smoke__r0",
+  "planId": "smoke-2026-12-07-rne100-a-tools-231500",
+  "adapterId": "react-native-executorch/tools-lenient",
+  "tool": "react-native-executorch",
+  "toolVersion": "1.0.0",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "qwen3-1.7b-rne-xnnpack-8da4w",
+    "name": "Qwen3 1.7B",
+    "file": "qwen_3_1_7b_xnnpack_8da4w.pte",
+    "sha256": "c2ae1a4ec67602badb0cfd4156177d7c4a619abd73b398a8e6653b041e1a314b",
+    "bytes": 1319364648,
+    "quant": "8da4w",
+    "files": [
+      {
+        "name": "qwen_3_1_7b_xnnpack_8da4w.pte",
+        "sha256": "c2ae1a4ec67602badb0cfd4156177d7c4a619abd73b398a8e6653b041e1a314b",
+        "bytes": 1307933568
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "bytes": 11422654
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "40baaad5ff41e28668add0a761c0e004fc7d79ff4b3c37e83762363f1cabae03",
+        "bytes": 8426
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "xnnpack",
+    "threads": null,
+    "evidence": "config",
+    "detail": "pte exported for xnnpack; linked backends: [XnnpackBackend, VulkanBackend, QnnBackend]"
+  },
+  "mode": "smoke",
+  "input": {
+    "id": "smoke",
+    "params": {
+      "temperature": 0,
+      "topK": 1,
+      "enableThinking": false,
+      "maxNewTokens": 256,
+      "freshSessionPerRun": true,
+      "maxToolTurns": 3,
+      "tools": [
+        "get_weather"
+      ],
+      "parser": "adapter: tolerant Qwen parser (call object with or without <tool_call> tags, trailing text ignored) + QWEN_TOOL_STOP_REGEX of the RNE example app",
+      "stopRegex": "/(?:<\\/tool_call>|<\\|im_end\\|>)/",
+      "statsSummedOverSteps": 2,
+      "thinking": "off:api",
+      "thinkingDetail": "RNE generationConfig enableThinking: false (chat template)",
+      "thinkStrip": {
+        "blocks": 0,
+        "emptyBlocks": 0,
+        "chars": 0,
+        "inTokensOut": false
+      },
+      "ttftBasis": "stream",
+      "ttftNote": "first token of the first turn",
+      "perStep": [
+        {
+          "prefillMs": 1410,
+          "prefillTokens": 201,
+          "decodeMs": 938,
+          "outTokens": 26
+        },
+        {
+          "prefillMs": 566,
+          "prefillTokens": 66,
+          "decodeMs": 630,
+          "outTokens": 15
+        }
+      ]
+    }
+  },
+  "timing": {
+    "e2eMs": 4451.06656101346,
+    "clock": "performance.now",
+    "loadWarmMs": 5948.654113024473,
+    "ttftMs": 1487.3886450231075,
+    "engineMs": 3544,
+    "prefillMs": 1976,
+    "decodeMs": 1568,
+    "firstAudioMs": null
+  },
+  "sanity": "pass",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-07T23:07:12.040Z",
+  "tokens": {
+    "in": 267,
+    "out": 41,
+    "source": "library"
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "get_weather",
+        "arguments": {
+          "city": "Paris",
+          "unit": "celsius"
+        },
+        "result": {
+          "temperature": 18,
+          "unit": "celsius",
+          "condition": "cloudy",
+          "city": "Paris"
+        }
+      }
+    ],
+    "text": "The current weather in Paris is 18°C, with cloudy conditions.",
+    "finishReason": "stop",
+    "toolTurns": 2,
+    "rawSteps": [
+      "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Paris\", \"unit\": \"celsius\"}}\n</tool_call>",
+      "The current weather in Paris is 18°C, with cloudy conditions."
+    ],
+    "parseErrors": []
+  },
+  "sanityNote": "call={\"city\":\"Paris\",\"unit\":\"celsius\"}; answer mentions 18: true; text: The current weather in Paris is 18°C, with cloudy conditions"
+}

@@ -1,0 +1,69 @@
+{
+  "_comment": "C7 host driver targets (bench/tools/driver/README.md). The serial / udid values of real devices are placeholders: put yours in devices.local.json next to this file (same structure, only the keys you override; not in git). resultsDir = folder name under bench/results/<smoke|runs/...>. marketingName = human device name for the report (C6 f; Android has no marketing-name API: results carry phone.model = Build.MODEL, listed here as phoneModel for the lookup). Per-variant overrides: appId (bundle id / package), metroEnv (env of the Metro that serves a debug build; must match the build-time BENCH_EXCLUDE), exclude (npm packages missing from that binary; their adapters are skipped).",
+  "targets": {
+    "galaxy-s23": {
+      "platform": "android",
+      "kind": "device",
+      "serial": "GALAXY_S23_SERIAL",
+      "resultsDir": "android-galaxy-s23",
+      "marketingName": "Galaxy S23",
+      "phoneModel": "SM-S911B",
+      "variants": {
+        "onnx": { "metroEnv": { "BENCH_EXCLUDE": "onnxruntime-react-native" }, "exclude": ["onnxruntime-react-native"], "_comment": "Android onnx = two APKs with the same package id that swap with install -r (models stay in the external dir): the sherpa build (BENCH_EXCLUDE=onnxruntime-react-native, installed 2026-11-10 to 2026-11-20) and the ORT-RN + fast-tflite build (BENCH_EXCLUDE=react-native-sherpa-onnx, installed since 2026-11-20 for D3 3.7 vision). Set exclude to the build that is installed (sherpa build since 2026-12-02, for the cool TTS reruns)." }
+      }
+    },
+    "galaxy-a16": {
+      "platform": "android",
+      "kind": "device",
+      "serial": "GALAXY_A16_SERIAL",
+      "resultsDir": "android-galaxy-a16",
+      "marketingName": "Galaxy A16",
+      "phoneModel": "SM-A165F",
+      "_comment": "Added 2026-12-15 for a cross-device check of Reverb on Vulkan (MediaTek Helio G99, Mali-G57 MC2, 4 GB RAM). Not a benchmark phone."
+    },
+    "iphone-17": {
+      "platform": "ios",
+      "kind": "device",
+      "udid": "IPHONE_17_UDID",
+      "resultsDir": "ios-iphone-17",
+      "marketingName": "iPhone 17",
+      "variants": {
+        "onnx": { "metroEnv": { "BENCH_EXCLUDE": "onnxruntime-react-native" }, "exclude": ["onnxruntime-react-native"], "_comment": "iOS onnx since 2026-12-02 = build 1202s without onnxruntime-react-native (its pod onnxruntime-c cannot be downloaded: download.onnxruntime.ai serves a certificate for *.azureedge.net); sherpa-onnx and fast-tflite are linked." }
+      }
+    },
+    "ios-simulator": {
+      "platform": "ios",
+      "kind": "simulator",
+      "udid": "IOS_SIMULATOR_UDID",
+      "resultsDir": "ios-simulator",
+      "marketingName": "iPhone 17 Simulator"
+    },
+    "android-emulator": {
+      "platform": "android",
+      "kind": "emulator",
+      "serial": "emulator-5554",
+      "resultsDir": "android-emulator",
+      "marketingName": "Android Emulator (arm64)",
+      "phoneModel": "sdk_gphone64_arm64",
+      "variants": {
+        "onnx": { "metroEnv": { "BENCH_EXCLUDE": "react-native-sherpa-onnx" }, "exclude": ["react-native-sherpa-onnx"] }
+      }
+    }
+  },
+  "thermal": {
+    "enabled": false,
+    "_comment": "Gate off since 2026-11-12 (no thermal drift in the D1 pilot, waits of 5-8 min per plan on the S23). Readings are still logged; --gate turns it on for one run.",
+    "androidMaxBatteryC": 35.0,
+    "androidMaxStatus": 1,
+    "iosMaxState": "fair",
+    "iosCoolDownS": 180,
+    "pollS": 15,
+    "maxWaitS": 900
+  },
+  "metro": {
+    "ports": { "main": 8081, "onnx": 8082, "native": 8083, "ra": 8084 },
+    "nodeBin": "~/.nvm/versions/node/v22.23.2/bin",
+    "startTimeoutS": 120
+  },
+  "androidSdk": "~/Library/Android/sdk"
+}

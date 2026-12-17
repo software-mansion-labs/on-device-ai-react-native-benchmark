@@ -1,0 +1,91 @@
+{
+  "tool": "@react-native-ai/apple",
+  "pinnedVersion": "0.12.0",
+  "repo": "https://github.com/callstackincubator/ai",
+  "ref": "v0.12.0 (f3e484f27ac7539b18a2ca9282aed20cd771fe36)",
+  "examplePath": "apps/expo-example (shared with @react-native-ai/llama)",
+  "date": "2026-12-08",
+  "machine": "macOS 26.7.3 (25G342); Xcode 26.2 (17C52) at /Applications/Xcode-26.2.app selected with DEVELOPER_DIR, iOS SDK 26.2 (23C53), iOS 26.3.1 simulator runtime installed as platform component; CocoaPods 1.17.0; Node 22.23.2; bun 1.2.19 (packageManager pin; release binary downloaded into the work directory, the copy in /tmp/d4-toolchain was gone)",
+  "ios": {
+    "value": "after-fixes",
+    "valueCaveat": "No source or build-setting change is needed under Xcode 26.2. The value stays after-fixes only because of steps that are not Xcode-related (bun install exits 1 and is continued; stale MLC step skipped) and because the documented `bun run ios` did not get to the build on this Mac (Simulator.app not found by Expo CLI), so plain xcodebuild + manual install was used.",
+    "simulatorBuild": "ok (unmodified project, standard scheme build, Debug as in the earlier run, destination id=iOS 18.6 simulator; binary: arm64, platform IOSSIMULATOR, sdk 26.2, minos 15.1, DTXcode 2620; log uses only iPhoneSimulator26.2.sdk)",
+    "deviceBuildUnsigned": "ok (unmodified project, standard scheme build, Debug, -sdk iphoneos, generic/platform=iOS, CODE_SIGNING_ALLOWED=NO; binary: arm64, platform IOS, sdk 26.2, minos 15.1; log uses only iPhoneOS26.2.sdk)",
+    "launchedOn": {
+      "iOS 18.6": {
+        "launched": true,
+        "note": "iPhone 16 Pro 18.6 D4-D (8780D7D9-3343-4874-9296-4943E8E01BDA): Chat screen rendered (provider picker Apple Foundation Model / Llama SmolLM3-3B / Llama Qwen2.5-3B, tabs Chat / Playground / Transcribe / Speech, 'Provider is not available on this device') about 10 s after launch, JS from Metro on 8096."
+      },
+      "iOS 27.0": {
+        "launched": true,
+        "note": "iPhone 17 Pro D4-D (CC6D4B06-F0BA-485E-BC2E-3804B800C108): same .app, no crash at launch; the Chat screen rendered. Caveat: the first launch after install stayed on a white screen with the dev banner 'Downloading 100%' for about 5 minutes (process alive and idle in the run loop per `sample`, Metro had served the bundle, accessibility tree unreadable); after restart-app the Chat screen appeared within seconds, and again on a second restart. Cause of the stuck first launch not determined (dev-mode bundle load, Debug build only)."
+      }
+    },
+    "fixes": [
+      "bun install exits 1: prepare script of the unused workspace package @react-native-ai/dev-tools-plugin fails ('Cannot find module ajv/dist/core'); continued with the installed tree (not Xcode-related)"
+    ],
+    "undocumentedSteps": [
+      "Skipped the documented (stale) MLC runtime build",
+      "bun run ios (expo run:ios) fails after prebuild + pod install with \"Can't determine id of Simulator app\" also with DEVELOPER_DIR=Xcode 26.2 on this Mac (LaunchServices knows no Simulator.app); built with xcodebuild and installed the .app on the simulators (argent reinstall-app)",
+      "Metro on port 8096 (shared machine); bundler location set with `defaults write com.callstack.ai.example RCT_jsLocation localhost:8096` in each simulator"
+    ],
+    "environmentWorkarounds": [],
+    "blocker": null,
+    "inferenceTried": "no generation possible, as before: the Chat tab with 'Apple Foundation Model' selected shows 'Provider is not available on this device' on iOS 18.6 and also on the iOS 27.0 simulator (which this build can now launch on). Transcribe / Speech tabs not tried.",
+    "screenshot": "bench/docs/data/d4-examples/react-native-ai.ios.xcode26.png (iOS 18.6 simulator; one app for @react-native-ai/apple and @react-native-ai/llama)",
+    "commands": [
+      "export DEVELOPER_DIR=/Applications/Xcode-26.2.app/Contents/Developer; PATH with Node 22.23.2 and bun 1.2.19; BUN_INSTALL_CACHE_DIR and CP_HOME_DIR inside the work directory (all commands below)",
+      "git clone --depth 1 --branch v0.12.0 https://github.com/callstackincubator/ai repo",
+      "bun install   (root; exit 1 in the dev-tools-plugin prepare script)",
+      "cd apps/expo-example && CI=1 bun run ios --device 8780D7D9-3343-4874-9296-4943E8E01BDA --port 8096   (prebuild + pod install ok, 94 pods; then CommandError: Can't determine id of Simulator app; exit 1)",
+      "cd ios && xcodebuild -workspace reactnativeaiexample.xcworkspace -scheme reactnativeaiexample -configuration Debug -sdk iphonesimulator -destination id=8780D7D9-3343-4874-9296-4943E8E01BDA -derivedDataPath <work>/dd/sim RCT_METRO_PORT=8096 build   -> BUILD SUCCEEDED, first attempt, no fixes",
+      "CI=1 bun run start --port 8096",
+      "argent reinstall-app + launch-app com.callstack.ai.example on the iOS 18.6 simulator -> red box 'No script URL provided'; xcrun simctl spawn <sim> defaults write com.callstack.ai.example RCT_jsLocation localhost:8096; argent restart-app -> Chat screen",
+      "same .app on the iOS 27.0 simulator (reinstall-app, defaults write, launch-app; restart-app twice) -> Chat screen",
+      "xcodebuild -workspace reactnativeaiexample.xcworkspace -scheme reactnativeaiexample -configuration Debug -sdk iphoneos -destination generic/platform=iOS -derivedDataPath <work>/dd/dev CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build   -> BUILD SUCCEEDED, first attempt, no fixes"
+    ],
+    "notes": "One build for both tools (bundle id com.callstack.ai.example); this file differs from the other @react-native-ai file only in the tool-specific fields. Debug configuration with Metro, as in the earlier run (the example has no documented Release path). The scheme build was accepted for simulator and device destinations (iOS 26 platform component present), so no per-target workaround. Expo still warns react-native 0.81.4 (expected 0.81.5) and react-native-worklets 0.6.1 (expected 0.5.1). Not checked: signed phone build, any generation / transcription / speech, Release configuration, Android. Logs kept in /tmp/d4-x26/react-native-ai/logs/."
+  },
+  "comparedWithXcode27": [
+    {
+      "earlierFix": "bun install exits 1: prepare script of the unused workspace package @react-native-ai/dev-tools-plugin fails ('Cannot find module ajv/dist/core'); continued with the installed tree",
+      "stillNeeded": true,
+      "evidence": "observed again, unrelated to Xcode: `bun install` (bun 1.2.19, private cache) exits 1 with \"Error: Cannot find module 'ajv/dist/core'\" / 'error: prepare script from \"@react-native-ai/dev-tools-plugin\" exited with 1'; node_modules was complete enough, continued with the installed tree."
+    },
+    {
+      "earlierFix": "IPHONEOS_DEPLOYMENT_TARGET=15.1 on the xcodebuild command line (Xcode 27 rejects pods targeting 9.0/11.0)",
+      "stillNeeded": false,
+      "evidence": "built without it: the unmodified project built for the simulator and for the device with no IPHONEOS_DEPLOYMENT_TARGET override. Xcode 26.2 only warns ('The iOS Simulator deployment target IPHONEOS_DEPLOYMENT_TARGET is set to 9.0 / 11.0, but the range of supported deployment target versions is 12.0 to 26.2.99', SDWebImage and react-native-blob-util resource-bundle targets) and continues."
+    },
+    {
+      "earlierFix": "node_modules/react-native-audio-api (0.7.2) Constants.h: added #include <cstddef> ('unknown type name size_t' with Xcode 27)",
+      "stillNeeded": false,
+      "evidence": "built without it: node_modules/react-native-audio-api 0.7.2 Constants.h compiled unmodified with the Xcode 26.2 clang / libc++ (no 'unknown type name size_t'), simulator and device."
+    },
+    {
+      "earlierFix": "Ran on an iOS 18.6 simulator: on iOS 27.0 the app aborts at launch (EXC_BREAKPOINT in _UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption, Expo 54 AppDelegate has no UIScene lifecycle)",
+      "stillNeeded": false,
+      "evidence": "launched without restriction: the same Debug .app, built with Xcode 26.2 against the iOS 26.2 SDK and without a UIApplicationSceneManifest, rendered the Chat screen on iOS 18.6 and on iOS 27.0; no EXC_BREAKPOINT in _UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption. So the abort comes from linking against the iOS 27 SDK, not from the iOS 27.0 runtime alone (observed on the 27.0 simulator; inferred for iOS 27 phones)."
+    },
+    {
+      "earlierFix": "(undocumented step) Skipped the documented (stale) MLC runtime build",
+      "stillNeeded": true,
+      "evidence": "unchanged and unrelated to Xcode: the README still asks for the MLC runtime build, the example at v0.12.0 has no MLC dependency; skipped again."
+    },
+    {
+      "earlierFix": "(undocumented step) bun run ios (expo run:ios) fails after prebuild + pod install with 'Can't determine id of Simulator app' (Xcode 27); built with xcodebuild and installed with xcrun simctl install",
+      "stillNeeded": true,
+      "evidence": "observed again, but the cause on this Mac is not proven to be Xcode 26.2 itself: `CI=1 bun run ios --device <18.6 sim> --port 8096` with DEVELOPER_DIR=Xcode 26.2 ran prebuild and pod install (94 pods), then failed with the same \"CommandError: Can't determine id of Simulator app; the Simulator is most likely not installed on this machine\". Xcode 26.2 does contain Contents/Developer/Applications/Simulator.app (bundle id com.apple.iphonesimulator), but `osascript -e 'id of app \"Simulator\"'` (what Expo CLI runs) returns error -1728 on this Mac, i.e. LaunchServices does not know any Simulator.app (Xcode 26.2 sits next to Xcode 27.2 and is only used through DEVELOPER_DIR). Inference: on a Mac where Xcode 26.2 is the normally installed, once-opened Xcode the command would get past this point; not verified, because registering the app would change the shared machine. Fallback as before: xcodebuild -workspace ... -scheme ... and install on the simulator."
+    },
+    {
+      "earlierFix": "(undocumented step) Metro on port 8092 (shared machine); bundler location set with defaults write com.callstack.ai.example RCT_jsLocation localhost:8092 in the simulator",
+      "stillNeeded": true,
+      "evidence": "observed again, unrelated to Xcode (shared-machine port): with Metro on 8096 the app showed the red box 'No script URL provided ... unsanitizedScriptURLString = (null)' (RCT_METRO_PORT=8096 in the environment and on the xcodebuild line did not reach the bundle URL); after `xcrun simctl spawn <sim> defaults write com.callstack.ai.example RCT_jsLocation localhost:8096` it loaded the bundle. Not needed when Metro can use the default port 8081."
+    }
+  ],
+  "newIssues": [
+    "Observed once, cause unknown: first launch of the Debug build on the iOS 27.0 simulator stayed white under the 'Downloading 100%' dev banner for about 5 minutes without crashing; restart-app fixed it (two restarts, both rendered). Not seen on iOS 18.6. Could be a dev-bundle / simulator-load effect rather than a package problem.",
+    "Machine, not package: Expo CLI's Simulator.app lookup fails with Xcode 26.2 used through DEVELOPER_DIR on this Mac, so the documented `bun run ios` could not be verified end to end under Xcode 26.2.",
+    "No compile, link or launch error under Xcode 26.2; only deployment-target warnings for SDWebImage (9.0) and react-native-blob-util (11.0) resource bundles."
+  ]
+}

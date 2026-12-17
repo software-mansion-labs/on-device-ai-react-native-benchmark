@@ -1,0 +1,1173 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.qnn__coco_107851__r0",
+  "planId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "qnn",
+    "requested": "qnn",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"qnn\",\"backendType\":\"htp\",\"enableFp16Precision\":true}, cpu]; registered EPs [cpu, xnnpack, qnn]; intraOpNumThreads 4; ORT profiler (probe run 82 ms): QNNExecutionProvider 3 kernels 93% time, CPUExecutionProvider 18 kernels 7% time; CPU ops: Mulx6 Reshapex2 Divx2 Addx2 Subx2 Gatherx2 Unsqueezex1 Splitx1"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:107851",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "qnn",
+          "backendType": "htp",
+          "enableFp16Precision": true
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "QNNExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "QNNExecutionProvider": 3,
+          "CPUExecutionProvider": 18
+        },
+        "kernelUs": {
+          "QNNExecutionProvider": 73817,
+          "CPUExecutionProvider": 5651
+        },
+        "cpuOps": {
+          "Unsqueeze": 1,
+          "Split": 1,
+          "Reshape": 2,
+          "Div": 2,
+          "Mul": 6,
+          "Add": 2,
+          "Sub": 2,
+          "Gather": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "qnn",
+            "backendType": "htp",
+            "enableFp16Precision": true
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 640,
+      "inputH": 480,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 339,
+      "preprocessMs": 32,
+      "sessionRunMs": 78,
+      "postprocessMs": 54
+    }
+  },
+  "timing": {
+    "e2eMs": 163.7391670010984,
+    "clock": "performance.now",
+    "loadColdMs": 5996.1023419983685,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-24T14:26:23.788Z",
+  "memory": {
+    "baselineMb": 107.0908203125,
+    "loadedMb": 578.984375,
+    "peakMb": 759.8857421875,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1055.2373046875,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "person",
+        "score": 0.7827,
+        "box": [
+          0.4993,
+          0.4948,
+          0.6247,
+          0.684
+        ]
+      },
+      {
+        "label": "elephant",
+        "score": 0.7647,
+        "box": [
+          0.4692,
+          0.6436,
+          0.6324,
+          0.9639
+        ]
+      },
+      {
+        "label": "elephant",
+        "score": 0.693,
+        "box": [
+          0.0083,
+          0.5195,
+          0.0943,
+          0.6338
+        ]
+      },
+      {
+        "label": "elephant",
+        "score": 0.5389,
+        "box": [
+          0.6169,
+          0.5696,
+          0.678,
+          0.8035
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.527,
+        "box": [
+          0.0192,
+          0.4751,
+          0.0632,
+          0.5561
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.5266,
+        "box": [
+          0.3284,
+          0.5173,
+          0.3991,
+          0.596
+        ]
+      },
+      {
+        "label": "elephant",
+        "score": 0.515,
+        "box": [
+          0.3284,
+          0.5173,
+          0.3991,
+          0.596
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.4681,
+        "box": [
+          0.0515,
+          0.4771,
+          0.0927,
+          0.558
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.4671,
+        "box": [
+          0.6493,
+          0.5236,
+          0.6915,
+          0.6375
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.3805,
+        "box": [
+          0.6169,
+          0.5696,
+          0.678,
+          0.8035
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.3473,
+        "box": [
+          0.0577,
+          0.471,
+          0.087,
+          0.5202
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.3248,
+        "box": [
+          0.3416,
+          0.484,
+          0.3664,
+          0.5199
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.3099,
+        "box": [
+          0.0083,
+          0.5195,
+          0.0943,
+          0.6338
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.301,
+        "box": [
+          0.6274,
+          0.5065,
+          0.6539,
+          0.5531
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2955,
+        "box": [
+          0.3365,
+          0.484,
+          0.3568,
+          0.5219
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2814,
+        "box": [
+          0.5977,
+          0.505,
+          0.6367,
+          0.581
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2763,
+        "box": [
+          0.6547,
+          0.5228,
+          0.6803,
+          0.5709
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2732,
+        "box": [
+          0.5927,
+          0.5023,
+          0.6231,
+          0.5563
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2725,
+        "box": [
+          0.4977,
+          0.5161,
+          0.5345,
+          0.6304
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2651,
+        "box": [
+          0.6148,
+          0.5489,
+          0.6752,
+          0.6494
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2583,
+        "box": [
+          0.508,
+          0.5148,
+          0.532,
+          0.5692
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2565,
+        "box": [
+          0.3675,
+          0.4931,
+          0.3874,
+          0.5294
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.2559,
+        "box": [
+          0.6148,
+          0.5489,
+          0.6752,
+          0.6494
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2502,
+        "box": [
+          0.6422,
+          0.5453,
+          0.6869,
+          0.6422
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2462,
+        "box": [
+          0.6234,
+          0.5228,
+          0.6812,
+          0.6403
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2404,
+        "box": [
+          0.354,
+          0.4851,
+          0.3775,
+          0.5217
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2372,
+        "box": [
+          0.6262,
+          0.5059,
+          0.6511,
+          0.5488
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2321,
+        "box": [
+          0.037,
+          0.4732,
+          0.068,
+          0.5253
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.227,
+        "box": [
+          0.5012,
+          0.4941,
+          0.618,
+          0.6661
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2241,
+        "box": [
+          0.561,
+          0.4975,
+          0.6011,
+          0.5602
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2193,
+        "box": [
+          0.6135,
+          0.5062,
+          0.6375,
+          0.5494
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2173,
+        "box": [
+          0.6013,
+          0.5051,
+          0.6496,
+          0.6463
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2165,
+        "box": [
+          0.6135,
+          0.4972,
+          0.6385,
+          0.534
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.214,
+        "box": [
+          0.6151,
+          0.5146,
+          0.6485,
+          0.5693
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2122,
+        "box": [
+          0.4983,
+          0.5015,
+          0.5798,
+          0.6597
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2048,
+        "box": [
+          0.6454,
+          0.5201,
+          0.6719,
+          0.5688
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2045,
+        "box": [
+          0.0575,
+          0.4722,
+          0.0839,
+          0.5136
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1992,
+        "box": [
+          0.4034,
+          0.4929,
+          0.4501,
+          0.5745
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1903,
+        "box": [
+          0.5646,
+          0.4874,
+          0.5946,
+          0.5321
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1865,
+        "box": [
+          0.6422,
+          0.5453,
+          0.6869,
+          0.6422
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1857,
+        "box": [
+          0.3644,
+          0.4905,
+          0.3832,
+          0.5203
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1848,
+        "box": [
+          0.5296,
+          0.5079,
+          0.5563,
+          0.5478
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1811,
+        "box": [
+          0.3475,
+          0.4855,
+          0.3668,
+          0.5174
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1795,
+        "box": [
+          0.6029,
+          0.5061,
+          0.6256,
+          0.5456
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1778,
+        "box": [
+          0.4461,
+          0.4954,
+          0.4914,
+          0.5769
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1758,
+        "box": [
+          0.641,
+          0.5173,
+          0.6627,
+          0.5578
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.169,
+        "box": [
+          0.355,
+          0.486,
+          0.3696,
+          0.5135
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1687,
+        "box": [
+          0.6076,
+          0.4876,
+          0.6316,
+          0.5261
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1659,
+        "box": [
+          0.3307,
+          0.4826,
+          0.3539,
+          0.5516
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1578,
+        "box": [
+          0.0312,
+          0.4738,
+          0.0847,
+          0.5282
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1558,
+        "box": [
+          0.6107,
+          0.5663,
+          0.654,
+          0.6476
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1555,
+        "box": [
+          0.5853,
+          0.5004,
+          0.6061,
+          0.5328
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1477,
+        "box": [
+          0.5599,
+          0.4979,
+          0.613,
+          0.5939
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1462,
+        "box": [
+          0.5756,
+          0.499,
+          0.5983,
+          0.5352
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1444,
+        "box": [
+          0.0464,
+          0.4741,
+          0.0653,
+          0.501
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.144,
+        "box": [
+          0.5988,
+          0.4895,
+          0.6229,
+          0.5232
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1437,
+        "box": [
+          0.6693,
+          0.5331,
+          0.693,
+          0.5802
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1432,
+        "box": [
+          0.6359,
+          0.5291,
+          0.6698,
+          0.5832
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1432,
+        "box": [
+          0.5268,
+          0.514,
+          0.5475,
+          0.5505
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1427,
+        "box": [
+          0.6609,
+          0.5579,
+          0.6907,
+          0.6365
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1416,
+        "box": [
+          0.5039,
+          0.5398,
+          0.5293,
+          0.59
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1403,
+        "box": [
+          0.6175,
+          0.5234,
+          0.6462,
+          0.5636
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1378,
+        "box": [
+          0.3348,
+          0.4837,
+          0.3517,
+          0.5182
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.137,
+        "box": [
+          0.5976,
+          0.5094,
+          0.6182,
+          0.5463
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1334,
+        "box": [
+          0.5087,
+          0.5179,
+          0.5285,
+          0.5641
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1317,
+        "box": [
+          0.0395,
+          0.4756,
+          0.0611,
+          0.5093
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1311,
+        "box": [
+          0.6461,
+          0.526,
+          0.6703,
+          0.5737
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1294,
+        "box": [
+          0.4692,
+          0.6436,
+          0.6324,
+          0.9639
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1294,
+        "box": [
+          0.3652,
+          0.4874,
+          0.3814,
+          0.5155
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1256,
+        "box": [
+          0.0082,
+          0.4751,
+          0.0342,
+          0.5493
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1235,
+        "box": [
+          0.3894,
+          0.5125,
+          0.427,
+          0.5832
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1226,
+        "box": [
+          0.6234,
+          0.5088,
+          0.6403,
+          0.5341
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1224,
+        "box": [
+          0.5671,
+          0.4708,
+          0.598,
+          0.5195
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1223,
+        "box": [
+          0.3471,
+          0.485,
+          0.3609,
+          0.5077
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1207,
+        "box": [
+          0.0569,
+          0.5007,
+          0.0934,
+          0.5588
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1205,
+        "box": [
+          0.3551,
+          0.4852,
+          0.368,
+          0.5089
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1194,
+        "box": [
+          0.023,
+          0.4751,
+          0.0472,
+          0.5074
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1192,
+        "box": [
+          0.5362,
+          0.4994,
+          0.5869,
+          0.5739
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1174,
+        "box": [
+          0.0095,
+          0.4916,
+          0.0878,
+          0.6178
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.117,
+        "box": [
+          0.3375,
+          0.5085,
+          0.3808,
+          0.5453
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1168,
+        "box": [
+          0.4115,
+          0.4464,
+          0.463,
+          0.5712
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1168,
+        "box": [
+          0.5366,
+          0.508,
+          0.566,
+          0.5682
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1156,
+        "box": [
+          0.3367,
+          0.4856,
+          0.3513,
+          0.512
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1148,
+        "box": [
+          0.6733,
+          0.5423,
+          0.6977,
+          0.5925
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1148,
+        "box": [
+          0.5918,
+          0.5112,
+          0.6113,
+          0.5484
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1142,
+        "box": [
+          0.6541,
+          0.5341,
+          0.6886,
+          0.5909
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1132,
+        "box": [
+          0.4641,
+          0.4989,
+          0.5071,
+          0.5793
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1105,
+        "box": [
+          0.4383,
+          0.4384,
+          0.4762,
+          0.5675
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1101,
+        "box": [
+          0.5362,
+          0.4992,
+          0.5615,
+          0.5457
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1099,
+        "box": [
+          0.6107,
+          0.5663,
+          0.654,
+          0.6476
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1093,
+        "box": [
+          0.6215,
+          0.5336,
+          0.6539,
+          0.5729
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1093,
+        "box": [
+          0.5281,
+          0.5135,
+          0.548,
+          0.5558
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.108,
+        "box": [
+          0.6664,
+          0.5262,
+          0.6861,
+          0.5626
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1071,
+        "box": [
+          0.6453,
+          0.5171,
+          0.6594,
+          0.5434
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1056,
+        "box": [
+          0.0192,
+          0.4751,
+          0.0632,
+          0.5561
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1054,
+        "box": [
+          0.3806,
+          0.4963,
+          0.3948,
+          0.5222
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1054,
+        "box": [
+          0.6195,
+          0.5292,
+          0.6422,
+          0.5636
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1052,
+        "box": [
+          0.5981,
+          0.5077,
+          0.6158,
+          0.5362
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1041,
+        "box": [
+          0.3519,
+          0.4906,
+          0.3863,
+          0.5484
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1039,
+        "box": [
+          0.6609,
+          0.5579,
+          0.6907,
+          0.6365
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 81
+  }
+}

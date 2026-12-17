@@ -1,0 +1,1188 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-20-d3-vision-ios-ort-rfdetr-cpu-112633__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.cpu__coco_378244__r0",
+  "planId": "measure-2026-11-20-d3-vision-ios-ort-rfdetr-cpu-112633",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "cpu",
+    "requested": "cpu",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.2); requested [cpu]; registered EPs [cpu, xnnpack, coreml]; intraOpNumThreads 4; ORT profiler (probe run 177 ms): CPUExecutionProvider 775 kernels 100% time; CPU ops: Reshapex238 Gemmx102 Transposex76 Addx51 Mulx51 LayerNormalizationx29 ReduceMeanx18 Slicex17 Softmaxx16 Unsqueezex16 Divx15 FusedMatMulx14"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:378244",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 775
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 174419
+        },
+        "cpuOps": {
+          "Conv": 9,
+          "Reshape": 238,
+          "Transpose": 76,
+          "Concat": 13,
+          "Add": 51,
+          "Split": 7,
+          "Tile": 2,
+          "LayerNormalization": 29,
+          "Gemm": 102,
+          "FusedMatMul": 14,
+          "Softmax": 16,
+          "MatMul": 14,
+          "Mul": 51,
+          "Gelu": 12,
+          "SkipLayerNormalization": 7,
+          "Slice": 17,
+          "ReduceMean": 18,
+          "Sub": 11,
+          "Pow": 9,
+          "Sqrt": 9,
+          "Div": 15,
+          "QuickGelu": 8,
+          "Where": 1,
+          "Relu": 7,
+          "Exp": 2,
+          "ReduceMax": 1,
+          "TopK": 1,
+          "Unsqueeze": 16,
+          "GatherElements": 1,
+          "Squeeze": 4,
+          "Cos": 4,
+          "Sin": 4,
+          "Gather": 2,
+          "GridSample": 2,
+          "ReduceSum": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 427,
+      "inputH": 640,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 262,
+      "preprocessMs": 29,
+      "sessionRunMs": 179,
+      "postprocessMs": 13
+    }
+  },
+  "timing": {
+    "e2eMs": 221.15179097652435,
+    "clock": "performance.now",
+    "loadColdMs": 163.6498339176178,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-20T11:06:33.166Z",
+  "memory": {
+    "baselineMb": 25.578933715820312,
+    "loadedMb": 159.14157104492188,
+    "peakMb": 525.4858245849609,
+    "metric": "phys_footprint",
+    "peakSamples": 3,
+    "disposedMb": 531.8297348022461,
+    "disposeWaitMs": 0
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "person",
+        "score": 0.8961,
+        "box": [
+          0.3186,
+          0.4049,
+          0.5885,
+          0.6042
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.5105,
+        "box": [
+          0.4089,
+          0.6244,
+          0.6092,
+          0.6556
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.3398,
+        "box": [
+          0.5038,
+          0.638,
+          0.6098,
+          0.6562
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.324,
+        "box": [
+          0.404,
+          0.537,
+          0.499,
+          0.6208
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.244,
+        "box": [
+          0.4016,
+          0.5371,
+          0.5004,
+          0.6378
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.17,
+        "box": [
+          0.3377,
+          0.5275,
+          0.4998,
+          0.625
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.1449,
+        "box": [
+          0.3301,
+          0.5257,
+          0.6114,
+          0.6563
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.1266,
+        "box": [
+          0.4039,
+          0.6128,
+          0.4661,
+          0.6352
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.1255,
+        "box": [
+          0.2865,
+          0.6255,
+          0.6098,
+          0.6561
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.1207,
+        "box": [
+          0.4514,
+          0.5398,
+          0.6043,
+          0.655
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.1194,
+        "box": [
+          0.3949,
+          0.5734,
+          0.6093,
+          0.6569
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.1136,
+        "box": [
+          0.3887,
+          0.5315,
+          0.6062,
+          0.6529
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.1014,
+        "box": [
+          0.4349,
+          0.5381,
+          0.4979,
+          0.5951
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0974,
+        "box": [
+          0.288,
+          0.5314,
+          0.5007,
+          0.6383
+        ]
+      },
+      {
+        "label": "snowboard",
+        "score": 0.092,
+        "box": [
+          0.404,
+          0.537,
+          0.499,
+          0.6208
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0916,
+        "box": [
+          0.406,
+          0.6074,
+          0.6079,
+          0.6556
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0793,
+        "box": [
+          0.3287,
+          0.4496,
+          0.6068,
+          0.6531
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.079,
+        "box": [
+          0.3965,
+          0.5387,
+          0.5365,
+          0.6436
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0785,
+        "box": [
+          0.3494,
+          0.5281,
+          0.5988,
+          0.6505
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0739,
+        "box": [
+          0.4088,
+          0.6008,
+          0.6099,
+          0.6565
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0685,
+        "box": [
+          0.3907,
+          0.5378,
+          0.5731,
+          0.6341
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0676,
+        "box": [
+          0.3895,
+          0.5575,
+          0.6104,
+          0.6533
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0674,
+        "box": [
+          0.4696,
+          0.6358,
+          0.5617,
+          0.6537
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0672,
+        "box": [
+          0.4246,
+          0.6318,
+          0.5945,
+          0.6574
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0656,
+        "box": [
+          0.4012,
+          0.6131,
+          0.4467,
+          0.6335
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.064,
+        "box": [
+          0.3027,
+          0.5686,
+          0.6088,
+          0.655
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0636,
+        "box": [
+          0.2893,
+          0.5709,
+          0.6113,
+          0.6559
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0607,
+        "box": [
+          0.3917,
+          0.5933,
+          0.4883,
+          0.6264
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0602,
+        "box": [
+          0.498,
+          0.6382,
+          0.5923,
+          0.6531
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0589,
+        "box": [
+          0.3991,
+          0.599,
+          0.48,
+          0.6307
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0579,
+        "box": [
+          0.3137,
+          0.6168,
+          0.6066,
+          0.6584
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0568,
+        "box": [
+          0.2886,
+          0.5377,
+          0.6102,
+          0.6547
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0489,
+        "box": [
+          0.503,
+          0.6383,
+          0.6093,
+          0.6567
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0462,
+        "box": [
+          0.404,
+          0.537,
+          0.499,
+          0.6208
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0456,
+        "box": [
+          0.1921,
+          0.6185,
+          0.6086,
+          0.6568
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0453,
+        "box": [
+          0.3727,
+          0.4461,
+          0.4731,
+          0.483
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0447,
+        "box": [
+          0.2936,
+          0.5498,
+          0.6103,
+          0.6568
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0427,
+        "box": [
+          0.4055,
+          0.5671,
+          0.4937,
+          0.6254
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0424,
+        "box": [
+          0.3637,
+          0.4453,
+          0.4953,
+          0.5247
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0409,
+        "box": [
+          0.4032,
+          0.5924,
+          0.4775,
+          0.6267
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0399,
+        "box": [
+          0.3246,
+          0.4169,
+          0.6118,
+          0.647
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0389,
+        "box": [
+          0.3907,
+          0.5305,
+          0.4937,
+          0.6175
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0376,
+        "box": [
+          0.3147,
+          0.53,
+          0.4461,
+          0.617
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.037,
+        "box": [
+          0.404,
+          0.537,
+          0.499,
+          0.6208
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0365,
+        "box": [
+          0.2236,
+          0.5055,
+          0.6151,
+          0.6525
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0361,
+        "box": [
+          0.3025,
+          0.5317,
+          0.4425,
+          0.6248
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.036,
+        "box": [
+          0.2802,
+          0.4095,
+          0.6115,
+          0.6492
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0348,
+        "box": [
+          0.3313,
+          0.4614,
+          0.3973,
+          0.5072
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0345,
+        "box": [
+          0.3527,
+          0.4516,
+          0.4123,
+          0.5017
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0345,
+        "box": [
+          0.4126,
+          0.6146,
+          0.4951,
+          0.64
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.034,
+        "box": [
+          0.4478,
+          0.5766,
+          0.5893,
+          0.6511
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0327,
+        "box": [
+          0.404,
+          0.537,
+          0.499,
+          0.6208
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0326,
+        "box": [
+          0.5459,
+          0.6399,
+          0.6104,
+          0.6571
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0325,
+        "box": [
+          0.4251,
+          0.5423,
+          0.5268,
+          0.6246
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0325,
+        "box": [
+          0.4332,
+          0.5384,
+          0.5908,
+          0.6416
+        ]
+      },
+      {
+        "label": "snowboard",
+        "score": 0.0324,
+        "box": [
+          0.4349,
+          0.5381,
+          0.4979,
+          0.5951
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0324,
+        "box": [
+          0.2188,
+          0.5101,
+          0.6106,
+          0.6534
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0323,
+        "box": [
+          0.431,
+          0.5468,
+          0.6023,
+          0.6452
+        ]
+      },
+      {
+        "label": "snowboard",
+        "score": 0.031,
+        "box": [
+          0.5038,
+          0.638,
+          0.6098,
+          0.6562
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0308,
+        "box": [
+          0.4898,
+          0.5698,
+          0.6019,
+          0.6488
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0305,
+        "box": [
+          0.3793,
+          0.5918,
+          0.4548,
+          0.6285
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0303,
+        "box": [
+          0.3351,
+          0.449,
+          0.4032,
+          0.491
+        ]
+      },
+      {
+        "label": "snowboard",
+        "score": 0.0303,
+        "box": [
+          0.4089,
+          0.6244,
+          0.6092,
+          0.6556
+        ]
+      },
+      {
+        "label": "snowboard",
+        "score": 0.0302,
+        "box": [
+          0.4039,
+          0.6128,
+          0.4661,
+          0.6352
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0302,
+        "box": [
+          0.3625,
+          0.6044,
+          0.5922,
+          0.653
+        ]
+      },
+      {
+        "label": "snowboard",
+        "score": 0.0297,
+        "box": [
+          0.4016,
+          0.5371,
+          0.5004,
+          0.6378
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0288,
+        "box": [
+          0.2076,
+          0.4856,
+          0.6116,
+          0.6526
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0283,
+        "box": [
+          0.4278,
+          0.6153,
+          0.5935,
+          0.6503
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0278,
+        "box": [
+          0.4601,
+          0.4502,
+          0.511,
+          0.4946
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0273,
+        "box": [
+          0.3594,
+          0.6305,
+          0.6087,
+          0.6637
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0271,
+        "box": [
+          0.2757,
+          0.612,
+          0.3607,
+          0.6464
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.027,
+        "box": [
+          0.4914,
+          0.6202,
+          0.6111,
+          0.655
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0269,
+        "box": [
+          0.0435,
+          0.838,
+          0.068,
+          0.8557
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0266,
+        "box": [
+          0.4165,
+          0.4519,
+          0.5108,
+          0.5385
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0263,
+        "box": [
+          0.2851,
+          0.5759,
+          0.6163,
+          0.6563
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0261,
+        "box": [
+          0.3644,
+          0.4534,
+          0.4919,
+          0.5356
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.0256,
+        "box": [
+          0.3313,
+          0.4614,
+          0.3973,
+          0.5072
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.0254,
+        "box": [
+          0.3527,
+          0.4516,
+          0.4123,
+          0.5017
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0252,
+        "box": [
+          0.4384,
+          0.4409,
+          0.5163,
+          0.4902
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0248,
+        "box": [
+          0.1449,
+          0.567,
+          0.6071,
+          0.6553
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.0247,
+        "box": [
+          0.404,
+          0.537,
+          0.499,
+          0.6208
+        ]
+      },
+      {
+        "label": "kite",
+        "score": 0.0247,
+        "box": [
+          0.404,
+          0.537,
+          0.499,
+          0.6208
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0243,
+        "box": [
+          0.3656,
+          0.4395,
+          0.4501,
+          0.4667
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0242,
+        "box": [
+          0.389,
+          0.4383,
+          0.5098,
+          0.4706
+        ]
+      },
+      {
+        "label": "snowboard",
+        "score": 0.024,
+        "box": [
+          0.3377,
+          0.5275,
+          0.4998,
+          0.625
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0229,
+        "box": [
+          0.358,
+          0.4528,
+          0.4836,
+          0.5311
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0229,
+        "box": [
+          0.3053,
+          0.5342,
+          0.6021,
+          0.6572
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0228,
+        "box": [
+          0.3919,
+          0.5281,
+          0.4974,
+          0.5593
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0227,
+        "box": [
+          0.0334,
+          0.5474,
+          0.6107,
+          0.6544
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0227,
+        "box": [
+          0.4607,
+          0.4504,
+          0.5086,
+          0.494
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0227,
+        "box": [
+          0.2227,
+          0.5246,
+          0.4922,
+          0.699
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0224,
+        "box": [
+          0.3359,
+          0.4319,
+          0.5088,
+          0.4971
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0222,
+        "box": [
+          0.1681,
+          0.582,
+          0.6051,
+          0.6532
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0221,
+        "box": [
+          0.4349,
+          0.5381,
+          0.4979,
+          0.5951
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.021,
+        "box": [
+          0.321,
+          0.4087,
+          0.5875,
+          0.5977
+        ]
+      },
+      {
+        "label": "bicycle",
+        "score": 0.0209,
+        "box": [
+          0.404,
+          0.537,
+          0.499,
+          0.6208
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0208,
+        "box": [
+          0.321,
+          0.4087,
+          0.5875,
+          0.5977
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.0207,
+        "box": [
+          0.4089,
+          0.6244,
+          0.6092,
+          0.6556
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0207,
+        "box": [
+          0.1949,
+          0.5209,
+          0.4896,
+          0.6366
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0205,
+        "box": [
+          0.338,
+          0.4395,
+          0.5662,
+          0.5805
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 4
+  }
+}

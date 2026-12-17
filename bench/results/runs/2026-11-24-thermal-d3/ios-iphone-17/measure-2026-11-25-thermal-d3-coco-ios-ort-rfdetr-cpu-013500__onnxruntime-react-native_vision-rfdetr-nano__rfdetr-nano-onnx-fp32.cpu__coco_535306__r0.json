@@ -1,0 +1,1188 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-25-thermal-d3-coco-ios-ort-rfdetr-cpu-013500__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.cpu__coco_535306__r0",
+  "planId": "measure-2026-11-25-thermal-d3-coco-ios-ort-rfdetr-cpu-013500",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "cpu",
+    "requested": "cpu",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.2); requested [cpu]; registered EPs [cpu, xnnpack, coreml]; intraOpNumThreads 4; ORT profiler (probe run 176 ms): CPUExecutionProvider 775 kernels 100% time; CPU ops: Reshapex238 Gemmx102 Transposex76 Addx51 Mulx51 LayerNormalizationx29 ReduceMeanx18 Slicex17 Softmaxx16 Unsqueezex16 Divx15 FusedMatMulx14"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:535306",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 775
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 172775
+        },
+        "cpuOps": {
+          "Conv": 9,
+          "Reshape": 238,
+          "Transpose": 76,
+          "Concat": 13,
+          "Add": 51,
+          "Split": 7,
+          "Tile": 2,
+          "LayerNormalization": 29,
+          "Gemm": 102,
+          "FusedMatMul": 14,
+          "Softmax": 16,
+          "MatMul": 14,
+          "Mul": 51,
+          "Gelu": 12,
+          "SkipLayerNormalization": 7,
+          "Slice": 17,
+          "ReduceMean": 18,
+          "Sub": 11,
+          "Pow": 9,
+          "Sqrt": 9,
+          "Div": 15,
+          "QuickGelu": 8,
+          "Where": 1,
+          "Relu": 7,
+          "Exp": 2,
+          "ReduceMax": 1,
+          "TopK": 1,
+          "Unsqueeze": 16,
+          "GatherElements": 1,
+          "Squeeze": 4,
+          "Cos": 4,
+          "Sin": 4,
+          "Gather": 2,
+          "GridSample": 2,
+          "ReduceSum": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 500,
+      "inputH": 333,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 187,
+      "preprocessMs": 27,
+      "sessionRunMs": 170,
+      "postprocessMs": 14
+    }
+  },
+  "timing": {
+    "e2eMs": 211.3613339662552,
+    "clock": "performance.now",
+    "loadColdMs": 182.10437500476837,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-25T01:18:04.585Z",
+  "memory": {
+    "baselineMb": 23.203933715820312,
+    "loadedMb": 158.64157104492188,
+    "peakMb": 606.7828369140625,
+    "metric": "phys_footprint",
+    "peakSamples": 3,
+    "disposedMb": 503.3609848022461,
+    "disposeWaitMs": 500
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "person",
+        "score": 0.9719,
+        "box": [
+          0.2248,
+          0,
+          0.673,
+          0.6239
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.9307,
+        "box": [
+          0.2909,
+          0.3546,
+          0.745,
+          0.7161
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1995,
+        "box": [
+          0.9539,
+          0.8593,
+          0.9622,
+          0.8827
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1347,
+        "box": [
+          0.9065,
+          0.8595,
+          0.9146,
+          0.8797
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0852,
+        "box": [
+          0.9338,
+          0.8629,
+          0.9423,
+          0.8802
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0819,
+        "box": [
+          0.8796,
+          0.7808,
+          0.9372,
+          0.8081
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0722,
+        "box": [
+          0.71,
+          0.7361,
+          0.73,
+          0.8163
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0718,
+        "box": [
+          0.9576,
+          0.8605,
+          0.9666,
+          0.8832
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0668,
+        "box": [
+          0.6253,
+          0.771,
+          0.6725,
+          0.8005
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0655,
+        "box": [
+          0.6115,
+          0.7744,
+          0.6719,
+          0.8279
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0616,
+        "box": [
+          0.741,
+          0.857,
+          0.7559,
+          0.8805
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0557,
+        "box": [
+          0.741,
+          0.857,
+          0.7559,
+          0.8805
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0524,
+        "box": [
+          0.7236,
+          0.7889,
+          0.7342,
+          0.8176
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0509,
+        "box": [
+          0.9573,
+          0.8585,
+          0.9652,
+          0.8819
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0503,
+        "box": [
+          0.8743,
+          0.7898,
+          0.9443,
+          0.8482
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0498,
+        "box": [
+          0.9144,
+          0.7799,
+          0.9927,
+          0.824
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0416,
+        "box": [
+          0.8988,
+          0.8591,
+          0.9062,
+          0.8783
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0413,
+        "box": [
+          0.9756,
+          0.7884,
+          1,
+          0.8478
+        ]
+      },
+      {
+        "label": "fire hydrant",
+        "score": 0.0404,
+        "box": [
+          0.9539,
+          0.8593,
+          0.9622,
+          0.8827
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0397,
+        "box": [
+          0.706,
+          0.7175,
+          0.7296,
+          0.8172
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0384,
+        "box": [
+          0.5545,
+          0.6846,
+          0.5665,
+          0.7367
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0379,
+        "box": [
+          0.6565,
+          0.7723,
+          0.7099,
+          0.811
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0377,
+        "box": [
+          0.949,
+          0.8603,
+          0.9595,
+          0.8829
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0375,
+        "box": [
+          0.919,
+          0.8528,
+          0.9279,
+          0.8821
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0364,
+        "box": [
+          0.0716,
+          0.5422,
+          0.3131,
+          0.6869
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0355,
+        "box": [
+          0.9539,
+          0.8593,
+          0.9622,
+          0.8827
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0355,
+        "box": [
+          0.7424,
+          0.7836,
+          0.7535,
+          0.8173
+        ]
+      },
+      {
+        "label": "fire hydrant",
+        "score": 0.0353,
+        "box": [
+          0.741,
+          0.857,
+          0.7559,
+          0.8805
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.035,
+        "box": [
+          0.9217,
+          0.7836,
+          0.9444,
+          0.8212
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0348,
+        "box": [
+          0.7394,
+          0.7515,
+          0.7562,
+          0.8163
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0338,
+        "box": [
+          0.6334,
+          0.839,
+          0.6532,
+          0.8669
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0335,
+        "box": [
+          0.836,
+          0.7783,
+          0.8785,
+          0.8243
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0329,
+        "box": [
+          0.7673,
+          0.762,
+          0.7955,
+          0.8122
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0321,
+        "box": [
+          0.6478,
+          0.8568,
+          0.6607,
+          0.89
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.029,
+        "box": [
+          0.7432,
+          0.8673,
+          0.7507,
+          0.886
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0289,
+        "box": [
+          0.071,
+          0.5418,
+          0.4056,
+          0.7173
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0288,
+        "box": [
+          0.9158,
+          0.859,
+          0.9261,
+          0.879
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0285,
+        "box": [
+          0,
+          0.348,
+          0.7407,
+          0.9916
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0281,
+        "box": [
+          0.0712,
+          0.3543,
+          0.7384,
+          0.7173
+        ]
+      },
+      {
+        "label": "fire hydrant",
+        "score": 0.028,
+        "box": [
+          0.9065,
+          0.8595,
+          0.9146,
+          0.8797
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0279,
+        "box": [
+          0.9633,
+          0.7732,
+          0.9958,
+          0.7994
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0277,
+        "box": [
+          0.9539,
+          0.8593,
+          0.9622,
+          0.8827
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0271,
+        "box": [
+          0.8969,
+          0.7934,
+          0.92,
+          0.8476
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0271,
+        "box": [
+          0.6535,
+          0.7754,
+          0.6729,
+          0.8142
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0268,
+        "box": [
+          0.8812,
+          0.8189,
+          0.9206,
+          0.8521
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0264,
+        "box": [
+          0.8921,
+          0.7803,
+          0.995,
+          0.8302
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0262,
+        "box": [
+          0.6447,
+          0.7663,
+          0.6709,
+          0.7911
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0261,
+        "box": [
+          0.9065,
+          0.8595,
+          0.9146,
+          0.8797
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0261,
+        "box": [
+          0.7753,
+          0.7657,
+          0.8068,
+          0.8141
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0258,
+        "box": [
+          0.8291,
+          0.7778,
+          0.8538,
+          0.8099
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0255,
+        "box": [
+          0.9655,
+          0.8565,
+          0.9873,
+          0.8889
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0254,
+        "box": [
+          0.7429,
+          0.8618,
+          0.7503,
+          0.8844
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0252,
+        "box": [
+          0.8812,
+          0.8189,
+          0.9206,
+          0.8521
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0248,
+        "box": [
+          0.8722,
+          0.7868,
+          0.8924,
+          0.8399
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0244,
+        "box": [
+          0.7326,
+          0.7285,
+          0.7483,
+          0.8143
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0244,
+        "box": [
+          0.9217,
+          0.7836,
+          0.9444,
+          0.8212
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0242,
+        "box": [
+          0.0794,
+          0.3542,
+          0.7394,
+          0.7314
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.0238,
+        "box": [
+          0.949,
+          0.8603,
+          0.9595,
+          0.8829
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0237,
+        "box": [
+          0.6132,
+          0.7696,
+          0.6413,
+          0.8029
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0228,
+        "box": [
+          0.0014,
+          0.5465,
+          0.1338,
+          0.6573
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0227,
+        "box": [
+          0.9428,
+          0.7724,
+          0.9592,
+          0.8199
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0226,
+        "box": [
+          0.9539,
+          0.8593,
+          0.9622,
+          0.8827
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0225,
+        "box": [
+          0.7673,
+          0.762,
+          0.7955,
+          0.8122
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0224,
+        "box": [
+          0.2909,
+          0.3546,
+          0.745,
+          0.7161
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0223,
+        "box": [
+          0.9756,
+          0.7884,
+          1,
+          0.8478
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0222,
+        "box": [
+          0.9539,
+          0.8593,
+          0.9622,
+          0.8827
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0222,
+        "box": [
+          0.0876,
+          0.5388,
+          0.5324,
+          0.7153
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0219,
+        "box": [
+          0.741,
+          0.857,
+          0.7559,
+          0.8805
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0219,
+        "box": [
+          0.7429,
+          0.8618,
+          0.7503,
+          0.8844
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0217,
+        "box": [
+          0.0002,
+          0.5505,
+          0.1624,
+          0.9986
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0217,
+        "box": [
+          0.8765,
+          0.7816,
+          0.9354,
+          0.7985
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0216,
+        "box": [
+          0.0693,
+          0.5394,
+          0.5434,
+          0.7161
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0216,
+        "box": [
+          0.7753,
+          0.7657,
+          0.8068,
+          0.8141
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0215,
+        "box": [
+          0.9776,
+          0.7973,
+          1,
+          0.8403
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0214,
+        "box": [
+          0.9539,
+          0.8593,
+          0.9622,
+          0.8827
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0212,
+        "box": [
+          0.0002,
+          0.5505,
+          0.1624,
+          0.9986
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0211,
+        "box": [
+          0.0003,
+          0.5484,
+          0.24,
+          0.9933
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0211,
+        "box": [
+          0,
+          0.348,
+          0.7407,
+          0.9916
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0209,
+        "box": [
+          0.6547,
+          0.8316,
+          0.6668,
+          0.8569
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0205,
+        "box": [
+          0.3949,
+          0,
+          0.6516,
+          0.4448
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0204,
+        "box": [
+          0.9065,
+          0.8595,
+          0.9146,
+          0.8797
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0204,
+        "box": [
+          0.7573,
+          0.7693,
+          0.8836,
+          0.8113
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0202,
+        "box": [
+          0.299,
+          0.544,
+          0.5314,
+          0.7129
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0202,
+        "box": [
+          0.6535,
+          0.7754,
+          0.6729,
+          0.8142
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0201,
+        "box": [
+          0.8951,
+          0.7823,
+          0.9571,
+          0.8386
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0199,
+        "box": [
+          0.3823,
+          0,
+          0.663,
+          0.4443
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0198,
+        "box": [
+          0.949,
+          0.8603,
+          0.9595,
+          0.8829
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0198,
+        "box": [
+          0.741,
+          0.857,
+          0.7559,
+          0.8805
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0197,
+        "box": [
+          0.0744,
+          0.5447,
+          0.3103,
+          0.6485
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0197,
+        "box": [
+          0.3483,
+          0.3527,
+          0.7427,
+          0.5879
+        ]
+      },
+      {
+        "label": "kite",
+        "score": 0.0196,
+        "box": [
+          0.9539,
+          0.8593,
+          0.9622,
+          0.8827
+        ]
+      },
+      {
+        "label": "snowboard",
+        "score": 0.0194,
+        "box": [
+          0.949,
+          0.8603,
+          0.9595,
+          0.8829
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0194,
+        "box": [
+          0.2955,
+          0.5902,
+          0.403,
+          0.7121
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0193,
+        "box": [
+          0.2959,
+          0.3578,
+          0.6843,
+          0.7127
+        ]
+      },
+      {
+        "label": "fire hydrant",
+        "score": 0.0193,
+        "box": [
+          0.9576,
+          0.8605,
+          0.9666,
+          0.8832
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0192,
+        "box": [
+          0.9198,
+          0.7831,
+          0.9393,
+          0.8281
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0192,
+        "box": [
+          0.9466,
+          0.7424,
+          0.9696,
+          0.7911
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0191,
+        "box": [
+          0.2373,
+          0.5655,
+          0.4633,
+          0.7105
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.0191,
+        "box": [
+          0.2947,
+          0.413,
+          0.6868,
+          0.7089
+        ]
+      },
+      {
+        "label": "skateboard",
+        "score": 0.019,
+        "box": [
+          0.2804,
+          0.5973,
+          0.4103,
+          0.7145
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 34
+  }
+}

@@ -1,0 +1,654 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-20-d3-vision-android-ort-yolo-xnnpack-112739__onnxruntime-react-native_vision-yolo__yolo26n-640-onnx-fp32.xnnpack__coco_252507__r0",
+  "planId": "measure-2026-11-20-d3-vision-android-ort-yolo-xnnpack-112739",
+  "adapterId": "onnxruntime-react-native/vision-yolo",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "yolo26n-640-onnx-fp32",
+    "name": "YOLO26n (640)",
+    "file": "yolo26n.onnx",
+    "sha256": "2e947b787d9e787b93a16772a5f55b1d4d8c4d86f53146149c5d6a642442d6f7",
+    "bytes": 9941957,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "yolo26n.onnx",
+        "sha256": "2e947b787d9e787b93a16772a5f55b1d4d8c4d86f53146149c5d6a642442d6f7",
+        "bytes": 9941957
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "xnnpack",
+    "requested": "xnnpack",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"xnnpack\"}, cpu]; registered EPs [cpu, xnnpack, nnapi]; intraOpNumThreads 4; ORT profiler (probe run 152 ms): CPUExecutionProvider 197 kernels 19% time, XnnpackExecutionProvider 107 kernels 81% time; CPU ops: QuickGelux87 Concatx24 Addx21 Transposex15 Splitx13 Reshapex12 FusedMatMulx4 Unsqueezex3 Resizex2 TopKx2 Tilex2 GatherElementsx2"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:252507",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        640,
+        640
+      ],
+      "resizeMode": "letterbox",
+      "padValue": 114,
+      "normalisation": "/255",
+      "mean": null,
+      "std": null,
+      "tensor": "float32 1x3x640x640 NCHW RGB",
+      "head": "YOLO26 end2end output0 [1,300,6] = x1,y1,x2,y2,score,class (letterbox px)",
+      "labels": "COCO80",
+      "postprocess": "@bench/vision-pre-post decodeYoloEnd2End (JS)",
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "xnnpack"
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider",
+        "XnnpackExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 197,
+          "XnnpackExecutionProvider": 107
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 28228,
+          "XnnpackExecutionProvider": 119308
+        },
+        "cpuOps": {
+          "Transpose": 15,
+          "QuickGelu": 87,
+          "Split": 13,
+          "Add": 21,
+          "Concat": 24,
+          "Reshape": 12,
+          "FusedMatMul": 4,
+          "Resize": 2,
+          "Sigmoid": 1,
+          "Sub": 1,
+          "Mul": 1,
+          "ReduceMax": 1,
+          "TopK": 2,
+          "Unsqueeze": 3,
+          "Tile": 2,
+          "GatherElements": 2,
+          "Flatten": 2,
+          "Div": 1,
+          "Gather": 1,
+          "Mod": 1,
+          "Cast": 1
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "xnnpack"
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4
+      },
+      "inputW": 375,
+      "inputH": 500,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 221,
+      "preprocessMs": 82,
+      "sessionRunMs": 153,
+      "postprocessMs": 0
+    }
+  },
+  "timing": {
+    "e2eMs": 235.17880201339722,
+    "clock": "performance.now",
+    "loadColdMs": 103.33963498473167,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-20T11:32:13.975Z",
+  "memory": {
+    "baselineMb": 106.732421875,
+    "loadedMb": 156.7119140625,
+    "peakMb": 539.3701171875,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 954.7568359375,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "person",
+        "score": 0.8686,
+        "box": [
+          0.3557,
+          0.5572,
+          0.519,
+          0.8484
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.115,
+        "box": [
+          0.2582,
+          0.8142,
+          0.609,
+          0.8614
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.1042,
+        "box": [
+          0.2653,
+          0.8144,
+          0.6062,
+          0.8611
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0217,
+        "box": [
+          0.2618,
+          0.8138,
+          0.6051,
+          0.8623
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0156,
+        "box": [
+          0.6161,
+          0.6612,
+          0.6278,
+          0.6796
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0091,
+        "box": [
+          0.2529,
+          0.8426,
+          0.4267,
+          0.8631
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0073,
+        "box": [
+          0.1625,
+          0.8314,
+          0.5843,
+          0.8621
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0069,
+        "box": [
+          0.1873,
+          0.8152,
+          0.6017,
+          0.8619
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0068,
+        "box": [
+          0.2475,
+          0.8462,
+          0.4394,
+          0.8623
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0057,
+        "box": [
+          0.1632,
+          0.8383,
+          0.5367,
+          0.8635
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0045,
+        "box": [
+          0.2523,
+          0.8388,
+          0.5336,
+          0.8629
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0044,
+        "box": [
+          0.3022,
+          0.8342,
+          0.5116,
+          0.8573
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0042,
+        "box": [
+          0.1501,
+          0.8372,
+          0.5048,
+          0.8643
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0042,
+        "box": [
+          0.3422,
+          0.8169,
+          0.6067,
+          0.8555
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0041,
+        "box": [
+          0.1632,
+          0.8318,
+          0.6142,
+          0.8622
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0037,
+        "box": [
+          0.2399,
+          0.8372,
+          0.4252,
+          0.858
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0036,
+        "box": [
+          0.3044,
+          0.8058,
+          0.6089,
+          0.8552
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0036,
+        "box": [
+          0.4901,
+          0.815,
+          0.6068,
+          0.8404
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0032,
+        "box": [
+          0.1864,
+          0.8388,
+          0.519,
+          0.8636
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0031,
+        "box": [
+          0.4432,
+          0.8163,
+          0.5901,
+          0.841
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0029,
+        "box": [
+          0.3196,
+          0.8028,
+          0.6064,
+          0.8528
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0027,
+        "box": [
+          0.2865,
+          0.8475,
+          0.4608,
+          0.8615
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0024,
+        "box": [
+          0.4532,
+          0.8131,
+          0.5903,
+          0.8378
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0024,
+        "box": [
+          0.8627,
+          0.6973,
+          0.8788,
+          0.7202
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0023,
+        "box": [
+          0.2623,
+          0.814,
+          0.6066,
+          0.8646
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0022,
+        "box": [
+          0.6808,
+          0.7112,
+          0.7402,
+          0.7183
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0021,
+        "box": [
+          0.3565,
+          0.5568,
+          0.5188,
+          0.8489
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0021,
+        "box": [
+          0.282,
+          0.8377,
+          0.4223,
+          0.8556
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.002,
+        "box": [
+          0.2724,
+          0.845,
+          0.4469,
+          0.8613
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.002,
+        "box": [
+          0.2826,
+          0.846,
+          0.4588,
+          0.8619
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0018,
+        "box": [
+          0.8208,
+          0.6649,
+          0.8376,
+          0.6779
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0018,
+        "box": [
+          0.2929,
+          0.8485,
+          0.5148,
+          0.863
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0017,
+        "box": [
+          0.277,
+          0.8484,
+          0.4887,
+          0.8622
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0017,
+        "box": [
+          0.1507,
+          0.8414,
+          0.3444,
+          0.8556
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0016,
+        "box": [
+          0.3246,
+          0.833,
+          0.5222,
+          0.8546
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0016,
+        "box": [
+          0.2782,
+          0.8152,
+          0.6074,
+          0.8584
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0016,
+        "box": [
+          0.6814,
+          0.7109,
+          0.741,
+          0.718
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0016,
+        "box": [
+          0.6133,
+          0.6643,
+          0.6254,
+          0.6782
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0014,
+        "box": [
+          0.6846,
+          0.6277,
+          0.7015,
+          0.6394
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0014,
+        "box": [
+          0.3772,
+          0.8218,
+          0.5889,
+          0.8487
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0013,
+        "box": [
+          0.9367,
+          0.6322,
+          0.9549,
+          0.6487
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0013,
+        "box": [
+          0.2864,
+          0.841,
+          0.4223,
+          0.8563
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0013,
+        "box": [
+          0.6178,
+          0.6683,
+          0.6281,
+          0.6802
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0013,
+        "box": [
+          0.3054,
+          0.8415,
+          0.5282,
+          0.8605
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0012,
+        "box": [
+          0.9414,
+          0.6329,
+          0.9582,
+          0.6483
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0012,
+        "box": [
+          0.2007,
+          0.84,
+          0.3868,
+          0.8563
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0011,
+        "box": [
+          0.4434,
+          0.8157,
+          0.5767,
+          0.8435
+        ]
+      },
+      {
+        "label": "snowboard",
+        "score": 0.0011,
+        "box": [
+          0.2582,
+          0.8142,
+          0.609,
+          0.8614
+        ]
+      },
+      {
+        "label": "skis",
+        "score": 0.0011,
+        "box": [
+          0.3196,
+          0.8001,
+          0.5891,
+          0.8513
+        ]
+      }
+    ],
+    "count": 49,
+    "persons": 10
+  }
+}

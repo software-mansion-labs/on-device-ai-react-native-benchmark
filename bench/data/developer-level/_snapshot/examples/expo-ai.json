@@ -1,0 +1,67 @@
+{
+  "tool": "expo-ai",
+  "pinnedVersion": "0.1.2",
+  "repo": "https://github.com/expo/expo",
+  "ref": "no tag; branch sdk-58 commit fdf7ef1fcd819ab0bdfabde5df15b47062138247 (merge of PR #52278 'Version packages (sdk-58)', which published expo-ai 0.1.2)",
+  "examplePath": "apps/bare-expo (host app) + apps/native-component-list/src/screens/AI (the expo-ai demo screens: Availability & Requirements, Text Generation, Structured Output, Session, Streaming, Reminders), reached via APIs -> AI",
+  "projectType": "bare RN 0.88 app with tracked ios/ + android/ inside the Expo pnpm monorepo (New Architecture, Hermes)",
+  "libraryVersionInExample": "0.1.2: apps/bare-expo/package.json has \"expo-ai\": \"workspace:*\" and packages/expo-ai/package.json at fdf7ef1 says 0.1.2 (the package README still calls it an unpublished private preview)",
+  "documentedSteps": "yes (generic Expo SDK dev workflow, nothing expo-ai specific): CONTRIBUTING.md 'Download and Setup' (direnv, Ruby 3.3+, Node LTS, pnpm install; Android: `pnpm run setup:native`, JDK 17) + apps/bare-expo README (`pnpm ios` / `pnpm android`)",
+  "date": "2026-11-23",
+  "machine": "macOS 26.7.3 (25G342), Xcode 27.2 (27B52), Swift 6.4.2, CocoaPods 1.16.2 via the repo Gemfile (bundler), Ruby 3.4.2 (rbenv); Node v22.23.2 + pnpm 12.2.1 (devEngines version, from npm into /tmp/d4-toolchain); Java: zulu 17 (CONTRIBUTING recommends JDK 17)",
+  "ios": {
+    "value": "after-fixes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "ok",
+    "launched": true,
+    "ranOn": "iOS simulator iPhone 17 Pro Max (D4-C, created for this run) iOS 27.0 (24A434)",
+    "fixes": [
+      "Patched packages/expo-modules-core/ios/Core/Functions/AsyncFunctionDefinition.swift line 200: `case .failure(let error as any Error):` -> `case .failure(let error):`. Without it the Swift 6.4.2 compiler (Xcode 27.2) crashes in SILGen while compiling ExpoModulesCore from source (EXPO_USE_SOURCE=1 from .envrc): 'While silgen closureexpr ... AsyncFunctionDefinition.swift:196:63 ... PatternMatchEmission::emitDestructiveCaseBlocks ... ConsumingPatternBindingVisitor::visitEnumProjection' on the `switch consume result` block. Same crash in Debug and Release. (A first attempt, `switch result` without `consume`, failed with \"'value' is borrowed and cannot be consumed\".)"
+    ],
+    "undocumentedSteps": [
+      "direnv is not installed: the .envrc variables were exported by hand (EXPO_ROOT_DIR, EXPO_USE_SOURCE=1, CCACHE_BASEDIR, PATH += bin, ANDROID_HOME/ANDROID_SDK_ROOT)",
+      "`pod install` (run by scripts/setup-ios-project.sh) failed with 'bundler: failed to load command: pod ... Could not find fastlane-2.232.2, cocoapods-1.16.2, xcpretty-0.4.1 ...': the repo Gemfile's gems had to be installed (`gem install bundler -v 2.6.5 && bundle install` into GEM_HOME=<repo>/.direnv/ruby, which is what direnv's `layout ruby` from .envrc would provide); not in CONTRIBUTING",
+      "Built with xcodebuild (Release, JS bundled) instead of `pnpm ios` (= expo run:ios Debug + Metro on 8081), to avoid a Metro server on the port shared with other agents"
+    ],
+    "blocker": null,
+    "inferenceTried": "Not tried beyond availability: APIs -> AI -> Availability & Requirements shows 'available' on the iOS 27 simulator (the bench found that generation then fails with LanguageModelError -1 on the simulator; Apple Intelligence iPhone needed).",
+    "screenshot": "bench/docs/data/d4-examples/expo-ai.ios.png",
+    "commands": [
+      "git init full && git fetch --depth 1 origin fdf7ef1fcd819ab0bdfabde5df15b47062138247 && git checkout FETCH_HEAD   (529 MB working tree)",
+      "export .envrc vars by hand; PATH=/tmp/d4-toolchain/pnpm (pnpm 12.2.1) + node 22",
+      "pnpm install   (incl. prepare = ./bin/expo-turbo build of all packages; done in 2m 58s)",
+      "GEM_HOME=<repo>/.direnv/ruby gem install bundler -v 2.6.5 && bundle install",
+      "cd apps/bare-expo && ./scripts/setup-ios-project.sh   (pod install: 241 dependencies, 212 pods)",
+      "xcodebuild -workspace ios/BareExpo.xcworkspace -scheme BareExpo -configuration Release -sdk iphonesimulator -destination id=<sim> build   -> swift-frontend crash (also with -configuration Debug)",
+      "patch AsyncFunctionDefinition.swift (see fixes); same xcodebuild -> BUILD SUCCEEDED",
+      "xcodebuild ... -configuration Release -sdk iphoneos -destination generic/platform=iOS CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build -> BUILD SUCCEEDED",
+      "xcrun simctl install <sim> BareExpo.app; argent launch-app dev.expo.Payments; APIs -> AI -> Availability & Requirements"
+    ],
+    "notes": "The research expected the monorepo bootstrap to be the main risk; pnpm install + turbo build actually took only 3 min. The real blocker was a Swift 6.4.2 compiler crash in ExpoModulesCore built from source; the published expo-modules-core 58.0.19 (used by expo-local-llm's example) has the same source line but is consumed as a prebuilt xcframework, so normal apps do not hit it. `pod install` also rewrote the tracked apps/bare-expo/ios/Podfile.lock (side effect of the documented step). Device install would need the hard-coded team C8D8QTF339 / bundle id dev.expo.Payments replaced (unsigned build compiles). App launched to the 'Expo Test Suite' tab, still running after ~1 min of navigation."
+  },
+  "android": {
+    "value": "after-fixes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "not-tried",
+    "launched": true,
+    "ranOn": "Android emulator Pixel_9_Pro_XL arm64 API 36",
+    "fixes": [
+      "Raised the Gradle daemon metaspace on the command line: `-Dorg.gradle.jvmargs=\"-Xmx8g -XX:MaxMetaspaceSize=2g -Dfile.encoding=UTF-8\"` (gradle.properties has -XX:MaxMetaspaceSize=512m). With the repo value, :app:minifyReleaseWithR8 ran for over an hour without finishing: jstat showed metaspace at 99 % and 9256 full GCs (3249 s of GC). With 2g, R8 and the rest finished in 1m 53s."
+    ],
+    "undocumentedSteps": [
+      "direnv not installed: .envrc variables exported by hand (as for iOS)",
+      "Skipped the documented `pnpm run setup:native`: it exits without direnv, its submodule uses an SSH URL (git@github.com:expo/react-native.git), and its sdkmanager step would reinstall the emulator / platform-tools packages under the emulator shared with other agents; the build worked without it (react-native resolved from node_modules)",
+      "Built `./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a` (gradle.properties defaults to 4 ABIs; release has minify on and is debug-keystore signed) instead of `pnpm android` (= expo run:android Debug + Metro), to avoid a Metro server on the shared port 8081"
+    ],
+    "blocker": null,
+    "inferenceTried": "APIs -> AI -> Availability & Requirements shows 'unavailable' (no Gemini Nano / AICore on the emulator); no generation possible.",
+    "screenshot": "bench/docs/data/d4-examples/expo-ai.android.png",
+    "commands": [
+      "cd apps/bare-expo/android && JAVA_HOME=zulu-17 ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon   -> stuck in minifyReleaseWithR8 > 1 h (metaspace thrash), killed",
+      "./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a \"-Dorg.gradle.jvmargs=-Xmx8g -XX:MaxMetaspaceSize=2g -Dfile.encoding=UTF-8\" --no-daemon   -> BUILD SUCCESSFUL in 1m 53s (111.6 MB APK)",
+      "adb -s emulator-5554 install -r app/build/outputs/apk/release/app-release.apk",
+      "adb -s emulator-5554 shell am start -W -n dev.expo.payments/.MainActivity; argent: APIs -> AI -> Availability & Requirements"
+    ],
+    "notes": "The first build compiled everything (about 4850 tasks) and only stalled in R8; the machine was heavily loaded by other agents at that time (load average up to 880), but the GC statistics point at the 512m metaspace cap, not only load. Whether the Debug variant of `pnpm android` (no R8) would have built without the metaspace change was not tested. Gemini Nano needs an AICore device (none available)."
+  }
+}

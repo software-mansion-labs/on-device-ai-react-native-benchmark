@@ -1,0 +1,1173 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-26-thermal-d3-coco-android-ort-rfdetr-qnn-131500__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.qnn__coco_363840__r0",
+  "planId": "measure-2026-11-26-thermal-d3-coco-android-ort-rfdetr-qnn-131500",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "qnn",
+    "requested": "qnn",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"qnn\",\"backendType\":\"htp\",\"enableFp16Precision\":true}, cpu]; registered EPs [cpu, xnnpack, qnn]; intraOpNumThreads 4; ORT profiler (probe run 85 ms): QNNExecutionProvider 3 kernels 91% time, CPUExecutionProvider 18 kernels 9% time; CPU ops: Mulx6 Reshapex2 Divx2 Addx2 Subx2 Gatherx2 Unsqueezex1 Splitx1"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:363840",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "qnn",
+          "backendType": "htp",
+          "enableFp16Precision": true
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "QNNExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "QNNExecutionProvider": 3,
+          "CPUExecutionProvider": 18
+        },
+        "kernelUs": {
+          "QNNExecutionProvider": 73258,
+          "CPUExecutionProvider": 7672
+        },
+        "cpuOps": {
+          "Unsqueeze": 1,
+          "Split": 1,
+          "Reshape": 2,
+          "Div": 2,
+          "Mul": 6,
+          "Add": 2,
+          "Sub": 2,
+          "Gather": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "qnn",
+            "backendType": "htp",
+            "enableFp16Precision": true
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 640,
+      "inputH": 480,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 220,
+      "preprocessMs": 24,
+      "sessionRunMs": 82,
+      "postprocessMs": 29
+    }
+  },
+  "timing": {
+    "e2eMs": 134.56119799613953,
+    "clock": "performance.now",
+    "loadColdMs": 6314.828123003244,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-27T21:17:33.071Z",
+  "memory": {
+    "baselineMb": 100.408203125,
+    "loadedMb": 571.9716796875,
+    "peakMb": 1080.322265625,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1072.013671875,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "keyboard",
+        "score": 0.9507,
+        "box": [
+          0.514,
+          0.6406,
+          0.9235,
+          0.8692
+        ]
+      },
+      {
+        "label": "laptop",
+        "score": 0.9442,
+        "box": [
+          0.4344,
+          0.1848,
+          0.8019,
+          0.738
+        ]
+      },
+      {
+        "label": "laptop",
+        "score": 0.9357,
+        "box": [
+          0,
+          0.1949,
+          0.309,
+          0.6439
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.9063,
+        "box": [
+          0.9048,
+          0.4852,
+          0.9839,
+          0.5548
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.8868,
+        "box": [
+          0.8376,
+          0.5081,
+          0.9124,
+          0.5846
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.884,
+        "box": [
+          0.7357,
+          0.0842,
+          0.9996,
+          0.4241
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.6515,
+        "box": [
+          0.1899,
+          0.548,
+          0.2974,
+          0.6434
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.5427,
+        "box": [
+          0.4913,
+          0.448,
+          0.7372,
+          0.6067
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.3485,
+        "box": [
+          0.0133,
+          0.4001,
+          0.2599,
+          0.5935
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.3133,
+        "box": [
+          0.2425,
+          0.7771,
+          0.3405,
+          0.8753
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.2941,
+        "box": [
+          0.2691,
+          0.6964,
+          0.353,
+          0.7879
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.2744,
+        "box": [
+          0.0076,
+          0.3965,
+          0.2969,
+          0.6376
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.2735,
+        "box": [
+          0.0512,
+          0.612,
+          0.1008,
+          0.6575
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2553,
+        "box": [
+          0.4747,
+          0.0715,
+          0.5468,
+          0.2151
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.2318,
+        "box": [
+          0.0142,
+          0.4053,
+          0.2482,
+          0.5986
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.2311,
+        "box": [
+          0.2827,
+          0.5491,
+          0.3375,
+          0.6013
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.2088,
+        "box": [
+          0.4353,
+          0.1879,
+          0.7249,
+          0.4713
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1909,
+        "box": [
+          0.7858,
+          0.4012,
+          0.9456,
+          0.4934
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.1792,
+        "box": [
+          0.3887,
+          0.7267,
+          0.4858,
+          0.8055
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.1791,
+        "box": [
+          0.1949,
+          0.7336,
+          0.2313,
+          0.8289
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.1774,
+        "box": [
+          0.0109,
+          0.4042,
+          0.2535,
+          0.6124
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.1593,
+        "box": [
+          0.0107,
+          0.4012,
+          0.2632,
+          0.6036
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1593,
+        "box": [
+          0.3297,
+          0.3211,
+          0.4452,
+          0.4631
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1493,
+        "box": [
+          0.4931,
+          0.0722,
+          0.544,
+          0.1552
+        ]
+      },
+      {
+        "label": "remote",
+        "score": 0.1267,
+        "box": [
+          0.3181,
+          0.5705,
+          0.3938,
+          0.6853
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.1216,
+        "box": [
+          0.0645,
+          0.7693,
+          0.1269,
+          0.8498
+        ]
+      },
+      {
+        "label": "remote",
+        "score": 0.1205,
+        "box": [
+          0.3887,
+          0.7267,
+          0.4858,
+          0.8055
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1193,
+        "box": [
+          0.785,
+          0.399,
+          0.8869,
+          0.4619
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.1148,
+        "box": [
+          0,
+          0.5277,
+          0.0344,
+          0.5885
+        ]
+      },
+      {
+        "label": "remote",
+        "score": 0.1142,
+        "box": [
+          0.3316,
+          0.581,
+          0.3817,
+          0.6661
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.1124,
+        "box": [
+          0.7357,
+          0.0853,
+          0.9987,
+          0.4215
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.1099,
+        "box": [
+          0.3887,
+          0.7267,
+          0.4858,
+          0.8055
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.1059,
+        "box": [
+          0.3706,
+          0.5109,
+          0.4658,
+          0.5946
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.1058,
+        "box": [
+          0.0005,
+          0.1953,
+          0.1941,
+          0.5005
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.1025,
+        "box": [
+          0.454,
+          0.432,
+          0.8019,
+          0.735
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.1021,
+        "box": [
+          0.2186,
+          0.5717,
+          0.2927,
+          0.6402
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.1007,
+        "box": [
+          0.437,
+          0.1855,
+          0.8013,
+          0.7417
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.097,
+        "box": [
+          0.0039,
+          0.3799,
+          0.9956,
+          0.9932
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.0945,
+        "box": [
+          0.739,
+          0.4286,
+          0.7776,
+          0.5001
+        ]
+      },
+      {
+        "label": "remote",
+        "score": 0.0938,
+        "box": [
+          0.283,
+          0.5503,
+          0.3772,
+          0.6675
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.0924,
+        "box": [
+          0.8106,
+          0.4421,
+          0.9443,
+          0.4983
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0919,
+        "box": [
+          0.3181,
+          0.5705,
+          0.3938,
+          0.6853
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0917,
+        "box": [
+          0.3316,
+          0.581,
+          0.3817,
+          0.6661
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0911,
+        "box": [
+          0.2691,
+          0.6964,
+          0.353,
+          0.7879
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.0911,
+        "box": [
+          0.7196,
+          0.4009,
+          0.7765,
+          0.502
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.0904,
+        "box": [
+          0.283,
+          0.5503,
+          0.3772,
+          0.6675
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0899,
+        "box": [
+          0.1949,
+          0.7336,
+          0.2313,
+          0.8289
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0898,
+        "box": [
+          0.3834,
+          0.2961,
+          0.4379,
+          0.3299
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0896,
+        "box": [
+          0.3706,
+          0.5109,
+          0.4658,
+          0.5946
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.0877,
+        "box": [
+          0.39,
+          0.7519,
+          0.4391,
+          0.8057
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0876,
+        "box": [
+          0.1903,
+          0.5487,
+          0.2906,
+          0.6417
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.0876,
+        "box": [
+          0.0382,
+          0.4726,
+          0.1967,
+          0.5968
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.0828,
+        "box": [
+          0.4912,
+          0.5566,
+          0.8018,
+          0.7383
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.0818,
+        "box": [
+          0.8185,
+          0.4702,
+          0.9257,
+          0.5088
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.0796,
+        "box": [
+          0.3027,
+          0.483,
+          0.3887,
+          0.5727
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.0794,
+        "box": [
+          0.3626,
+          0.5476,
+          0.4284,
+          0.6018
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0792,
+        "box": [
+          0.0004,
+          0.2,
+          0.2154,
+          0.5056
+        ]
+      },
+      {
+        "label": "remote",
+        "score": 0.0781,
+        "box": [
+          0.8185,
+          0.4702,
+          0.9257,
+          0.5088
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0781,
+        "box": [
+          0.0029,
+          0.1902,
+          0.998,
+          0.9934
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0774,
+        "box": [
+          0.283,
+          0.5503,
+          0.3772,
+          0.6675
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.0768,
+        "box": [
+          0.4893,
+          0.5529,
+          0.8027,
+          0.7401
+        ]
+      },
+      {
+        "label": "remote",
+        "score": 0.076,
+        "box": [
+          0.785,
+          0.399,
+          0.8869,
+          0.4619
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.0746,
+        "box": [
+          0.4877,
+          0.5483,
+          0.8024,
+          0.7397
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.0745,
+        "box": [
+          0.4962,
+          0.4365,
+          0.7382,
+          0.5581
+        ]
+      },
+      {
+        "label": "laptop",
+        "score": 0.0738,
+        "box": [
+          0.0708,
+          0.5695,
+          0.3149,
+          0.7498
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0722,
+        "box": [
+          0.3297,
+          0.3211,
+          0.4452,
+          0.4631
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.072,
+        "box": [
+          0,
+          0.2336,
+          0.9873,
+          0.99
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0713,
+        "box": [
+          0.2479,
+          0.7816,
+          0.337,
+          0.8659
+        ]
+      },
+      {
+        "label": "remote",
+        "score": 0.0706,
+        "box": [
+          0.2425,
+          0.7771,
+          0.3405,
+          0.8753
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.0704,
+        "box": [
+          0.0708,
+          0.5695,
+          0.3149,
+          0.7498
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.0704,
+        "box": [
+          0.0003,
+          0.4949,
+          0.0652,
+          0.5793
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.0694,
+        "box": [
+          0.437,
+          0.1855,
+          0.8013,
+          0.7417
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0693,
+        "box": [
+          0,
+          0.2015,
+          0.2319,
+          0.6012
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0692,
+        "box": [
+          0.2827,
+          0.5491,
+          0.3375,
+          0.6013
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0689,
+        "box": [
+          0.3626,
+          0.5476,
+          0.4284,
+          0.6018
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.0688,
+        "box": [
+          0.3211,
+          0.6859,
+          0.3864,
+          0.774
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.068,
+        "box": [
+          0.7611,
+          0.5124,
+          0.7897,
+          0.5657
+        ]
+      },
+      {
+        "label": "clock",
+        "score": 0.0675,
+        "box": [
+          0.785,
+          0.399,
+          0.8869,
+          0.4619
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0675,
+        "box": [
+          0.4086,
+          0.6199,
+          0.4708,
+          0.6877
+        ]
+      },
+      {
+        "label": "laptop",
+        "score": 0.0664,
+        "box": [
+          0.437,
+          0.1855,
+          0.8013,
+          0.7417
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.0656,
+        "box": [
+          0.8728,
+          0.4126,
+          0.9465,
+          0.4878
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.0654,
+        "box": [
+          0.4086,
+          0.6199,
+          0.4708,
+          0.6877
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.0654,
+        "box": [
+          0.3492,
+          0.6984,
+          0.4082,
+          0.7537
+        ]
+      },
+      {
+        "label": "laptop",
+        "score": 0.0654,
+        "box": [
+          0.0709,
+          0.5815,
+          0.316,
+          0.8111
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0651,
+        "box": [
+          0.1454,
+          0.6311,
+          0.2291,
+          0.6911
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0643,
+        "box": [
+          0.0466,
+          0.3865,
+          0.9944,
+          0.9885
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.0638,
+        "box": [
+          0,
+          0.4879,
+          0.0282,
+          0.5815
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.0636,
+        "box": [
+          0.2458,
+          0.4126,
+          0.2967,
+          0.498
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0635,
+        "box": [
+          0.3934,
+          0.6487,
+          0.443,
+          0.7136
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.0635,
+        "box": [
+          0.437,
+          0.1855,
+          0.8013,
+          0.7417
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.0631,
+        "box": [
+          0.3706,
+          0.5109,
+          0.4658,
+          0.5946
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0629,
+        "box": [
+          0.4803,
+          0.1506,
+          0.5324,
+          0.2159
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.0629,
+        "box": [
+          0.4529,
+          0.4009,
+          0.802,
+          0.7378
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0624,
+        "box": [
+          0.2539,
+          0.7955,
+          0.2939,
+          0.8421
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0622,
+        "box": [
+          0.4374,
+          0.2047,
+          0.7257,
+          0.5555
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.062,
+        "box": [
+          0.1949,
+          0.7336,
+          0.2313,
+          0.8289
+        ]
+      },
+      {
+        "label": "remote",
+        "score": 0.0618,
+        "box": [
+          0.3706,
+          0.5109,
+          0.4658,
+          0.5946
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.0618,
+        "box": [
+          0,
+          0.5277,
+          0.0344,
+          0.5885
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.0618,
+        "box": [
+          0.0708,
+          0.5695,
+          0.3149,
+          0.7498
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0616,
+        "box": [
+          0.3206,
+          0.7603,
+          0.3459,
+          0.809
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 3
+  }
+}

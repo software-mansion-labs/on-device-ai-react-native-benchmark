@@ -1,0 +1,1193 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-20-d3-vision-android-ort-rfdetr-xnnpack-112739__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.xnnpack__coco_174123__r0",
+  "planId": "measure-2026-11-20-d3-vision-android-ort-rfdetr-xnnpack-112739",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "xnnpack",
+    "requested": "xnnpack",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"xnnpack\"}, cpu]; registered EPs [cpu, xnnpack, nnapi]; intraOpNumThreads 4; ORT profiler (probe run 596 ms): CPUExecutionProvider 676 kernels 13% time, XnnpackExecutionProvider 127 kernels 87% time; CPU ops: Reshapex238 Transposex79 Mulx75 Addx51 LayerNormalizationx29 MatMulx26 ReduceMeanx18 Slicex17 Unsqueezex16 Divx15 Concatx13 Gelux12"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:174123",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "xnnpack"
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider",
+        "XnnpackExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 676,
+          "XnnpackExecutionProvider": 127
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 73355,
+          "XnnpackExecutionProvider": 513304
+        },
+        "cpuOps": {
+          "Transpose": 79,
+          "Reshape": 238,
+          "Concat": 13,
+          "Add": 51,
+          "Split": 7,
+          "Tile": 2,
+          "LayerNormalization": 29,
+          "Mul": 75,
+          "Squeeze": 5,
+          "MatMul": 26,
+          "Gelu": 12,
+          "SkipLayerNormalization": 7,
+          "Slice": 17,
+          "ReduceMean": 18,
+          "Sub": 11,
+          "Pow": 9,
+          "Sqrt": 9,
+          "Div": 15,
+          "QuickGelu": 8,
+          "Where": 1,
+          "Relu": 7,
+          "Exp": 2,
+          "ReduceMax": 1,
+          "TopK": 1,
+          "Unsqueeze": 16,
+          "GatherElements": 1,
+          "Cos": 4,
+          "Sin": 4,
+          "FusedMatMul": 2,
+          "Gather": 2,
+          "GridSample": 2,
+          "ReduceSum": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "xnnpack"
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 500,
+      "inputH": 399,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 328,
+      "preprocessMs": 39,
+      "sessionRunMs": 867,
+      "postprocessMs": 45
+    }
+  },
+  "timing": {
+    "e2eMs": 950.7342709898949,
+    "clock": "performance.now",
+    "loadColdMs": 661.6317180097103,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-20T11:39:08.022Z",
+  "memory": {
+    "baselineMb": 106.064453125,
+    "loadedMb": 356.5107421875,
+    "peakMb": 708.310546875,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1053.9873046875,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "pizza",
+        "score": 0.9177,
+        "box": [
+          0.0022,
+          0.0022,
+          0.988,
+          0.9182
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.9059,
+        "box": [
+          0.1013,
+          0.2802,
+          0.3568,
+          0.9533
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.6808,
+        "box": [
+          0.6169,
+          0.0005,
+          1,
+          0.1013
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.4983,
+        "box": [
+          0,
+          0.0018,
+          1,
+          0.9877
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.4774,
+        "box": [
+          0.2315,
+          0.8678,
+          0.531,
+          0.9982
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.4287,
+        "box": [
+          0.6136,
+          0.0002,
+          0.7367,
+          0.1439
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.3358,
+        "box": [
+          0.5232,
+          0.5086,
+          0.9273,
+          0.7899
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.3153,
+        "box": [
+          0.6136,
+          0.0002,
+          0.7367,
+          0.1439
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.2435,
+        "box": [
+          0,
+          0.0026,
+          0.9895,
+          0.5916
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.1896,
+        "box": [
+          0.6136,
+          0.0002,
+          0.7367,
+          0.1439
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.1818,
+        "box": [
+          0.0006,
+          0.0456,
+          0.9841,
+          0.9098
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1802,
+        "box": [
+          0.0031,
+          0.0044,
+          1,
+          0.9881
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1576,
+        "box": [
+          0.004,
+          0.4685,
+          0.9996,
+          0.9883
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1546,
+        "box": [
+          0.699,
+          0.0005,
+          0.9984,
+          0.088
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.1499,
+        "box": [
+          0.0047,
+          0.0063,
+          0.9935,
+          0.5877
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1327,
+        "box": [
+          0.2274,
+          0.7268,
+          0.9991,
+          0.9952
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.128,
+        "box": [
+          0.0328,
+          0.0005,
+          1,
+          0.1495
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.127,
+        "box": [
+          0,
+          0.7043,
+          1,
+          0.9917
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1246,
+        "box": [
+          0.0022,
+          0.0022,
+          0.988,
+          0.9182
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.1234,
+        "box": [
+          0.6158,
+          0.0447,
+          0.7059,
+          0.1425
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.1229,
+        "box": [
+          0.6112,
+          0.0017,
+          0.7549,
+          0.1699
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1217,
+        "box": [
+          0.6017,
+          0.7286,
+          0.9993,
+          0.9941
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.1164,
+        "box": [
+          0.0097,
+          0.0092,
+          0.9497,
+          0.7996
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.1161,
+        "box": [
+          0.2841,
+          0.494,
+          0.9266,
+          0.7985
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.1144,
+        "box": [
+          0.6153,
+          0.0262,
+          0.7181,
+          0.1432
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.114,
+        "box": [
+          0.2699,
+          0.4927,
+          0.9315,
+          0.8966
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.1131,
+        "box": [
+          0.6778,
+          0.0131,
+          0.7532,
+          0.1799
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.1121,
+        "box": [
+          0.614,
+          0.0009,
+          0.7805,
+          0.1385
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1072,
+        "box": [
+          0,
+          0.0035,
+          1,
+          0.9916
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.1059,
+        "box": [
+          0.0053,
+          0.0008,
+          0.7391,
+          0.2752
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1049,
+        "box": [
+          0.0074,
+          0.7249,
+          0.9985,
+          0.9976
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.1043,
+        "box": [
+          0.2822,
+          0.5149,
+          0.6306,
+          0.8989
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.0963,
+        "box": [
+          0.614,
+          0.0009,
+          0.7805,
+          0.1385
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.0947,
+        "box": [
+          0.6153,
+          0.0262,
+          0.7181,
+          0.1432
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0941,
+        "box": [
+          0.6778,
+          0.0131,
+          0.7532,
+          0.1799
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0923,
+        "box": [
+          0.6116,
+          0.0012,
+          0.9991,
+          0.1998
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0919,
+        "box": [
+          0.6112,
+          0.0017,
+          0.7549,
+          0.1699
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0916,
+        "box": [
+          0.0933,
+          0.2734,
+          0.9323,
+          0.9156
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0896,
+        "box": [
+          0.2268,
+          0.5002,
+          0.9999,
+          0.9915
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.0879,
+        "box": [
+          0.6112,
+          0.0017,
+          0.7549,
+          0.1699
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0877,
+        "box": [
+          0.5808,
+          0.522,
+          0.9252,
+          0.7855
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0871,
+        "box": [
+          0.0016,
+          0.2737,
+          0.6267,
+          0.9128
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0868,
+        "box": [
+          0.6779,
+          0.0624,
+          0.9895,
+          0.5848
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.0859,
+        "box": [
+          0.6778,
+          0.0131,
+          0.7532,
+          0.1799
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0857,
+        "box": [
+          0,
+          0.9244,
+          0.1892,
+          1
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0856,
+        "box": [
+          0.5371,
+          0.0029,
+          0.7503,
+          0.1452
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0856,
+        "box": [
+          0.004,
+          0.0048,
+          1,
+          0.3154
+        ]
+      },
+      {
+        "label": "scissors",
+        "score": 0.0845,
+        "box": [
+          0.6136,
+          0.0002,
+          0.7367,
+          0.1439
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0838,
+        "box": [
+          0.0063,
+          0.0424,
+          0.9929,
+          0.5868
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0832,
+        "box": [
+          0.0463,
+          0.0827,
+          0.9597,
+          0.8258
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0829,
+        "box": [
+          0.5811,
+          0.0675,
+          0.9852,
+          0.579
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0827,
+        "box": [
+          0,
+          0.0018,
+          1,
+          0.9877
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.0819,
+        "box": [
+          0.614,
+          0.0009,
+          0.7805,
+          0.1385
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0819,
+        "box": [
+          0.0046,
+          0.0039,
+          0.9997,
+          0.2914
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0818,
+        "box": [
+          0.2274,
+          0.7268,
+          0.9991,
+          0.9952
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0814,
+        "box": [
+          0.0055,
+          0.2804,
+          0.9804,
+          0.9354
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0807,
+        "box": [
+          0.6062,
+          0,
+          0.9987,
+          0.1389
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.0799,
+        "box": [
+          0.5371,
+          0.0029,
+          0.7503,
+          0.1452
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0798,
+        "box": [
+          0.6149,
+          0.001,
+          0.9997,
+          0.2763
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0794,
+        "box": [
+          0.2648,
+          0.4633,
+          0.9283,
+          0.792
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0793,
+        "box": [
+          0.1807,
+          0.4757,
+          0.9976,
+          0.9949
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0781,
+        "box": [
+          0.2568,
+          0.2972,
+          0.9375,
+          0.8936
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0775,
+        "box": [
+          0.0003,
+          0.2814,
+          0.545,
+          0.936
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.0773,
+        "box": [
+          0.6153,
+          0.0262,
+          0.7181,
+          0.1432
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0772,
+        "box": [
+          0.3567,
+          0.0011,
+          1,
+          0.1466
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0771,
+        "box": [
+          0,
+          0.0047,
+          0.9995,
+          0.6622
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0755,
+        "box": [
+          0.003,
+          0.7301,
+          1,
+          0.9983
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.0719,
+        "box": [
+          0.5371,
+          0.0029,
+          0.7503,
+          0.1452
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0716,
+        "box": [
+          0.003,
+          0.7301,
+          1,
+          0.9983
+        ]
+      },
+      {
+        "label": "bed",
+        "score": 0.0712,
+        "box": [
+          0,
+          0.0018,
+          1,
+          0.9877
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0698,
+        "box": [
+          0.6207,
+          0.001,
+          0.9949,
+          0.5967
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.0696,
+        "box": [
+          0.6158,
+          0.0447,
+          0.7059,
+          0.1425
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0683,
+        "box": [
+          0.6142,
+          0.0002,
+          0.7371,
+          0.0506
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.0683,
+        "box": [
+          0.6155,
+          0.0017,
+          0.754,
+          0.1514
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0682,
+        "box": [
+          0.0045,
+          0.002,
+          0.9991,
+          0.7983
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0673,
+        "box": [
+          0,
+          0.0018,
+          1,
+          0.9877
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.067,
+        "box": [
+          0.4605,
+          0.0705,
+          0.9966,
+          0.9754
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0665,
+        "box": [
+          0.2397,
+          0.8622,
+          0.8803,
+          0.9987
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.0663,
+        "box": [
+          0.6837,
+          0.057,
+          0.7472,
+          0.1827
+        ]
+      },
+      {
+        "label": "scissors",
+        "score": 0.0659,
+        "box": [
+          0.6112,
+          0.0017,
+          0.7549,
+          0.1699
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0653,
+        "box": [
+          0.0592,
+          0.0719,
+          0.95,
+          0.804
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0648,
+        "box": [
+          0.6155,
+          0.0017,
+          0.754,
+          0.1514
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0639,
+        "box": [
+          0.0079,
+          0.0053,
+          0.6257,
+          0.27
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0632,
+        "box": [
+          0.7798,
+          0.7274,
+          0.9976,
+          0.9965
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.063,
+        "box": [
+          0.3111,
+          0.0696,
+          0.9893,
+          0.5845
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0621,
+        "box": [
+          0.5704,
+          0.0661,
+          1,
+          0.9761
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0614,
+        "box": [
+          0.0028,
+          0.0058,
+          0.9867,
+          0.9265
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0614,
+        "box": [
+          0.1075,
+          0.6615,
+          0.9902,
+          0.9946
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.0614,
+        "box": [
+          0.6142,
+          0.0002,
+          0.7371,
+          0.0506
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0608,
+        "box": [
+          0,
+          0.015,
+          0.9876,
+          0.5929
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0599,
+        "box": [
+          0.3885,
+          0.0953,
+          0.9868,
+          0.5798
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0591,
+        "box": [
+          0.4805,
+          0,
+          1,
+          0.1067
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0591,
+        "box": [
+          0.6925,
+          0.0438,
+          0.8109,
+          0.1806
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.0589,
+        "box": [
+          0.6155,
+          0.0017,
+          0.754,
+          0.1514
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0588,
+        "box": [
+          0.62,
+          0.0106,
+          0.7497,
+          0.1978
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0584,
+        "box": [
+          0.4377,
+          0.0319,
+          0.9883,
+          0.583
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0584,
+        "box": [
+          0.6837,
+          0.057,
+          0.7472,
+          0.1827
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0572,
+        "box": [
+          0,
+          0.9203,
+          0.2647,
+          1
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0571,
+        "box": [
+          0.0031,
+          0.0044,
+          1,
+          0.9881
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.0554,
+        "box": [
+          0.6925,
+          0.0438,
+          0.8109,
+          0.1806
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 17
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "smoke-2026-11-10-b13-mediapipe-android-galaxy-s23-gpu__mediapipe_vision-segment__smoke-textvqa-09633b5033c39b07__r0",
+  "planId": "smoke-2026-11-10-b13-mediapipe-android-galaxy-s23-gpu",
+  "adapterId": "mediapipe/vision-segment",
+  "tool": "mediapipe",
+  "toolVersion": "1.2.2",
+  "variant": "native",
+  "family": "vision",
+  "model": {
+    "id": "selfie-segmenter-mediapipe-fp16",
+    "name": "MediaPipe Selfie Segmenter (square, 256x256)",
+    "file": "selfie_segmenter.tflite",
+    "sha256": "191ac9529ae506ee0beefa6b2c945a172dab9d07d1e802a290a4e4038226658b",
+    "bytes": 249537,
+    "quant": "fp16",
+    "files": [
+      {
+        "name": "selfie_segmenter.tflite",
+        "sha256": "191ac9529ae506ee0beefa6b2c945a172dab9d07d1e802a290a4e4038226658b",
+        "bytes": 249537
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false
+  },
+  "backend": {
+    "kind": "gpu",
+    "requested": "gpu",
+    "threads": null,
+    "evidence": "config",
+    "detail": "MediaPipe 1.2.2 android delegate GPU; ImageSegmenter, IMAGE running mode"
+  },
+  "mode": "smoke",
+  "input": {
+    "id": "smoke-textvqa-09633b5033c39b07",
+    "params": {
+      "modelLabels": [],
+      "confidenceMasks": 1,
+      "maskReduction": "last confidence mask >= 0.5, counted natively after the timed call",
+      "meanConfidence": 0.3171,
+      "categoryMaskNonZeroFraction": 0.6801,
+      "task": "ImageSegmenter",
+      "inputW": 1024,
+      "inputH": 685,
+      "roi": null,
+      "imageDecode": "native (Android BitmapFactory ARGB_8888 / iOS UIImage + CGImage crop), outside engineMs, inside e2eMs",
+      "nativeDecodeMs": 8.477135,
+      "nativePostMs": 44.165468,
+      "jsLoadMs": 1152.6741660013795,
+      "timingSources": {
+        "e2eMs": "JS performance.now around adapter.run() (bridge round trip + native file I/O + MediaPipe call + marshalling)",
+        "loadWarmMs": "native monotonic clock around the MediaPipe task constructor (+ prewarm for STT)",
+        "engineMs": "native monotonic clock around the one MediaPipe call (detect / segment / transcribe / synthesize)"
+      },
+      "nativeMediapipeVersion": "1.2.2",
+      "nativeAbi": "arm64-v8a"
+    }
+  },
+  "timing": {
+    "e2eMs": 80.48609299957752,
+    "clock": "monotonic-native",
+    "loadWarmMs": 1151.613749,
+    "ttftMs": null,
+    "engineMs": 26.52026,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "pass",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+native",
+  "ts": "2026-11-10T09:44:56.584Z",
+  "output": {
+    "labels": [
+      "background",
+      "person"
+    ],
+    "width": 1024,
+    "height": 685,
+    "pixelFraction": [
+      0.6801,
+      0.3199
+    ]
+  },
+  "sanityNote": "person 32.0% of pixels (1024x685 mask)"
+}

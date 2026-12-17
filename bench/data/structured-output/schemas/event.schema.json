@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "description": "One calendar event. Every field is required; write \"\" for a text field the text does not state.",
+  "properties": {
+    "title": { "type": "string", "description": "Event name as written (the quoted or headed name), without quotes" },
+    "date": { "type": "string", "description": "Date the event takes place (start date) as YYYY-MM-DD" },
+    "start_time": { "type": "string", "description": "When the event itself starts, 24-hour HH:MM, or \"\" if no time is stated" },
+    "end_time": { "type": "string", "description": "End or arrival time as 24-hour HH:MM if stated; \"\" otherwise (do not compute it from a duration)" },
+    "location": { "type": "string", "description": "Place as written (for travel: the departure place); \"\" if none is stated or the event is online only (a video platform or website is not a location)" },
+    "online": { "type": "boolean", "description": "true only if the event takes place online (video call, stream or website)" },
+    "attendees": {
+      "type": "array",
+      "description": "Names of people explicitly listed as attendees, invitees, guests, players or participants, as written; [] if none",
+      "items": { "type": "string" }
+    },
+    "category": {
+      "type": "string",
+      "enum": ["meeting", "appointment", "social", "class", "sports", "performance", "travel", "other"],
+      "description": "meeting = work or school meeting; appointment = personal booking with a professional (doctor, dentist, vet, hairdresser, mechanic); social = party, dinner, wedding, gala, club gathering; class = lesson, course, workshop, lecture, talk, webinar; sports = match, race, training; performance = concert, play, film screening; travel = flight, train, ferry, bus trip; other = anything else"
+    }
+  },
+  "required": ["title", "date", "start_time", "end_time", "location", "online", "attendees", "category"],
+  "additionalProperties": false
+}

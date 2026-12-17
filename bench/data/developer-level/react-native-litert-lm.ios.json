@@ -1,0 +1,364 @@
+{
+  "schemaVersion": "1.0.0",
+  "tool": "react-native-litert-lm",
+  "toolVersion": "0.8.2",
+  "platform": "ios",
+  "snapshotDate": "2026-11-20",
+  "assessor": "the benchmark authors during adapter work (AI assisted)",
+  "secondChecker": null,
+  "notes": [
+    "ios: iPhone 17 (iOS 26.5.2, Release, free Personal Team) and the iOS 27 simulator. Bundled LiteRT-LM runtime 0.18.1 (CLiteRTLM.xcframework on iOS, litertlm-android from Maven). Filled from the tool log (B10 and D1-D3 findings), the installed package, the LiteRT conversion docs and the D4 generated files."
+  ],
+  "readiness": {
+    "readyModels": {
+      "value": {
+        "llm": {
+          "count": 4,
+          "observed": [
+            "qwen3-1.7b-litertlm-wi4b32-rt018"
+          ]
+        },
+        "vlm": {
+          "count": 3,
+          "observed": [
+            "gemma-4-e2b-it-litertlm"
+          ]
+        },
+        "stt": {
+          "count": 0,
+          "observed": []
+        },
+        "tts": {
+          "count": 0,
+          "observed": []
+        },
+        "embed": {
+          "count": 2,
+          "observed": [
+            "embeddinggemma-2-text-270m-litertlm"
+          ]
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "Counted from the model constants in src/index.ts (download URLs): llm = GEMMA_4_E2B_IT, GEMMA_4_E4B_IT, LFM2_5_1_2B_INSTRUCT, GEMMA_3N_E2B_IT_INT4 (deprecated, still exported); vlm = the two Gemma 4 and Gemma 3n (text + image + audio, counted in both families); embed = EMBEDDING_GEMMA_2_TEXT_270M, EMBEDDING_GEMMA_2_740M. The README also points to litert-community (Google's organisation, hundreds of .litertlm files, not counted: not the package's catalogue). The bench's Qwen3 1.7B came from litert-community.",
+      "evidence": [
+        "node_modules/react-native-litert-lm/src/index.ts lines 273-319",
+        "node_modules/react-native-litert-lm/README.md, Supported Models",
+        "bench/docs/tools/react-native-litert-lm.md, Manifest"
+      ]
+    },
+    "readyModelsCommercial": {
+      "value": {
+        "llm": {
+          "count": 3,
+          "observed": [
+            "qwen3-1.7b-litertlm-wi4b32-rt018 (Apache-2.0)"
+          ]
+        },
+        "vlm": {
+          "count": 3,
+          "observed": [
+            "gemma-4-e2b-it-litertlm (Apache-2.0)"
+          ]
+        },
+        "stt": {
+          "count": 0,
+          "observed": []
+        },
+        "tts": {
+          "count": 0,
+          "observed": []
+        },
+        "embed": {
+          "count": 2,
+          "observed": [
+            "embeddinggemma-2-text-270m-litertlm (Gemma Terms of Use, per manifest)"
+          ]
+        },
+        "vision": {
+          "count": 0,
+          "observed": []
+        }
+      },
+      "note": "Gemma 4 E2B / E4B Apache-2.0, EmbeddingGemma 2 740M Apache-2.0 (cards), EmbeddingGemma 2 text 270M Gemma Terms (manifest), Gemma 3n Gemma licence (upstream card, gated). LFM2.5 1.2B is not counted: LFM Open License v1.0 limits organisations above US$10M revenue (open licence question Q2 in the plan).",
+      "evidence": [
+        "https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm",
+        "https://huggingface.co/litert-community/embeddinggemma-2-740m-litert-lm",
+        "https://huggingface.co/litert-community/LFM2.5-1.2B-Instruct",
+        "https://huggingface.co/google/gemma-3n-E2B-it-litert-lm",
+        "bench/data/models/manifest.json",
+        "bench/docs/PLAN.md, licence rule (section 3) and Q2"
+      ]
+    },
+    "bringYourOwnModel": {
+      "value": "generic-format",
+      "note": "Loads any .litertlm bundle from a local path or URL (chatTemplate can replace a bundle's template). The package docs (README, litert.dev) have no export guide; conversion is Google's LiteRT Torch documentation.",
+      "evidence": [
+        "node_modules/react-native-litert-lm/README.md, Supported Models and Chat templates",
+        "https://litert.dev",
+        "https://developers.google.com/edge/litert/conversion/pytorch/genai"
+      ]
+    },
+    "conversionEffort": {
+      "value": {
+        "llm": {
+          "referenceModel": "Qwen3 1.7B fine-tune (HF safetensors)",
+          "possible": true,
+          "toolchain": "litert-torch export_hf",
+          "steps": 2
+        },
+        "vlm": {
+          "referenceModel": "Gemma 4 E2B fine-tune (safetensors)",
+          "possible": true,
+          "toolchain": "litert-torch export_hf --task=image_text_to_text --export_vision_encoder",
+          "steps": 2
+        },
+        "embed": {
+          "referenceModel": "BAAI/bge-small-en-v1.5 fine-tune (PyTorch)",
+          "possible": null,
+          "toolchain": null,
+          "steps": null
+        }
+      },
+      "note": "Not executed. Google's PyTorch GenAI conversion page: install litert-torch, run export_hf with --model=<local safetensors dir> (2 steps; quantization recipe override optional, default dynamic_wi8_afp32; the bench's Qwen3 file is wi4b32). Qwen3ForCausalLM and Gemma4ForConditionalGeneration are listed. Embedding architectures (BERT / bge) are not listed, so the embed path is undocumented.",
+      "evidence": [
+        "https://developers.google.com/edge/litert/conversion/pytorch/genai"
+      ]
+    },
+    "featuresOutOfTheBox": {
+      "value": {
+        "streaming": "works",
+        "cancellation": "works",
+        "structuredOutput": "works",
+        "toolCalling": "works",
+        "imageInput": "works",
+        "sttFile": "not-available",
+        "liveStt": "not-available",
+        "tts": "not-available",
+        "ttsStreaming": "not-available",
+        "embeddings": "works",
+        "batchEmbeddings": "works",
+        "rag": "works",
+        "modelDownload": "works",
+        "imageDecoding": "works",
+        "visionTaskApi": "not-available",
+        "unload": "works"
+      },
+      "note": "streaming: execute / executeWithEvents token events. cancellation: no stop method; resetConversation(), unload() and close() cancel a running reply with INFERENCE_CANCELLED (types and README; not exercised). structured: LLGuidance constrained decoding, parses as is on every target. tools: tools at load, parseToolCalls / toolResultPart loop; on iOS reloads for new tool sets crashed the app at the 18th engine (finding 16). image: path or ArrayBuffer, decoded and resized natively. Audio parts exist for Gemma 4 but there is no STT API (not a family). embeddings: createEmbedder, embedBatch, topK / cosineSimilarity helpers (no vector store). modelDownload: HTTPS download with progress, resume and optional sha256 (not exercised, files pre-seeded).",
+      "evidence": [
+        "bench/docs/tools/react-native-litert-lm.md, findings 1, 15, 16, API used per family",
+        "node_modules/react-native-litert-lm/README.md, Inference, Embeddings, Automatic model download",
+        "node_modules/react-native-litert-lm/lib/specs/LiteRTLM.nitro.d.ts lines 529-610"
+      ]
+    },
+    "backendsReady": {
+      "value": {
+        "cpu": true,
+        "gpu-metal": true
+      },
+      "note": "Both produced results on the iPhone (llm metal 519 / cpu 201, vlm 200 / 202, embed 172 / 178, structured and tools on Metal). Default with backend omitted is CPU because the bundles declare cpu first (finding 8). The package has no backend-in-use API and falls back to CPU silently, so the requested backend was confirmed from device logs (finding 4). Gemma 4 vision / audio encoders run on CPU even with gpu.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/backends-observed.json (react-native-litert-lm rows)",
+        "bench/docs/tools/react-native-litert-lm.md, findings 4, 8, Known limitations"
+      ]
+    },
+    "installSteps": {
+      "value": {
+        "total": 3,
+        "outsideAppCode": 3
+      },
+      "note": "README: npm install with react-native-nitro-modules; Expo plugin in app.json with minSdkVersion 26; expo prebuild (bare: pod install / gradlew clean). Models over ~2 GB on iOS also need the Extended Virtual Addressing entitlement (paid team; the bench loaded Gemma 4 E2B without it, finding 7). Edits outside app code in the bench: hand-merged lockfile (workspace --legacy-peer-deps issue), nitro-modules added to the main variant's autolinking (variants.json), config plugin in app.config.ts (writes android.kotlinVersion 2.3.0). No ProGuard, Podfile, Gradle or Info.plist edit.",
+      "evidence": [
+        "bench/docs/tools/react-native-litert-lm.md, Install log steps 1-8",
+        "node_modules/react-native-litert-lm/README.md, Installation and iOS Entitlements"
+      ]
+    },
+    "expoCompatibility": {
+      "value": "managed-config-plugin",
+      "note": "Ships app.plugin.js (Kotlin version, minSdk, opt-in iOS entitlements); consumer ProGuard rules and the OpenCL uses-native-library entry come with the package, so no manual native edits were needed. Development build required. package.json declares a peer dependency on expo >=55.0.0.",
+      "evidence": [
+        "node_modules/react-native-litert-lm/app.plugin.js",
+        "node_modules/react-native-litert-lm/package.json (peerDependencies)",
+        "bench/docs/tools/react-native-litert-lm.md, Install log steps 4, 7, finding 9"
+      ]
+    },
+    "exampleAppRuns": {
+      "value": "after-fixes",
+      "note": "Package's own example app (https://github.com/hung-yueh/react-native-litert-lm at v0.8.2 (37ba9f727196391d8c6ae8f0aa3d93470079da37), example/; Expo prebuild (CNG) app 'LLMTest', Expo ~58.0.14, RN 0.88.0, nitro-modules ^0.37.1, npm), built on 2026-11-23. Checked on iOS simulator iPhone 17 iOS 27.0 plus an unsigned arm64 device build (ok), not on the phone (deviation from the plan: a free Apple team cannot sign a dozen extra apps). Built and launched only after changes. Fixes: (1) ran `npm install` in the repo root before `npm run build` (the documented first step fails: \"sh: tsc: command not found\"); the root postinstall also downloads CLiteRTLM.xcframework (engine v0.18.1) into ios/Frameworks; (2) ran `npx nitrogen` (= `npm run specs`) in the repo root: nitrogen/generated is gitignored and not documented; without it `pod install` (inside `expo prebuild`) fails: \"Invalid `react-native-litert-lm.podspec` file: cannot load su…. Undocumented steps: (1) root `npm install`; (2) `npx nitrogen` + re-run pod install. Inference in the example: not tried: the default model (Gemma 4 E2B) is a 2.6 GB download; first screen shows the model card 'Gemma 4 E2B, 2.6 GB, CPU, 4k context, on-device' with 'Load model' Library version the example built against: 0.8.2: example dependency \"react-native-litert-lm\": \"file:..\" (symlink to the tag checkout, package.json 0.8.2); pod install resolved react-native-litert-lm (0.8.2) from ../..; npm install rewrote the stale example/package-lock.json entry for '..' from 0.8.0… Notes: Release configuration with xcodebuild instead of `npx expo run:ios` (Debug + Metro) to embed the JS; same native project. Expo 58 template already uses the UIScene life cycle, so no iOS 27 launch issue. A signed phone build would need a changed bundle id (com.hughchen.LLMTest is the author's) and a paid team for the extended-virtual-addressing entitlement.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/examples/react-native-litert-lm.json",
+        "bench/docs/data/d4-examples/react-native-litert-lm.ios.png",
+        "bench/docs/data/D4-examples-research.md"
+      ]
+    },
+    "modelManagement": {
+      "value": "download-cache-progress",
+      "note": "loadModel / useModel accept an HTTPS URL: download with progress, local cache, resume and optional sha256; deleteModel(). Not exercised: the bench loaded pre-seeded local paths. LiteRT-LM also writes XNNPACK weight caches next to the app cache (~930 MB for Qwen3 on CPU, finding 11).",
+      "evidence": [
+        "node_modules/react-native-litert-lm/README.md, Highlights (Automatic model download), API Reference / Lifecycle",
+        "bench/docs/tools/react-native-litert-lm.md, API used per family, finding 11"
+      ]
+    },
+    "buildTimeClean": {
+      "value": 59.3,
+      "note": "Clean Release build of a probe app = the bench app with only react-native-litert-lm, react-native-nitro-modules linked (2026-11-20/23; unsigned arm64 Release xcodebuild, empty DerivedData, pod install timed separately; warm global Gradle / CocoaPods caches, prebuilt React Native core). 59.3 s against 52.9 s for the same app with no AI library (2 runs, stdev 1.6 s): the library adds +6.4 s; differences within about 5 s are noise. pod install 20.5 s (base 20.2 s), not included. One build per library. Earlier observation: iPhone Release build of the main variant 94 s, iOS simulator debug 18 s (rebuild).",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/react-native-litert-lm.ios.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md",
+        "bench/docs/tools/react-native-litert-lm.md, Definition of Done"
+      ]
+    },
+    "appSizeDelta": {
+      "value": 18.969,
+      "note": "Zip of Payload/<App>.app (unsigned IPA equivalent, arm64) of the probe app with only react-native-litert-lm, react-native-nitro-modules linked, minus the same app with no AI library (11.63 MB): +18.969 MB. Against a base that already links react-native-nitro-modules: +18.758 MB. Models are not included (downloaded at runtime). Size repeats to a few bytes. Earlier observation: CLiteRTLM.xcframework 119 MB (device + simulator slices); main-variant iPhone Release .app 151 MB with all its libraries.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe/react-native-litert-lm.ios.json",
+        "bench/data/developer-level/_snapshot/buildprobe-summary.json",
+        "bench/tools/devlevel/buildprobe/README.md",
+        "bench/docs/tools/react-native-litert-lm.md, header and finding 10",
+        "node_modules/react-native-litert-lm/ios/Frameworks (du 119 MB)"
+      ]
+    },
+    "platformParity": {
+      "value": {
+        "onlyOnThisPlatform": [
+          "gpu-metal",
+          "streamToolCalls (token-level tool-call / thinking streaming)",
+          "prefillChunkSize",
+          "gpu.metalResidencySet",
+          "singleThreadedExecution"
+        ],
+        "missingOnThisPlatform": [
+          "gpu-opencl",
+          "npu"
+        ]
+      },
+      "note": "From the README tables. Observed differences: tool-call arguments are correct on iOS and lose numbers on Android (finding 15); completionTokens is an engine count on iOS and chars/4 on Android (finding 6); the 18th-reload crash was seen on iOS only (finding 16).",
+      "evidence": [
+        "node_modules/react-native-litert-lm/README.md, Tuning knobs, API Reference, Requirements",
+        "bench/docs/tools/react-native-litert-lm.md, findings 6, 15, 16"
+      ]
+    },
+    "maintenance": {
+      "value": {
+        "releasesLast12Months": 24,
+        "issuesOpened90d": 7,
+        "issuesClosed90d": 7,
+        "medianFirstResponseHours": 63.1,
+        "newArchitecture": null,
+        "minOs": "iOS 15.1"
+      },
+      "note": "Whole repo hung-yueh/react-native-litert-lm (scope repo), first release 2026-01-24, no pre-releases; 1 of 7 recent issues unanswered. newArchitecture: not stated by the package (Nitro Modules / JSI; the bench ran RN 0.88). minOs from the podspec and README Requirements.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json (react-native-litert-lm)",
+        "node_modules/react-native-litert-lm/react-native-litert-lm.podspec",
+        "node_modules/react-native-litert-lm/README.md, Requirements & Platform Support"
+      ]
+    },
+    "licenceClarity": {
+      "value": "partly",
+      "note": "MIT LICENSE file present. Default model constants: Gemma 4 (Apache-2.0) and EmbeddingGemma 2 are clear; LFM2.5 is under the LFM Open License with a revenue cap (README says to check its commercial terms); GEMMA_3N_E2B_IT_INT4 points to a models.litert.dev mirror of a gated Google repo whose Gemma terms must be accepted upstream.",
+      "evidence": [
+        "node_modules/react-native-litert-lm/LICENSE",
+        "node_modules/react-native-litert-lm/src/index.ts lines 255-319",
+        "https://huggingface.co/litert-community/LFM2.5-1.2B-Instruct",
+        "https://huggingface.co/google/gemma-3n-E2B-it-litert-lm"
+      ]
+    }
+  },
+  "rubric": {
+    "docs": {
+      "score": 1,
+      "note": "README and litert.dev (labelled v0.8.2) document every API used with examples, and the install guide matched 0.8.2. Statements the bench contradicted: thinking content `still streams as typed thinking events`, but the package drops the thought channel (finding 3); `Integers in tool arguments stay integers`, but Android returns null for numbers (finding 15); `automatic CPU fallback` for GPU, but the emulator GPU request crashes (finding 5); models over ~2 GB need the Extended Virtual Addressing entitlement, but Gemma 4 E2B loaded without it (finding 7). Many API Reference entries (getStats, getMemoryForecast, deleteModel...) are listed without an example.",
+      "evidence": [
+        "node_modules/react-native-litert-lm/README.md, Typed streaming events, Tool calling, Requirements, API Reference",
+        "https://litert.dev",
+        "bench/docs/tools/react-native-litert-lm.md, findings 3, 5, 7, 15"
+      ]
+    },
+    "types": {
+      "score": 1,
+      "note": "Full Nitro-generated and hand-written declarations, no `any` on the public surface. `unknown` appears in public types: ToolCall.arguments Record<string, unknown>, toolResultPart(response: unknown), manifest sessionDefaults Record<string, unknown>. Values that the types present as token counts are chars/4 estimates (getStats().promptTokens, Android completionTokens; finding 6). lib/ also ships __tests__ and __mocks__ declarations.",
+      "evidence": [
+        "node_modules/react-native-litert-lm/lib/core/tools.d.ts lines 30, 46",
+        "node_modules/react-native-litert-lm/lib/core/manifestResolver.d.ts lines 99, 122",
+        "node_modules/react-native-litert-lm/lib/specs/LiteRTLM.nitro.d.ts",
+        "bench/docs/tools/react-native-litert-lm.md, finding 6"
+      ]
+    },
+    "errors": {
+      "score": 1,
+      "note": "Typed LiteRTLMError with stable codes and the engine status; the memory pre-flight names cause and fix (`exceeds available memory by ~43 MB` on the simulator, `MemoryError ... Pass { forceLoad: true } to override`; finding 7); a schema without enableStructuredOutput rejects with a clear error. But: GPU->CPU fallback is silent (log only, finding 4); an explicit gpu request on a device without OpenCL ends in SIGSEGV (finding 5); Android numeric tool arguments become null silently (finding 15); on iOS the 18th engine reload kills the app (signal 11 / 9, finding 16); thinking text is dropped silently (finding 3); the S23 CPU once rejected a prompt with a bare `Task cancelled` (D2).",
+      "evidence": [
+        "bench/docs/tools/react-native-litert-lm.md, findings 3, 4, 5, 7, 15, 16",
+        "node_modules/react-native-litert-lm/README.md, Errors"
+      ]
+    },
+    "apiShape": {
+      "score": 1,
+      "note": "Streaming (token and typed events) works; hooks exist (useModel, useEmbedder) next to createLLM / createEmbedder; cancellation is indirect (resetConversation / unload / close reject the running reply with INFERENCE_CANCELLED; no stop method; not exercised). Unload does not work fully on iOS: unload/close keep the address space, so re-creating the engine 18 times kills the app with phys_footprint flat (finding 16). Thinking events documented but not delivered (finding 3).",
+      "evidence": [
+        "node_modules/react-native-litert-lm/lib/specs/LiteRTLM.nitro.d.ts lines 529-610",
+        "node_modules/react-native-litert-lm/README.md, Quick Start, API Reference",
+        "bench/docs/tools/react-native-litert-lm.md, findings 3, 16"
+      ]
+    }
+  },
+  "devTime": {
+    "assistant": null,
+    "priorExperience": null,
+    "features": {
+      "llmChatStreaming": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run in this snapshot; the adaptation log times are bench adapter work, not the 4.3 protocol.",
+        "blockers": []
+      },
+      "sttFromFile": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run.",
+        "blockers": []
+      },
+      "visionFromPhoto": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run.",
+        "blockers": []
+      }
+    }
+  },
+  "evidence": [
+    {
+      "label": "Tool log react-native-litert-lm",
+      "href": "bench/docs/tools/react-native-litert-lm.md"
+    },
+    {
+      "label": "Installed package",
+      "href": "node_modules/react-native-litert-lm"
+    },
+    {
+      "label": "Package docs site",
+      "href": "https://litert.dev"
+    },
+    {
+      "label": "LiteRT PyTorch GenAI conversion",
+      "href": "https://developers.google.com/edge/litert/conversion/pytorch/genai"
+    },
+    {
+      "label": "Backends observed",
+      "href": "bench/data/developer-level/_snapshot/backends-observed.json"
+    },
+    {
+      "label": "Maintenance 2026-11-20",
+      "href": "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json"
+    }
+  ]
+}

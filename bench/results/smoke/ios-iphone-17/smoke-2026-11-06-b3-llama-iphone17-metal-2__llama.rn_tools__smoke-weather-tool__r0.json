@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "smoke-2026-11-06-b3-llama-iphone17-metal-2__llama.rn_tools__smoke-weather-tool__r0",
+  "planId": "smoke-2026-11-06-b3-llama-iphone17-metal-2",
+  "adapterId": "llama.rn/tools",
+  "tool": "llama.rn",
+  "toolVersion": "0.13.0-rc.9",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "qwen3-1.7b-gguf-q4_0",
+    "name": "Qwen3 1.7B",
+    "file": "Qwen3-1.7B-Q4_0.gguf",
+    "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+    "bytes": 1056782912,
+    "quant": "Q4_0",
+    "files": [
+      {
+        "name": "Qwen3-1.7B-Q4_0.gguf",
+        "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+        "bytes": 1056782912
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false
+  },
+  "backend": {
+    "kind": "metal",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "llama.rn 0.13.0-rc.9 (build 11960 8642541); n_threads 4; requested gpu; used devices [MTL0]; available [MTL0(MTL/gpu), BLAS(BLAS/accel), CPU(CPU/cpu)]; context.gpu = true; native log: offloaded 29/29 layers to GPU"
+  },
+  "mode": "smoke",
+  "input": {
+    "id": "smoke-weather-tool",
+    "params": {
+      "temperature": 0,
+      "top_k": 1,
+      "enable_thinking": false,
+      "jinja": true,
+      "n_predict": 256,
+      "tools": [
+        "get_weather"
+      ],
+      "tool_choice": "auto",
+      "mode": "gpu",
+      "contextOptions": {
+        "n_ctx": 2048,
+        "n_threads": 4,
+        "use_mlock": false,
+        "n_gpu_layers": 99
+      },
+      "initLog": [
+        "llama_prepare_model_devices: using device MTL0 (Apple A19 GPU) (unknown id) - 5460 MiB free",
+        "load_tensors: offloading output layer to GPU",
+        "load_tensors: offloading 27 repeating layers to GPU",
+        "load_tensors: offloaded 29/29 layers to GPU",
+        "load_all_data: device MTL0 does not support async, host buffers or events",
+        "load_all_data: no device found for buffer type CPU for async uploads",
+        "ggml_metal_init: allocating",
+        "ggml_metal_init: picking default device: Apple A19 GPU",
+        "ggml_metal_init: use fusion         = true",
+        "ggml_metal_init: use concurrency    = true",
+        "ggml_metal_init: use graph optimize = true",
+        "llama_context: enumerating backends",
+        "llama_context: backend_ptrs.size() = 3"
+      ],
+      "availableDevices": [
+        {
+          "backend": "MTL",
+          "type": "gpu",
+          "deviceName": "MTL0"
+        },
+        {
+          "backend": "BLAS",
+          "type": "accel",
+          "deviceName": "BLAS"
+        },
+        {
+          "backend": "CPU",
+          "type": "cpu",
+          "deviceName": "CPU"
+        }
+      ],
+      "maxToolTurns": 3,
+      "parser": "llama.rn native (llama.cpp common_chat parser, result.tool_calls)",
+      "statsSummedOverSteps": 2,
+      "perStep": [
+        {
+          "prefillMs": 153.811,
+          "prefillTokens": 208,
+          "cachedTokens": 234,
+          "decodeMs": 622.553,
+          "outTokens": 25
+        },
+        {
+          "prefillMs": 78.16,
+          "prefillTokens": 63,
+          "cachedTokens": 284,
+          "decodeMs": 384.758,
+          "outTokens": 16
+        }
+      ]
+    }
+  },
+  "timing": {
+    "e2eMs": 1056.3639580011368,
+    "clock": "performance.now",
+    "loadWarmMs": 322.21758300065994,
+    "ttftMs": 155.8570829629898,
+    "engineMs": 1239.2820000000002,
+    "prefillMs": 231.971,
+    "decodeMs": 1007.3109999999999,
+    "firstAudioMs": null
+  },
+  "sanity": "pass",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-06T14:20:38.739Z",
+  "tokens": {
+    "in": 271,
+    "out": 41,
+    "source": "library"
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "get_weather",
+        "arguments": {
+          "city": "Paris",
+          "unit": "celsius"
+        },
+        "result": {
+          "temperature": 18,
+          "unit": "celsius",
+          "condition": "cloudy",
+          "city": "Paris"
+        }
+      }
+    ],
+    "text": "The current weather in Paris is cloudy, and the temperature is 18°C.",
+    "finishReason": "eos",
+    "toolTurns": 2,
+    "rawSteps": [
+      "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Paris\", \"unit\": \"celsius\"}}\n</tool_call>",
+      "The current weather in Paris is cloudy, and the temperature is 18°C."
+    ],
+    "parseErrors": [],
+    "chatFormat": 2
+  },
+  "sanityNote": "call={\"city\":\"Paris\",\"unit\":\"celsius\"}; answer mentions 18: true; text: The current weather in Paris is cloudy, and the temperature "
+}

@@ -1,0 +1,193 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-25-thermal-d2-android-r1-gemma-litert-cpu-121700__react-native-litert-lm_llm__gemma-4-e2b-it-litertlm.cpu__engine_prompt-128__r2",
+  "planId": "measure-2026-11-25-thermal-d2-android-r1-gemma-litert-cpu-121700",
+  "adapterId": "react-native-litert-lm/llm",
+  "tool": "react-native-litert-lm",
+  "toolVersion": "0.8.2",
+  "variant": "main",
+  "family": "llm",
+  "model": {
+    "id": "gemma-4-e2b-it-litertlm",
+    "name": "Gemma 4 E2B it (LiteRT-LM, text + vision + audio)",
+    "file": "gemma-4-E2B-it.litertlm",
+    "sha256": "181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c",
+    "bytes": 2588147712,
+    "quant": "mixed 2/4/8-bit (Gemma 4 mobile QAT scheme)",
+    "files": [
+      {
+        "name": "gemma-4-E2B-it.litertlm",
+        "sha256": "181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c",
+        "bytes": 2588147712
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "cpu",
+    "requested": "cpu",
+    "threads": 4,
+    "evidence": "config",
+    "detail": "react-native-litert-lm 0.8.2 on LiteRT-LM litertlm-android 0.18.1; requested cpu, passed cpu; device gpuAvailable=true soc=SM8550; bundle backends {\"text\":[\"cpu\",\"gpu\"],\"vision\":[\"cpu\"],\"audio\":[\"cpu\"],\"video\":[]}; recommendBackend -> cpu [cpu, gpu]: The bundle prefers cpu > gpu; cpu is the best this device can run.; engine-creation failure falls back to CPU silently (device log only), so this is the request: see the device-log check in docs/tools/react-native-litert-lm.md"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 2,
+    "warmup": false,
+    "block": 2
+  },
+  "input": {
+    "id": "engine:prompt-128",
+    "dataset": "engine",
+    "params": {
+      "api": "createLLM().loadModel(path, config) + executeWithEvents([{type:\"text\"}], onEvent, options)",
+      "config": {
+        "temperature": 0,
+        "topK": 1,
+        "topP": 1,
+        "maxContextTokens": 4096,
+        "maxOutputTokens": 256,
+        "numThreads": 4,
+        "thinking": {
+          "enabled": false
+        },
+        "backend": "cpu",
+        "forceLoad": true
+      },
+      "executeOptions": {
+        "maxOutputTokens": 256,
+        "thinking": {
+          "enabled": false
+        }
+      },
+      "systemPrompt": false,
+      "finishReasonBasis": "length if engine decode count (iOS completionTokens) >= maxOutputTokens, else stop",
+      "finishOutTokens": 256,
+      "libraryStats": {
+        "promptTokens": 131.25,
+        "completionTokens": 308,
+        "totalTokens": 439.25,
+        "timeToFirstToken": 1734.653801,
+        "totalTime": 15884.928327,
+        "tokensPerSecond": 19.389448517465762,
+        "contextTokens": 399,
+        "tokenEvents": 256,
+        "outBasis": "token stream events (Android)",
+        "note": "promptTokens = chars/4 (both OS); completionTokens = chars/4 on Android, engine decode count on iOS; tokens.in = contextTokens - out",
+        "emptyTokenEvents": 1
+      },
+      "modelInfo": {
+        "type": "llm",
+        "modalities": {
+          "text": true,
+          "vision": true,
+          "audio": true,
+          "video": false
+        },
+        "maxContextTokens": 32003,
+        "minRuntimeVersion": null,
+        "backends": {
+          "text": [
+            "cpu",
+            "gpu"
+          ],
+          "vision": [
+            "cpu"
+          ],
+          "audio": [
+            "cpu"
+          ],
+          "video": []
+        },
+        "llm": {
+          "supportsThinking": false,
+          "supportsFunctionCalling": false,
+          "speculativeDecoding": true,
+          "samplerDefaults": null,
+          "maxVisionTokenBudget": 280,
+          "visionTokenOptions": [
+            70,
+            140,
+            280
+          ]
+        }
+      },
+      "device": {
+        "platform": "android",
+        "osVersion": "17",
+        "model": "samsung SM-S911B",
+        "socModel": "SM8550",
+        "socManufacturer": "QTI",
+        "totalMemoryBytes": 7416266752,
+        "gpuAvailable": true,
+        "isEmulator": false
+      },
+      "recommendBackend": {
+        "backend": "cpu",
+        "candidates": [
+          "cpu",
+          "gpu"
+        ],
+        "compatible": true,
+        "reason": "The bundle prefers cpu > gpu; cpu is the best this device can run."
+      },
+      "runtime": "litertlm-android 0.18.1",
+      "thinking": "off:api",
+      "thinkingDetail": "LiteRT-LM ExecuteOptions/LLMConfig thinking: { enabled } (bundle chat template enable_thinking)",
+      "thinkStrip": {
+        "blocks": 0,
+        "emptyBlocks": 0,
+        "chars": 0,
+        "inTokensOut": false
+      },
+      "ttftBasis": "stream",
+      "ttftNote": "first token event (libraryTtftMs in output)"
+    }
+  },
+  "timing": {
+    "e2eMs": 15886.268274992704,
+    "clock": "performance.now",
+    "loadColdMs": 13208.617285996675,
+    "loadWarmMs": null,
+    "ttftMs": 1735.3952599912882,
+    "engineMs": 15884.928327,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-25T15:24:15.501Z",
+  "memory": {
+    "baselineMb": 136.474609375,
+    "loadedMb": 790.8818359375,
+    "peakMb": 2074.2548828125,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 470.193359375,
+    "disposeWaitMs": 500
+  },
+  "tokens": {
+    "in": 143,
+    "out": 256,
+    "source": "library"
+  },
+  "output": {
+    "text": "Here is a detailed essay addressing each of your user requests:\n\n1. **Hi! How are you today?**\n    This is a classic, warm, and open-ended greeting that serves as a fundamental social lubricant. It is a simple expression of courtesy and an invitation for reciprocal engagement. When someone asks this, they are signaling a desire for a brief, positive connection, whether it's a genuine check-in or a polite formality. A good response should be genuine, acknowledging the pleasantry while offering a brief, appropriate update on one's own state. Depending on the context—a casual acquaintance versus a close friend—the response can range from a simple \"I'm doing well, thanks for asking\" to a more detailed sharing of current feelings or recent events. The key to handling this request effectively is balancing sincerity with brevity; it sets a positive tone for the subsequent conversation and establishes a baseline level of rapport. It’s a low-stakes interaction that builds social capital, reminding the other person that you are present and receptive to interaction.\n\n2. **What is a good name for a grey cat?**\n    Choosing a name for a grey cat is a fun exercise, as the color itself lends itself to a wide variety of thematic",
+    "raw": "Here is a detailed essay addressing each of your user requests:\n\n1. **Hi! How are you today?**\n    This is a classic, warm, and open-ended greeting that serves as a fundamental social lubricant. It is a simple expression of courtesy and an invitation for reciprocal engagement. When someone asks this, they are signaling a desire for a brief, positive connection, whether it's a genuine check-in or a polite formality. A good response should be genuine, acknowledging the pleasantry while offering a brief, appropriate update on one's own state. Depending on the context—a casual acquaintance versus a close friend—the response can range from a simple \"I'm doing well, thanks for asking\" to a more detailed sharing of current feelings or recent events. The key to handling this request effectively is balancing sincerity with brevity; it sets a positive tone for the subsequent conversation and establishes a baseline level of rapport. It’s a low-stakes interaction that builds social capital, reminding the other person that you are present and receptive to interaction.\n\n2. **What is a good name for a grey cat?**\n    Choosing a name for a grey cat is a fun exercise, as the color itself lends itself to a wide variety of thematic",
+    "thinking": "",
+    "tokensPerSecond": 19.389448517465762,
+    "libraryTtftMs": 1734.653801,
+    "finishReason": "length"
+  }
+}

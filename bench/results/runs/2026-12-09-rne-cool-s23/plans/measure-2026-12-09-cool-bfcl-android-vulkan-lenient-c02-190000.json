@@ -1,0 +1,1000 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-09-cool-bfcl-android-vulkan-lenient-c02-190000",
+ "mode": "measure",
+ "description": "Cool repeat 2026-12-09 (ended on moderate as one plan), chunk 2 of measure-2026-12-08-rne100-bfcl-android-vulkan-lenient-093000 | react-native-executorch 1.0.0 pass, rest of the suite (2026-12-08): inputs of measure-2026-12-01-bfcl-android-rne-vulkan-lenient-b-121500",
+ "createdAt": "2026-12-01T10:35:00Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-executorch/tools-lenient",
+   "modelId": "qwen3-1.7b-rne-vulkan-8da4w",
+   "inputs": [
+    {
+     "id": "bfcl:simple_215",
+     "dataset": "bfcl",
+     "text": "Give me a brief on movie 'Interstellar'",
+     "payload": {
+      "tools": [
+       {
+        "name": "movie_details.brief",
+        "description": "This function retrieves a brief about a specified movie.",
+        "parameters": {
+         "properties": {
+          "extra_info": {
+           "default": "false",
+           "description": "Option to get additional information like Director, Cast, Awards etc.",
+           "type": "boolean"
+          },
+          "title": {
+           "description": "Title of the movie",
+           "type": "string"
+          }
+         },
+         "required": [
+          "title"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_227",
+     "dataset": "bfcl",
+     "text": "Get me strength and weakness traits for ENFJ personality type.",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_personality_traits",
+        "description": "Retrieve the personality traits for a specific personality type, including their strengths and weaknesses.",
+        "parameters": {
+         "properties": {
+          "traits": {
+           "description": "List of traits to be retrieved, default is ['strengths'].",
+           "items": {
+            "enum": [
+             "strengths",
+             "weaknesses"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "type": {
+           "description": "The personality type.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "type"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_228",
+     "dataset": "bfcl",
+     "text": "Find three personality traits of people who like jogging.",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_personality_traits",
+        "description": "Retrieve the common personality traits of people based on their hobbies or activities.",
+        "parameters": {
+         "properties": {
+          "hobby": {
+           "description": "The hobby or activity of interest.",
+           "type": "string"
+          },
+          "trait_count": {
+           "description": "The number of top traits to return, default is 5",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "hobby"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_229",
+     "dataset": "bfcl",
+     "text": "What's my Big Five Personality trait scores given that I am efficient, organized, easy going and compassionate?",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_bigfive_scores",
+        "description": "Retrieve Big Five Personality trait scores based on individual's behavioural characteristics.",
+        "parameters": {
+         "properties": {
+          "characteristics": {
+           "description": "List of user's behavioural characteristics.",
+           "items": {
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "scale": {
+           "description": "The scoring scale of traits (default is medium).",
+           "enum": [
+            "high",
+            "medium",
+            "low"
+           ],
+           "type": "string"
+          }
+         },
+         "required": [
+          "characteristics"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_248",
+     "dataset": "bfcl",
+     "text": "Who invented the theory of relativity and in which year?",
+     "payload": {
+      "tools": [
+       {
+        "name": "science_history.get_invention",
+        "description": "Retrieve the inventor and year of invention based on the invention's name.",
+        "parameters": {
+         "properties": {
+          "invention_name": {
+           "description": "The name of the invention.",
+           "type": "string"
+          },
+          "want_year": {
+           "default": false,
+           "description": "Return the year of invention if set to true.",
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "invention_name",
+          "want_year"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_251",
+     "dataset": "bfcl",
+     "text": "What is the earliest reference of Jesus Christ in history from historical record?",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_earliest_reference",
+        "description": "Retrieve the earliest historical reference of a person.",
+        "parameters": {
+         "properties": {
+          "name": {
+           "description": "The name of the person.",
+           "type": "string"
+          },
+          "source": {
+           "description": "Source to fetch the reference. Default is 'scriptures'",
+           "enum": [
+            "scriptures",
+            "historical records"
+           ],
+           "type": "string"
+          }
+         },
+         "required": [
+          "name"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_260",
+     "dataset": "bfcl",
+     "text": "Calculate how many gallons of paint is required to paint a wall with width of 20ft and height of 12ft, assuming 1 gallon covers approximately 350 sq.ft. Don't include window area of 15 sq.ft.",
+     "payload": {
+      "tools": [
+       {
+        "name": "paint_requirement.calculate",
+        "description": "Calculate the amount of paint required to paint a given area. Account for coverage efficiency of the paint and exclusions (like windows).",
+        "parameters": {
+         "properties": {
+          "area": {
+           "description": "The area to be painted.",
+           "properties": {
+            "height": {
+             "description": "The height of the area to be painted in feet.",
+             "type": "integer"
+            },
+            "width": {
+             "description": "The width of the area to be painted in feet.",
+             "type": "integer"
+            }
+           },
+           "type": "object"
+          },
+          "exclusion": {
+           "description": "Area not to be painted. Default to not use any exclusion if not specified.",
+           "properties": {
+            "area": {
+             "description": "The area of the exclusion in square feet.",
+             "type": "integer"
+            },
+            "type": {
+             "description": "The type of the exclusion e.g window, door etc.",
+             "type": "string"
+            }
+           },
+           "type": "object"
+          },
+          "paint_coverage": {
+           "default": 350,
+           "description": "Coverage area per gallon of the paint in square feet.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "area",
+          "paint_coverage"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_262",
+     "dataset": "bfcl",
+     "text": "Change my painting's medium to oil and change size to 12x18 with red dominant color.",
+     "payload": {
+      "tools": [
+       {
+        "name": "modify_painting",
+        "description": "Modify an existing painting's attributes such as size, medium, and color.",
+        "parameters": {
+         "properties": {
+          "dominant_color": {
+           "description": "The dominant color of the painting. Default to 'black'.",
+           "type": "string"
+          },
+          "medium": {
+           "description": "The medium of the painting, such as oil, acrylic, etc.",
+           "type": "string"
+          },
+          "size": {
+           "description": "The size of the painting in inches, width by height.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "size",
+          "medium"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_277",
+     "dataset": "bfcl",
+     "text": "Find the working hours and ticket price of The British Museum for this weekend, Jun.20,2023.",
+     "payload": {
+      "tools": [
+       {
+        "name": "museum_info",
+        "description": "Get information about a museum including its opening hours and ticket prices for a specific date range.",
+        "parameters": {
+         "properties": {
+          "date": {
+           "description": "The specific date for which information is needed, in the format of YYYY-MM-DD such as '2022-12-01'.",
+           "type": "string"
+          },
+          "information": {
+           "default": "all",
+           "description": "The type of information needed from the museum. This is optional and defaults to 'all' if not specified.",
+           "items": {
+            "enum": [
+             "opening_hours",
+             "ticket_price",
+             "address"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "museum": {
+           "description": "The name of the museum.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "museum",
+          "date"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_280",
+     "dataset": "bfcl",
+     "text": "Find an acoustic instrument within my budget of $1000.",
+     "payload": {
+      "tools": [
+       {
+        "name": "find_instrument",
+        "description": "Search for a musical instrument within specified budget and of specific type.",
+        "parameters": {
+         "properties": {
+          "budget": {
+           "description": "Your budget for the instrument.",
+           "type": "integer"
+          },
+          "make": {
+           "description": "Maker of the instrument. Default to not use if not specified.",
+           "type": "string"
+          },
+          "type": {
+           "description": "Type of the instrument",
+           "type": "string"
+          }
+         },
+         "required": [
+          "budget",
+          "type"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_287",
+     "dataset": "bfcl",
+     "text": "Find me a classical concert this weekend in Los Angeles with cheap tickets.",
+     "payload": {
+      "tools": [
+       {
+        "name": "concert.search",
+        "description": "Locate a concert based on specific criteria like genre, location, and date.",
+        "parameters": {
+         "properties": {
+          "date": {
+           "description": "Date of the concert, e.g. this weekend, today, tomorrow.",
+           "enum": [
+            "this weekend",
+            "next weekend",
+            "this month",
+            "next month",
+            "today",
+            "tomorrow",
+            "the day after"
+           ],
+           "type": "string"
+          },
+          "genre": {
+           "description": "Genre of the concert.",
+           "type": "string"
+          },
+          "location": {
+           "description": "City of the concert.",
+           "type": "string"
+          },
+          "price_range": {
+           "description": "Expected price range of the concert tickets. Default is 'free'.",
+           "enum": [
+            "free",
+            "cheap",
+            "moderate",
+            "expensive"
+           ],
+           "type": "string"
+          }
+         },
+         "required": [
+          "genre",
+          "location",
+          "date"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_288",
+     "dataset": "bfcl",
+     "text": "Get me two tickets for next Eminem concert in New York City.",
+     "payload": {
+      "tools": [
+       {
+        "name": "concert_booking.book_ticket",
+        "description": "Book concert tickets for a specific artist in a specified city.",
+        "parameters": {
+         "properties": {
+          "artist": {
+           "description": "The artist you want to book tickets for.",
+           "type": "string"
+          },
+          "city": {
+           "description": "The city where the concert is.",
+           "type": "string"
+          },
+          "num_tickets": {
+           "description": "Number of tickets required. Default is 1.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "artist",
+          "city"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_305",
+     "dataset": "bfcl",
+     "text": "Calculate the overall goal and assist of soccer player Messi in La Liga 2020-2021 season",
+     "payload": {
+      "tools": [
+       {
+        "name": "sports_stats.get_performance",
+        "description": "Compute the performance score of a soccer player given his game stats for a specific tournament in a season.",
+        "parameters": {
+         "properties": {
+          "performance_indicator": {
+           "description": "Array of performance indicators. Use as much as possible. Default to use all if not specified.",
+           "items": {
+            "enum": [
+             "Goals Scored",
+             "Assists Made",
+             "Saves Made",
+             "Cards Received"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "player_name": {
+           "description": "Name of the player.",
+           "type": "string"
+          },
+          "season": {
+           "description": "Specific season in format 'YYYY-YYYY'.",
+           "type": "string"
+          },
+          "tournament": {
+           "description": "Name of the soccer tournament.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "player_name",
+          "tournament",
+          "season"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_314",
+     "dataset": "bfcl",
+     "text": "Find all the major achievements of the footballer Lionel Messi.",
+     "payload": {
+      "tools": [
+       {
+        "name": "sports_celebrity.get_major_achievements",
+        "description": "Returns a list of major achievements of a particular sports celebrity.",
+        "parameters": {
+         "properties": {
+          "celebrity_name": {
+           "description": "Name of the sports celebrity.",
+           "type": "string"
+          },
+          "sports": {
+           "description": "Type of sports the celebrity involved in. Default is Football.",
+           "type": "string"
+          },
+          "team": {
+           "description": "Optional. Team where celebrity currently plays. Default is 'all'",
+           "type": "string"
+          }
+         },
+         "required": [
+          "celebrity_name"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_338",
+     "dataset": "bfcl",
+     "text": "What is the probability of drawing a heart card from a deck of 52 cards?",
+     "payload": {
+      "tools": [
+       {
+        "name": "card_game_probability.calculate",
+        "description": "Calculate the probability of drawing a certain card or suit from a deck of cards.",
+        "parameters": {
+         "properties": {
+          "cards_drawn": {
+           "default": 1,
+           "description": "Number of cards drawn from the deck.",
+           "type": "integer"
+          },
+          "desired_cards": {
+           "description": "Number of cards in the deck that satisfy the conditions.",
+           "type": "integer"
+          },
+          "total_cards": {
+           "description": "Total number of cards in the deck.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "total_cards",
+          "desired_cards"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_339",
+     "dataset": "bfcl",
+     "text": "What is the probability of getting a full house in poker?",
+     "payload": {
+      "tools": [
+       {
+        "name": "poker_probability.full_house",
+        "description": "Calculate the probability of getting a full house in a poker game.",
+        "parameters": {
+         "properties": {
+          "deck_size": {
+           "description": "The size of the deck. Default is 52.",
+           "type": "integer"
+          },
+          "hand_size": {
+           "description": "The size of the hand. Default is 5.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "deck_size",
+          "hand_size"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_340",
+     "dataset": "bfcl",
+     "text": "Determine the winner in a Poker game with John having a Hand of 8♥, 10♥, J♥, Q♥, K♥ and Mike having 9♠, J♠, 10♠, Q♠, K♠.",
+     "payload": {
+      "tools": [
+       {
+        "name": "card_games.poker_determine_winner",
+        "description": "Determines the winner in a game of Poker based on the cards in each players' hands.",
+        "parameters": {
+         "properties": {
+          "hand1": {
+           "description": "The list of cards (as strings) in first player's hand. E.g ['10♠', 'J♠']",
+           "items": {
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "hand2": {
+           "description": "The list of cards (as strings) in second player's hand. E.g ['9♥', '10♥']",
+           "items": {
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "player1": {
+           "description": "The first player's name.",
+           "type": "string"
+          },
+          "player2": {
+           "description": "The second player's name.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "player1",
+          "hand1",
+          "player2",
+          "hand2"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_343",
+     "dataset": "bfcl",
+     "text": "Fetch player statistics of 'Zelda' on Switch for user 'Sam'.",
+     "payload": {
+      "tools": [
+       {
+        "name": "game_stats.fetch_player_statistics",
+        "description": "Fetch player statistics for a specific video game for a given user.",
+        "parameters": {
+         "properties": {
+          "game": {
+           "description": "The name of the video game.",
+           "type": "string"
+          },
+          "platform": {
+           "default": "PC",
+           "description": "The platform user is playing on.",
+           "type": "string"
+          },
+          "username": {
+           "description": "The username of the player.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "game",
+          "username"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_349",
+     "dataset": "bfcl",
+     "text": "Find the highest score achieved by any player in the online game 'Overwatch' on PC globally.",
+     "payload": {
+      "tools": [
+       {
+        "name": "game_score.highest",
+        "description": "Retrieve the highest score achieved by any player in a specific game.",
+        "parameters": {
+         "properties": {
+          "game": {
+           "description": "The name of the online game.",
+           "type": "string"
+          },
+          "platform": {
+           "description": "The platform where the game is played, e.g. PC, Xbox, Playstation",
+           "type": "string"
+          },
+          "region": {
+           "description": "The geographic region of the player. Defaults to 'Global'",
+           "type": "string"
+          }
+         },
+         "required": [
+          "game",
+          "platform"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_372",
+     "dataset": "bfcl",
+     "text": "Find the top five organic bananas brands on the basis of rating from Whole Foods store.",
+     "payload": {
+      "tools": [
+       {
+        "name": "whole_foods.find_top_brands",
+        "description": "Get top brands based on a specific product from Whole Foods",
+        "parameters": {
+         "properties": {
+          "number": {
+           "description": "Number of top brands to be fetched. Default is 5",
+           "type": "integer"
+          },
+          "organic": {
+           "description": "If the product should be organic. Default is false",
+           "type": "boolean"
+          },
+          "product": {
+           "description": "The product for which the top brands should be fetched.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "product"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_380",
+     "dataset": "bfcl",
+     "text": "Book a single room at a pet friendly hotel near Manhattan, New York for 3 nights starting from March 10th, 2023.",
+     "payload": {
+      "tools": [
+       {
+        "name": "hotel_booking",
+        "description": "Books a hotel room given the location, room type, stay duration and any additional preferences.",
+        "parameters": {
+         "properties": {
+          "duration": {
+           "description": "The number of nights you want to book the hotel for.",
+           "type": "integer"
+          },
+          "location": {
+           "description": "The city where you want to book the hotel.",
+           "type": "string"
+          },
+          "preferences": {
+           "description": "Optional preferences of stay at the hotel. Default to use all if not specified.",
+           "items": {
+            "enum": [
+             "pet_friendly",
+             "gym",
+             "swimming_pool",
+             "free_breakfast",
+             "parking"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "room_type": {
+           "description": "Type of the room required. Options: 'single', 'double', 'deluxe', etc.",
+           "type": "string"
+          },
+          "start_date": {
+           "description": "The date when your stay begins.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "location",
+          "room_type",
+          "duration",
+          "start_date"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_385",
+     "dataset": "bfcl",
+     "text": "Book a hotel room with king size bed in Los Angeles for 2 nights starting from 15th October,2023.",
+     "payload": {
+      "tools": [
+       {
+        "name": "hotel_bookings.book_room",
+        "description": "Book a hotel room based on specific criteria like location, room type, and check-in and check-out dates.",
+        "parameters": {
+         "properties": {
+          "check_in_date": {
+           "description": "Check-in date for the hotel. Format - DD-MM-YYYY.",
+           "type": "string"
+          },
+          "location": {
+           "description": "The city and state where you want to book the hotel, e.g. Los Angeles, CA",
+           "type": "string"
+          },
+          "no_of_nights": {
+           "description": "Number of nights for the stay.",
+           "type": "integer"
+          },
+          "no_of_rooms": {
+           "default": 1,
+           "description": "Number of rooms to book. Default is 1.",
+           "type": "integer"
+          },
+          "room_type": {
+           "description": "Preferred type of room in the hotel, e.g. king size, queen size, deluxe, suite etc.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "location",
+          "room_type",
+          "check_in_date",
+          "no_of_nights"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_390",
+     "dataset": "bfcl",
+     "text": "Convert 150 Euros to Canadian dollars.",
+     "payload": {
+      "tools": [
+       {
+        "name": "currency_conversion.convert",
+        "description": "Convert a value from one currency to another.",
+        "parameters": {
+         "properties": {
+          "amount": {
+           "description": "The amount to be converted.",
+           "type": "integer"
+          },
+          "from_currency": {
+           "description": "The currency to convert from.",
+           "type": "string"
+          },
+          "to_currency": {
+           "description": "The currency to convert to.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "amount",
+          "from_currency",
+          "to_currency"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_394",
+     "dataset": "bfcl",
+     "text": "Get me the travel distance and duration from the Eiffel Tower to the Louvre Museum",
+     "payload": {
+      "tools": [
+       {
+        "name": "maps.get_distance_duration",
+        "description": "Retrieve the travel distance and estimated travel time from one location to another via car",
+        "parameters": {
+         "properties": {
+          "end_location": {
+           "description": "Ending point of the journey",
+           "type": "string"
+          },
+          "start_location": {
+           "description": "Starting point of the journey",
+           "type": "string"
+          },
+          "traffic": {
+           "description": "If true, considers current traffic. Default is false.",
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "start_location",
+          "end_location"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_396",
+     "dataset": "bfcl",
+     "text": "Find a hospital within 5 km radius around Denver, Colorado with pediatrics department.",
+     "payload": {
+      "tools": [
+       {
+        "name": "hospital.locate",
+        "description": "Locate nearby hospitals based on location and radius. Options to include specific departments are available.",
+        "parameters": {
+         "properties": {
+          "department": {
+           "description": "Specific department within the hospital. Default is 'General Medicine'.",
+           "enum": [
+            "General Medicine",
+            "Emergency",
+            "Pediatrics",
+            "Cardiology",
+            "Orthopedics"
+           ],
+           "type": "string"
+          },
+          "location": {
+           "description": "The city and state, e.g. Denver, CO",
+           "type": "string"
+          },
+          "radius": {
+           "description": "The radius within which you want to find the hospital in kms.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "location",
+          "radius"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

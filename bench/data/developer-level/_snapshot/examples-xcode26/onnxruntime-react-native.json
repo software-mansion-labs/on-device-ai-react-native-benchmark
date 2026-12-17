@@ -1,0 +1,88 @@
+{
+  "tool": "onnxruntime-react-native",
+  "pinnedVersion": "1.24.3",
+  "repo": "https://github.com/microsoft/onnxruntime (reachable again on 2026-12-08: a normal git clone of the tag worked)",
+  "ref": "v1.24.3 (3a728b75062256951b6e19ce718907cf1a1d4cf0), git clone --depth 1 --branch v1.24.3",
+  "examplePath": "js/react_native/e2e (OnnxruntimeModuleExample, the Detox e2e app)",
+  "date": "2026-12-08",
+  "machine": "macOS 26.7.3 (25G342); Xcode 26.2 (17C52) at /Applications/Xcode-26.2.app selected with DEVELOPER_DIR, iOS SDK 26.2 (23C53), iOS 26.3.1 simulator runtime installed as platform component; CocoaPods 1.17.0 (private CP_HOME_DIR); Node 22.23.2; npm 10 (private cache); yarn 1.22.22 (private cache)",
+  "ios": {
+    "value": "after-fixes",
+    "simulatorBuild": "ok (first attempt, no change to the project, Podfile or build settings; iphonesimulator26.2 SDK)",
+    "deviceBuildUnsigned": "ok (first attempt, no change; iphoneos26.2 SDK, arm64, not signed)",
+    "launchedOn": {
+      "iOS 18.6": {
+        "launched": true,
+        "note": "iPhone 16 Pro 18.6 D4-D (8780D7D9): home screen 'ONNX Runtime E2E Tests' with MNIST Test / Basic Types Test rendered; MNIST Test -> 'Result: 3'"
+      },
+      "iOS 27.0": {
+        "launched": true,
+        "note": "iPhone 17 Pro D4-D (CC6D4B06): the same .app (built with the iOS 26.2 SDK) launched, rendered the home screen and ran MNIST Test -> 'Result: 3'. No UIScene abort."
+      }
+    },
+    "fixes": [
+      "Still needed, unrelated to Xcode: npm run bootstrap fails in its pods step. CocoaPods resolves onnxruntime-c 1.30.0 and the download fails with \"curl: (60) SSL: no alternative certificate subject name matches target host name 'download.onnxruntime.ai'\" (with -k the host answers HTTP 404, also for the 1.24.3 archive). Used a local onnxruntime-c 1.24.3 pod through the ORT_C_LOCAL_POD_PATH hook that the e2e Podfile already has, then pod install. Difference from 2026-11-23: the bench's installed 1.24.3 pod no longer exists (the bench onnx variant was rebuilt without onnxruntime-react-native), so the local pod was reassembled from the two onnxruntime.framework slices left in an old Xcode DerivedData folder of the bench app (Benchonnx: Debug-iphonesimulator arm64+x86_64, Debug-iphoneos arm64; both report 1.24.3) with xcodebuild -create-xcframework, plus a hand-written podspec copied from the trunk spec"
+    ],
+    "undocumentedSteps": [
+      "Installed the built .app on the given simulators and launched it (argent reinstall-app / launch-app) instead of 'detox test', because the Detox simulator config (iPhone 15 / iOS 17.4) does not exist here. The build itself was run both ways: the xcodebuild command from e2e/.detoxrc.js and the documented 'detox build --configuration ios.sim.debug'; both succeeded",
+      "Metro on port 8096 (npm start -- --port 8096, RCT_METRO_PORT=8096 on the xcodebuild command line) because the machine is shared; Debug configuration as in the earlier run"
+    ],
+    "environmentWorkarounds": [],
+    "blocker": null,
+    "inferenceTried": "yes: 'MNIST Test' -> 'Result: 3' on both the iOS 18.6 and the iOS 27.0 simulator (ORT 1.24.3 native, CPU)",
+    "screenshot": "bench/docs/data/d4-examples/onnxruntime-react-native.ios.xcode26.png (iOS 18.6 simulator, home screen)",
+    "commands": [
+      "git clone --depth 1 --branch v1.24.3 https://github.com/microsoft/onnxruntime repo   (ok; done as a sparse blobless clone followed by git sparse-checkout disable)",
+      "cd repo/js && npm ci; cd common && npm ci; cd ../react_native && yarn",
+      "keytool -genkey -v -keystore e2e/android/debug.keystore -alias androiddebugkey -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 999999 -dname 'CN=Android Debug,O=Android,C=US'",
+      "npm run bootstrap   (exit 1 at pods: download.onnxruntime.ai TLS error for onnxruntime-c 1.30.0)",
+      "xcodebuild -create-xcframework -framework <DerivedData Benchonnx>/Build/Products/Debug-iphonesimulator/XCFrameworkIntermediates/onnxruntime-c/onnxruntime.framework -framework <DerivedData Benchonnx>/Index.noindex/Build/Products/Debug-iphoneos/XCFrameworkIntermediates/onnxruntime-c/onnxruntime.framework -output local-ort-c/onnxruntime.xcframework   (+ Headers/*.h, LICENSE, onnxruntime-c.podspec 1.24.3)",
+      "cd e2e/ios && ORT_C_LOCAL_POD_PATH=/tmp/d4-x26/onnxruntime-react-native/local-ort-c pod install   (Podfile unmodified)",
+      "cd e2e && xcodebuild ARCHS=arm64 ONLY_ACTIVE_ARCH=NO -workspace ios/OnnxruntimeModuleExample.xcworkspace -scheme OnnxruntimeModuleExample -configuration Debug -sdk iphonesimulator -derivedDataPath /tmp/d4-x26/onnxruntime-react-native/dd/sim RCT_METRO_PORT=8096 build   (BUILD SUCCEEDED)",
+      "npm start -- --port 8096; argent reinstall-app + launch-app com.reactnativeonnxruntimemodule on 8780D7D9 (iOS 18.6), then on CC6D4B06 (iOS 27.0)",
+      "xcodebuild -workspace ios/OnnxruntimeModuleExample.xcworkspace -scheme OnnxruntimeModuleExample -configuration Debug -sdk iphoneos -destination generic/platform=iOS -derivedDataPath /tmp/d4-x26/onnxruntime-react-native/dd/dev CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build   (BUILD SUCCEEDED)",
+      "npx detox build --configuration ios.sim.debug   (BUILD SUCCEEDED, builds into e2e/ios/build)"
+    ],
+    "notes": "With Xcode 26.2 the only change needed is the source of the onnxruntime-c binary, which has nothing to do with Xcode. None of the three Xcode-related fixes of 2026-11-23 was applied and nothing failed without them. Observed in the build: 106 pod build configurations keep IPHONEOS_DEPLOYMENT_TARGET 13.4 and compile for arm64-apple-ios13.4-simulator without an error; folly.framework has minos 14.0, no LC_DYLD_CHAINED_FIXUPS (classic LC_DYLD_INFO binding) and still lists _jump_fcontext / _make_fcontext as undefined, and the app launches. Inferred, not tested separately: the dyld abort of 2026-11-23 came from the 15.1 override that Xcode 27 forced, and the iOS 27.0 launch abort came from linking against the iOS 27 SDK (the same app linked against the 26.2 SDK runs on the iOS 27.0 runtime). Logs kept in /tmp/d4-x26/onnxruntime-react-native/logs. Without a leftover copy of the 1.24.3 framework a fresh machine still cannot build this example for iOS: download.onnxruntime.ai is broken and the GitHub release v1.24.3 has no iOS asset."
+  },
+  "comparedWithXcode27": [
+    {
+      "earlierFix": "Source obtained from the Software Heritage vault instead of git clone (GitHub repository unavailable)",
+      "stillNeeded": false,
+      "evidence": "unrelated to Xcode; observed: git clone --depth 1 --branch v1.24.3 https://github.com/microsoft/onnxruntime worked on 2026-12-08 (HEAD 3a728b75062256951b6e19ce718907cf1a1d4cf0)"
+    },
+    {
+      "earlierFix": "Local onnxruntime-c 1.24.3 pod through ORT_C_LOCAL_POD_PATH because download.onnxruntime.ai fails TLS in the pods step of npm run bootstrap",
+      "stillNeeded": true,
+      "evidence": "still needed, unrelated to Xcode; observed again: \"[!] Error installing onnxruntime-c ... curl: (60) SSL: no alternative certificate subject name matches target host name 'download.onnxruntime.ai'\" (onnxruntime-c 1.30.0); curl -k returns HTTP 404. The local pod had to be reassembled from DerivedData leftovers because the bench's installed pod is gone"
+    },
+    {
+      "earlierFix": "IPHONEOS_DEPLOYMENT_TARGET=15.1 on the xcodebuild command line (Xcode 27 minimum is 15.0)",
+      "stillNeeded": false,
+      "evidence": "built and launched without it: simulator and device builds succeeded with the pods at their own 13.4 deployment target (170 compile targets arm64-apple-ios13.4-simulator in the log, no error)"
+    },
+    {
+      "earlierFix": "e2e/ios/Podfile post_install: OTHER_LDFLAGS += -Wl,-no_fixup_chains for the RCT-Folly target (dyld abort 'symbol not found in flat namespace _jump_fcontext' on launch)",
+      "stillNeeded": false,
+      "evidence": "built and launched without it on iOS 18.6 and iOS 27.0, Podfile unmodified. folly.framework: minos 14.0, no LC_DYLD_CHAINED_FIXUPS load command, _jump_fcontext/_make_fcontext still undefined but lazily bound. Consistent with the earlier note that the flag was a consequence of the raised deployment target (inference; the 15.1 override was not retried under Xcode 26.2)"
+    },
+    {
+      "earlierFix": "Ran on an iOS 18.6 simulator: on iOS 27.0 the RN 0.73 app (no UIScene lifecycle) aborts with EXC_BREAKPOINT in _UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption",
+      "stillNeeded": false,
+      "evidence": "the app built with Xcode 26.2 (binary: sdk 26.2, minos 15.1) launched on the iOS 27.0 simulator, rendered the home screen and ran MNIST ('Result: 3'); Info.plist has no UIApplicationSceneManifest. It also runs on iOS 18.6"
+    },
+    {
+      "earlierFix": "Undocumented step: Detox build command from e2e/.detoxrc.js run directly instead of 'detox build', app installed with simctl, because the Detox simulator config (iPhone 15 / iOS 17.4) does not exist here",
+      "stillNeeded": false,
+      "evidence": "for the build part: 'npx detox build --configuration ios.sim.debug' succeeded under Xcode 26.2 (it only runs the xcodebuild command and does not need the configured simulator; not tried on 2026-11-23, so not an Xcode difference). 'detox test' was not tried; install and launch were done by hand on the given simulators, as before (unrelated to Xcode)"
+    },
+    {
+      "earlierFix": "Undocumented step: Metro on a non-default port (8093 then, 8096 now; RCT_METRO_PORT at build) because the machine was shared",
+      "stillNeeded": true,
+      "evidence": "unrelated to Xcode; shared machine, port 8096 assigned for this run. The Debug app loaded its bundle from Metro on 8096"
+    }
+  ],
+  "newIssues": [
+    "The earlier workaround source for the iOS ONNX Runtime binary (the bench's installed onnxruntime-c 1.24.3 pod) no longer exists on this Mac; the only remaining copies were build leftovers in ~/Library/Developer/Xcode/DerivedData/Benchonnx-*/ (unrelated to Xcode version). If that folder is cleaned, this example can no longer be built for iOS here."
+  ]
+}

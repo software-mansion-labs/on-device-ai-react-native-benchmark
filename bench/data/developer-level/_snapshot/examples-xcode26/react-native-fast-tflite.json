@@ -1,0 +1,77 @@
+{
+  "tool": "react-native-fast-tflite",
+  "pinnedVersion": "3.0.1",
+  "repo": "https://github.com/margelo/react-native-fast-tflite",
+  "ref": "v3.0.1 (51fa54a0ca5358dfb63cb4578f753ec7e43cb951)",
+  "examplePath": "example/",
+  "date": "2026-12-08",
+  "machine": "macOS 26.7.3 (25G342), Xcode 26.2 (17C52) at /Applications/Xcode-26.2.app via DEVELOPER_DIR, SDKs iphonesimulator26.2 / iphoneos26.2, CocoaPods 1.17.0, Node 22.23.2, yarn 1.22.22. Installed simulator runtimes: iOS 18.4, 18.6, 26.3 (26.3.1, 23D8133), 27.0.",
+  "ios": {
+    "value": "after-fixes",
+    "valueReason": "No source file of the checkout was changed (git status shows only the regenerated example/ios/Podfile.lock) and the normal scheme build succeeded at the first attempt. The value is after-fixes only because of the same undocumented steps as before (example dependency install, pod install, system CocoaPods).",
+    "simulatorBuild": "ok (normal scheme build, Release, JS bundled, no Metro, exit 0, BUILD SUCCEEDED at the first attempt; arm64 + x86_64, DTSDKName iphonesimulator26.2, DTXcode 2620, MinimumOSVersion 15.1; LaunchScreen.storyboardc compiled by Xcode 26.2 is in the .app)",
+    "deviceBuildUnsigned": "ok (normal scheme build, Release, arm64, CODE_SIGNING_ALLOWED=NO, exit 0, BUILD SUCCEEDED at the first attempt; platform IOS, sdk 26.2, minos 15.1; LaunchScreen.storyboardc included)",
+    "launchedOn": {
+      "iOS 18.6": {
+        "launched": true,
+        "note": "iPhone 16 Pro 18.6 D4-B (672EB0A4-6F7B-435B-A88C-50580F9D5E2C): launch screen, camera permission prompt, after Allow the screen shows 'No Camera available.'; process still alive about 1.5 min later"
+      },
+      "iOS 27.0": {
+        "launched": true,
+        "note": "iPhone 17 Pro D4-B (0FE6B4D0-011C-4786-8DBF-3B9A52A43F82): the same .app, no UIScene change; camera permission prompt, after Allow 'No Camera available.'; process still alive about 1 min later (the Xcode 27 build died about 1.5 s after launch)"
+      }
+    },
+    "fixes": [],
+    "environmentWorkarounds": [],
+    "undocumentedSteps": [
+      "yarn example (install example dependencies) and pod install in example/ios (`yarn example pods`): not in CONTRIBUTING, only in the root bootstrap script / RN template README",
+      "used system CocoaPods 1.17.0 instead of `bundle install && bundle exec pod install` (Gemfile pins cocoapods 1.15.2); the Gemfile route was not tried again"
+    ],
+    "blocker": null,
+    "inferenceTried": "Same as the earlier runs: the simulator has no camera, the screen shows 'No Camera available.' after the permission prompt, no model error on screen. Frame-processor inference needs a phone; not checked.",
+    "screenshot": "bench/docs/data/d4-examples/react-native-fast-tflite.ios.xcode26.png (iOS 18.6 simulator, Release app from the normal scheme build)",
+    "commands": [
+      "export DEVELOPER_DIR=/Applications/Xcode-26.2.app/Contents/Developer PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH (in every command)",
+      "git clone --depth 1 -b v3.0.1 https://github.com/margelo/react-native-fast-tflite repo",
+      "YARN_CACHE_FOLDER=<private> CP_HOME_DIR=<private> yarn && yarn example && yarn example pods  (all exit 0)",
+      "yarn example start --port 8094 &; RCT_METRO_PORT=8094 yarn example ios --udid 672EB0A4-6F7B-435B-A88C-50580F9D5E2C --port 8094  (exit 0, Debug build + install + launch ok; red box 'No script URL provided' until RCT_jsLocation was set to localhost:8094, see documentedRunCommand)",
+      "xcodebuild -workspace TfliteExample.xcworkspace -scheme TfliteExample -configuration Release -sdk iphonesimulator -destination id=672EB0A4-6F7B-435B-A88C-50580F9D5E2C -derivedDataPath dd/sim build  (exit 0, BUILD SUCCEEDED)",
+      "argent reinstall-app + launch-app com.margelo.nitro.tflite.example on 672EB0A4-... (iOS 18.6) and on 0FE6B4D0-... (iOS 27.0), same .app: camera prompt -> Allow -> 'No Camera available.'",
+      "xcodebuild -workspace TfliteExample.xcworkspace -scheme TfliteExample -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath dd/dev CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build  (exit 0, BUILD SUCCEEDED)"
+    ],
+    "notes": "Release configuration with the JS bundled for the launch check, as in the earlier runs; Metro (port 8094) was used only for the single `yarn example ios` attempt and stopped afterwards. Both build logs reference only the iPhoneSimulator26.2 / iPhoneOS26.2 SDK and contain no 'deployment target' message. Not checked: `yarn example ios` on the default port 8081 and without --udid, the Gemfile CocoaPods 1.15.2 route, a signed phone build, camera inference.",
+    "documentedRunCommand": {
+      "command": "yarn example start --port 8094 (background), then RCT_METRO_PORT=8094 yarn example ios --udid 672EB0A4-6F7B-435B-A88C-50580F9D5E2C --port 8094 (one attempt; --udid and --port added only to stay off other sessions' simulators and off port 8081)",
+      "result": "Build, install and launch worked: react-native run-ios ran `xcodebuild -workspace TfliteExample.xcworkspace -configuration Debug -scheme TfliteExample -destination id=672EB0A4-...`, then 'Installing ...', 'Launching \"com.margelo.nitro.tflite.example\"', 'success Successfully launched the app', exit 0 in 121 s (Debug app, DTSDKName iphonesimulator26.2). On screen the Debug app first showed the red box 'No script URL provided. Make sure the packager is running or you have embedded a JS bundle in your application bundle.' although Metro answered on 8094; Reload and a restart did not help. After `defaults write com.margelo.nitro.tflite.example RCT_jsLocation localhost:8094` inside the simulator and a restart, the app loaded the bundle from Metro and showed the camera permission prompt.",
+      "interpretation": "Observed: with Xcode 26.2 the documented command builds, installs and launches without any project change; the red box went away once the app was told the Metro port. Inferred: the red box comes from the non-default Metro port used here (the app did not look on 8094), not from the package or from Xcode 26.2; the command on the default port 8081 was not run (port rule of this check).",
+      "sideEffect": "run-ios builds into ~/Library/Developer/Xcode/DerivedData/TfliteExample-<hash> (outside the work directory); that folder was deleted afterwards."
+    }
+  },
+  "comparedWithXcode27": [
+    {
+      "earlierFix": "example/ios/Podfile post_install: raise IPHONEOS_DEPLOYMENT_TARGET of all pod targets below 15.1 to 15.1 (Xcode 27.2 rejected 12.0 in target 'TensorFlowLiteC-TensorFlowLiteCCoreML')",
+      "stillNeeded": false,
+      "evidence": "Observed: built without it by the normal scheme build. Pods.xcodeproj still has 4 build configurations with IPHONEOS_DEPLOYMENT_TARGET = 12.0 (the TensorFlowLiteC resource-bundle targets); the simulator (iphonesimulator26.2) and device (iphoneos26.2) scheme builds succeeded with no error and no deployment-target message in the logs."
+    },
+    {
+      "earlierFix": "example/ios/TfliteExample/AppDelegate.swift + Info.plist: adopt the UIScene life cycle (the iOS 27 SDK build died with SIGTRAP 'UIScene life cycle is required for apps built with this SDK.')",
+      "stillNeeded": false,
+      "evidence": "Observed: the unmodified app (no UIApplicationSceneManifest in Info.plist, DTSDKName iphonesimulator26.2, normal scheme build) launched and rendered its first screen on iOS 18.6 and on iOS 27.0 and was still alive about a minute later. Inferred: the requirement is tied to building with the iOS 27 SDK, not to running on the iOS 27 runtime."
+    },
+    {
+      "earlierFix": "undocumented step: yarn example (install example dependencies) and pod install in example/ios",
+      "stillNeeded": true,
+      "evidence": "Independent of Xcode: CONTRIBUTING.md at the tag is unchanged; the steps were run again (`yarn example`, `yarn example pods`). Not tested whether the build fails without them (it cannot work without node_modules and Pods)."
+    },
+    {
+      "earlierFix": "undocumented step: system CocoaPods 1.17.0 instead of `bundle exec pod install` (Gemfile pins 1.15.2)",
+      "stillNeeded": true,
+      "evidence": "Independent of Xcode: same choice made again (no system gem installs); pod install with 1.17.0 succeeded. The Gemfile route was not tried."
+    }
+  ],
+  "newIssues": [
+    "No new package-level issue under Xcode 26.2: no compile, link or launch error; the environment gap of the first run (missing iOS 26 platform runtime) is gone.",
+    "Seen only in the `yarn example ios` attempt on Metro port 8094: the Debug app showed 'No script URL provided' until RCT_jsLocation was set to localhost:8094. Probably an effect of the non-default port (inference), not counted as a package issue."
+  ],
+  "cleanRerun": "The first run today used the per-target workaround (launch storyboard compiled by Xcode 27.2's ibtool, ad hoc re-sign) because the iOS 26 platform runtime was missing; this run used the normal scheme build with the iOS 26.3.1 runtime installed, and the result did not change (value after-fixes because of the undocumented steps only, no fixes, launches on iOS 18.6 and 27.0, unsigned device build ok), with `yarn example ios` now also run once."
+}

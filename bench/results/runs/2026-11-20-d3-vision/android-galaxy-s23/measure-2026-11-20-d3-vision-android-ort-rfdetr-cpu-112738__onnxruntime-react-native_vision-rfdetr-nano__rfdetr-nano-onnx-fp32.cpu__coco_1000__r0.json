@@ -1,0 +1,1187 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-20-d3-vision-android-ort-rfdetr-cpu-112738__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.cpu__coco_1000__r0",
+  "planId": "measure-2026-11-20-d3-vision-android-ort-rfdetr-cpu-112738",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "cpu",
+    "requested": "cpu",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [cpu]; registered EPs [cpu, xnnpack, nnapi]; intraOpNumThreads 4; ORT profiler (probe run 289 ms): CPUExecutionProvider 775 kernels 100% time; CPU ops: Reshapex238 Gemmx102 Transposex76 Addx51 Mulx51 LayerNormalizationx29 ReduceMeanx18 Slicex17 Softmaxx16 Unsqueezex16 Divx15 FusedMatMulx14"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:1000",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 775
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 281189
+        },
+        "cpuOps": {
+          "Conv": 9,
+          "Reshape": 238,
+          "Transpose": 76,
+          "Concat": 13,
+          "Add": 51,
+          "Split": 7,
+          "Tile": 2,
+          "LayerNormalization": 29,
+          "Gemm": 102,
+          "FusedMatMul": 14,
+          "Softmax": 16,
+          "MatMul": 14,
+          "Mul": 51,
+          "Gelu": 12,
+          "SkipLayerNormalization": 7,
+          "Slice": 17,
+          "ReduceMean": 18,
+          "Sub": 11,
+          "Pow": 9,
+          "Sqrt": 9,
+          "Div": 15,
+          "QuickGelu": 8,
+          "Where": 1,
+          "Relu": 7,
+          "Exp": 2,
+          "ReduceMax": 1,
+          "TopK": 1,
+          "Unsqueeze": 16,
+          "GatherElements": 1,
+          "Squeeze": 4,
+          "Cos": 4,
+          "Sin": 4,
+          "Gather": 2,
+          "GridSample": 2,
+          "ReduceSum": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 640,
+      "inputH": 480,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 317,
+      "preprocessMs": 25,
+      "sessionRunMs": 295,
+      "postprocessMs": 47
+    }
+  },
+  "timing": {
+    "e2eMs": 367.295519977808,
+    "clock": "performance.now",
+    "loadColdMs": 645.1967189908028,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-20T11:20:50.422Z",
+  "memory": {
+    "baselineMb": 108.134765625,
+    "loadedMb": 258.5888671875,
+    "peakMb": 381.158203125,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 319.1806640625,
+    "disposeWaitMs": 500
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "person",
+        "score": 0.9327,
+        "box": [
+          0.7886,
+          0.395,
+          0.9999,
+          0.9946
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.9161,
+        "box": [
+          0.5136,
+          0.3167,
+          0.6498,
+          0.9783
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.9114,
+        "box": [
+          0.6449,
+          0.439,
+          0.8151,
+          0.9963
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.9023,
+        "box": [
+          0.1815,
+          0.3118,
+          0.305,
+          0.7931
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.8777,
+        "box": [
+          0.4128,
+          0.202,
+          0.5536,
+          0.8558
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.8723,
+        "box": [
+          0.3264,
+          0.3625,
+          0.4635,
+          0.8764
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.8595,
+        "box": [
+          0.0697,
+          0.3863,
+          0.1747,
+          0.8278
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.79,
+        "box": [
+          0.6081,
+          0.3284,
+          0.7268,
+          0.9955
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.7605,
+        "box": [
+          0.6818,
+          0.2242,
+          0.7797,
+          0.4748
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.5827,
+        "box": [
+          0.2981,
+          0.2523,
+          0.422,
+          0.5839
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.5812,
+        "box": [
+          0.6289,
+          0.2491,
+          0.6914,
+          0.4693
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.5432,
+        "box": [
+          0.0307,
+          0.4732,
+          0.117,
+          0.7286
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.529,
+        "box": [
+          0.2855,
+          0.2521,
+          0.4209,
+          0.824
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.5188,
+        "box": [
+          0.5522,
+          0.255,
+          0.635,
+          0.435
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.3799,
+        "box": [
+          0.6383,
+          0.2496,
+          0.6901,
+          0.3555
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.3795,
+        "box": [
+          0.3064,
+          0.5635,
+          0.3575,
+          0.6972
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.346,
+        "box": [
+          0.5582,
+          0.2551,
+          0.6279,
+          0.3438
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.3433,
+        "box": [
+          0.3107,
+          0.4464,
+          0.424,
+          0.6958
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.3407,
+        "box": [
+          0.6493,
+          0.8486,
+          0.7265,
+          0.9642
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.3185,
+        "box": [
+          0.197,
+          0.4365,
+          0.233,
+          0.5287
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.3079,
+        "box": [
+          0.3107,
+          0.4464,
+          0.424,
+          0.6958
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.2856,
+        "box": [
+          0.6493,
+          0.8486,
+          0.7265,
+          0.9642
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.284,
+        "box": [
+          0.0297,
+          0.5713,
+          0.1089,
+          0.7279
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.2737,
+        "box": [
+          0.3239,
+          0.3422,
+          0.4142,
+          0.5183
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2715,
+        "box": [
+          0.2828,
+          0.3635,
+          0.4231,
+          0.8224
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.2686,
+        "box": [
+          0.333,
+          0.3396,
+          0.3615,
+          0.4175
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.2548,
+        "box": [
+          0.3373,
+          0.4531,
+          0.4235,
+          0.6229
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.2399,
+        "box": [
+          0.0307,
+          0.4732,
+          0.117,
+          0.7286
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.2347,
+        "box": [
+          0.3197,
+          0.3417,
+          0.3538,
+          0.4183
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.2343,
+        "box": [
+          0.3072,
+          0.452,
+          0.4161,
+          0.6957
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.2179,
+        "box": [
+          0.2046,
+          0.4283,
+          0.2861,
+          0.5356
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.2095,
+        "box": [
+          0.2109,
+          0.4955,
+          0.2374,
+          0.5332
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.2005,
+        "box": [
+          0.3373,
+          0.4531,
+          0.4235,
+          0.6229
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.2002,
+        "box": [
+          0.3072,
+          0.452,
+          0.4161,
+          0.6957
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1968,
+        "box": [
+          0.2821,
+          0.4914,
+          0.3707,
+          0.8219
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1949,
+        "box": [
+          0.3038,
+          0.4702,
+          0.3727,
+          0.6977
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.1862,
+        "box": [
+          0.4462,
+          0.4379,
+          0.5042,
+          0.461
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.1824,
+        "box": [
+          0.336,
+          0.3242,
+          0.4174,
+          0.4111
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.1812,
+        "box": [
+          0.3046,
+          0.3413,
+          0.3567,
+          0.5817
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.18,
+        "box": [
+          0.3347,
+          0.3367,
+          0.4189,
+          0.4133
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1787,
+        "box": [
+          0.416,
+          0.5289,
+          0.4376,
+          0.6232
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.1705,
+        "box": [
+          0.3516,
+          0.3507,
+          0.4165,
+          0.4323
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1558,
+        "box": [
+          0.3067,
+          0.513,
+          0.334,
+          0.5953
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1551,
+        "box": [
+          0.4158,
+          0.4562,
+          0.4636,
+          0.6243
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.1488,
+        "box": [
+          0.0534,
+          0.4704,
+          0.1156,
+          0.5886
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.139,
+        "box": [
+          0.0288,
+          0.536,
+          0.0943,
+          0.7262
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.1372,
+        "box": [
+          0.3107,
+          0.4464,
+          0.424,
+          0.6958
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.1354,
+        "box": [
+          0.055,
+          0.4663,
+          0.1421,
+          0.592
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.1352,
+        "box": [
+          0.0297,
+          0.5713,
+          0.1089,
+          0.7279
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1307,
+        "box": [
+          0.3072,
+          0.4645,
+          0.3394,
+          0.5911
+        ]
+      },
+      {
+        "label": "tie",
+        "score": 0.1305,
+        "box": [
+          0.4645,
+          0.3086,
+          0.5012,
+          0.4452
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.1305,
+        "box": [
+          0.3064,
+          0.5635,
+          0.3575,
+          0.6972
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1272,
+        "box": [
+          0.3431,
+          0.4379,
+          0.4235,
+          0.6222
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.1244,
+        "box": [
+          0.0911,
+          0.4643,
+          0.1507,
+          0.5293
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1232,
+        "box": [
+          0.4144,
+          0.5139,
+          0.4391,
+          0.6111
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1224,
+        "box": [
+          0.333,
+          0.3396,
+          0.3615,
+          0.4175
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1213,
+        "box": [
+          0.3046,
+          0.3413,
+          0.3567,
+          0.5817
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.1212,
+        "box": [
+          0.2256,
+          0.3895,
+          0.2844,
+          0.5217
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.118,
+        "box": [
+          0.1962,
+          0.4213,
+          0.2945,
+          0.5783
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1155,
+        "box": [
+          0.3197,
+          0.3417,
+          0.3538,
+          0.4183
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.113,
+        "box": [
+          0.3084,
+          0.5845,
+          0.3568,
+          0.6964
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1116,
+        "box": [
+          0.3952,
+          0.2998,
+          0.421,
+          0.3755
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.1111,
+        "box": [
+          0.4384,
+          0.4385,
+          0.5074,
+          0.4977
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.1097,
+        "box": [
+          0.8693,
+          0.7197,
+          0.9139,
+          0.845
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1084,
+        "box": [
+          0.3239,
+          0.3422,
+          0.4142,
+          0.5183
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1078,
+        "box": [
+          0.6423,
+          0.7835,
+          0.7281,
+          0.9628
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.1069,
+        "box": [
+          0.197,
+          0.4365,
+          0.233,
+          0.5287
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1069,
+        "box": [
+          0.6466,
+          0.7292,
+          0.7301,
+          0.962
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.1058,
+        "box": [
+          0.3602,
+          0.3408,
+          0.4179,
+          0.4
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.1058,
+        "box": [
+          0.3373,
+          0.4531,
+          0.4235,
+          0.6229
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.1026,
+        "box": [
+          0.4645,
+          0.3086,
+          0.5012,
+          0.4452
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1017,
+        "box": [
+          0.3296,
+          0.4504,
+          0.4235,
+          0.6921
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.1011,
+        "box": [
+          0.4462,
+          0.4379,
+          0.5042,
+          0.461
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.1007,
+        "box": [
+          0.2101,
+          0.4936,
+          0.2324,
+          0.5328
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.1005,
+        "box": [
+          0.077,
+          0.6632,
+          0.1572,
+          0.7704
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0999,
+        "box": [
+          0.3064,
+          0.5635,
+          0.3575,
+          0.6972
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0996,
+        "box": [
+          0.0325,
+          0.4768,
+          0.1121,
+          0.6887
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0981,
+        "box": [
+          0.0316,
+          0.4636,
+          0.1576,
+          0.7236
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.0973,
+        "box": [
+          0.0809,
+          0.676,
+          0.1333,
+          0.7698
+        ]
+      },
+      {
+        "label": "frisbee",
+        "score": 0.0971,
+        "box": [
+          0.4462,
+          0.4379,
+          0.5042,
+          0.461
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0963,
+        "box": [
+          0.6808,
+          0.2212,
+          0.7881,
+          0.6006
+        ]
+      },
+      {
+        "label": "tie",
+        "score": 0.095,
+        "box": [
+          0.4649,
+          0.3029,
+          0.5201,
+          0.4497
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.0932,
+        "box": [
+          0.2945,
+          0.3397,
+          0.374,
+          0.6915
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0931,
+        "box": [
+          0.4564,
+          0.3004,
+          0.5285,
+          0.446
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0922,
+        "box": [
+          0.6584,
+          0.4548,
+          0.7293,
+          0.6527
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.092,
+        "box": [
+          0.1042,
+          0.4625,
+          0.1576,
+          0.5398
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.0919,
+        "box": [
+          0.0433,
+          0.546,
+          0.0736,
+          0.5987
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0916,
+        "box": [
+          0.3431,
+          0.4379,
+          0.4235,
+          0.6222
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0915,
+        "box": [
+          0.4649,
+          0.3029,
+          0.5201,
+          0.4497
+        ]
+      },
+      {
+        "label": "tennis racket",
+        "score": 0.0915,
+        "box": [
+          0.1963,
+          0.424,
+          0.2424,
+          0.5393
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.0912,
+        "box": [
+          0.3516,
+          0.3507,
+          0.4165,
+          0.4323
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.0907,
+        "box": [
+          0.3189,
+          0.5806,
+          0.3571,
+          0.6966
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.0902,
+        "box": [
+          0.2785,
+          0.4193,
+          0.3077,
+          0.5839
+        ]
+      },
+      {
+        "label": "scissors",
+        "score": 0.0888,
+        "box": [
+          0.4462,
+          0.4379,
+          0.5042,
+          0.461
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.0879,
+        "box": [
+          0.0325,
+          0.4768,
+          0.1121,
+          0.6887
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0873,
+        "box": [
+          0.0288,
+          0.536,
+          0.0943,
+          0.7262
+        ]
+      },
+      {
+        "label": "frisbee",
+        "score": 0.0867,
+        "box": [
+          0.2109,
+          0.4955,
+          0.2374,
+          0.5332
+        ]
+      },
+      {
+        "label": "tie",
+        "score": 0.0865,
+        "box": [
+          0.7056,
+          0.4106,
+          0.7277,
+          0.4748
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.0864,
+        "box": [
+          0.0316,
+          0.4636,
+          0.1576,
+          0.7236
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0857,
+        "box": [
+          0.6039,
+          0.3281,
+          0.7202,
+          0.9729
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 21
+  }
+}

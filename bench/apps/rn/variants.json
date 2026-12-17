@@ -1,0 +1,25 @@
+{
+  "_comment": "Native packages per build variant (plan 1.2 (build variants), a hypothesis). A package may be listed in several variants. B9: @react-native-ai/llama is JS-only and runs on llama.rn 0.13, so the planned `callstack` variant was merged into `main`. B10: react-native-nitro-modules is linked in `onnx` (react-native-fast-tflite) and `main` (react-native-litert-lm, peer ^0.37.1). B12: RunAnywhere (@runanywhere/core + llamacpp + onnx 0.20.27, peer nitro ^0.33.9) is linked in `main` on Android only, with a patch-package patch (its Nitro 0.33-generated code regenerated with nitrogen 0.37.2; see docs/tools/runanywhere.md); on iOS it is excluded via _ios_exclude. Read by app.config.ts and scripts/variant.js. Packages of other variants are excluded from autolinking so each binary links only its own.",
+  "main": [
+    "react-native-executorch",
+    "llama.rn",
+    "react-native-litert-lm",
+    "whisper.rn",
+    "@runanywhere/core",
+    "@runanywhere/llamacpp",
+    "@runanywhere/onnx",
+    "@react-native-ai/apple",
+    "expo-ai",
+    "expo-local-llm",
+    "@react-native-ai/llama",
+    "react-native-nitro-modules"
+  ],
+  "onnx": ["onnxruntime-react-native", "react-native-sherpa-onnx", "@dr.pogodin/react-native-fs", "react-native-fast-tflite", "react-native-nitro-modules"],
+  "native": ["expo-ai-kit", "bench-mediapipe-bridge", "cactus-react-native"],
+  "_ra_comment": "2026-12-14: RunAnywhere in a binary of its own (user decision on the open plan 1.2 (build variants) question). Needed on iOS, where its ONNX backend cannot be linked next to react-native-executorch (791 duplicate XNNPACK / cpuinfo symbols, docs/tools/runanywhere.md finding 3). Android keeps RunAnywhere in `main`.",
+  "ra": ["@runanywhere/core", "@runanywhere/llamacpp", "@runanywhere/onnx", "react-native-nitro-modules"],
+  "_ios_exclude_comment": "B12: native packages linked in a variant on Android only. RunAnywhere's ONNX backend (librac_backend_onnx.a, force-loaded with librac_commons) duplicates 791 XNNPACK / cpuinfo symbols of react-native-executorch, so the iOS `main` binary cannot link both; scripts/variant.js writes these into expo.autolinking.ios.exclude.",
+  "_ios_exclude": { "main": ["@runanywhere/core", "@runanywhere/llamacpp", "@runanywhere/onnx"] },
+  "_unlinked_comment": "B6: native packages that npm installs only as auto-installed peer dependencies and that no adapter uses (react-native-sherpa-onnx imports the background downloader only in its /download subpath). scripts/variant.js excludes them from autolinking in every variant.",
+  "_unlinked": ["@kesha-antonov/react-native-background-downloader"]
+}

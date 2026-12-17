@@ -1,0 +1,270 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-14-ra-gaps-android-structured-130000__runanywhere_structured__qwen3-1.7b-gguf-q4_0__structured-output_so-receipt-012__r0",
+  "planId": "measure-2026-12-14-ra-gaps-android-structured-130000",
+  "adapterId": "runanywhere/structured",
+  "tool": "runanywhere",
+  "toolVersion": "0.20.27",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "qwen3-1.7b-gguf-q4_0",
+    "name": "Qwen3 1.7B",
+    "file": "Qwen3-1.7B-Q4_0.gguf",
+    "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+    "bytes": 1056782912,
+    "quant": "Q4_0",
+    "files": [
+      {
+        "name": "Qwen3-1.7B-Q4_0.gguf",
+        "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+        "bytes": 1056782912
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "cpu",
+    "requested": "default (no accelerator option in the RN load ABI)",
+    "threads": null,
+    "evidence": "config",
+    "detail": "runanywhere 0.20.27 llama.cpp backend; actualBackend=n/a actualDevice=n/a; Android llama.cpp backend is a CPU-only build"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "structured-output:so-receipt-012",
+    "dataset": "structured-output",
+    "params": {
+      "api": "RunAnywhere.llm.generateStructured(prompt, schema, LlmOptions, mode)",
+      "method": "schema added to the prompt by the SDK, free generation, SDK-side extraction + validation; not constrained decoding (mode \"constrained\" throws notImplemented in 0.20.27)",
+      "structuredMode": "validationOnly",
+      "prompt": "Extract the receipt from the text below as JSON.\n\nText:\nVINTAGE FINDS\nMarket stall no. 9\nSunday, 5 December 2027\n1 Enamel mug      6.00\n1 Postcard set    4.00\nTotal: 10 EUR (cash) /no_think",
+      "options": {
+        "temperature": 0,
+        "topK": 1,
+        "topP": 1,
+        "model": "bench-qwen3-1.7b-gguf-q4_0",
+        "reasoning": {
+          "mode": "off",
+          "includeInOutput": false
+        },
+        "maxOutputTokens": 512
+      },
+      "schema": {
+        "type": "object",
+        "description": "A purchase receipt. Every field is required; write \"\" for a text field the receipt does not show.",
+        "properties": {
+          "merchant": {
+            "type": "string",
+            "description": "Store or business name as printed"
+          },
+          "date": {
+            "type": "string",
+            "description": "Purchase date as YYYY-MM-DD"
+          },
+          "time": {
+            "type": "string",
+            "description": "Purchase time as 24-hour HH:MM, or \"\" if not shown"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "EUR",
+              "GBP",
+              "PLN",
+              "CHF",
+              "CAD",
+              "AUD",
+              "JPY",
+              "SEK"
+            ],
+            "description": "ISO 4217 code of the amounts; a bare $ means USD"
+          },
+          "items": {
+            "type": "array",
+            "description": "Purchased products and services only; no tax, tip, discount, subtotal, total, cash or change lines",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Item name as printed, without quantity or price"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "description": "Number of units bought; 1 if not shown"
+                },
+                "price": {
+                  "type": "number",
+                  "description": "Line total for this item as printed (all units)"
+                }
+              },
+              "required": [
+                "name",
+                "quantity",
+                "price"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Final amount paid as printed, after tax, discounts and tip"
+          },
+          "payment_method": {
+            "type": "string",
+            "enum": [
+              "cash",
+              "card",
+              "mobile",
+              "unknown"
+            ],
+            "description": "card = credit or debit card; mobile = phone or wallet app; unknown if not shown"
+          }
+        },
+        "required": [
+          "merchant",
+          "date",
+          "time",
+          "currency",
+          "items",
+          "total",
+          "payment_method"
+        ],
+        "additionalProperties": false
+      },
+      "maxNewTokens": 512,
+      "libraryTtftMs": 0,
+      "sdk": {
+        "llamaRegistered": true,
+        "onnxRegistered": true,
+        "initMs": 12,
+        "isReady": true,
+        "version": "0.20.27",
+        "environment": "development (default, no apiKey)"
+      },
+      "registryId": "bench-qwen3-1.7b-gguf-q4_0",
+      "manifestId": "qwen3-1.7b-gguf-q4_0",
+      "download": {
+        "ms": 785,
+        "events": 4,
+        "last": {
+          "type": "completed",
+          "operationId": "bench-qwen3-1.7b-gguf-q4_0",
+          "sequence": 3,
+          "model": {
+            "id": "bench-qwen3-1.7b-gguf-q4_0",
+            "name": "Qwen3 1.7B",
+            "category": 1,
+            "format": 1,
+            "framework": 2,
+            "downloadUrl": "https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/d7f544eead698dbd1f15126ef60b45a1e1933222/Qwen3-1.7B-Q4_0.gguf",
+            "localPath": "/data/user/0/com.swmansion.bench.main/files/RunAnywhere/Models/LlamaCpp/bench-qwen3-1.7b-gguf-q4_0/Qwen3-1.7B-Q4_0.gguf",
+            "downloadSizeBytes": 0,
+            "contextLength": 2048,
+            "supportsThinking": false,
+            "supportsLora": false,
+            "source": 1,
+            "createdAtUnixMs": 1797275062118,
+            "updatedAtUnixMs": 1797275582351,
+            "singleFile": {},
+            "registryStatus": 3,
+            "isAvailable": true
+          }
+        },
+        "localPath": "/data/user/0/com.swmansion.bench.main/files/RunAnywhere/Models/LlamaCpp/bench-qwen3-1.7b-gguf-q4_0/Qwen3-1.7B-Q4_0.gguf",
+        "registryStatus": 3,
+        "downloadSizeBytes": 0
+      },
+      "sdkLoadMs": 3302,
+      "loaded": {
+        "category": 1,
+        "actualBackend": 2,
+        "actualDevice": "unknown"
+      },
+      "thinking": "off:prompt",
+      "thinkingDetail": "LlmOptions.reasoning.mode off does not stop Qwen3 (B12), so Qwen3 /no_think is appended as well",
+      "thinkStrip": {
+        "blocks": 0,
+        "emptyBlocks": 0,
+        "chars": 0,
+        "inTokensOut": false
+      },
+      "ttftBasis": "none",
+      "ttftNote": "generateStructured does not stream",
+      "memoryNote": "previous model runanywhere/structured qwen3-1.7b-gguf-q4_0 left 1286 MB above its baseline after dispose; this load starts on a raised footprint"
+    }
+  },
+  "timing": {
+    "e2eMs": 21523.02014899254,
+    "clock": "performance.now",
+    "loadColdMs": 3727.034999012947,
+    "loadWarmMs": 4095.8391650915146,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-14T19:18:56.708Z",
+  "memory": {
+    "baselineMb": 1434.6142578125,
+    "loadedMb": 1422.38671875,
+    "peakMb": 1459.703125,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1440.55859375,
+    "disposeWaitMs": 0
+  },
+  "tokens": {
+    "in": 79,
+    "out": 131,
+    "source": "library"
+  },
+  "output": {
+    "raw": "{\n\n\n\"currency\": \"EUR\",\n\"date\": \"2027-12-05\",\n\"items\": [\n    {\n        \"name\": \"Enamel mug\",\n        \"price\": 6.00\n    \t\t\t\n   \t,\"quantity\": 1\n    },\n    {\n        \"name\": \"Postcard set\",\n        \"price\": 4.00\n   \t\t\t\n   \t,\"quantity\": 1\n    }\n],\n\"merchant\": \"VINTAGE FINDS\",\n\"payment_method\": \"cash\",\n\"time\": \"Sunday\"\n\n\n\n, \"total\": 10.0\n}",
+    "json": {
+      "currency": "EUR",
+      "date": "2027-12-05",
+      "items": [
+        {
+          "name": "Enamel mug",
+          "price": 6,
+          "quantity": 1
+        },
+        {
+          "name": "Postcard set",
+          "price": 4,
+          "quantity": 1
+        }
+      ],
+      "merchant": "VINTAGE FINDS",
+      "payment_method": "cash",
+      "time": "Sunday",
+      "total": 10
+    },
+    "parse": "validated",
+    "valid": true,
+    "validationErrors": [],
+    "finishReason": "stop",
+    "libraryValid": true
+  }
+}

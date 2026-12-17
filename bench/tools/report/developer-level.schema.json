@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bench.local/schema/developer-level/1.0.0",
+  "title": "DeveloperLevel",
+  "description": "Plan section 4: readiness of one tool on one platform, checked once on a recorded snapshot date. File name: bench/data/developer-level/<tool>.<platform>.json. Unknown values are null, never guessed. Every metric is {value, note, evidence}.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "tool", "toolVersion", "platform", "snapshotDate", "assessor", "readiness", "rubric", "devTime", "evidence"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "tool": {"type": "string", "minLength": 1, "description": "npm / pub.dev / Maven package, as in result.tool"},
+    "toolVersion": {"type": ["string", "null"]},
+    "platform": {"enum": ["ios", "android"]},
+    "snapshotDate": {"type": ["string", "null"], "format": "date"},
+    "assessor": {"type": ["string", "null"], "description": "Who did the install attempt"},
+    "secondChecker": {"type": ["string", "null"], "description": "Who checked the rubric items with link/screenshot evidence"},
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["readyModels", "readyModelsCommercial", "bringYourOwnModel", "conversionEffort", "featuresOutOfTheBox", "backendsReady", "installSteps", "expoCompatibility", "exampleAppRuns", "modelManagement", "buildTimeClean", "appSizeDelta", "platformParity", "maintenance", "licenceClarity"],
+      "properties": {
+        "readyModels": {"$ref": "#/$defs/modelCountMetric"},
+        "readyModelsCommercial": {"$ref": "#/$defs/modelCountMetric"},
+        "bringYourOwnModel": {"$ref": "#/$defs/enumMetric", "properties": {"value": {"enum": ["documented-export-tooling", "generic-format", "not-supported", null]}}},
+        "conversionEffort": {"$ref": "#/$defs/metric", "properties": {"value": {"type": ["object", "null"], "additionalProperties": {"type": "object", "additionalProperties": false, "properties": {"referenceModel": {"type": ["string", "null"]}, "possible": {"type": ["boolean", "null"]}, "toolchain": {"type": ["string", "null"]}, "steps": {"type": ["integer", "null"], "minimum": 0}}}}}},
+        "featuresOutOfTheBox": {"$ref": "#/$defs/metric", "properties": {"value": {"type": ["object", "null"], "additionalProperties": {"enum": ["works", "extra-code", "not-available", null]}}}},
+        "backendsReady": {"$ref": "#/$defs/metric", "properties": {"value": {"type": ["object", "null"], "additionalProperties": {"type": ["boolean", "null"]}}}},
+        "installSteps": {"$ref": "#/$defs/metric", "properties": {"value": {"type": ["object", "null"], "additionalProperties": false, "properties": {"total": {"type": ["integer", "null"], "minimum": 0}, "outsideAppCode": {"type": ["integer", "null"], "minimum": 0}}}}},
+        "expoCompatibility": {"$ref": "#/$defs/metric", "properties": {"value": {"enum": ["managed-config-plugin", "needs-prebuild", "bare-only", "not-supported", null]}}},
+        "exampleAppRuns": {"$ref": "#/$defs/metric", "properties": {"value": {"enum": ["yes", "after-fixes", "no", null]}}},
+        "modelManagement": {"$ref": "#/$defs/metric", "properties": {"value": {"enum": ["download-cache-progress", "download-only", "developer-handles-files", null]}}},
+        "buildTimeClean": {"$ref": "#/$defs/metric", "properties": {"value": {"type": ["number", "null"], "minimum": 0, "description": "seconds"}}},
+        "appSizeDelta": {"$ref": "#/$defs/metric", "properties": {"value": {"type": ["number", "null"], "description": "MB (10^6 B) added to the release IPA/AAB by the library alone"}}},
+        "platformParity": {"$ref": "#/$defs/metric", "properties": {"value": {"type": ["object", "null"], "additionalProperties": false, "properties": {"onlyOnThisPlatform": {"type": "array", "items": {"type": "string"}}, "missingOnThisPlatform": {"type": "array", "items": {"type": "string"}}}}}},
+        "maintenance": {"$ref": "#/$defs/metric", "properties": {"value": {"type": ["object", "null"], "additionalProperties": false, "properties": {"releasesLast12Months": {"type": ["integer", "null"]}, "issuesOpened90d": {"type": ["integer", "null"]}, "issuesClosed90d": {"type": ["integer", "null"]}, "medianFirstResponseHours": {"type": ["number", "null"]}, "newArchitecture": {"type": ["boolean", "null"]}, "minOs": {"type": ["string", "null"]}}}}},
+        "licenceClarity": {"$ref": "#/$defs/metric", "properties": {"value": {"enum": ["yes", "partly", "no", null]}}}
+      }
+    },
+    "rubric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["docs", "types", "errors", "apiShape"],
+      "properties": {
+        "docs": {"$ref": "#/$defs/rubricItem"},
+        "types": {"$ref": "#/$defs/rubricItem"},
+        "errors": {"$ref": "#/$defs/rubricItem"},
+        "apiShape": {"$ref": "#/$defs/rubricItem"}
+      }
+    },
+    "devTime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assistant", "priorExperience", "features"],
+      "properties": {
+        "assistant": {"type": ["string", "null"], "description": "Assistant and model used (same for every tool)"},
+        "priorExperience": {"type": ["string", "null"]},
+        "features": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["llmChatStreaming", "sttFromFile", "visionFromPhoto"],
+          "properties": {
+            "llmChatStreaming": {"$ref": "#/$defs/timedFeature"},
+            "sttFromFile": {"$ref": "#/$defs/timedFeature"},
+            "visionFromPhoto": {"$ref": "#/$defs/timedFeature"}
+          }
+        }
+      }
+    },
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/link"}}
+  },
+  "$defs": {
+    "link": {"type": "object", "additionalProperties": false, "required": ["label", "href"], "properties": {"label": {"type": "string"}, "href": {"type": "string"}}},
+    "metric": {
+      "type": "object",
+      "required": ["value"],
+      "properties": {
+        "value": {},
+        "note": {"type": ["string", "null"]},
+        "evidence": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "enumMetric": {"$ref": "#/$defs/metric"},
+    "modelCountMetric": {
+      "type": "object",
+      "required": ["value"],
+      "properties": {
+        "value": {"type": ["object", "null"], "additionalProperties": false,
+          "properties": {
+            "llm": {"$ref": "#/$defs/familyCount"}, "vlm": {"$ref": "#/$defs/familyCount"},
+            "stt": {"$ref": "#/$defs/familyCount"}, "tts": {"$ref": "#/$defs/familyCount"},
+            "embed": {"$ref": "#/$defs/familyCount"}, "vision": {"$ref": "#/$defs/familyCount"}}},
+        "note": {"type": ["string", "null"]},
+        "evidence": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "familyCount": {"type": "object", "additionalProperties": false, "required": ["count"],
+      "properties": {"count": {"type": ["integer", "null"], "minimum": 0, "description": "Catalogue count on the snapshot date; null = not counted"},
+                     "observed": {"type": "array", "items": {"type": "string"}, "description": "Models this benchmark loaded without conversion (a lower bound, not the count)"}}},
+    "rubricItem": {"type": "object", "additionalProperties": false, "required": ["score"],
+      "properties": {"score": {"enum": [0, 1, 2, null]}, "note": {"type": ["string", "null"]}, "evidence": {"type": "array", "items": {"type": "string"}}}},
+    "timedFeature": {"type": "object", "additionalProperties": false, "required": ["status", "minutes"],
+      "properties": {
+        "status": {"enum": ["passed", "did-not-finish", "not-run", null]},
+        "minutes": {"type": ["number", "null"], "minimum": 0, "maximum": 240},
+        "acceptanceCheck": {"type": ["string", "null"]},
+        "note": {"type": ["string", "null"]},
+        "blockers": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["error"],
+          "properties": {"error": {"type": "string"}, "minutesLost": {"type": ["number", "null"]}, "fixSource": {"type": ["string", "null"]}}}}}}
+  }
+}

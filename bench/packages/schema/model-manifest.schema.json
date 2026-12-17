@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bench.local/schema/model-manifest/1.0.0",
+  "title": "ModelManifest",
+  "description": "data/models/manifest.json: every model file the apps download at runtime, with SHA-256 and size.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "models"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "models": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "tool", "family", "files"],
+        "properties": {
+          "name": { "type": "string", "description": "Human name, e.g. Qwen3 1.7B" },
+          "tool": { "type": "string", "description": "Which tool consumes this file format (react-native-executorch, llama.rn, ...)" },
+          "family": { "type": "string", "enum": ["llm", "vlm", "stt", "stt-live", "tts", "embed", "vision", "structured", "tools"] },
+          "quant": { "type": ["string", "null"], "description": "e.g. 8da4w, Q4_0, int8, fp16" },
+          "backend": { "type": "string", "description": "Backend the file was exported for (xnnpack, coreml, mlx, vulkan) when format is backend-specific" },
+          "params": { "type": ["number", "null"], "description": "Parameters in billions" },
+          "licence": { "type": "string" },
+          "licenceQuestion": { "type": ["string", "null"], "description": "Q1..Q4 if awaiting the lawyer" },
+          "source": { "type": "string", "description": "Repository or page the files come from" },
+          "notes": { "type": "string" },
+          "files": {
+            "type": "array",
+            "minItems": 0,
+            "description": "Empty only for OS-provided system models (backend \"system\", e.g. Apple Foundation Models): nothing to download",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "url", "sha256", "bytes"],
+              "properties": {
+                "name": { "type": "string", "description": "Local file name" },
+                "role": { "type": "string", "description": "model | tokenizer | tokenizer-config | mmproj | encoder | decoder | voice | config | other" },
+                "url": { "type": "string", "format": "uri" },
+                "sha256": { "type": "string", "pattern": "^([a-f0-9]{64}|unverified)$", "description": "unverified only until the file has been downloaded once by tools/models/hash.py" },
+                "bytes": { "type": "integer", "minimum": 0 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

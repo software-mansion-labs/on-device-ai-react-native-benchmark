@@ -1,0 +1,68 @@
+{
+  "tool": "onnxruntime-react-native",
+  "pinnedVersion": "1.24.3",
+  "repo": "https://github.com/microsoft/onnxruntime (404 / asks for credentials on 2026-11-23, as on 2026-11-20); source taken from the Software Heritage archive",
+  "ref": "v1.24.3 (3a728b75062256951b6e19ce718907cf1a1d4cf0); js/ directory swh:1:dir:aa1edcc9deed176eb52c9977de0ccdd391baad43 fetched as a Software Heritage vault tarball (status done on 2026-11-23)",
+  "examplePath": "js/react_native/e2e (OnnxruntimeModuleExample, the Detox e2e app; there is no js/react_native/example at this tag)",
+  "projectType": "bare React Native 0.73 CLI app (old architecture, Hermes, use_frameworks!, Flipper), npm; built from the js/ tree (js/common packed into the app by npm run bootstrap)",
+  "libraryVersionInExample": "JS: onnxruntime-react-native 1.24.3 and onnxruntime-common 1.24.3 packed from the archived source by npm run bootstrap. Native runtime is NOT pinned by the example: iOS podspec depends on unversioned 'onnxruntime-c' (CocoaPods resolved 1.30.0, whose download failed; the build used a local 1.24.3 pod, see fixes); Android uses com.microsoft.onnxruntime:onnxruntime-android:latest.integration, which resolved to 1.32.0 (downloaded into ~/.gradle during this build; the APK carries that libonnxruntime.so).",
+  "documentedSteps": "yes: js/README.md 'onnxruntime-react-native' Build section (npm ci in js/ and js/common, yarn in js/react_native, keytool debug.keystore, npm run bootstrap, detox build --configuration ios.sim.debug / android.emu.debug, npm start). The first step (get the source from GitHub) cannot be followed: the repository is gone.",
+  "date": "2026-11-23",
+  "machine": "macOS 26.7.3 (25G342); Xcode 27.2 (27B52), iOS SDK 27.2; JDK zulu 17.0.20.1 (JAVA_HOME for Gradle 8.3 / AGP 7.4.2); Node 22.23.2 (js/.nvmrc says 24.9.0, README says Node 20+); npm 10; yarn 1.22.22 (Homebrew); CocoaPods 1.17.0",
+  "ios": {
+    "value": "after-fixes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "ok",
+    "launched": true,
+    "ranOn": "iOS simulator iPhone 16 Pro, iOS 18.6 (22G86). On the iOS 27.0 simulator (iPhone 17 Pro) the app aborts at launch",
+    "fixes": [
+      "Source obtained from the Software Heritage vault instead of git clone (GitHub repository unavailable)",
+      "npm run bootstrap fails in its pods step: CocoaPods resolves onnxruntime-c 1.30.0 and 'curl: (60) SSL: no alternative certificate subject name matches target host name download.onnxruntime.ai' (the host now serves a *.azureedge.net certificate; the Azure storage behind it returns 404). Created a local pod (onnxruntime-c.podspec written by hand around Headers/, LICENSE and onnxruntime.xcframework copied from the bench's already-installed onnxruntime-c 1.24.3 pod) and ran pod install with ORT_C_LOCAL_POD_PATH (a hook the e2e Podfile already has)",
+      "IPHONEOS_DEPLOYMENT_TARGET=15.1 on the xcodebuild command line (Xcode 27 minimum is 15.0)",
+      "e2e/ios/Podfile post_install: OTHER_LDFLAGS += -Wl,-no_fixup_chains for the RCT-Folly target. With deployment target >= 13.4 the linker uses chained fixups, which bind RCT-Folly's '-U _jump_fcontext / _make_fcontext' undefined symbols at load time: dyld abort 'symbol not found in flat namespace _jump_fcontext' on launch",
+      "Ran on an iOS 18.6 simulator: on iOS 27.0 the RN 0.73 app (no UIScene lifecycle) aborts with EXC_BREAKPOINT in _UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption"
+    ],
+    "undocumentedSteps": [
+      "Used the exact Detox build command from e2e/.detoxrc.js (xcodebuild ARCHS=arm64 ONLY_ACTIVE_ARCH=NO -workspace ios/OnnxruntimeModuleExample.xcworkspace -scheme OnnxruntimeModuleExample -configuration Debug -sdk iphonesimulator) instead of 'detox build', because the Detox simulator config (iPhone 15 / iOS 17.4) does not exist here; installed with xcrun simctl install",
+      "Metro on port 8093 (npm start -- --port 8093, RCT_METRO_PORT=8093 at build) because the machine was shared"
+    ],
+    "blocker": null,
+    "inferenceTried": "yes: 'MNIST Test' on the iOS 18.6 simulator -> 'Result: 3' for the bundled digit image (ORT 1.24.3 native, CPU)",
+    "screenshot": "bench/docs/data/d4-examples/onnxruntime-react-native.ios.png",
+    "commands": [
+      "curl -L https://archive.softwareheritage.org/api/1/vault/flat/swh:1:dir:aa1edcc9deed176eb52c9977de0ccdd391baad43/raw/ | tar xz  (-> repo/js)",
+      "cd js && npm ci; cd common && npm ci; cd ../react_native && yarn",
+      "keytool -genkey -v -keystore e2e/android/debug.keystore -alias androiddebugkey -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 999999 -dname 'CN=Android Debug,O=Android,C=US'",
+      "npm run bootstrap   (fails at pods: download.onnxruntime.ai TLS)",
+      "cd e2e/ios && ORT_C_LOCAL_POD_PATH=/tmp/d4-examples/onnxruntime-react-native/local-ort-c pod install   (after the Podfile RCT-Folly fix)",
+      "cd e2e && xcodebuild ARCHS=arm64 ONLY_ACTIVE_ARCH=NO -workspace ios/OnnxruntimeModuleExample.xcworkspace -scheme OnnxruntimeModuleExample -configuration Debug -sdk iphonesimulator -derivedDataPath /tmp/d4-examples/onnxruntime-react-native/dd/sim RCT_METRO_PORT=8093 IPHONEOS_DEPLOYMENT_TARGET=15.1 build",
+      "npm start -- --port 8093; xcrun simctl install <iOS 18.6 sim> OnnxruntimeModuleExample.app; argent launch-app com.reactnativeonnxruntimemodule",
+      "xcodebuild -workspace ios/OnnxruntimeModuleExample.xcworkspace -scheme OnnxruntimeModuleExample -configuration Debug -sdk iphoneos -destination generic/platform=iOS IPHONEOS_DEPLOYMENT_TARGET=15.1 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build"
+    ],
+    "notes": "Contrary to the research guess, RN 0.73 compiled under Xcode 27.2 without fmt/folly source patches; the problems were the deployment target and the resulting dyld binding failure. Without the bench's local copy of the 1.24.3 pod there is currently no public source for the iOS ONNX Runtime binary (download.onnxruntime.ai broken), so a fresh machine could not build this example for iOS at all. Home screen (MNIST Test, Basic Types Test) rendered and stayed up > 30 s. Nothing needs a phone."
+  },
+  "android": {
+    "value": "after-fixes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "not-tried",
+    "launched": true,
+    "ranOn": "Android emulator Pixel_9_Pro_XL arm64 API 36",
+    "fixes": [
+      "Source obtained from the Software Heritage vault instead of git clone (GitHub repository unavailable)",
+      "-PreactNativeArchitectures=arm64-v8a on the Gradle command line: e2e/android/gradle.properties builds only x86_64 (CI emulator), which cannot run on the arm64 emulator"
+    ],
+    "undocumentedSteps": [
+      "Used the Detox Android build command from .detoxrc.js (cd android && ./gradlew assembleDebug assembleAndroidTest -DtestBuildType=debug) directly instead of 'detox build' (Detox AVD 'ort_android' does not exist here), then adb install + am start",
+      "Metro on port 8093 (-PreactNativeDevServerPort=8093, adb reverse tcp:8093) because the machine was shared; JAVA_HOME = JDK 17 (AGP 7.4.2 / Gradle 8.3 do not run on the default java 25)"
+    ],
+    "blocker": null,
+    "inferenceTried": "yes: 'MNIST TEST' -> 'Result: 3' (CPU, ORT Android 1.32.0 from latest.integration)",
+    "screenshot": "bench/docs/data/d4-examples/onnxruntime-react-native.android.jpg",
+    "commands": [
+      "cd js/react_native/e2e/android && JAVA_HOME=zulu-17 ./gradlew assembleDebug assembleAndroidTest -DtestBuildType=debug -PreactNativeArchitectures=arm64-v8a -PreactNativeDevServerPort=8093",
+      "adb -s emulator-5554 install -r app/build/outputs/apk/debug/app-debug.apk; adb reverse tcp:8093 tcp:8093",
+      "adb -s emulator-5554 shell am start -n com.reactnativeonnxruntimemodule/.MainActivity"
+    ],
+    "notes": "Build succeeded in 9 min 35 s (machine heavily loaded by other agents). The emulator's system_server restarted once during the check (unrelated to this app); after that the app started, rendered the test menu, ran MNIST and stayed up. The example does not pin the native ONNX Runtime: the APK contains 1.32.0, not 1.24.3."
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-14-llamarn-tts-ljspeech-ios-gpu-110000__llama.rn_tts__outetts-0.3-500m-gguf-q4_k_m.gpu__ljspeech-text_LJ050-0047__r0",
+  "planId": "measure-2026-12-14-llamarn-tts-ljspeech-ios-gpu-110000",
+  "adapterId": "llama.rn/tts",
+  "tool": "llama.rn",
+  "toolVersion": "0.13.0-rc.9",
+  "variant": "main",
+  "family": "tts",
+  "model": {
+    "id": "outetts-0.3-500m-gguf-q4_k_m",
+    "name": "OuteTTS 0.3 500M",
+    "file": "OuteTTS-0.3-500M-Q4_K_M.gguf",
+    "sha256": "b53906ffb95c7d7f14c658fd342e036c1f41bf3ff57eb79a9edb412d424d0129",
+    "bytes": 572918816,
+    "quant": "Q4_K_M (backbone), F16 (WavTokenizer codec)",
+    "files": [
+      {
+        "name": "OuteTTS-0.3-500M-Q4_K_M.gguf",
+        "sha256": "b53906ffb95c7d7f14c658fd342e036c1f41bf3ff57eb79a9edb412d424d0129",
+        "bytes": 403406592
+      },
+      {
+        "name": "wavtokenizer-large-speech-75tokens.gguf",
+        "sha256": "eaaa531811a621b35cc22147f9b64389fcd50442ccbab201f0c0eba5c1dd451b",
+        "bytes": 169512224
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "metal",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "llama.rn 0.13.0-rc.9 (build 11960 8642541); n_threads 4; requested gpu; used devices [MTL0]; available [MTL0(MTL/gpu), BLAS(BLAS/accel), CPU(CPU/cpu)]; context.gpu = true; native log: offloaded 25/25 layers to GPU",
+    "requested": "gpu"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "ljspeech-text:LJ050-0047",
+    "dataset": "ljspeech-text",
+    "params": {
+      "api": "initLlama + initVocoder + getFormattedAudioCompletion + completion + decodeAudioTokens (batch)",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "top_k": 4,
+        "seed": 42,
+        "n_predict": 4096,
+        "stop": [
+          "<|im_end|>",
+          "<|SPEECH_GENERATION_END|>"
+        ]
+      },
+      "samplingSource": "llama.rn example app TTSScreen (OuteTTS 0.x: temperature 0.7, top_p 0.9, top_k 4); seed fixed by the adapter",
+      "voice": "family default (no speaker passed)",
+      "textChars": 98,
+      "formatMs": 0,
+      "completionMs": 42280,
+      "decodeMs": 35581,
+      "synthMs": 77534,
+      "stopped": {
+        "eos": false,
+        "limit": false,
+        "word": false,
+        "stoppingWord": "",
+        "truncated": false
+      },
+      "capabilities": {
+        "type": 2,
+        "promptKind": "outetts_v0_3",
+        "family": "outetts",
+        "requiresPhonemes": false,
+        "defaultLanguage": "en-us"
+      },
+      "vocoder": {
+        "n_batch": 4096,
+        "use_gpu": "library default (follows n_gpu_layers)",
+        "loadMs": 162
+      },
+      "mode": "gpu",
+      "contextOptions": {
+        "n_ctx": 4096,
+        "n_threads": 4,
+        "use_mlock": false,
+        "n_gpu_layers": 99
+      },
+      "initLog": [
+        "llama_prepare_model_devices: using device MTL0 (Apple A19 GPU) (unknown id) - 5460 MiB free",
+        "load_tensors: offloading output layer to GPU",
+        "load_tensors: offloading 23 repeating layers to GPU",
+        "load_tensors: offloaded 25/25 layers to GPU",
+        "load_all_data: device MTL0 does not support async, host buffers or events",
+        "load_all_data: no device found for buffer type CPU for async uploads",
+        "ggml_metal_init: allocating",
+        "ggml_metal_init: picking default device: Apple A19 GPU",
+        "ggml_metal_init: use fusion         = true",
+        "ggml_metal_init: use concurrency    = true",
+        "ggml_metal_init: use graph optimize = true",
+        "llama_context: enumerating backends",
+        "llama_context: backend_ptrs.size() = 3"
+      ],
+      "availableDevices": [
+        {
+          "backend": "MTL",
+          "type": "gpu",
+          "deviceName": "MTL0"
+        },
+        {
+          "backend": "BLAS",
+          "type": "accel",
+          "deviceName": "BLAS"
+        },
+        {
+          "backend": "CPU",
+          "type": "cpu",
+          "deviceName": "CPU"
+        }
+      ]
+    }
+  },
+  "timing": {
+    "e2eMs": 77861.23837518692,
+    "clock": "performance.now",
+    "loadColdMs": 637.38179063797,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": 42352.493,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-14T10:52:29.174Z",
+  "memory": {
+    "baselineMb": 47.51652526855469,
+    "loadedMb": 1201.0018844604492,
+    "peakMb": 1201.0018844604492,
+    "metric": "phys_footprint",
+    "peakSamples": 315,
+    "disposedMb": 163.0793685913086,
+    "disposeWaitMs": 0
+  },
+  "tokens": {
+    "in": 888,
+    "out": 3207,
+    "source": "library"
+  },
+  "output": {
+    "wavPath": "/var/mobile/Containers/Data/Application/0A07029D-5BF6-452C-88F9-AFE06576F3F4/Documents/bench/results/tts-audio/llama.rn_tts-1797245626797.wav",
+    "sampleRate": 24000,
+    "audioDurationMs": 42013.333333333336,
+    "rtf": 1.8454521263035393,
+    "audioTokens": 3151,
+    "truncated": true
+  }
+}

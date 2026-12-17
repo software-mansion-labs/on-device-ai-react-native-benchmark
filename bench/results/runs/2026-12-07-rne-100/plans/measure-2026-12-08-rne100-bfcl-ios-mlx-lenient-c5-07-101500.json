@@ -1,0 +1,226 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-08-rne100-bfcl-ios-mlx-lenient-c5-07-101500",
+ "mode": "measure",
+ "description": "RNE 1.0.0, Qwen3 MLX in chunks of 5 cases with an app restart between them (memory grows per new input length, the full plan is killed): cases 31-35 of measure-2026-12-07-rne100-bfcl-ios-mlx-lenient-231500",
+ "createdAt": "2026-12-01T09:30:00Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-executorch/tools-lenient",
+   "modelId": "qwen3-1.7b-rne-mlx-int4-v100",
+   "inputs": [
+    {
+     "id": "bfcl:simple_251",
+     "dataset": "bfcl",
+     "text": "What is the earliest reference of Jesus Christ in history from historical record?",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_earliest_reference",
+        "description": "Retrieve the earliest historical reference of a person.",
+        "parameters": {
+         "properties": {
+          "name": {
+           "description": "The name of the person.",
+           "type": "string"
+          },
+          "source": {
+           "description": "Source to fetch the reference. Default is 'scriptures'",
+           "enum": [
+            "scriptures",
+            "historical records"
+           ],
+           "type": "string"
+          }
+         },
+         "required": [
+          "name"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_260",
+     "dataset": "bfcl",
+     "text": "Calculate how many gallons of paint is required to paint a wall with width of 20ft and height of 12ft, assuming 1 gallon covers approximately 350 sq.ft. Don't include window area of 15 sq.ft.",
+     "payload": {
+      "tools": [
+       {
+        "name": "paint_requirement.calculate",
+        "description": "Calculate the amount of paint required to paint a given area. Account for coverage efficiency of the paint and exclusions (like windows).",
+        "parameters": {
+         "properties": {
+          "area": {
+           "description": "The area to be painted.",
+           "properties": {
+            "height": {
+             "description": "The height of the area to be painted in feet.",
+             "type": "integer"
+            },
+            "width": {
+             "description": "The width of the area to be painted in feet.",
+             "type": "integer"
+            }
+           },
+           "type": "object"
+          },
+          "exclusion": {
+           "description": "Area not to be painted. Default to not use any exclusion if not specified.",
+           "properties": {
+            "area": {
+             "description": "The area of the exclusion in square feet.",
+             "type": "integer"
+            },
+            "type": {
+             "description": "The type of the exclusion e.g window, door etc.",
+             "type": "string"
+            }
+           },
+           "type": "object"
+          },
+          "paint_coverage": {
+           "default": 350,
+           "description": "Coverage area per gallon of the paint in square feet.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "area",
+          "paint_coverage"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_262",
+     "dataset": "bfcl",
+     "text": "Change my painting's medium to oil and change size to 12x18 with red dominant color.",
+     "payload": {
+      "tools": [
+       {
+        "name": "modify_painting",
+        "description": "Modify an existing painting's attributes such as size, medium, and color.",
+        "parameters": {
+         "properties": {
+          "dominant_color": {
+           "description": "The dominant color of the painting. Default to 'black'.",
+           "type": "string"
+          },
+          "medium": {
+           "description": "The medium of the painting, such as oil, acrylic, etc.",
+           "type": "string"
+          },
+          "size": {
+           "description": "The size of the painting in inches, width by height.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "size",
+          "medium"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_277",
+     "dataset": "bfcl",
+     "text": "Find the working hours and ticket price of The British Museum for this weekend, Jun.20,2023.",
+     "payload": {
+      "tools": [
+       {
+        "name": "museum_info",
+        "description": "Get information about a museum including its opening hours and ticket prices for a specific date range.",
+        "parameters": {
+         "properties": {
+          "date": {
+           "description": "The specific date for which information is needed, in the format of YYYY-MM-DD such as '2022-12-01'.",
+           "type": "string"
+          },
+          "information": {
+           "default": "all",
+           "description": "The type of information needed from the museum. This is optional and defaults to 'all' if not specified.",
+           "items": {
+            "enum": [
+             "opening_hours",
+             "ticket_price",
+             "address"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "museum": {
+           "description": "The name of the museum.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "museum",
+          "date"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_280",
+     "dataset": "bfcl",
+     "text": "Find an acoustic instrument within my budget of $1000.",
+     "payload": {
+      "tools": [
+       {
+        "name": "find_instrument",
+        "description": "Search for a musical instrument within specified budget and of specific type.",
+        "parameters": {
+         "properties": {
+          "budget": {
+           "description": "Your budget for the instrument.",
+           "type": "integer"
+          },
+          "make": {
+           "description": "Maker of the instrument. Default to not use if not specified.",
+           "type": "string"
+          },
+          "type": {
+           "description": "Type of the instrument",
+           "type": "string"
+          }
+         },
+         "required": [
+          "budget",
+          "type"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

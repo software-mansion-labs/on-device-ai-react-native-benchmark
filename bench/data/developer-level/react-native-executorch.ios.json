@@ -1,0 +1,420 @@
+{
+  "schemaVersion": "1.0.0",
+  "tool": "react-native-executorch",
+  "toolVersion": "1.0.0",
+  "platform": "ios",
+  "snapshotDate": "2026-12-10",
+  "assessor": "the benchmark authors during adapter work (AI assisted); refreshed for 1.0.0 on 2026-12-10 (AI assisted)",
+  "secondChecker": null,
+  "notes": [
+    "Platform evidence: iPhone 17 (iPhone18,3, iOS 26.5.2, Release build signed by a free Personal Team without the memory entitlements); XNNPACK, Core ML and MLX exports.",
+    "Refreshed from 0.11.0 to 1.0.0 on 2026-12-10: catalogue, licences, build time, app size, example app, features, backends and the four rubric notes. Not refreshed: maintenance figures (file of 2026-11-20), conversionEffort, devTime (timed pass never run). The 0.11.0 record is kept in _snapshot/react-native-executorch-0.11.0/.",
+    "Catalogue counted from node_modules/react-native-executorch/src/models.ts at 1.0.0; licences from the software-mansion Hugging Face cards on 2026-12-10.",
+    "Moving from 0.11 to 1.0.0, as met in this repo: (1) backends are chosen in a `react-native-executorch` block of the app's package.json read at postinstall (in a hoisted workspace the block must be in the root package.json); no block = everything except QNN. (2) QNN is opt-in and also needs `useLegacyPackaging = true` on Android, otherwise loading fails with a bare `Error::Internal`. (3) The `react-native-executorch/legacy` entry point is removed. (4) Most `XNNPACK_FP32` registry variants are gone. (5) Native libraries moved to ExecuTorch 1.6 (v0.11.5-libs): MLX files exported for 0.11.0 fail with `Method 'forward' failed`, and the registry mixes Hugging Face tags (`v1.0.0`, and `v0.11.1` for LFM3, Gemma 4 E2B omni and Reverb), so a file pinned by URL has to be re-checked. The adapters themselves compiled unchanged. The docs have a page for migrating from 0.9 only; none of the five points above is on a 0.11 migration page (1 and 2 are in Native Libraries).",
+    "Assessor works for the vendor's benchmark; scores are from the listed evidence only, second check open."
+  ],
+  "readiness": {
+    "readyModels": {
+      "value": {
+        "llm": {
+          "count": 22,
+          "observed": [
+            "qwen3-1.7b-rne-xnnpack-8da4w (models.llm.QWEN3_1_7B.XNNPACK_8DA4W)"
+          ]
+        },
+        "vlm": {
+          "count": 4,
+          "observed": [
+            "gemma-4-e2b-omni-rne-xnnpack-8da4w (models.llm.GEMMA4_OMNI_E2B.XNNPACK_8DA4W)"
+          ]
+        },
+        "stt": {
+          "count": 7,
+          "observed": [
+            "whisper-base.en-rne-xnnpack-int8 (models.speechToText.WHISPER.EN.BASE.XNNPACK_INT8; the fp32 variant left the registry)"
+          ]
+        },
+        "tts": {
+          "count": 5,
+          "observed": [
+            "kokoro-en-us-rne-xnnpack-fp32 (models.textToSpeech.KOKORO.EN_US.XNNPACK_FP32)"
+          ]
+        },
+        "embed": {
+          "count": 9,
+          "observed": [
+            "all-minilm-l6-v2-rne-xnnpack-int8 (models.textEmbeddings.ALL_MINILM_L6_V2.XNNPACK_INT8)"
+          ]
+        },
+        "vision": {
+          "count": 41,
+          "observed": [
+            "yolo26n-640-rne-xnnpack-int8",
+            "rfdetr-nano-rne-xnnpack-int8",
+            "blazeface-rne-xnnpack-fp32",
+            "facemesh-rne-xnnpack-fp32",
+            "selfie-segmentation-rne-xnnpack-fp32",
+            "pp-ocrv6-small-rne-xnnpack-int8"
+          ]
+        }
+      },
+      "note": "Counted from the `models` registry in src/models.ts (1.0.0) with the rule of the 0.11.0 count: one leaf `variants(...)` entry = one model; backend/quantization variants, YOLO26 input resolutions (384/512/640) and Kokoro language packs that share one checkpoint are not counted again. The registry has 130 leaf entries and 399 variants (0.11.0: 116 and 393); nothing was removed. llm 22 text models (0.11.0: 21; new LFM3 1.7B). vlm 4: LFM2.5-VL 450M, LFM2.5-VL 1.6B, Gemma 4 E2B omni, new LFM3-VL 2B. stt 7: Whisper tiny/base/small, multilingual and .en, new Qwen3-ASR 0.6B. tts 5: Supertonic 3, Kokoro standard checkpoint (8 language packs), Kokoro PL, Kokoro DE, new Reverb. embed 9: 8 textEmbeddings + LFM2.5-ColBERT (unchanged). vision 41: classification 1, style transfer 4, depth 3, MI-GAN inpainting 3, semantic segmentation 9 (new U2NetP), detection 7, keypoints 4, instance segmentation 8, CLIP image encoder 1, PP-OCRv6 small 1. Not counted (outside the six families): translation 8 (new: six Opus-MT pairs, EuroLLM 1.7B, Hy-MT2 1.8B), LFM3 Audio 2B (audio in, text out; listed under llm), SDXS text-to-image 1, privacy filter 2, FSMN VAD 1. Variants: almost every `XNNPACK_FP32` variant of 0.11.0 is gone (Whisper, embeddings, detection, segmentation, style transfer, OCR, Supertonic; int8 or 8da4w is the CPU file now) and QNN variants were added for classification, depth, detection, six segmentation models and Whisper. Every entry still has an XNNPACK export, so the count is the same on both platforms. The registry does not resolve one Hugging Face tag: most files come from `v1.0.0`, LFM3, Gemma 4 E2B omni and Reverb from `v0.11.1`; QNN URLs depend on the device's Hexagon version. Leaf list: _snapshot/react-native-executorch-registry-1.0.0.json.",
+      "evidence": [
+        "node_modules/react-native-executorch/src/models.ts (export const models)",
+        "bench/data/developer-level/_snapshot/react-native-executorch-registry-1.0.0.json (bench/tools/devlevel/count_rne_registry.py)",
+        "bench/docs/tools/react-native-executorch.md, Version 1.0.0 (developer-level refresh, 2026-12-10)"
+      ]
+    },
+    "readyModelsCommercial": {
+      "value": {
+        "llm": {
+          "count": 15,
+          "observed": [
+            "qwen3-1.7b-rne-xnnpack-8da4w (Apache-2.0)"
+          ]
+        },
+        "vlm": {
+          "count": 1,
+          "observed": [
+            "gemma-4-e2b-omni-rne-xnnpack-8da4w (Gemma terms)"
+          ]
+        },
+        "stt": {
+          "count": 7,
+          "observed": [
+            "whisper-base.en-rne-xnnpack-int8 (MIT upstream; VAD Apache-2.0)"
+          ]
+        },
+        "tts": {
+          "count": 4,
+          "observed": [
+            "kokoro-en-us-rne-xnnpack-fp32 (Apache-2.0)"
+          ]
+        },
+        "embed": {
+          "count": 7,
+          "observed": [
+            "all-minilm-l6-v2-rne-xnnpack-int8 (Apache-2.0)"
+          ]
+        },
+        "vision": {
+          "count": 40,
+          "observed": [
+            "yolo26n-640-rne-xnnpack-int8 (AGPL-3.0)",
+            "rfdetr-nano-rne-xnnpack-int8 (Apache-2.0)",
+            "blazeface-rne-xnnpack-fp32 (Apache-2.0)",
+            "facemesh-rne-xnnpack-fp32 (Apache-2.0)",
+            "selfie-segmentation-rne-xnnpack-fp32 (Apache-2.0)",
+            "pp-ocrv6-small-rne-xnnpack-int8 (Apache-2.0)"
+          ]
+        }
+      },
+      "note": "Licence per entry from the Hugging Face card of the repo each registry URL points to (cards read on 2026-12-10), same rule as on 2026-11-20. Not counted: Hammer2.1 0.5B/1.5B/3B (cc-by-nc-4.0), LFM2.5 350M/1.2B/2.6B, LFM3 1.7B, LFM2.5-VL 450M/1.6B, LFM3-VL 2B, LFM2.5-Embedding and LFM2.5-ColBERT (LFM Open License v1.0, revenue cap), Reverb (cc-by-nc-4.0; its codec repo has its own `other` licence), EfficientNetV2-S (card `other`). Counted with conditions: YOLO26 detection/pose/seg and FastSAM (AGPL-3.0), Llama 3.2 (Llama Community), Supertonic (OpenRAIL), Gemma 4 (Gemma terms). New and counted: Qwen3-ASR and U2NetP (apache-2.0). Whisper cards say apache-2.0, upstream Whisper is MIT.",
+      "evidence": [
+        "https://huggingface.co/api/models?author=software-mansion&limit=1000&cardData=true (licences per repo, opened 2026-12-10)",
+        "bench/data/models/manifest.json",
+        "bench/docs/PLAN.md, licence rule for task-level models (section 3)"
+      ]
+    },
+    "bringYourOwnModel": {
+      "value": "generic-format",
+      "note": "Loads any ExecuTorch `.pte` (absolute path or URL) into the task pipelines or `Model`. The 1.0.x docs page on custom models now points to the ExecuTorch Export Recipes repository (export harness, per-model recipes) for the export itself and describes the schema contract, inspectModel and getRegisteredBackends; the page itself still has no end-to-end export. The file must be exported for the ExecuTorch version of the installed package (1.6 in 1.0.0).",
+      "evidence": [
+        "https://docs.swmansion.com/react-native-executorch/docs/core-and-advanced/exporting-custom-models",
+        "node_modules/react-native-executorch/README.md (Documentation: Exporting Custom .pte Models)"
+      ]
+    },
+    "conversionEffort": {
+      "value": {
+        "llm": {
+          "referenceModel": "Qwen3 1.7B fine-tune (safetensors)",
+          "possible": null,
+          "toolchain": "ExecuTorch (torch.export, to_edge_transform_and_lower)",
+          "steps": null
+        },
+        "vlm": {
+          "referenceModel": "Gemma 4 E2B fine-tune (safetensors)",
+          "possible": null,
+          "toolchain": "ExecuTorch (torch.export, to_edge_transform_and_lower)",
+          "steps": null
+        },
+        "stt": {
+          "referenceModel": "Whisper small fine-tune (safetensors)",
+          "possible": null,
+          "toolchain": "ExecuTorch (torch.export, to_edge_transform_and_lower)",
+          "steps": null
+        },
+        "tts": {
+          "referenceModel": "Kokoro voice trained by the developer",
+          "possible": null,
+          "toolchain": "ExecuTorch (torch.export, to_edge_transform_and_lower)",
+          "steps": null
+        },
+        "embed": {
+          "referenceModel": "BAAI/bge-small-en-v1.5 fine-tune (PyTorch)",
+          "possible": null,
+          "toolchain": "ExecuTorch (torch.export, to_edge_transform_and_lower)",
+          "steps": null
+        },
+        "vision": {
+          "referenceModel": "YOLO26n / RF-DETR Nano checkpoint (PyTorch)",
+          "possible": null,
+          "toolchain": "ExecuTorch (torch.export, to_edge_transform_and_lower)",
+          "steps": null
+        }
+      },
+      "note": "Not executed, and not re-assessed for 1.0.0. The 1.0.x docs now link an export repository with per-model recipes (executorch-export-recipes); whether its recipes work for an own fine-tune was not tried, so `steps` and `possible` stay null.",
+      "evidence": [
+        "https://docs.swmansion.com/react-native-executorch/docs/core-and-advanced/exporting-custom-models"
+      ]
+    },
+    "featuresOutOfTheBox": {
+      "value": {
+        "streaming": "works",
+        "cancellation": "works",
+        "structuredOutput": "works",
+        "toolCalling": "extra-code",
+        "imageInput": "works",
+        "sttFile": "extra-code",
+        "liveStt": "extra-code",
+        "tts": "works",
+        "ttsStreaming": "works",
+        "embeddings": "works",
+        "batchEmbeddings": "not-available",
+        "rag": "works",
+        "modelDownload": "works",
+        "imageDecoding": "extra-code",
+        "visionTaskApi": "works",
+        "unload": "works"
+      },
+      "note": "streaming: sendMessage onToken (used in every llm run). cancellation: LLMChatSession.stop(), transcribeStop/streamStop, synthesizeStop; only streamStop was exercised (stt-live). structuredOutput: new in 1.0.0, llm.compileJsonSchemaConstraints turns a JSON Schema (a documented subset of Draft 2020-12) into a `constraints` callback; the adapter react-native-executorch/structured-builtin produced 100 of 100 schema-valid outputs on both phones (prompt-only path: 81 to 91 %). toolCalling: the session runs the tool loop but still ships no parser, the app writes parseToolCalls (docs show a sample one; issue #1662 closed as not planned). imageInput: chat session takes ImageBuffer. sttFile: transcribe() takes 16 kHz Float32 samples, the app decodes and resamples the file. liveStt: stream/streamInsert work, microphone capture needs another package. ttsStreaming: synthesize() is an async generator of chunks; playback is the app's. batchEmbeddings: embed() takes one string (issue #1663 open). rag: in-memory createVectorStore (not exercised). modelDownload: download()/hooks with cache and progress (not exercised). imageDecoding: no file/URI input anywhere, the app decodes. unload: dispose() on every task; session.reset() added (#1664).",
+      "evidence": [
+        "bench/docs/tools/react-native-executorch.md, Version 1.0.0 (developer-level refresh, 2026-12-10)",
+        "bench/results/summary.csv (run 2026-12-07-rne-100, structured-output rows, adapter react-native-executorch/structured-builtin)",
+        "node_modules/react-native-executorch/src/extensions/llm/utils/json/constraints.ts",
+        "node_modules/react-native-executorch/src/extensions/llm/utils/toolCalling.ts",
+        "node_modules/react-native-executorch/lib/typescript/src/extensions/nlp/tasks/textEmbedding.d.ts (embed(input: string))",
+        "https://docs.swmansion.com/react-native-executorch/docs/extensions/llm-chat-and-generation"
+      ]
+    },
+    "backendsReady": {
+      "value": {
+        "xnnpack": true,
+        "coreml": true,
+        "mlx": true
+      },
+      "note": "Run 2026-12-07-rne-100 measured the whole suite on 1.0.0 on the iPhone: XNNPACK, Core ML (Whisper, vision, embeddings) and MLX exports all load and run. MLX with a caveat: the released 1.0.0 library keeps memory for every new prompt length until iOS ends the app (issue #1687; Qwen3 MLX was measured in five-case plans, and whole plans only with a locally patched MLX backend, run 2026-12-09-rne-mlxfix). MLX files exported for 0.11.0 do not run on 1.0.0. Backend is fixed per .pte at export time; the registry DEFAULT alias picks per device.",
+      "evidence": [
+        "bench/results/runs/2026-12-07-rne-100",
+        "bench/results/runs/2026-12-09-rne-mlxfix",
+        "https://docs.swmansion.com/react-native-executorch/docs/core-and-advanced/native-libraries"
+      ]
+    },
+    "installSteps": {
+      "value": {
+        "total": 4,
+        "outsideAppCode": 1
+      },
+      "note": "Docs Getting Started (1.0.x): npm install with 2 peers; New Architecture; iOS 17+ / minSdk 26; development build. The worklets Babel plugin is no longer a step in an Expo app (babel-preset-expo adds it; a bare app still adds it). Edit outside app code: expo-build-properties ios.deploymentTarget 17.0. No patches. Optional: a `react-native-executorch` block in package.json to choose backends. Counted from the 1.0.x guide; the bench app was upgraded in place from 0.11, not installed fresh.",
+      "evidence": [
+        "https://docs.swmansion.com/react-native-executorch/docs/fundamentals/getting-started",
+        "https://docs.swmansion.com/react-native-executorch/docs/core-and-advanced/native-libraries",
+        "node_modules/react-native-executorch/README.md (Quickstart)",
+        "bench/docs/tools/react-native-executorch.md, Install log (0.11.0) and Version 1.0.0"
+      ]
+    },
+    "expoCompatibility": {
+      "value": "needs-prebuild",
+      "note": "No config plugin in the package (no app.plugin.js); works in an Expo 58 development build with native settings through expo-build-properties. Expo Go is not supported (README).",
+      "evidence": [
+        "node_modules/react-native-executorch/package.json (no plugin entry)",
+        "bench/docs/tools/react-native-executorch.md, Install log",
+        "https://docs.swmansion.com/react-native-executorch/docs/fundamentals/getting-started"
+      ]
+    },
+    "exampleAppRuns": {
+      "value": "after-fixes",
+      "note": "Package's own example app (https://github.com/software-mansion/react-native-executorch at v1.0.0 (102ef3afeb99c36337dd8e7bc0f0d87e8908edad), apps/nlp; Expo prebuild (CNG) app with expo-router, Expo ~57.0.28, RN 0.86.3, New Arch; Yarn 4.1.1 monorepo (node-modules linker)), built on 2026-12-10. Checked on iOS simulator iPhone 17 iOS 27.0 plus an unsigned arm64 device build (ok), not on the phone. Built and launched after one undocumented step: the phonemis git submodule has to be initialised (without it `pod install` fails on the podspec). There are still no documented steps for the examples (standard Expo prebuild flow used). The UIScene patch that v0.11.0 needed under the iOS 27 SDK is no longer needed: the app ships a config plugin for it. Inference in the example: yes: Tokenizer demo downloaded the all-MiniLM-L6-v2 tokenizer and ran encode/decode through the native HFTokenizer: 'Hello world' -> [7592, 2088] -> 'hello world', vocab 30522, 3/3 assertions PASS. LLM demo (model download) not tried. Library version the example built against: 1.0.0 (workspace package, native libs v0.11.5-libs).",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/examples-rne-1.0.0/react-native-executorch.json",
+        "bench/docs/data/d4-examples/react-native-executorch.ios.v1.0.0.png",
+        "bench/data/developer-level/_snapshot/examples/react-native-executorch.json (v0.11.0)"
+      ]
+    },
+    "modelManagement": {
+      "value": "download-cache-progress",
+      "note": "download() and the use<Task> hooks cache files by URL, report weighted progress, abort via AbortSignal and resume; optional background downloader peer. Not exercised: the bench pre-seeds files and passes local paths. Downloads of registry models send an anonymous telemetry event unless setTelemetryEnabled(false).",
+      "evidence": [
+        "node_modules/react-native-executorch/src/fetcher/fetcher.ts",
+        "https://docs.swmansion.com/react-native-executorch/docs/fundamentals/downloading-models",
+        "bench/docs/tools/react-native-executorch.md, Model files (A11), model delivery"
+      ]
+    },
+    "buildTimeClean": {
+      "value": 73.15,
+      "note": "Clean Release build of a probe app = the bench app with only react-native-executorch, react-native-worklets, react-native-blob-util, react-native-device-info linked (2026-12-10; unsigned arm64 Release xcodebuild, empty DerivedData, pod install timed separately; warm CocoaPods caches, prebuilt React Native core); default backend set of 1.0.0 (xnnpack, coreml, mlx, vulkan, opencv, phonemis; QNN off), released native libraries. 73.15 s (2 runs: [72.3, 74.0]) against 59.5 s for the same app with no AI library built the same day (2 runs: [60.5, 58.5]): the library adds +13.7 s (0.11.0 on 2026-11-20: 68.1 against 52.9 s, +15.2 s). pod install 24.05 s (base 23.5 s), not included.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe-rne-1.0.0/react-native-executorch.ios.json (and .r2)",
+        "bench/data/developer-level/_snapshot/buildprobe-summary-rne-1.0.0.json",
+        "bench/tools/devlevel/buildprobe/README.md",
+        "bench/data/developer-level/_snapshot/buildprobe/react-native-executorch.ios.json (0.11.0)"
+      ]
+    },
+    "appSizeDelta": {
+      "value": 7.592,
+      "note": "Zip of Payload/<App>.app (unsigned IPA equivalent, arm64) of the probe app with only react-native-executorch, react-native-worklets, react-native-blob-util, react-native-device-info linked, minus the same app with no AI library (12.16 MB): +7.592 MB (0.11.0: +8.216 MB); default backend set of 1.0.0 (xnnpack, coreml, mlx, vulkan, opencv, phonemis; QNN off), released native libraries. Unpacked .app directory: +25.491 MB. Models are not included (downloaded at runtime). Size repeats to a byte.",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/buildprobe-rne-1.0.0/react-native-executorch.ios.json (and .r2)",
+        "bench/data/developer-level/_snapshot/buildprobe-summary-rne-1.0.0.json",
+        "bench/tools/devlevel/buildprobe/README.md",
+        "bench/data/developer-level/_snapshot/buildprobe/react-native-executorch.ios.json (0.11.0)"
+      ]
+    },
+    "platformParity": {
+      "value": {
+        "onlyOnThisPlatform": [
+          "coreml backend",
+          "mlx backend",
+          "Core ML / MLX registry variants"
+        ],
+        "missingOnThisPlatform": [
+          "gpu-vulkan backend",
+          "QNN (npu) backend"
+        ]
+      },
+      "note": "Same JS API, feature set and registry entries on both platforms; only the hardware backends differ. Every adapter family passed on both phones. Compared against Android.",
+      "evidence": [
+        "bench/docs/tools/react-native-executorch.md findings 5, 32; Status per family",
+        "node_modules/react-native-executorch/README.md (Key Features)",
+        "node_modules/react-native-executorch/src/models.ts"
+      ]
+    },
+    "maintenance": {
+      "value": {
+        "releasesLast12Months": 25,
+        "issuesOpened90d": 80,
+        "issuesClosed90d": 102,
+        "medianFirstResponseHours": 5.0,
+        "newArchitecture": true,
+        "minOs": "iOS 17.0"
+      },
+      "note": "NOT refreshed for 1.0.0: figures as of 2026-11-20. Copied from the maintenance file: scope whole repo, 346 pre-releases (nightlies) in 12 months, 52 of 80 recent issues without a non-author reply. New Architecture required (README, turbo-module codegen). minOs from the podspec (s.platforms ios 17.0).",
+      "evidence": [
+        "bench/data/developer-level/_snapshot/maintenance-2026-11-20.json",
+        "node_modules/react-native-executorch/react-native-executorch.podspec",
+        "node_modules/react-native-executorch/README.md (Quickstart)"
+      ]
+    },
+    "licenceClarity": {
+      "value": "partly",
+      "note": "Package licence MIT (LICENSE). Unclear: registry ships non-commercial Hammer2.1, Reverb and revenue-capped LFM2.5 / LFM3 models next to permissive ones with no licence field in the constants (the README example uses LFM2.5 1.2B); Gemma 4 cards say `gemma` while upstream declares apache-2.0; Whisper cards say apache-2.0 while upstream is MIT; EfficientNetV2-S card `other`; YOLO26 and FastSAM are AGPL-3.0.",
+      "evidence": [
+        "node_modules/react-native-executorch/LICENSE",
+        "https://huggingface.co/api/models?author=software-mansion&limit=1000&cardData=true (licences per repo, opened 2026-12-10)",
+        "bench/docs/tools/react-native-executorch.md, Model files (A11)",
+        "node_modules/react-native-executorch/README.md (Run the Model)"
+      ]
+    }
+  },
+  "rubric": {
+    "docs": {
+      "score": 1,
+      "note": "1.0.x docs cover the main task APIs with examples and are better than 0.11.x on four of the old gaps: structured output has its own section (compileJsonSchemaConstraints, supported schema subset), the README and docs agree on worklets `>=0.10.0 <0.14.0` and on Android 8.0+ / minSdk 26, backend selection and QNN have a Native Libraries page with a size table, and the export page links a recipe repository. Still open: the compatibility tables stop at 0.10.x (no 0.11 or 1.0 row); Getting Started asks for react-native-blob-util 1.1 or newer while package.json accepts >=0.24.11 and the pinning hint uses ^0.25; the only migration page is from 0.9, nothing covers 0.11 to 1.0 (removed fp32 variants, mixed Hugging Face tags, ExecuTorch 1.6 files); chat session stop() has no example; no way to build an ImageBuffer from a file; 'by default, everything is downloaded' next to QNN being opt-in; the example apps have no run instructions. Score kept at 1.",
+      "evidence": [
+        "https://docs.swmansion.com/react-native-executorch/docs/other/compatibility",
+        "https://docs.swmansion.com/react-native-executorch/docs/fundamentals/getting-started",
+        "https://docs.swmansion.com/react-native-executorch/docs/fundamentals/migrating-from-v0-9",
+        "https://docs.swmansion.com/react-native-executorch/docs/extensions/llm-chat-and-generation",
+        "https://docs.swmansion.com/react-native-executorch/docs/core-and-advanced/exporting-custom-models",
+        "https://docs.swmansion.com/react-native-executorch/docs/core-and-advanced/native-libraries",
+        "node_modules/react-native-executorch/README.md",
+        "node_modules/react-native-executorch/package.json (peerDependencies)",
+        "bench/docs/tools/react-native-executorch.md, Version 1.0.0 (developer-level refresh, 2026-12-10)"
+      ]
+    },
+    "types": {
+      "score": 1,
+      "note": "Full TypeScript declarations ship (lib/typescript) and the task APIs are strictly typed. `any` on the public surface: llm.parseTokenizerConfig(config: any), speech.parseVoiceStyle(json: any) and, new, the Reverb parseVoice(json: any). The ./legacy subpath with its 35 `any` is gone in 1.0.0. LLMGenerationConfig is still reachable only through the llm namespace. Score kept at 1.",
+      "evidence": [
+        "node_modules/react-native-executorch/lib/typescript/src/extensions/llm/utils/tokenizerConfig.d.ts",
+        "node_modules/react-native-executorch/lib/typescript/src/extensions/speech/utils/supertonicUtils.d.ts",
+        "node_modules/react-native-executorch/lib/typescript/src/extensions/speech/utils/reverbUtils.d.ts",
+        "node_modules/react-native-executorch/package.json (exports)"
+      ]
+    },
+    "errors": {
+      "score": 1,
+      "note": "Typed RnExecuTorchError with ten documented codes (LOAD_FAILED, EXECUTION_FAILED, SCHEMA_MISMATCH, RESOURCE_BUSY, ...), an Error Handling page, and a podspec failure for missing native artifacts that names cause and fix. Fixed since 0.11.0: the selfie-segmentation double sigmoid (#1660). Failures on 1.0.0 that carry no usable error: MLX memory grows with every new prompt length until iOS kills the app, no JS error (#1687); an MLX file exported for 0.11 fails with a bare `Method 'forward' failed`; Whisper returns `[static]`-style annotations or wrong text for quiet recordings with no warning (#1681; the released MLX Whisper files are also far less accurate, #1678). Wrong tool names still come back as a tool message string. Score kept at 1.",
+      "evidence": [
+        "node_modules/react-native-executorch/src/core/error.ts",
+        "https://docs.swmansion.com/react-native-executorch/docs/core-and-advanced/error-handling",
+        "node_modules/react-native-executorch/react-native-executorch.podspec (missing-artifacts message)",
+        "bench/docs/tools/react-native-executorch.md, Version 1.0.0 (developer-level refresh, 2026-12-10)",
+        "https://github.com/software-mansion/react-native-executorch/issues (#1687, #1681, #1678, #1695)"
+      ]
+    },
+    "apiShape": {
+      "score": 2,
+      "note": "Streaming works (LLM onToken, STT stream async generator, TTS chunk generator, all used in measurements); unload works (dispose(); iOS simulator footprint back to 183.8 MB after Qwen3 dispose); cancellation exists for LLM, STT and TTS, only STT streamStop was exercised. Hooks (use<Task>) and create<Task> factories for every task. resetOnTurn behaved as its doc comment says (full re-prefill), finding 1 was a wrong expectation. New in 1.0.0: session.reset() and a built-in JSON Schema constraint helper. Missing: batch embeddings (#1663 open), a shipped tool-call parser.",
+      "evidence": [
+        "bench/docs/tools/react-native-executorch.md API used per family; Smoke evidence (memory after dispose); finding 1",
+        "node_modules/react-native-executorch/src/extensions/llm/tasks/llmChatSession.ts",
+        "node_modules/react-native-executorch/src/index.ts (hooks)",
+        "https://docs.swmansion.com/react-native-executorch/docs/extensions/llm-chat-and-generation"
+      ]
+    }
+  },
+  "devTime": {
+    "assistant": null,
+    "priorExperience": null,
+    "features": {
+      "llmChatStreaming": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run in this snapshot.",
+        "blockers": []
+      },
+      "sttFromFile": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run in this snapshot.",
+        "blockers": []
+      },
+      "visionFromPhoto": {
+        "status": "not-run",
+        "minutes": null,
+        "acceptanceCheck": null,
+        "note": "Plan 4.3 timed pass not run in this snapshot.",
+        "blockers": []
+      }
+    }
+  },
+  "evidence": [
+    {
+      "label": "RNE install and adaptation log",
+      "href": "bench/docs/tools/react-native-executorch.md"
+    },
+    {
+      "label": "Package at 1.0.0",
+      "href": "node_modules/react-native-executorch"
+    },
+    {
+      "label": "RNE docs 1.0.x",
+      "href": "https://docs.swmansion.com/react-native-executorch/"
+    },
+    {
+      "label": "software-mansion Hugging Face organisation",
+      "href": "https://huggingface.co/software-mansion"
+    },
+    {
+      "label": "Measurement runs",
+      "href": "bench/results/runs/"
+    },
+    {
+      "label": "0.11.0 record of this file",
+      "href": "bench/data/developer-level/_snapshot/react-native-executorch-0.11.0/react-native-executorch.ios.json"
+    }
+  ]
+}

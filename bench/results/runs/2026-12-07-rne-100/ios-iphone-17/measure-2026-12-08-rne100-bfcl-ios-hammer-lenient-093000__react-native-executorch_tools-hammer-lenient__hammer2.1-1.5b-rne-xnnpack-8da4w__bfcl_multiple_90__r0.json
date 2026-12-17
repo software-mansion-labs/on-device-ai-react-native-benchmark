@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-08-rne100-bfcl-ios-hammer-lenient-093000__react-native-executorch_tools-hammer-lenient__hammer2.1-1.5b-rne-xnnpack-8da4w__bfcl_multiple_90__r0",
+  "planId": "measure-2026-12-08-rne100-bfcl-ios-hammer-lenient-093000",
+  "adapterId": "react-native-executorch/tools-hammer-lenient",
+  "tool": "react-native-executorch",
+  "toolVersion": "1.0.0",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "hammer2.1-1.5b-rne-xnnpack-8da4w",
+    "name": "Hammer 2.1 1.5B",
+    "file": "hammer_2_1_1_5b_xnnpack_8da4w.pte",
+    "sha256": "2517d59cf0214a51e0bade72accc6f1e22495dc38f5de701e668802d027505a9",
+    "bytes": 1176265276,
+    "quant": "8da4w",
+    "files": [
+      {
+        "name": "hammer_2_1_1_5b_xnnpack_8da4w.pte",
+        "sha256": "2517d59cf0214a51e0bade72accc6f1e22495dc38f5de701e668802d027505a9",
+        "bytes": 1164836192
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+        "bytes": 11421896
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "8615c0d0e5c74674ce4f6d14db2203ae394696022df0ac39a846e21aca215493",
+        "bytes": 7188
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "xnnpack",
+    "threads": null,
+    "evidence": "config",
+    "detail": "pte exported for xnnpack; linked backends: [XnnpackBackend, CoreMLBackend, MLXBackend]"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "bfcl:multiple_90",
+    "dataset": "bfcl",
+    "params": {
+      "temperature": 0,
+      "topK": 1,
+      "enableThinking": false,
+      "maxNewTokens": 512,
+      "freshSessionPerRun": true,
+      "maxToolTurns": 1,
+      "tools": [
+        "events.find_event",
+        "restaurant.find_group"
+      ],
+      "toolSource": "payload.tools",
+      "singleTurn": true,
+      "toolExecution": "none (first model turn only, BFCL)",
+      "singleTurnNote": "maxToolTurns 1: RNE still runs execute() (stub) and prefills the assistant + tool messages at the end of the turn, inside the timed run",
+      "parser": "adapter: tolerant Hammer parser (list of calls, each bare or wrapped in { type, function }) + HAMMER_TOOL_STOP_REGEX of the RNE example app",
+      "stopRegex": "/(?:<\\|im_end\\|>)/",
+      "statsSummedOverSteps": 1,
+      "thinking": "off:api",
+      "thinkingDetail": "RNE generationConfig enableThinking: false (chat template)",
+      "thinkStrip": {
+        "blocks": 0,
+        "emptyBlocks": 0,
+        "chars": 0,
+        "inTokensOut": false
+      },
+      "ttftBasis": "stream",
+      "ttftNote": "first token of the first turn",
+      "perStep": [
+        {
+          "prefillMs": 2172,
+          "prefillTokens": 624,
+          "decodeMs": 1840,
+          "outTokens": 46
+        }
+      ]
+    }
+  },
+  "timing": {
+    "e2eMs": 4153.061457872391,
+    "clock": "performance.now",
+    "loadColdMs": 1627.8354170322418,
+    "loadWarmMs": null,
+    "ttftMs": 2213.1484999656677,
+    "engineMs": 4012,
+    "prefillMs": 2172,
+    "decodeMs": 1840,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-08T12:19:29.066Z",
+  "memory": {
+    "baselineMb": 48.42279815673828,
+    "loadedMb": 2090.4556274414062,
+    "peakMb": 2190.5028228759766,
+    "metric": "phys_footprint",
+    "peakSamples": 25,
+    "disposedMb": 1571.8461151123047,
+    "disposeWaitMs": 3000
+  },
+  "tokens": {
+    "in": 624,
+    "out": 46,
+    "source": "library"
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "restaurant.find_group",
+        "arguments": {
+          "cuisine": [
+            "Seafood"
+          ],
+          "group_size": 5,
+          "location": "Seattle"
+        },
+        "result": null
+      }
+    ],
+    "text": "",
+    "finishReason": "maxToolTurns",
+    "toolTurns": 1,
+    "rawSteps": [
+      "```\n[{\"type\": \"function\", \"function\": {\"name\": \"restaurant.find_group\", \"arguments\": {\"cuisine\": [\"Seafood\"], \"group_size\": 5, \"location\": \"Seattle\"}}}]\n```"
+    ],
+    "parseErrors": []
+  }
+}

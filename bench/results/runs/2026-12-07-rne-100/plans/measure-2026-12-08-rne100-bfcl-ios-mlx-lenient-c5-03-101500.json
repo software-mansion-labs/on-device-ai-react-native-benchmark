@@ -1,0 +1,198 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-08-rne100-bfcl-ios-mlx-lenient-c5-03-101500",
+ "mode": "measure",
+ "description": "RNE 1.0.0, Qwen3 MLX in chunks of 5 cases with an app restart between them (memory grows per new input length, the full plan is killed): cases 11-15 of measure-2026-12-07-rne100-bfcl-ios-mlx-lenient-231500",
+ "createdAt": "2026-12-01T09:30:00Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-executorch/tools-lenient",
+   "modelId": "qwen3-1.7b-rne-mlx-int4-v100",
+   "inputs": [
+    {
+     "id": "bfcl:simple_68",
+     "dataset": "bfcl",
+     "text": "Predict the growth of forest in Yellowstone National Park for the next 5 years including human impact.",
+     "payload": {
+      "tools": [
+       {
+        "name": "forest_growth_forecast",
+        "description": "Predicts the forest growth over the next N years based on current trends.",
+        "parameters": {
+         "properties": {
+          "include_human_impact": {
+           "description": "Whether or not to include the impact of human activities in the forecast. If not provided, defaults to false.",
+           "type": "boolean"
+          },
+          "location": {
+           "description": "The location where you want to predict forest growth.",
+           "type": "string"
+          },
+          "years": {
+           "description": "The number of years for the forecast.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "location",
+          "years"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_70",
+     "dataset": "bfcl",
+     "text": "What is the carbon footprint of a gas-powered vehicle driving 1500 miles in a year?",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_vehicle_emission",
+        "description": "Calculate the annual carbon emissions produced by a specific type of vehicle based on mileage.",
+        "parameters": {
+         "properties": {
+          "emission_factor": {
+           "description": "Optional emission factor to calculate emissions, in g/mile. Default factor is 355.48.",
+           "type": "number"
+          },
+          "miles_driven": {
+           "description": "The number of miles driven per year.",
+           "type": "integer"
+          },
+          "vehicle_type": {
+           "description": "The type of vehicle. 'gas' refers to a gasoline vehicle, 'diesel' refers to a diesel vehicle, and 'EV' refers to an electric vehicle.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "vehicle_type",
+          "miles_driven"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_98",
+     "dataset": "bfcl",
+     "text": "What will be the angle between the hour and minute hands of a clock at 6:30 PM?",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_clock_angle",
+        "description": "Calculate the angle between the hour and minute hands of a clock at a given time.",
+        "parameters": {
+         "properties": {
+          "hours": {
+           "description": "The hour on the clock face.",
+           "type": "integer"
+          },
+          "minutes": {
+           "description": "The minutes on the clock face.",
+           "type": "integer"
+          },
+          "round_to": {
+           "description": "The number of decimal places to round the result to, default is 2.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "hours",
+          "minutes"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_112",
+     "dataset": "bfcl",
+     "text": "Calculate the probability of drawing a king from a deck of cards.",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_probability",
+        "description": "Calculate the probability of an event.",
+        "parameters": {
+         "properties": {
+          "favorable_outcomes": {
+           "description": "Number of outcomes considered as 'successful'.",
+           "type": "integer"
+          },
+          "round_to": {
+           "default": 2,
+           "description": "Number of decimal places to round the result to.",
+           "type": "integer"
+          },
+          "total_outcomes": {
+           "description": "Total number of possible outcomes.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "total_outcomes",
+          "favorable_outcomes"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_114",
+     "dataset": "bfcl",
+     "text": "Find the probability of getting exactly 5 heads in 10 fair coin tosses.",
+     "payload": {
+      "tools": [
+       {
+        "name": "prob_dist.binomial",
+        "description": "Compute the probability of having 'success' outcome from binomial distribution.",
+        "parameters": {
+         "properties": {
+          "p": {
+           "description": "The probability of success on any given trial, defaults to 0.5",
+           "type": "number"
+          },
+          "successes": {
+           "description": "The number of success events.",
+           "type": "integer"
+          },
+          "trials": {
+           "description": "The number of independent experiments.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "trials",
+          "successes"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

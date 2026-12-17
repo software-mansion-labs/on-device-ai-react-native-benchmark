@@ -1,0 +1,244 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-11-wtools-bfcl-ios-expoai-b-200000__expo-ai_tools__apple-foundation-models-system__bfcl_multiple_193__r0",
+  "planId": "measure-2026-12-11-wtools-bfcl-ios-expoai-b-200000",
+  "adapterId": "expo-ai/tools",
+  "tool": "expo-ai",
+  "toolVersion": "0.1.2",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "apple-foundation-models-system",
+    "name": "Apple Foundation Models (on-device, ~3B)",
+    "file": "",
+    "sha256": "unverified",
+    "bytes": 0,
+    "quant": null,
+    "files": []
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "system",
+    "threads": null,
+    "evidence": "config",
+    "detail": "FoundationModels SystemLanguageModel.default, native tools (guided generation of arguments); provider apple-foundation-models, model null (OS-managed; compute unit not exposed by expo-ai 0.1.2)"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "bfcl:multiple_193",
+    "dataset": "bfcl",
+    "params": {
+      "api": "createSessionAsync({ tools }) + session.generateStream(prompt, { maximumToolCalls }); calls recorded in execute",
+      "request": {
+        "maximumOutputTokens": 512,
+        "maximumToolCalls": 4
+      },
+      "sampling": "package default (no sampling control in expo-ai 0.1.2)",
+      "toolNamesSentToModel": "underscore",
+      "declaredTools": [
+        "math_factorial",
+        "grocery_store_find_best",
+        "restaurant_find_nearby",
+        "maps_get_distance_duration"
+      ],
+      "packageSchemas": [
+        {
+          "type": "object",
+          "properties": {
+            "number": {
+              "type": "number",
+              "description": "The number for which factorial needs to be calculated."
+            }
+          },
+          "required": [
+            "number"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "my_location": {
+              "type": "string",
+              "description": "The current location of the user."
+            },
+            "products": {
+              "type": "array",
+              "description": "Required products in a list.",
+              "items": {
+                "type": "string"
+              }
+            },
+            "rating": {
+              "type": "number",
+              "description": "The minimum required store rating. Default is 0.0."
+            }
+          },
+          "required": [
+            "my_location",
+            "products"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "cuisine": {
+              "type": "string",
+              "description": "Preferred type of cuisine in restaurant."
+            },
+            "location": {
+              "type": "string",
+              "description": "The city and state, e.g. Seattle, WA"
+            },
+            "max_distance": {
+              "type": "number",
+              "description": "Maximum distance (in miles) within which to search for restaurants. Default is 5."
+            }
+          },
+          "required": [
+            "location",
+            "cuisine"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "end_location": {
+              "type": "string",
+              "description": "Ending point of the journey"
+            },
+            "start_location": {
+              "type": "string",
+              "description": "Starting point of the journey"
+            },
+            "traffic": {
+              "type": "boolean",
+              "description": "If true, considers current traffic. Default is false."
+            }
+          },
+          "required": [
+            "start_location",
+            "end_location"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "capabilities": {
+        "provider": "apple-foundation-models",
+        "model": null,
+        "execution": "on-device",
+        "constrainedOutput": "supported",
+        "runtimeToolDeclarations": "supported",
+        "images": "unsupported",
+        "imageTools": "supported",
+        "contextTokens": 4096
+      },
+      "availability": [
+        "available"
+      ],
+      "stubDelayMs": 150,
+      "timeToFirstCallMs": 831,
+      "callsFirstTurn": 1,
+      "callsLaterTurns": 1,
+      "firstTurnRule": "calls handed to the app before the first stub returned (stub waits stubDelayMs)",
+      "loopStop": "a call of a later turn is refused, which ends the library loop",
+      "loopStopped": true,
+      "tools": [
+        "math.factorial",
+        "grocery_store.find_best",
+        "restaurant.find_nearby",
+        "maps.get_distance_duration"
+      ],
+      "toolSource": "payload.tools",
+      "singleTurn": true,
+      "toolExecution": "stub result; the framework owns the loop",
+      "singleTurnNote": "framework-owned loop: the stub result is fed back and the model answers once more inside the timed run",
+      "thinking": "n/a",
+      "thinkingDetail": "system model (Apple Foundation Models / Gemini Nano), no thinking mode",
+      "ttftBasis": "none",
+      "ttftNote": "text snapshots arrive only after the tool call; see timeToFirstCallMs"
+    }
+  },
+  "timing": {
+    "e2eMs": 1594.0127918720245,
+    "clock": "performance.now",
+    "loadColdMs": 1.4514169692993164,
+    "loadWarmMs": 0.7045841217041016,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-11T19:09:07.314Z",
+  "memory": {
+    "baselineMb": 81.87592315673828,
+    "loadedMb": 81.87592315673828,
+    "peakMb": 94.89154815673828,
+    "metric": "phys_footprint",
+    "peakSamples": 9,
+    "disposedMb": 90.51657104492188,
+    "disposeWaitMs": 0
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "maps.get_distance_duration",
+        "arguments": {
+          "end_location": "Louvre Museum",
+          "start_location": "Eiffel Tower"
+        },
+        "result": null,
+        "step": 0,
+        "atMs": 831
+      },
+      {
+        "name": "maps.get_distance_duration",
+        "arguments": {
+          "end_location": "Louvre Museum",
+          "start_location": "Eiffel Tower",
+          "traffic": true
+        },
+        "result": null,
+        "step": 1,
+        "atMs": 1593
+      }
+    ],
+    "text": "",
+    "loopError": null,
+    "libraryToolCalls": [
+      {
+        "type": "tool-start",
+        "toolName": "maps_get_distance_duration"
+      },
+      {
+        "type": "tool-end",
+        "toolName": "maps_get_distance_duration"
+      },
+      {
+        "type": "tool-start",
+        "toolName": "maps_get_distance_duration"
+      }
+    ]
+  }
+}

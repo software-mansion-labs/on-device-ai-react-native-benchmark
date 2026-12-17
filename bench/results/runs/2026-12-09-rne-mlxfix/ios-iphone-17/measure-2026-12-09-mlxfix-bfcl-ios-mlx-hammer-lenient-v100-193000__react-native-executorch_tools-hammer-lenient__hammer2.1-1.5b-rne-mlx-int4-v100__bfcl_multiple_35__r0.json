@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-09-mlxfix-bfcl-ios-mlx-hammer-lenient-v100-193000__react-native-executorch_tools-hammer-lenient__hammer2.1-1.5b-rne-mlx-int4-v100__bfcl_multiple_35__r0",
+  "planId": "measure-2026-12-09-mlxfix-bfcl-ios-mlx-hammer-lenient-v100-193000",
+  "adapterId": "react-native-executorch/tools-hammer-lenient",
+  "tool": "react-native-executorch",
+  "toolVersion": "1.0.0",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "hammer2.1-1.5b-rne-mlx-int4-v100",
+    "name": "Hammer 2.1 1.5B",
+    "file": "hammer_2_1_1_5b_mlx_int4.pte",
+    "sha256": "334dfc27d823c5829cd05924848ada97287a43508dc55838fb01102388dc607e",
+    "bytes": 1297691484,
+    "quant": "int4",
+    "files": [
+      {
+        "name": "hammer_2_1_1_5b_mlx_int4.pte",
+        "sha256": "334dfc27d823c5829cd05924848ada97287a43508dc55838fb01102388dc607e",
+        "bytes": 1286262400
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+        "bytes": 11421896
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "8615c0d0e5c74674ce4f6d14db2203ae394696022df0ac39a846e21aca215493",
+        "bytes": 7188
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "mlx",
+    "threads": null,
+    "evidence": "config",
+    "detail": "pte exported for mlx; linked backends: [XnnpackBackend, CoreMLBackend, MLXBackend]"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "bfcl:multiple_35",
+    "dataset": "bfcl",
+    "params": {
+      "temperature": 0,
+      "topK": 1,
+      "enableThinking": false,
+      "maxNewTokens": 512,
+      "freshSessionPerRun": true,
+      "maxToolTurns": 1,
+      "tools": [
+        "calculate_lcm",
+        "calculate_gcd"
+      ],
+      "toolSource": "payload.tools",
+      "singleTurn": true,
+      "toolExecution": "none (first model turn only, BFCL)",
+      "singleTurnNote": "maxToolTurns 1: RNE still runs execute() (stub) and prefills the assistant + tool messages at the end of the turn, inside the timed run",
+      "parser": "adapter: tolerant Hammer parser (list of calls, each bare or wrapped in { type, function }) + HAMMER_TOOL_STOP_REGEX of the RNE example app",
+      "stopRegex": "/(?:<\\|im_end\\|>)/",
+      "statsSummedOverSteps": 1,
+      "thinking": "off:api",
+      "thinkingDetail": "RNE generationConfig enableThinking: false (chat template)",
+      "thinkStrip": {
+        "blocks": 0,
+        "emptyBlocks": 0,
+        "chars": 0,
+        "inTokensOut": false
+      },
+      "ttftBasis": "stream",
+      "ttftNote": "first token of the first turn",
+      "perStep": [
+        {
+          "prefillMs": 1464,
+          "prefillTokens": 591,
+          "decodeMs": 723,
+          "outTokens": 43
+        }
+      ]
+    }
+  },
+  "timing": {
+    "e2eMs": 2312.015333890915,
+    "clock": "performance.now",
+    "loadColdMs": 308.8382499217987,
+    "loadWarmMs": null,
+    "ttftMs": 1500.7978749275208,
+    "engineMs": 2187,
+    "prefillMs": 1464,
+    "decodeMs": 723,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-09T18:04:46.688Z",
+  "memory": {
+    "baselineMb": 47.625946044921875,
+    "loadedMb": 598.0636978149414,
+    "peakMb": 1163.4389038085938,
+    "metric": "phys_footprint",
+    "peakSamples": 13,
+    "disposedMb": 453.92325592041016,
+    "disposeWaitMs": 0
+  },
+  "tokens": {
+    "in": 591,
+    "out": 43,
+    "source": "library"
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "calculate_gcd",
+        "arguments": {
+          "num1": 128,
+          "num2": 256
+        },
+        "result": null
+      }
+    ],
+    "text": "",
+    "finishReason": "maxToolTurns",
+    "toolTurns": 1,
+    "rawSteps": [
+      "```\n[{\"type\": \"function\", \"function\": {\"name\": \"calculate_gcd\", \"arguments\": {\"num1\": 128, \"num2\": 256}}}]\n```"
+    ],
+    "parseErrors": []
+  }
+}

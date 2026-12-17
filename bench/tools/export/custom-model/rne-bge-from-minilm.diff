@@ -1,0 +1,90 @@
+diff --color -ru -x . exporter_models/all_minilm_l6_v2/schema.json exporter_models/bge_small_en_v1_5/schema.json
+--- exporter_models/all_minilm_l6_v2/schema.json	2026-12-16 11:44:11
++++ exporter_models/bge_small_en_v1_5/schema.json	2026-12-16 12:00:57
+@@ -13,7 +13,7 @@
+             "kind": "range",
+             "range": {
+               "min": 1,
+-              "max": 254,
++              "max": 510,
+               "step": 1
+             }
+           }
+@@ -31,7 +31,7 @@
+             "kind": "range",
+             "range": {
+               "min": 1,
+-              "max": 254,
++              "max": 510,
+               "step": 1
+             }
+           }
+diff --color -ru -x . exporter_models/all_minilm_l6_v2/xnnpack/config.json exporter_models/bge_small_en_v1_5/xnnpack/config.json
+--- exporter_models/all_minilm_l6_v2/xnnpack/config.json	2026-12-16 11:44:11
++++ exporter_models/bge_small_en_v1_5/xnnpack/config.json	2026-12-16 12:00:57
+@@ -1,28 +1,28 @@
+ {
+   "$schema": "https://huggingface.co/software-mansion/react-native-executorch-spec/resolve/main/config.schema.json",
+-  "model": "all_minilm_l6_v2",
++  "model": "bge_small_en_v1_5",
+   "family": "sbert",
+   "capabilities": ["text-embedding"],
+   "backend": "xnnpack",
+   "license": "apache-2.0",
+   "variants": [
+     {
+-      "file": "all_minilm_l6_v2_xnnpack_fp32.pte",
++      "file": "bge_small_en_v1_5_xnnpack_fp32.pte",
+       "precision": "fp32",
+       "quantized": false,
+       "default": false,
+       "methods": {
+         "forward": {
+           "inputs": [
+-            { "shape": [1, 254], "dtype": "int64" },
+-            { "shape": [1, 254], "dtype": "int64" }
++            { "shape": [1, 510], "dtype": "int64" },
++            { "shape": [1, 510], "dtype": "int64" }
+           ],
+           "outputs": [{ "shape": [1, 384], "dtype": "float32" }]
+         }
+       }
+     },
+     {
+-      "file": "all_minilm_l6_v2_xnnpack_int8.pte",
++      "file": "bge_small_en_v1_5_xnnpack_int8.pte",
+       "precision": "int8",
+       "quantized": true,
+       "quantize": "8da8w-pc",
+@@ -31,8 +31,8 @@
+       "methods": {
+         "forward": {
+           "inputs": [
+-            { "shape": [1, 254], "dtype": "int64" },
+-            { "shape": [1, 254], "dtype": "int64" }
++            { "shape": [1, 510], "dtype": "int64" },
++            { "shape": [1, 510], "dtype": "int64" }
+           ],
+           "outputs": [{ "shape": [1, 384], "dtype": "float32" }]
+         }
+diff --color -ru -x . exporter_models/all_minilm_l6_v2/xnnpack/export.py exporter_models/bge_small_en_v1_5/xnnpack/export.py
+--- exporter_models/all_minilm_l6_v2/xnnpack/export.py	2026-12-16 11:44:11
++++ exporter_models/bge_small_en_v1_5/xnnpack/export.py	2026-12-16 12:00:57
+@@ -11,7 +11,7 @@
+ _HERE = Path(__file__).resolve().parent
+ _MODEL_DIR = _HERE.parent
+ 
+-_SOURCE = "sentence-transformers/all-MiniLM-L6-v2"
++_SOURCE = "BAAI/bge-small-en-v1.5"
+ _CLS = 101
+ _SEP = 102
+ 
+@@ -32,7 +32,7 @@
+         one = torch.tensor([[1]], dtype=attention_mask.dtype)
+         attention_mask = torch.cat([one, attention_mask, one], dim=1)
+         tokens = self.model(input_ids=input_ids, attention_mask=attention_mask)[0]
+-        pooled = self._mean_pool(tokens, attention_mask)
++        pooled = tokens[:, 0]  # bge uses CLS pooling
+         return F.normalize(pooled, p=2, dim=1)
+ 
+ 

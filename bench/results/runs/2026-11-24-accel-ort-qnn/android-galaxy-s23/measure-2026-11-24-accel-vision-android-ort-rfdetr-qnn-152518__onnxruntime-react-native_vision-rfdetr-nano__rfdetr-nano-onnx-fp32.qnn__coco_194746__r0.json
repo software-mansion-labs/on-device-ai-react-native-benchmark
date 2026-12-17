@@ -1,0 +1,1173 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.qnn__coco_194746__r0",
+  "planId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "qnn",
+    "requested": "qnn",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"qnn\",\"backendType\":\"htp\",\"enableFp16Precision\":true}, cpu]; registered EPs [cpu, xnnpack, qnn]; intraOpNumThreads 4; ORT profiler (probe run 82 ms): QNNExecutionProvider 3 kernels 93% time, CPUExecutionProvider 18 kernels 7% time; CPU ops: Mulx6 Reshapex2 Divx2 Addx2 Subx2 Gatherx2 Unsqueezex1 Splitx1"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:194746",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "qnn",
+          "backendType": "htp",
+          "enableFp16Precision": true
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "QNNExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "QNNExecutionProvider": 3,
+          "CPUExecutionProvider": 18
+        },
+        "kernelUs": {
+          "QNNExecutionProvider": 73817,
+          "CPUExecutionProvider": 5651
+        },
+        "cpuOps": {
+          "Unsqueeze": 1,
+          "Split": 1,
+          "Reshape": 2,
+          "Div": 2,
+          "Mul": 6,
+          "Add": 2,
+          "Sub": 2,
+          "Gather": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "qnn",
+            "backendType": "htp",
+            "enableFp16Precision": true
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 500,
+      "inputH": 375,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 224,
+      "preprocessMs": 33,
+      "sessionRunMs": 78,
+      "postprocessMs": 36
+    }
+  },
+  "timing": {
+    "e2eMs": 147.26270900294185,
+    "clock": "performance.now",
+    "loadColdMs": 5996.1023419983685,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-24T14:27:08.237Z",
+  "memory": {
+    "baselineMb": 107.0908203125,
+    "loadedMb": 578.984375,
+    "peakMb": 832.3505859375,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1055.2373046875,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "oven",
+        "score": 0.8729,
+        "box": [
+          0.0022,
+          0.0027,
+          0.9998,
+          0.9885
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.6293,
+        "box": [
+          0.4343,
+          0.3145,
+          0.7034,
+          0.4247
+        ]
+      },
+      {
+        "label": "cake",
+        "score": 0.528,
+        "box": [
+          0.4343,
+          0.3145,
+          0.7034,
+          0.4247
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "score": 0.1472,
+        "box": [
+          0.0022,
+          0.0027,
+          0.9998,
+          0.9885
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1414,
+        "box": [
+          0.5692,
+          0.796,
+          0.6398,
+          0.8436
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1365,
+        "box": [
+          0.6269,
+          0.7818,
+          0.7051,
+          0.8306
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1182,
+        "box": [
+          0.5704,
+          0.7829,
+          0.706,
+          0.8441
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1128,
+        "box": [
+          0.519,
+          0.8226,
+          0.566,
+          0.8649
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1034,
+        "box": [
+          0.5713,
+          0.6827,
+          0.6171,
+          0.7265
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.1011,
+        "box": [
+          0.4652,
+          0.6789,
+          0.5651,
+          0.7225
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0989,
+        "box": [
+          0.0049,
+          0.0054,
+          0.999,
+          0.9883
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.084,
+        "box": [
+          0.6272,
+          0.6983,
+          0.6999,
+          0.7421
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0806,
+        "box": [
+          0.6563,
+          0.7407,
+          0.7284,
+          0.775
+        ]
+      },
+      {
+        "label": "cake",
+        "score": 0.0729,
+        "box": [
+          0.4344,
+          0.3168,
+          0.6954,
+          0.4205
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0594,
+        "box": [
+          0.4336,
+          0.3151,
+          0.7061,
+          0.4393
+        ]
+      },
+      {
+        "label": "cake",
+        "score": 0.0543,
+        "box": [
+          0.4336,
+          0.3151,
+          0.7061,
+          0.4393
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0531,
+        "box": [
+          0.4344,
+          0.3168,
+          0.6954,
+          0.4205
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0496,
+        "box": [
+          0.4202,
+          0.0396,
+          0.9158,
+          0.3765
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0454,
+        "box": [
+          0.4621,
+          0.8031,
+          0.5247,
+          0.8434
+        ]
+      },
+      {
+        "label": "cake",
+        "score": 0.0451,
+        "box": [
+          0.6079,
+          0.3243,
+          0.7017,
+          0.4159
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0447,
+        "box": [
+          0.6079,
+          0.3243,
+          0.7017,
+          0.4159
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0446,
+        "box": [
+          0.6079,
+          0.3243,
+          0.7017,
+          0.4159
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0442,
+        "box": [
+          0.4336,
+          0.3151,
+          0.7061,
+          0.4393
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0442,
+        "box": [
+          0.4385,
+          0.3265,
+          0.6025,
+          0.4117
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0434,
+        "box": [
+          0.3937,
+          0.6757,
+          0.6151,
+          0.7403
+        ]
+      },
+      {
+        "label": "cake",
+        "score": 0.043,
+        "box": [
+          0.4355,
+          0.319,
+          0.7031,
+          0.4276
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.0421,
+        "box": [
+          0.0022,
+          0.0027,
+          0.9998,
+          0.9885
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0414,
+        "box": [
+          0.4344,
+          0.3168,
+          0.6954,
+          0.4205
+        ]
+      },
+      {
+        "label": "donut",
+        "score": 0.0404,
+        "box": [
+          0.6079,
+          0.3243,
+          0.7017,
+          0.4159
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0401,
+        "box": [
+          0.0049,
+          0.0054,
+          0.999,
+          0.9883
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.04,
+        "box": [
+          0.4336,
+          0.3151,
+          0.7061,
+          0.4393
+        ]
+      },
+      {
+        "label": "donut",
+        "score": 0.0397,
+        "box": [
+          0.4343,
+          0.3145,
+          0.7034,
+          0.4247
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0391,
+        "box": [
+          0.4336,
+          0.3151,
+          0.7061,
+          0.4393
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0386,
+        "box": [
+          0.4344,
+          0.3168,
+          0.6954,
+          0.4205
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0386,
+        "box": [
+          0.6133,
+          0.3718,
+          0.6524,
+          0.4153
+        ]
+      },
+      {
+        "label": "donut",
+        "score": 0.0385,
+        "box": [
+          0.4652,
+          0.6789,
+          0.5651,
+          0.7225
+        ]
+      },
+      {
+        "label": "donut",
+        "score": 0.0384,
+        "box": [
+          0.4621,
+          0.8031,
+          0.5247,
+          0.8434
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0373,
+        "box": [
+          0.3773,
+          0.7798,
+          0.4582,
+          0.8198
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0361,
+        "box": [
+          0.4785,
+          0.8019,
+          0.5674,
+          0.8631
+        ]
+      },
+      {
+        "label": "donut",
+        "score": 0.0361,
+        "box": [
+          0.6556,
+          0.367,
+          0.7019,
+          0.4157
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "score": 0.0359,
+        "box": [
+          0.0049,
+          0.0054,
+          0.999,
+          0.9883
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0358,
+        "box": [
+          0.5409,
+          0.6799,
+          0.5792,
+          0.7234
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.035,
+        "box": [
+          0.3956,
+          0.7056,
+          0.4492,
+          0.7416
+        ]
+      },
+      {
+        "label": "donut",
+        "score": 0.0348,
+        "box": [
+          0.6269,
+          0.7818,
+          0.7051,
+          0.8306
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0347,
+        "box": [
+          0.4344,
+          0.3168,
+          0.6954,
+          0.4205
+        ]
+      },
+      {
+        "label": "donut",
+        "score": 0.0347,
+        "box": [
+          0.6133,
+          0.3718,
+          0.6524,
+          0.4153
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0346,
+        "box": [
+          0.519,
+          0.8226,
+          0.566,
+          0.8649
+        ]
+      },
+      {
+        "label": "cake",
+        "score": 0.0338,
+        "box": [
+          0.6133,
+          0.3718,
+          0.6524,
+          0.4153
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0337,
+        "box": [
+          0.6055,
+          0.3833,
+          0.6602,
+          0.4257
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0337,
+        "box": [
+          0.5698,
+          0.8091,
+          0.6236,
+          0.8452
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.0334,
+        "box": [
+          0.4344,
+          0.3168,
+          0.6954,
+          0.4205
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0333,
+        "box": [
+          0.6556,
+          0.367,
+          0.7019,
+          0.4157
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0332,
+        "box": [
+          0.6563,
+          0.7407,
+          0.7284,
+          0.775
+        ]
+      },
+      {
+        "label": "donut",
+        "score": 0.0328,
+        "box": [
+          0.5692,
+          0.796,
+          0.6398,
+          0.8436
+        ]
+      },
+      {
+        "label": "donut",
+        "score": 0.0327,
+        "box": [
+          0.3977,
+          0.7018,
+          0.4641,
+          0.7425
+        ]
+      },
+      {
+        "label": "donut",
+        "score": 0.0325,
+        "box": [
+          0.4186,
+          0.6918,
+          0.4744,
+          0.735
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0325,
+        "box": [
+          0.5692,
+          0.796,
+          0.6398,
+          0.8436
+        ]
+      },
+      {
+        "label": "cake",
+        "score": 0.0324,
+        "box": [
+          0.4385,
+          0.3265,
+          0.6025,
+          0.4117
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0321,
+        "box": [
+          0.5713,
+          0.6827,
+          0.6171,
+          0.7265
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.032,
+        "box": [
+          0.4336,
+          0.3151,
+          0.7061,
+          0.4393
+        ]
+      },
+      {
+        "label": "donut",
+        "score": 0.0317,
+        "box": [
+          0.3773,
+          0.7798,
+          0.4582,
+          0.8198
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.0314,
+        "box": [
+          0.4336,
+          0.3151,
+          0.7061,
+          0.4393
+        ]
+      },
+      {
+        "label": "donut",
+        "score": 0.0314,
+        "box": [
+          0.3956,
+          0.7056,
+          0.4492,
+          0.7416
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0313,
+        "box": [
+          0.0144,
+          0.0769,
+          0.9895,
+          0.9446
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0312,
+        "box": [
+          0.5692,
+          0.796,
+          0.6398,
+          0.8436
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.031,
+        "box": [
+          0.5713,
+          0.6827,
+          0.6171,
+          0.7265
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.031,
+        "box": [
+          0.041,
+          0.3088,
+          0.9014,
+          0.9167
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0309,
+        "box": [
+          0.6406,
+          0.721,
+          0.7071,
+          0.7605
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.0308,
+        "box": [
+          0.4652,
+          0.6789,
+          0.5651,
+          0.7225
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.0305,
+        "box": [
+          0.4336,
+          0.3151,
+          0.7061,
+          0.4393
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.0303,
+        "box": [
+          0.4344,
+          0.3168,
+          0.6954,
+          0.4205
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0302,
+        "box": [
+          0.4236,
+          0.6764,
+          0.5681,
+          0.7279
+        ]
+      },
+      {
+        "label": "knife",
+        "score": 0.0301,
+        "box": [
+          0.6918,
+          0.3753,
+          0.7457,
+          0.4108
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0301,
+        "box": [
+          0.6895,
+          0.7378,
+          0.7285,
+          0.7671
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0301,
+        "box": [
+          0.6156,
+          0.8091,
+          0.6549,
+          0.8471
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.03,
+        "box": [
+          0.6269,
+          0.7818,
+          0.7051,
+          0.8306
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.0299,
+        "box": [
+          0.4336,
+          0.3151,
+          0.7061,
+          0.4393
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0299,
+        "box": [
+          0.4734,
+          0.7978,
+          0.5373,
+          0.8428
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0297,
+        "box": [
+          0.4344,
+          0.3168,
+          0.6954,
+          0.4205
+        ]
+      },
+      {
+        "label": "pizza",
+        "score": 0.0296,
+        "box": [
+          0.6055,
+          0.3833,
+          0.6602,
+          0.4257
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0296,
+        "box": [
+          0.5743,
+          0.6996,
+          0.6132,
+          0.7291
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0296,
+        "box": [
+          0.4344,
+          0.3168,
+          0.6954,
+          0.4205
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0293,
+        "box": [
+          0.3861,
+          0.6927,
+          0.7203,
+          0.8552
+        ]
+      },
+      {
+        "label": "cake",
+        "score": 0.029,
+        "box": [
+          0.6055,
+          0.3833,
+          0.6602,
+          0.4257
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0288,
+        "box": [
+          0.0127,
+          0.0172,
+          0.4468,
+          0.465
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0287,
+        "box": [
+          0.4336,
+          0.3151,
+          0.7061,
+          0.4393
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0287,
+        "box": [
+          0.0857,
+          0.3418,
+          0.9036,
+          0.7559
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0284,
+        "box": [
+          0.4355,
+          0.319,
+          0.7031,
+          0.4276
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0284,
+        "box": [
+          0.3954,
+          0.751,
+          0.4659,
+          0.7998
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0284,
+        "box": [
+          0.3784,
+          0.7806,
+          0.6753,
+          0.8581
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.0282,
+        "box": [
+          0.6079,
+          0.3243,
+          0.7017,
+          0.4159
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0278,
+        "box": [
+          0.4336,
+          0.3151,
+          0.7061,
+          0.4393
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0277,
+        "box": [
+          0.0126,
+          0.0078,
+          0.443,
+          0.3882
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0274,
+        "box": [
+          0.4336,
+          0.3151,
+          0.7061,
+          0.4393
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0274,
+        "box": [
+          0.482,
+          0.6802,
+          0.561,
+          0.7212
+        ]
+      },
+      {
+        "label": "donut",
+        "score": 0.0273,
+        "box": [
+          0.3954,
+          0.751,
+          0.4659,
+          0.7998
+        ]
+      },
+      {
+        "label": "cake",
+        "score": 0.0273,
+        "box": [
+          0.598,
+          0.3459,
+          0.651,
+          0.4105
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0272,
+        "box": [
+          0.4355,
+          0.319,
+          0.7031,
+          0.4276
+        ]
+      },
+      {
+        "label": "donut",
+        "score": 0.0269,
+        "box": [
+          0.6055,
+          0.3833,
+          0.6602,
+          0.4257
+        ]
+      },
+      {
+        "label": "donut",
+        "score": 0.0268,
+        "box": [
+          0.5713,
+          0.6827,
+          0.6171,
+          0.7265
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 0
+  }
+}

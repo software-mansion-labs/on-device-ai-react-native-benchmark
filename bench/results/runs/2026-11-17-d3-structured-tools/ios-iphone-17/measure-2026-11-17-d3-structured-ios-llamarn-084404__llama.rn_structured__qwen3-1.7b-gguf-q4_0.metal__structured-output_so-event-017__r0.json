@@ -1,0 +1,218 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-17-d3-structured-ios-llamarn-084404__llama.rn_structured__qwen3-1.7b-gguf-q4_0.metal__structured-output_so-event-017__r0",
+  "planId": "measure-2026-11-17-d3-structured-ios-llamarn-084404",
+  "adapterId": "llama.rn/structured",
+  "tool": "llama.rn",
+  "toolVersion": "0.13.0-rc.9",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "qwen3-1.7b-gguf-q4_0",
+    "name": "Qwen3 1.7B",
+    "file": "Qwen3-1.7B-Q4_0.gguf",
+    "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+    "bytes": 1056782912,
+    "quant": "Q4_0",
+    "files": [
+      {
+        "name": "Qwen3-1.7B-Q4_0.gguf",
+        "sha256": "c876f159707a4e4f70e045106c69db15bfc935a4981706fd4f65c6e7ea1e81c5",
+        "bytes": 1056782912
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "metal",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "llama.rn 0.13.0-rc.9 (build 11960 8642541); n_threads 4; requested gpu; used devices [MTL0]; available [MTL0(MTL/gpu), BLAS(BLAS/accel), CPU(CPU/cpu)]; context.gpu = true; native log: offloaded 29/29 layers to GPU",
+    "requested": "metal"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "structured-output:so-event-017",
+    "dataset": "structured-output",
+    "params": {
+      "temperature": 0,
+      "top_k": 1,
+      "enable_thinking": false,
+      "jinja": true,
+      "n_predict": 512,
+      "mode": "gpu",
+      "contextOptions": {
+        "n_ctx": 2048,
+        "n_threads": 4,
+        "use_mlock": false,
+        "n_gpu_layers": 99
+      },
+      "initLog": [
+        "llama_prepare_model_devices: using device MTL0 (Apple A19 GPU) (unknown id) - 5460 MiB free",
+        "load_tensors: offloading output layer to GPU",
+        "load_tensors: offloading 27 repeating layers to GPU",
+        "load_tensors: offloaded 29/29 layers to GPU",
+        "load_all_data: device MTL0 does not support async, host buffers or events",
+        "load_all_data: no device found for buffer type CPU for async uploads",
+        "ggml_metal_init: allocating",
+        "ggml_metal_init: picking default device: Apple A19 GPU",
+        "ggml_metal_init: use fusion         = true",
+        "ggml_metal_init: use concurrency    = true",
+        "ggml_metal_init: use graph optimize = true",
+        "llama_context: enumerating backends",
+        "llama_context: backend_ptrs.size() = 3"
+      ],
+      "availableDevices": [
+        {
+          "backend": "MTL",
+          "type": "gpu",
+          "deviceName": "MTL0"
+        },
+        {
+          "backend": "BLAS",
+          "type": "accel",
+          "deviceName": "BLAS"
+        },
+        {
+          "backend": "CPU",
+          "type": "cpu",
+          "deviceName": "CPU"
+        }
+      ],
+      "method": "native: response_format json_schema (strict) -> llama.rn JSON-schema-to-GBNF grammar sampling; then JSON.parse + jsonschema validate (same as RNE adapter)",
+      "schema": {
+        "type": "object",
+        "description": "One calendar event. Every field is required; write \"\" for a text field the text does not state.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Event name as written (the quoted or headed name), without quotes"
+          },
+          "date": {
+            "type": "string",
+            "description": "Date the event takes place (start date) as YYYY-MM-DD"
+          },
+          "start_time": {
+            "type": "string",
+            "description": "When the event itself starts, 24-hour HH:MM, or \"\" if no time is stated"
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End or arrival time as 24-hour HH:MM if stated; \"\" otherwise (do not compute it from a duration)"
+          },
+          "location": {
+            "type": "string",
+            "description": "Place as written (for travel: the departure place); \"\" if none is stated or the event is online only (a video platform or website is not a location)"
+          },
+          "online": {
+            "type": "boolean",
+            "description": "true only if the event takes place online (video call, stream or website)"
+          },
+          "attendees": {
+            "type": "array",
+            "description": "Names of people explicitly listed as attendees, invitees, guests, players or participants, as written; [] if none",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "meeting",
+              "appointment",
+              "social",
+              "class",
+              "sports",
+              "performance",
+              "travel",
+              "other"
+            ],
+            "description": "meeting = work or school meeting; appointment = personal booking with a professional (doctor, dentist, vet, hairdresser, mechanic); social = party, dinner, wedding, gala, club gathering; class = lesson, course, workshop, lecture, talk, webinar; sports = match, race, training; performance = concert, play, film screening; travel = flight, train, ferry, bus trip; other = anything else"
+          }
+        },
+        "required": [
+          "title",
+          "date",
+          "start_time",
+          "end_time",
+          "location",
+          "online",
+          "attendees",
+          "category"
+        ],
+        "additionalProperties": false
+      },
+      "maxNewTokens": 512,
+      "rawCleanup": {
+        "chatPrefix": true,
+        "thinkBlocks": 0
+      },
+      "thinking": "off:api",
+      "thinkingDetail": "llama.rn completion({ enable_thinking: false }) -> chat template kwarg",
+      "ttftBasis": "stream"
+    }
+  },
+  "timing": {
+    "e2eMs": 3037.0682079792023,
+    "clock": "performance.now",
+    "loadColdMs": 1059.265625,
+    "loadWarmMs": null,
+    "ttftMs": 1052.0376249551773,
+    "engineMs": 4028.0159999999996,
+    "prefillMs": 1032.046,
+    "decodeMs": 2995.97,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-17T08:38:44.963Z",
+  "memory": {
+    "baselineMb": 42.297752380371094,
+    "loadedMb": 1642.1116027832031,
+    "peakMb": 1707.033546447754,
+    "metric": "phys_footprint",
+    "peakSamples": 18,
+    "disposedMb": 159.09490203857422,
+    "disposeWaitMs": 0
+  },
+  "tokens": {
+    "in": 466,
+    "out": 65,
+    "source": "library"
+  },
+  "output": {
+    "raw": "{\"title\":\"Eastvale Rovers vs Kingsmoor United\",\"date\":\"2027-10-16\",\"start_time\":\"15:00\",\"end_time\":\"\",\"location\":\"Eastvale Community Stadium\",\"online\":false,\"attendees\":[],\"category\":\"sports\"}",
+    "rawUnstripped": "<|im_start|>assistant\n{\"title\":\"Eastvale Rovers vs Kingsmoor United\",\"date\":\"2027-10-16\",\"start_time\":\"15:00\",\"end_time\":\"\",\"location\":\"Eastvale Community Stadium\",\"online\":false,\"attendees\":[],\"category\":\"sports\"}",
+    "resultText": "<|im_start|>assistant\n{\"title\":\"Eastvale Rovers vs Kingsmoor United\",\"date\":\"2027-10-16\",\"start_time\":\"15:00\",\"end_time\":\"\",\"location\":\"Eastvale Community Stadium\",\"online\":false,\"attendees\":[],\"category\":\"sports\"}",
+    "json": {
+      "title": "Eastvale Rovers vs Kingsmoor United",
+      "date": "2027-10-16",
+      "start_time": "15:00",
+      "end_time": "",
+      "location": "Eastvale Community Stadium",
+      "online": false,
+      "attendees": [],
+      "category": "sports"
+    },
+    "parse": "direct",
+    "valid": true,
+    "validationErrors": [],
+    "finishReason": "eos"
+  }
+}

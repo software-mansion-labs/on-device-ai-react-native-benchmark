@@ -1,0 +1,243 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-25-thermal-d3-structured-ios-litert-121600__react-native-litert-lm_structured__qwen3-1.7b-litertlm-wi4b32-rt018.gpu__structured-output_so-contact-010__r0",
+  "planId": "measure-2026-11-25-thermal-d3-structured-ios-litert-121600",
+  "adapterId": "react-native-litert-lm/structured",
+  "tool": "react-native-litert-lm",
+  "toolVersion": "0.8.2",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "qwen3-1.7b-litertlm-wi4b32-rt018",
+    "name": "Qwen3 1.7B",
+    "file": "Qwen3-1.7B_dynamic_wi4b32_afp32.litertlm",
+    "sha256": "2a72330b504a6596d53a2c00923c57173b10f1b83e6a541213ffec08d1fc5de8",
+    "bytes": 977184032,
+    "quant": "dynamic_wi4b32_afp32",
+    "files": [
+      {
+        "name": "Qwen3-1.7B_dynamic_wi4b32_afp32.litertlm",
+        "sha256": "2a72330b504a6596d53a2c00923c57173b10f1b83e6a541213ffec08d1fc5de8",
+        "bytes": 977184032
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "metal",
+    "requested": "gpu",
+    "threads": null,
+    "evidence": "config",
+    "detail": "react-native-litert-lm 0.8.2 on LiteRT-LM CLiteRTLM.xcframework 0.18.1; requested gpu, passed gpu; device gpuAvailable=true soc=n/a; bundle backends {\"text\":[\"cpu\",\"gpu\"],\"vision\":[],\"audio\":[],\"video\":[]}; recommendBackend -> cpu [cpu, gpu]: The bundle prefers cpu > gpu; cpu is the best this device can run.; engine-creation failure falls back to CPU silently (device log only), so this is the request: see the device-log check in docs/tools/react-native-litert-lm.md"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "structured-output:so-contact-010",
+    "dataset": "structured-output",
+    "params": {
+      "method": "LiteRT-LM constrained decoding (LLGuidance): enableStructuredOutput at load + ExecuteOptions.responseSchema; one generation, no repair",
+      "prompt": "task + \"Answer with a JSON object that conforms to this JSON schema: <schema>\" (B9 wording, without its /no_think suffix: thinking is off through the API)",
+      "config": {
+        "temperature": 0,
+        "topK": 1,
+        "topP": 1,
+        "maxContextTokens": 4096,
+        "maxOutputTokens": 256,
+        "numThreads": 4,
+        "thinking": {
+          "enabled": false
+        },
+        "backend": "gpu",
+        "enableStructuredOutput": true
+      },
+      "executeOptions": {
+        "maxOutputTokens": 512,
+        "responseSchema": {
+          "type": "object",
+          "description": "One person's contact details. Every field is required; write \"\" for anything the text does not state.",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Full name, given name first, without titles such as Dr., Prof., Mr. or Ms. and without the nickname"
+            },
+            "nickname": {
+              "type": "string",
+              "description": "Nickname or short name the person goes by, or \"\""
+            },
+            "organization": {
+              "type": "string",
+              "description": "Current employer or organization name, or \"\""
+            },
+            "job_title": {
+              "type": "string",
+              "description": "Current job title or role, or \"\""
+            },
+            "email": {
+              "type": "string",
+              "description": "Email address, or \"\""
+            },
+            "phone": {
+              "type": "string",
+              "description": "Phone number exactly as written; if several, the mobile one; never a fax number; or \"\""
+            },
+            "city": {
+              "type": "string",
+              "description": "City or town as written, or \"\""
+            },
+            "country": {
+              "type": "string",
+              "description": "Country as written, or \"\""
+            }
+          },
+          "required": [
+            "name",
+            "nickname",
+            "organization",
+            "job_title",
+            "email",
+            "phone",
+            "city",
+            "country"
+          ],
+          "additionalProperties": false
+        },
+        "thinking": {
+          "enabled": false
+        }
+      },
+      "libraryStats": {
+        "promptTokens": 322,
+        "completionTokens": 63,
+        "totalTokens": 385,
+        "timeToFirstToken": 407.66799599999996,
+        "totalTime": 2018.149971961975,
+        "tokensPerSecond": 38.527360952383056,
+        "contextTokens": 376,
+        "tokenEvents": null,
+        "outBasis": "engine completionTokens (iOS)",
+        "note": "promptTokens = chars/4 (both OS); completionTokens = chars/4 on Android, engine decode count on iOS; tokens.in = contextTokens - out"
+      },
+      "modelInfo": {
+        "type": "llm",
+        "modalities": {
+          "text": true,
+          "vision": false,
+          "audio": false,
+          "video": false
+        },
+        "maxContextTokens": 4096,
+        "minRuntimeVersion": null,
+        "backends": {
+          "text": [
+            "cpu",
+            "gpu"
+          ],
+          "vision": [],
+          "audio": [],
+          "video": []
+        },
+        "llm": {
+          "supportsThinking": false,
+          "supportsFunctionCalling": false,
+          "speculativeDecoding": false,
+          "samplerDefaults": {
+            "type": "topP",
+            "temperature": 0.6000000238418579,
+            "topK": 20,
+            "topP": 0.949999988079071
+          },
+          "maxVisionTokenBudget": null,
+          "visionTokenOptions": []
+        }
+      },
+      "device": {
+        "platform": "ios",
+        "osVersion": "26.5.2",
+        "model": "iPhone18,3",
+        "totalMemoryBytes": 8044216320,
+        "gpuAvailable": true,
+        "isEmulator": false
+      },
+      "recommendBackend": {
+        "backend": "cpu",
+        "candidates": [
+          "cpu",
+          "gpu"
+        ],
+        "compatible": true,
+        "reason": "The bundle prefers cpu > gpu; cpu is the best this device can run."
+      },
+      "runtime": "CLiteRTLM.xcframework 0.18.1",
+      "maxNewTokens": 512,
+      "thinking": "off:api",
+      "thinkingDetail": "LiteRT-LM ExecuteOptions/LLMConfig thinking: { enabled } (bundle chat template enable_thinking)",
+      "thinkStrip": {
+        "blocks": 0,
+        "emptyBlocks": 0,
+        "chars": 0,
+        "inTokensOut": false
+      },
+      "ttftBasis": "stream"
+    }
+  },
+  "timing": {
+    "e2eMs": 2725.395166039467,
+    "clock": "performance.now",
+    "loadColdMs": 2232.7834169864655,
+    "loadWarmMs": null,
+    "ttftMs": 1181.0493750572205,
+    "engineMs": 2018.149971961975,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-25T14:42:15.078Z",
+  "memory": {
+    "baselineMb": 35.82902526855469,
+    "loadedMb": 926.7364654541016,
+    "peakMb": 961.4083633422852,
+    "metric": "phys_footprint",
+    "peakSamples": 21,
+    "disposedMb": 235.14212036132812,
+    "disposeWaitMs": 0
+  },
+  "tokens": {
+    "in": 313,
+    "out": 63,
+    "source": "library"
+  },
+  "output": {
+    "raw": "{\"name\":\"Samuel Adeyemi\",\"nickname\":\"\",\"organization\":\"Greenpath Solar Ltd\",\"job_title\":\"Installation Lead\",\"email\":\"\\\"\\\"\",\"phone\":\"+234 803 555 0142\",\"city\":\"Okaeland\",\"country\":\"Nigeria\"}",
+    "json": {
+      "name": "Samuel Adeyemi",
+      "nickname": "",
+      "organization": "Greenpath Solar Ltd",
+      "job_title": "Installation Lead",
+      "email": "\"\"",
+      "phone": "+234 803 555 0142",
+      "city": "Okaeland",
+      "country": "Nigeria"
+    },
+    "parse": "constrained",
+    "valid": true,
+    "validationErrors": []
+  }
+}

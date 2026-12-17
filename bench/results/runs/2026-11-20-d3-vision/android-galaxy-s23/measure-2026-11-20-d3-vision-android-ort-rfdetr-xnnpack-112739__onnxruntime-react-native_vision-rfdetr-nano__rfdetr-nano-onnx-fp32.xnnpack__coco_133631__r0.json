@@ -1,0 +1,1193 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-20-d3-vision-android-ort-rfdetr-xnnpack-112739__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.xnnpack__coco_133631__r0",
+  "planId": "measure-2026-11-20-d3-vision-android-ort-rfdetr-xnnpack-112739",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "xnnpack",
+    "requested": "xnnpack",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"xnnpack\"}, cpu]; registered EPs [cpu, xnnpack, nnapi]; intraOpNumThreads 4; ORT profiler (probe run 596 ms): CPUExecutionProvider 676 kernels 13% time, XnnpackExecutionProvider 127 kernels 87% time; CPU ops: Reshapex238 Transposex79 Mulx75 Addx51 LayerNormalizationx29 MatMulx26 ReduceMeanx18 Slicex17 Unsqueezex16 Divx15 Concatx13 Gelux12"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:133631",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "xnnpack"
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider",
+        "XnnpackExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 676,
+          "XnnpackExecutionProvider": 127
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 73355,
+          "XnnpackExecutionProvider": 513304
+        },
+        "cpuOps": {
+          "Transpose": 79,
+          "Reshape": 238,
+          "Concat": 13,
+          "Add": 51,
+          "Split": 7,
+          "Tile": 2,
+          "LayerNormalization": 29,
+          "Mul": 75,
+          "Squeeze": 5,
+          "MatMul": 26,
+          "Gelu": 12,
+          "SkipLayerNormalization": 7,
+          "Slice": 17,
+          "ReduceMean": 18,
+          "Sub": 11,
+          "Pow": 9,
+          "Sqrt": 9,
+          "Div": 15,
+          "QuickGelu": 8,
+          "Where": 1,
+          "Relu": 7,
+          "Exp": 2,
+          "ReduceMax": 1,
+          "TopK": 1,
+          "Unsqueeze": 16,
+          "GatherElements": 1,
+          "Cos": 4,
+          "Sin": 4,
+          "FusedMatMul": 2,
+          "Gather": 2,
+          "GridSample": 2,
+          "ReduceSum": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "xnnpack"
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 425,
+      "inputH": 640,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 446,
+      "preprocessMs": 38,
+      "sessionRunMs": 873,
+      "postprocessMs": 19
+    }
+  },
+  "timing": {
+    "e2eMs": 930.5368230044842,
+    "clock": "performance.now",
+    "loadColdMs": 661.6317180097103,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-20T11:38:20.219Z",
+  "memory": {
+    "baselineMb": 106.064453125,
+    "loadedMb": 356.5107421875,
+    "peakMb": 729.396484375,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1053.9873046875,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "elephant",
+        "score": 0.9742,
+        "box": [
+          0.1954,
+          0.0815,
+          0.9998,
+          0.9543
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0371,
+        "box": [
+          0.2288,
+          0.4288,
+          0.3414,
+          0.4829
+        ]
+      },
+      {
+        "label": "frisbee",
+        "score": 0.0369,
+        "box": [
+          0.2288,
+          0.4288,
+          0.3414,
+          0.4829
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0344,
+        "box": [
+          0.2288,
+          0.4288,
+          0.3414,
+          0.4829
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0326,
+        "box": [
+          0.2288,
+          0.4288,
+          0.3414,
+          0.4829
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0295,
+        "box": [
+          0.1693,
+          0.3402,
+          0.2007,
+          0.3657
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0285,
+        "box": [
+          0.1319,
+          0.0044,
+          0.4574,
+          0.1623
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0275,
+        "box": [
+          0.0753,
+          0.0088,
+          0.4559,
+          0.1581
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0261,
+        "box": [
+          0.2288,
+          0.4288,
+          0.3414,
+          0.4829
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0258,
+        "box": [
+          0.0675,
+          0.8317,
+          0.1662,
+          0.8858
+        ]
+      },
+      {
+        "label": "elephant",
+        "score": 0.0256,
+        "box": [
+          0.201,
+          0.2743,
+          0.9971,
+          0.9466
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0251,
+        "box": [
+          0.1866,
+          0.8434,
+          0.2796,
+          0.8982
+        ]
+      },
+      {
+        "label": "donut",
+        "score": 0.024,
+        "box": [
+          0.2288,
+          0.4288,
+          0.3414,
+          0.4829
+        ]
+      },
+      {
+        "label": "kite",
+        "score": 0.0238,
+        "box": [
+          0.2288,
+          0.4288,
+          0.3414,
+          0.4829
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0238,
+        "box": [
+          0.6861,
+          0.0006,
+          0.9973,
+          0.1073
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0233,
+        "box": [
+          0.18,
+          0.8369,
+          0.2799,
+          0.8985
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0229,
+        "box": [
+          0.143,
+          0.8228,
+          0.2807,
+          0.8977
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0229,
+        "box": [
+          0.231,
+          0.4319,
+          0.3354,
+          0.4815
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0219,
+        "box": [
+          0.0071,
+          0.0008,
+          0.4578,
+          0.3568
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0212,
+        "box": [
+          0.231,
+          0.4319,
+          0.3354,
+          0.4815
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.021,
+        "box": [
+          0.047,
+          0.0083,
+          0.4572,
+          0.2357
+        ]
+      },
+      {
+        "label": "elephant",
+        "score": 0.0204,
+        "box": [
+          0.2023,
+          0.0836,
+          0.999,
+          0.9486
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0202,
+        "box": [
+          0.231,
+          0.4319,
+          0.3354,
+          0.4815
+        ]
+      },
+      {
+        "label": "elephant",
+        "score": 0.0201,
+        "box": [
+          0.1997,
+          0.0818,
+          0.8113,
+          0.9037
+        ]
+      },
+      {
+        "label": "bed",
+        "score": 0.0198,
+        "box": [
+          0.1954,
+          0.0815,
+          0.9998,
+          0.9543
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.019,
+        "box": [
+          0.6775,
+          0.001,
+          0.9965,
+          0.1057
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.0188,
+        "box": [
+          0.1954,
+          0.0815,
+          0.9998,
+          0.9543
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0184,
+        "box": [
+          0.0002,
+          0.1261,
+          0.2174,
+          0.3538
+        ]
+      },
+      {
+        "label": "bear",
+        "score": 0.0177,
+        "box": [
+          0.1954,
+          0.0815,
+          0.9998,
+          0.9543
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0177,
+        "box": [
+          0.1008,
+          0.1203,
+          0.3268,
+          0.6601
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0175,
+        "box": [
+          0.2288,
+          0.4288,
+          0.3414,
+          0.4829
+        ]
+      },
+      {
+        "label": "clock",
+        "score": 0.0175,
+        "box": [
+          0.2288,
+          0.4288,
+          0.3414,
+          0.4829
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0173,
+        "box": [
+          0.0689,
+          0.8236,
+          0.1929,
+          0.8883
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.017,
+        "box": [
+          0.1613,
+          0.822,
+          0.2016,
+          0.8492
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0168,
+        "box": [
+          0.7196,
+          0.6644,
+          0.7663,
+          0.6955
+        ]
+      },
+      {
+        "label": "elephant",
+        "score": 0.0163,
+        "box": [
+          0.1734,
+          0.0877,
+          0.7342,
+          0.6712
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0163,
+        "box": [
+          0.1016,
+          0.0101,
+          0.4574,
+          0.2732
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.0162,
+        "box": [
+          0.1954,
+          0.0815,
+          0.9998,
+          0.9543
+        ]
+      },
+      {
+        "label": "frisbee",
+        "score": 0.0161,
+        "box": [
+          0.231,
+          0.4319,
+          0.3354,
+          0.4815
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0156,
+        "box": [
+          0.6819,
+          0,
+          0.9976,
+          0.1073
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0155,
+        "box": [
+          0.002,
+          0.334,
+          0.252,
+          0.6588
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0151,
+        "box": [
+          0.131,
+          0.0246,
+          0.3117,
+          0.1447
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0149,
+        "box": [
+          0.0125,
+          0.8228,
+          0.2761,
+          0.8986
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.0147,
+        "box": [
+          0.2288,
+          0.4288,
+          0.3414,
+          0.4829
+        ]
+      },
+      {
+        "label": "elephant",
+        "score": 0.0147,
+        "box": [
+          0.188,
+          0.0859,
+          0.9977,
+          0.9361
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0145,
+        "box": [
+          0.0033,
+          0.117,
+          0.2926,
+          0.6602
+        ]
+      },
+      {
+        "label": "kite",
+        "score": 0.0145,
+        "box": [
+          0.231,
+          0.4319,
+          0.3354,
+          0.4815
+        ]
+      },
+      {
+        "label": "umbrella",
+        "score": 0.0145,
+        "box": [
+          0.2288,
+          0.4288,
+          0.3414,
+          0.4829
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0144,
+        "box": [
+          0.231,
+          0.4319,
+          0.3354,
+          0.4815
+        ]
+      },
+      {
+        "label": "elephant",
+        "score": 0.0143,
+        "box": [
+          0.1744,
+          0.0825,
+          0.9916,
+          0.5782
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0141,
+        "box": [
+          0.0015,
+          0.4977,
+          0.1039,
+          0.5675
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0139,
+        "box": [
+          0.0043,
+          0.8482,
+          0.0791,
+          0.8868
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0139,
+        "box": [
+          0.0036,
+          0.0118,
+          0.4578,
+          0.3604
+        ]
+      },
+      {
+        "label": "elephant",
+        "score": 0.0139,
+        "box": [
+          0.6861,
+          0.0006,
+          0.9973,
+          0.1073
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0137,
+        "box": [
+          0.2288,
+          0.4288,
+          0.3414,
+          0.4829
+        ]
+      },
+      {
+        "label": "dog",
+        "score": 0.0137,
+        "box": [
+          0.143,
+          0.8228,
+          0.2807,
+          0.8977
+        ]
+      },
+      {
+        "label": "parking meter",
+        "score": 0.0135,
+        "box": [
+          0.1693,
+          0.3402,
+          0.2007,
+          0.3657
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0135,
+        "box": [
+          0.2563,
+          0.0008,
+          0.4563,
+          0.1127
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "score": 0.0133,
+        "box": [
+          0.2288,
+          0.4288,
+          0.3414,
+          0.4829
+        ]
+      },
+      {
+        "label": "elephant",
+        "score": 0.0129,
+        "box": [
+          0.2217,
+          0.4175,
+          0.4974,
+          0.4833
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0129,
+        "box": [
+          0.1584,
+          0.3337,
+          0.246,
+          0.6627
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0126,
+        "box": [
+          0.1167,
+          0.2501,
+          0.1896,
+          0.2965
+        ]
+      },
+      {
+        "label": "donut",
+        "score": 0.0126,
+        "box": [
+          0.231,
+          0.4319,
+          0.3354,
+          0.4815
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0125,
+        "box": [
+          0.1557,
+          0.1137,
+          0.3818,
+          0.6541
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.0121,
+        "box": [
+          0.2288,
+          0.4288,
+          0.3414,
+          0.4829
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0121,
+        "box": [
+          0.0649,
+          0,
+          0.992,
+          0.1231
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0121,
+        "box": [
+          0.2288,
+          0.4288,
+          0.3414,
+          0.4829
+        ]
+      },
+      {
+        "label": "cake",
+        "score": 0.012,
+        "box": [
+          0.1954,
+          0.0815,
+          0.9998,
+          0.9543
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0119,
+        "box": [
+          0.2217,
+          0.4175,
+          0.4974,
+          0.4833
+        ]
+      },
+      {
+        "label": "elephant",
+        "score": 0.0119,
+        "box": [
+          0.2288,
+          0.4288,
+          0.3414,
+          0.4829
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0118,
+        "box": [
+          0.002,
+          0.334,
+          0.252,
+          0.6588
+        ]
+      },
+      {
+        "label": "elephant",
+        "score": 0.0117,
+        "box": [
+          0.2005,
+          0.3771,
+          0.7173,
+          0.9019
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0116,
+        "box": [
+          0.2355,
+          0.4353,
+          0.3314,
+          0.4779
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0114,
+        "box": [
+          0.2288,
+          0.4288,
+          0.3414,
+          0.4829
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0113,
+        "box": [
+          0.231,
+          0.4319,
+          0.3354,
+          0.4815
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0113,
+        "box": [
+          0.0037,
+          0.1384,
+          0.1267,
+          0.1826
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0113,
+        "box": [
+          0.0011,
+          0.1333,
+          0.194,
+          0.3407
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.0113,
+        "box": [
+          0.1954,
+          0.0815,
+          0.9998,
+          0.9543
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0112,
+        "box": [
+          0.2688,
+          0.874,
+          0.32,
+          0.9051
+        ]
+      },
+      {
+        "label": "elephant",
+        "score": 0.0112,
+        "box": [
+          0.2018,
+          0.0821,
+          1,
+          0.4734
+        ]
+      },
+      {
+        "label": "donut",
+        "score": 0.0111,
+        "box": [
+          0.1866,
+          0.8434,
+          0.2796,
+          0.8982
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0111,
+        "box": [
+          0.2023,
+          0.0836,
+          0.999,
+          0.9486
+        ]
+      },
+      {
+        "label": "elephant",
+        "score": 0.011,
+        "box": [
+          0.6775,
+          0.001,
+          0.9965,
+          0.1057
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.011,
+        "box": [
+          0.1402,
+          0.0204,
+          0.3341,
+          0.1363
+        ]
+      },
+      {
+        "label": "elephant",
+        "score": 0.011,
+        "box": [
+          0.1746,
+          0.0832,
+          0.9021,
+          0.6883
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.011,
+        "box": [
+          0.8468,
+          0,
+          0.9984,
+          0.1082
+        ]
+      },
+      {
+        "label": "elephant",
+        "score": 0.011,
+        "box": [
+          0.0046,
+          0.0778,
+          0.6956,
+          0.8905
+        ]
+      },
+      {
+        "label": "cake",
+        "score": 0.0109,
+        "box": [
+          0.2288,
+          0.4288,
+          0.3414,
+          0.4829
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0108,
+        "box": [
+          0.1866,
+          0.8434,
+          0.2796,
+          0.8982
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.0108,
+        "box": [
+          0.1584,
+          0.3337,
+          0.246,
+          0.6627
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0107,
+        "box": [
+          0.2217,
+          0.4175,
+          0.4974,
+          0.4833
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0107,
+        "box": [
+          0.143,
+          0.8228,
+          0.2807,
+          0.8977
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.0106,
+        "box": [
+          0.2288,
+          0.4288,
+          0.3414,
+          0.4829
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0106,
+        "box": [
+          0.7196,
+          0.6644,
+          0.7663,
+          0.6955
+        ]
+      },
+      {
+        "label": "bear",
+        "score": 0.0106,
+        "box": [
+          0.143,
+          0.8228,
+          0.2807,
+          0.8977
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0106,
+        "box": [
+          0.1954,
+          0.0815,
+          0.9998,
+          0.9543
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0105,
+        "box": [
+          0.4717,
+          0.881,
+          0.5616,
+          0.9119
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0105,
+        "box": [
+          0.1693,
+          0.3402,
+          0.2007,
+          0.3657
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0105,
+        "box": [
+          0.2355,
+          0.4353,
+          0.3314,
+          0.4779
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0104,
+        "box": [
+          0.1649,
+          0.3389,
+          0.2395,
+          0.4075
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 2
+  }
+}

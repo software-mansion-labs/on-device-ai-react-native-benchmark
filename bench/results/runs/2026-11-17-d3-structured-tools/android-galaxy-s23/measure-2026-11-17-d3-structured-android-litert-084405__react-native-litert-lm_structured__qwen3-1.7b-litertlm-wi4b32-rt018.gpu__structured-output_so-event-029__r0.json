@@ -1,0 +1,257 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-17-d3-structured-android-litert-084405__react-native-litert-lm_structured__qwen3-1.7b-litertlm-wi4b32-rt018.gpu__structured-output_so-event-029__r0",
+  "planId": "measure-2026-11-17-d3-structured-android-litert-084405",
+  "adapterId": "react-native-litert-lm/structured",
+  "tool": "react-native-litert-lm",
+  "toolVersion": "0.8.2",
+  "variant": "main",
+  "family": "structured",
+  "model": {
+    "id": "qwen3-1.7b-litertlm-wi4b32-rt018",
+    "name": "Qwen3 1.7B",
+    "file": "Qwen3-1.7B_dynamic_wi4b32_afp32.litertlm",
+    "sha256": "2a72330b504a6596d53a2c00923c57173b10f1b83e6a541213ffec08d1fc5de8",
+    "bytes": 977184032,
+    "quant": "dynamic_wi4b32_afp32",
+    "files": [
+      {
+        "name": "Qwen3-1.7B_dynamic_wi4b32_afp32.litertlm",
+        "sha256": "2a72330b504a6596d53a2c00923c57173b10f1b83e6a541213ffec08d1fc5de8",
+        "bytes": 977184032
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "opencl",
+    "requested": "gpu",
+    "threads": null,
+    "evidence": "config",
+    "detail": "react-native-litert-lm 0.8.2 on LiteRT-LM litertlm-android 0.18.1; requested gpu, passed gpu; device gpuAvailable=true soc=SM8550; bundle backends {\"text\":[\"cpu\",\"gpu\"],\"vision\":[],\"audio\":[],\"video\":[]}; recommendBackend -> cpu [cpu, gpu]: The bundle prefers cpu > gpu; cpu is the best this device can run.; engine-creation failure falls back to CPU silently (device log only), so this is the request: see the device-log check in docs/tools/react-native-litert-lm.md"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "structured-output:so-event-029",
+    "dataset": "structured-output",
+    "params": {
+      "method": "LiteRT-LM constrained decoding (LLGuidance): enableStructuredOutput at load + ExecuteOptions.responseSchema; one generation, no repair",
+      "prompt": "task + \"Answer with a JSON object that conforms to this JSON schema: <schema>\" (B9 wording, without its /no_think suffix: thinking is off through the API)",
+      "config": {
+        "temperature": 0,
+        "topK": 1,
+        "topP": 1,
+        "maxContextTokens": 4096,
+        "maxOutputTokens": 256,
+        "numThreads": 4,
+        "thinking": {
+          "enabled": false
+        },
+        "backend": "gpu",
+        "enableStructuredOutput": true
+      },
+      "executeOptions": {
+        "maxOutputTokens": 512,
+        "responseSchema": {
+          "type": "object",
+          "description": "One calendar event. Every field is required; write \"\" for a text field the text does not state.",
+          "properties": {
+            "title": {
+              "type": "string",
+              "description": "Event name as written (the quoted or headed name), without quotes"
+            },
+            "date": {
+              "type": "string",
+              "description": "Date the event takes place (start date) as YYYY-MM-DD"
+            },
+            "start_time": {
+              "type": "string",
+              "description": "When the event itself starts, 24-hour HH:MM, or \"\" if no time is stated"
+            },
+            "end_time": {
+              "type": "string",
+              "description": "End or arrival time as 24-hour HH:MM if stated; \"\" otherwise (do not compute it from a duration)"
+            },
+            "location": {
+              "type": "string",
+              "description": "Place as written (for travel: the departure place); \"\" if none is stated or the event is online only (a video platform or website is not a location)"
+            },
+            "online": {
+              "type": "boolean",
+              "description": "true only if the event takes place online (video call, stream or website)"
+            },
+            "attendees": {
+              "type": "array",
+              "description": "Names of people explicitly listed as attendees, invitees, guests, players or participants, as written; [] if none",
+              "items": {
+                "type": "string"
+              }
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "meeting",
+                "appointment",
+                "social",
+                "class",
+                "sports",
+                "performance",
+                "travel",
+                "other"
+              ],
+              "description": "meeting = work or school meeting; appointment = personal booking with a professional (doctor, dentist, vet, hairdresser, mechanic); social = party, dinner, wedding, gala, club gathering; class = lesson, course, workshop, lecture, talk, webinar; sports = match, race, training; performance = concert, play, film screening; travel = flight, train, ferry, bus trip; other = anything else"
+            }
+          },
+          "required": [
+            "title",
+            "date",
+            "start_time",
+            "end_time",
+            "location",
+            "online",
+            "attendees",
+            "category"
+          ],
+          "additionalProperties": false
+        },
+        "thinking": {
+          "enabled": false
+        }
+      },
+      "libraryStats": {
+        "promptTokens": 490,
+        "completionTokens": 44.5,
+        "totalTokens": 534.5,
+        "timeToFirstToken": 1602.683645,
+        "totalTime": 5210.738331,
+        "tokensPerSecond": 8.540056547314657,
+        "contextTokens": 528,
+        "tokenEvents": null,
+        "outBasis": "none",
+        "note": "promptTokens = chars/4 (both OS); completionTokens = chars/4 on Android, engine decode count on iOS; tokens.in = contextTokens - out"
+      },
+      "modelInfo": {
+        "type": "llm",
+        "modalities": {
+          "text": true,
+          "vision": false,
+          "audio": false,
+          "video": false
+        },
+        "maxContextTokens": 4096,
+        "minRuntimeVersion": null,
+        "backends": {
+          "text": [
+            "cpu",
+            "gpu"
+          ],
+          "vision": [],
+          "audio": [],
+          "video": []
+        },
+        "llm": {
+          "supportsThinking": false,
+          "supportsFunctionCalling": false,
+          "speculativeDecoding": false,
+          "samplerDefaults": {
+            "type": "topP",
+            "temperature": 0.6000000238418579,
+            "topK": 20,
+            "topP": 0.949999988079071
+          },
+          "maxVisionTokenBudget": null,
+          "visionTokenOptions": []
+        }
+      },
+      "device": {
+        "platform": "android",
+        "osVersion": "17",
+        "model": "samsung SM-S911B",
+        "socModel": "SM8550",
+        "socManufacturer": "QTI",
+        "totalMemoryBytes": 7416266752,
+        "gpuAvailable": true,
+        "isEmulator": false
+      },
+      "recommendBackend": {
+        "backend": "cpu",
+        "candidates": [
+          "cpu",
+          "gpu"
+        ],
+        "compatible": true,
+        "reason": "The bundle prefers cpu > gpu; cpu is the best this device can run."
+      },
+      "runtime": "litertlm-android 0.18.1",
+      "maxNewTokens": 512,
+      "thinking": "off:api",
+      "thinkingDetail": "LiteRT-LM ExecuteOptions/LLMConfig thinking: { enabled } (bundle chat template enable_thinking)",
+      "thinkStrip": {
+        "blocks": 0,
+        "emptyBlocks": 0,
+        "chars": 0,
+        "inTokensOut": false
+      },
+      "ttftBasis": "stream"
+    }
+  },
+  "timing": {
+    "e2eMs": 5217.326039999723,
+    "clock": "performance.now",
+    "loadColdMs": 20399.222492992878,
+    "loadWarmMs": null,
+    "ttftMs": 1604.1936970055103,
+    "engineMs": 5210.738331,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-11-17T10:22:20.982Z",
+  "memory": {
+    "baselineMb": 165.2861328125,
+    "loadedMb": 3964.3896484375,
+    "peakMb": 3969.2216796875,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 187.0029296875,
+    "disposeWaitMs": 0
+  },
+  "tokens": {
+    "in": null,
+    "out": null,
+    "source": "library"
+  },
+  "output": {
+    "raw": "{\"title\":\"New Year's Eve Fireworks Party\",\"date\":\"2027-12-31\",\"start_time\":\"22:00\",\"end_time\":\"00:30\",\"location\":\"Hilltop Park\",\"online\":false,\"attendees\":[],\"category\":\"social\"}",
+    "json": {
+      "title": "New Year's Eve Fireworks Party",
+      "date": "2027-12-31",
+      "start_time": "22:00",
+      "end_time": "00:30",
+      "location": "Hilltop Park",
+      "online": false,
+      "attendees": [],
+      "category": "social"
+    },
+    "parse": "constrained",
+    "valid": true,
+    "validationErrors": []
+  }
+}

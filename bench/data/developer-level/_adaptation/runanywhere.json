@@ -1,0 +1,40 @@
+{
+  "tool": "runanywhere",
+  "rows": [
+    {
+      "element": "B12 round 1",
+      "date": "2026-11-09",
+      "wallHours": 0.28,
+      "toolCalls": 65,
+      "nativeBuilds": 5,
+      "docsLookups": 7,
+      "sourceLookups": 17,
+      "nonExistentApiCalls": 0,
+      "humanInterventions": 0,
+      "note": "~17 min (14:53-15:10), ~65 tool calls. Native builds: 3 failed with RunAnywhere (Android debug, iOS simulator, iOS simulator Swift 5 diagnostic) + 2 passing builds of main without it; plus 2 prebuilds. Docs: 7 pages plus llms.txt. Non-existent API calls: 0 in code, but 3 docs examples would not compile."
+    },
+    {
+      "element": "B12 round 2 (patch)",
+      "date": "2026-11-09",
+      "wallHours": 0.92,
+      "toolCalls": 85,
+      "nativeBuilds": 11,
+      "docsLookups": 0,
+      "sourceLookups": 8,
+      "nonExistentApiCalls": 2,
+      "humanInterventions": 2,
+      "note": "~55 min (15:11-16:06), ~85 tool calls. Native builds = 11, derived from the log total (~16) minus round 1 (5): Android debug 2 + release 2 (1 crash at start), iOS simulator 5 (3 failures, 1 link test without RNE, 1 rebuild), final verification builds of main on both platforms; plus 3 prebuilds and 4 pod installs. Non-existent API calls: 2 runtime mismatches found by running (file:// registration, AudioInputs.file on Android). Interventions: 2 coordinator decisions (patch the package; add the S23). The unlocked S23 re-run (~10 min, 0 interventions) is not in the table."
+    }
+  ],
+  "totals": {
+    "wallHours": 1.2,
+    "toolCalls": 150,
+    "nativeBuilds": 16,
+    "docsLookups": 7,
+    "sourceLookups": 25,
+    "nonExistentApiCalls": 2,
+    "humanInterventions": 2,
+    "rowsWithMissingData": 0
+  },
+  "frictionSummary": "Time went into native build failures rather than API use: the package ships Nitro 0.33 generated code that does not compile against the app's Nitro 0.37 (regenerated with nitrogen and kept as a patch-package patch), the iOS pods needed three podspec/header fixes for Xcode 27.1, and the iOS app still did not link next to react-native-executorch (791 duplicate XNNPACK/cpuinfo symbols), so iOS was dropped. At runtime the SDK refused local files and AudioInputs.file on Android, and the docs differed from the code in several places, so every family needed source reading. Totals: the log's own total row (~72 min, ~150 calls, ~16 builds)."
+}

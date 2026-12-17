@@ -1,0 +1,62 @@
+{
+  "tool": "react-native-litert-lm",
+  "pinnedVersion": "0.8.2",
+  "repo": "https://github.com/hung-yueh/react-native-litert-lm",
+  "ref": "v0.8.2 (37ba9f727196391d8c6ae8f0aa3d93470079da37)",
+  "examplePath": "example/",
+  "projectType": "Expo prebuild (CNG) app 'LLMTest', Expo ~58.0.14, RN 0.88.0, nitro-modules ^0.37.1, npm",
+  "libraryVersionInExample": "0.8.2: example dependency \"react-native-litert-lm\": \"file:..\" (symlink to the tag checkout, package.json 0.8.2); pod install resolved react-native-litert-lm (0.8.2) from ../..; npm install rewrote the stale example/package-lock.json entry for '..' from 0.8.0 to 0.8.2",
+  "documentedSteps": "yes: README 'Example App': `npm run build`, then `cd example && npm install && npx expo prebuild --clean && npx expo run:ios` (same in scripts/e2e-example-flow.md, which adds `npx expo run:android`)",
+  "date": "2026-11-23",
+  "machine": "macOS 26.7.3 (25G342), Xcode 27.2 (27B52), CocoaPods 1.17.0, JDK zulu 17.0.20.1 (Gradle), Node 22.23.2, npm 10.9.8",
+  "ios": {
+    "value": "after-fixes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "ok",
+    "launched": true,
+    "ranOn": "iOS simulator iPhone 17 iOS 27.0",
+    "fixes": [
+      "ran `npm install` in the repo root before `npm run build` (the documented first step fails: \"sh: tsc: command not found\"); the root postinstall also downloads CLiteRTLM.xcframework (engine v0.18.1) into ios/Frameworks",
+      "ran `npx nitrogen` (= `npm run specs`) in the repo root: nitrogen/generated is gitignored and not documented; without it `pod install` (inside `expo prebuild`) fails: \"Invalid `react-native-litert-lm.podspec` file: cannot load such file -- nitrogen/generated/ios/LiteRTLM+autolinking.rb\"; then `pod install` again in example/ios"
+    ],
+    "undocumentedSteps": [
+      "root `npm install`",
+      "`npx nitrogen` + re-run pod install"
+    ],
+    "blocker": null,
+    "inferenceTried": "not tried: the default model (Gemma 4 E2B) is a 2.6 GB download; first screen shows the model card 'Gemma 4 E2B, 2.6 GB, CPU, 4k context, on-device' with 'Load model'",
+    "screenshot": "bench/docs/data/d4-examples/react-native-litert-lm.ios.png",
+    "commands": [
+      "git clone --depth 1 -b v0.8.2 https://github.com/hung-yueh/react-native-litert-lm repo",
+      "npm run build  (fails: tsc: command not found)",
+      "npm install && npm run build && cd example && npm install && npx expo prebuild --clean  (prebuild ok, its pod install fails on missing nitrogen/generated)",
+      "npx nitrogen (repo root); cd example/ios && pod install (ok)",
+      "xcodebuild -workspace LLMTest.xcworkspace -scheme LLMTest -configuration Release -sdk iphonesimulator -destination id=IOS_SIMULATOR_UDID -derivedDataPath dd/sim build (ok)",
+      "xcrun simctl install ... LLMTest.app; argent launch-app com.hughchen.LLMTest (first screen renders, alive)",
+      "xcodebuild ... -configuration Release -sdk iphoneos -destination generic/platform=iOS CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build (ok)"
+    ],
+    "notes": "Release configuration with xcodebuild instead of `npx expo run:ios` (Debug + Metro) to embed the JS; same native project. Expo 58 template already uses the UIScene life cycle, so no iOS 27 launch issue. A signed phone build would need a changed bundle id (com.hughchen.LLMTest is the author's) and a paid team for the extended-virtual-addressing entitlement."
+  },
+  "android": {
+    "value": "after-fixes",
+    "simulatorBuild": "ok",
+    "deviceBuildUnsigned": "not-tried",
+    "launched": true,
+    "ranOn": "Android emulator Pixel_9_Pro_XL arm64 API 36",
+    "fixes": [
+      "same two undocumented repo steps as iOS (root `npm install`, `npx nitrogen`); android/build.gradle applies ../nitrogen/generated/android/LiteRTLM+autolinking.gradle, which exists only after nitrogen"
+    ],
+    "undocumentedSteps": [
+      "root `npm install`",
+      "`npx nitrogen`"
+    ],
+    "blocker": null,
+    "inferenceTried": "not tried (2.6 GB default model); first screen with 'Load model' renders",
+    "screenshot": "bench/docs/data/d4-examples/react-native-litert-lm.android.png",
+    "commands": [
+      "JAVA_HOME=zulu-17 ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a (example/android, ok, 10 min 47 s under heavy host load, 47.8 MB APK)",
+      "adb -s emulator-5554 install -r app-release.apk; am start -n com.hughchen.LLMTest/.MainActivity (renders, alive)"
+    ],
+    "notes": "Built with JDK 17: the research expectation that the litertlm-android AAR forces JDK 21 did not hold for assembleRelease (JDK 21 is only mentioned for the Robolectric tests). Release APK (signed with the debug keystore by the Expo template) instead of `npx expo run:android` (Debug + Metro)."
+  }
+}

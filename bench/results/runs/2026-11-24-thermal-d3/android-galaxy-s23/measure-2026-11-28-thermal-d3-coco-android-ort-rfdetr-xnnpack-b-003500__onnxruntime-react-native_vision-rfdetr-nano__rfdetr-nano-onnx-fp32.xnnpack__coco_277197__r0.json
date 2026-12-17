@@ -1,0 +1,1193 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-28-thermal-d3-coco-android-ort-rfdetr-xnnpack-b-003500__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.xnnpack__coco_277197__r0",
+  "planId": "measure-2026-11-28-thermal-d3-coco-android-ort-rfdetr-xnnpack-b-003500",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "xnnpack",
+    "requested": "xnnpack",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"xnnpack\"}, cpu]; registered EPs [cpu, xnnpack, nnapi]; intraOpNumThreads 4; ORT profiler (probe run 716 ms): CPUExecutionProvider 676 kernels 18% time, XnnpackExecutionProvider 127 kernels 82% time; CPU ops: Reshapex238 Transposex79 Mulx75 Addx51 LayerNormalizationx29 MatMulx26 ReduceMeanx18 Slicex17 Unsqueezex16 Divx15 Concatx13 Gelux12"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:277197",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "xnnpack"
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider",
+        "XnnpackExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 676,
+          "XnnpackExecutionProvider": 127
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 124557,
+          "XnnpackExecutionProvider": 578241
+        },
+        "cpuOps": {
+          "Transpose": 79,
+          "Reshape": 238,
+          "Concat": 13,
+          "Add": 51,
+          "Split": 7,
+          "Tile": 2,
+          "LayerNormalization": 29,
+          "Mul": 75,
+          "Squeeze": 5,
+          "MatMul": 26,
+          "Gelu": 12,
+          "SkipLayerNormalization": 7,
+          "Slice": 17,
+          "ReduceMean": 18,
+          "Sub": 11,
+          "Pow": 9,
+          "Sqrt": 9,
+          "Div": 15,
+          "QuickGelu": 8,
+          "Where": 1,
+          "Relu": 7,
+          "Exp": 2,
+          "ReduceMax": 1,
+          "TopK": 1,
+          "Unsqueeze": 16,
+          "GatherElements": 1,
+          "Cos": 4,
+          "Sin": 4,
+          "FusedMatMul": 2,
+          "Gather": 2,
+          "GridSample": 2,
+          "ReduceSum": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "xnnpack"
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 600,
+      "inputH": 416,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 228,
+      "preprocessMs": 27,
+      "sessionRunMs": 603,
+      "postprocessMs": 39
+    }
+  },
+  "timing": {
+    "e2eMs": 669.4382809996605,
+    "clock": "performance.now",
+    "loadColdMs": 1324.8616140186787,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-27T23:37:55.545Z",
+  "memory": {
+    "baselineMb": 95.8828125,
+    "loadedMb": 366.2060546875,
+    "peakMb": 882.1435546875,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1097.7109375,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "couch",
+        "score": 0.9606,
+        "box": [
+          0.7124,
+          0.5873,
+          1,
+          0.9849
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.9347,
+        "box": [
+          0.0458,
+          0.5799,
+          0.2336,
+          0.942
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.8903,
+        "box": [
+          0.4999,
+          0.5821,
+          0.6243,
+          0.8161
+        ]
+      },
+      {
+        "label": "couch",
+        "score": 0.6889,
+        "box": [
+          0.1497,
+          0.6028,
+          0.4118,
+          0.7757
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.6349,
+        "box": [
+          0.2652,
+          0.6058,
+          0.3184,
+          0.6938
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.5661,
+        "box": [
+          0.399,
+          0.6669,
+          0.5265,
+          0.8658
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.4049,
+        "box": [
+          0.2952,
+          0.8069,
+          0.6346,
+          0.9954
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.3811,
+        "box": [
+          0.4591,
+          0.8208,
+          0.5258,
+          0.9069
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.3618,
+        "box": [
+          0.624,
+          0.5949,
+          0.667,
+          0.7371
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.3354,
+        "box": [
+          0.6447,
+          0.534,
+          0.6796,
+          0.5931
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.3255,
+        "box": [
+          0.3432,
+          0.4326,
+          0.3863,
+          0.5144
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.3243,
+        "box": [
+          0.4166,
+          0.7536,
+          0.5107,
+          0.8634
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.3176,
+        "box": [
+          0.4145,
+          0.7561,
+          0.4695,
+          0.8704
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.315,
+        "box": [
+          0.3433,
+          0.5193,
+          0.384,
+          0.602
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.3088,
+        "box": [
+          0.3431,
+          0.4317,
+          0.3848,
+          0.5152
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.3054,
+        "box": [
+          0.6484,
+          0.5278,
+          0.6752,
+          0.5562
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.3047,
+        "box": [
+          0.4132,
+          0.5222,
+          0.4508,
+          0.6021
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.3034,
+        "box": [
+          0.4114,
+          0.4348,
+          0.4508,
+          0.5195
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.2982,
+        "box": [
+          0.4591,
+          0.8208,
+          0.5258,
+          0.9069
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2961,
+        "box": [
+          0.4154,
+          0.5245,
+          0.4517,
+          0.6013
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.2907,
+        "box": [
+          0.354,
+          0.7539,
+          0.4154,
+          0.8205
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.2875,
+        "box": [
+          0.5423,
+          0.8166,
+          0.5899,
+          0.8891
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2852,
+        "box": [
+          0.41,
+          0.4381,
+          0.4234,
+          0.5141
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.285,
+        "box": [
+          0.036,
+          0.4084,
+          0.0916,
+          0.5008
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.281,
+        "box": [
+          0.2708,
+          0.6437,
+          0.3139,
+          0.6933
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2778,
+        "box": [
+          0.6486,
+          0.4602,
+          0.6718,
+          0.5226
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2715,
+        "box": [
+          0.412,
+          0.4387,
+          0.426,
+          0.5138
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2642,
+        "box": [
+          0.4083,
+          0.4396,
+          0.4508,
+          0.4809
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2634,
+        "box": [
+          0.1287,
+          0.4161,
+          0.1721,
+          0.4629
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2605,
+        "box": [
+          0.4109,
+          0.436,
+          0.4532,
+          0.5181
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2556,
+        "box": [
+          0.4119,
+          0.5264,
+          0.4232,
+          0.5999
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2487,
+        "box": [
+          0.3503,
+          0.4391,
+          0.3622,
+          0.5039
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.247,
+        "box": [
+          0.6572,
+          0.4613,
+          0.6751,
+          0.5208
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2429,
+        "box": [
+          0.4159,
+          0.5336,
+          0.4285,
+          0.5984
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2409,
+        "box": [
+          0.1533,
+          0.419,
+          0.1725,
+          0.4991
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2399,
+        "box": [
+          0.1129,
+          0.4496,
+          0.1761,
+          0.5061
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.2388,
+        "box": [
+          0.6822,
+          0.5551,
+          0.7235,
+          0.6334
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2373,
+        "box": [
+          0.1302,
+          0.458,
+          0.1428,
+          0.5
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2359,
+        "box": [
+          0.376,
+          0.525,
+          0.3875,
+          0.6008
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2355,
+        "box": [
+          0.1458,
+          0.5204,
+          0.1659,
+          0.5972
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2347,
+        "box": [
+          0.1294,
+          0.5203,
+          0.1419,
+          0.5929
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2306,
+        "box": [
+          0.0583,
+          0.5129,
+          0.0886,
+          0.5963
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2291,
+        "box": [
+          0.4164,
+          0.4428,
+          0.4272,
+          0.5131
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2262,
+        "box": [
+          0.1327,
+          0.417,
+          0.1429,
+          0.4603
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2257,
+        "box": [
+          0.0426,
+          0.4177,
+          0.0582,
+          0.4965
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2194,
+        "box": [
+          0.1297,
+          0.4333,
+          0.14,
+          0.4972
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2162,
+        "box": [
+          0.4363,
+          0.4428,
+          0.4474,
+          0.5167
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2159,
+        "box": [
+          0.3462,
+          0.5561,
+          0.3827,
+          0.6081
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2149,
+        "box": [
+          0.0428,
+          0.5102,
+          0.0774,
+          0.5999
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.214,
+        "box": [
+          0.1273,
+          0.416,
+          0.1461,
+          0.4582
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.2125,
+        "box": [
+          0.0009,
+          0.6083,
+          0.0525,
+          0.7662
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2116,
+        "box": [
+          0.1579,
+          0.4169,
+          0.1706,
+          0.4615
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.2104,
+        "box": [
+          0.5409,
+          0.773,
+          0.589,
+          0.8297
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2098,
+        "box": [
+          0.1393,
+          0.4502,
+          0.1495,
+          0.4995
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2087,
+        "box": [
+          0.0797,
+          0.515,
+          0.0943,
+          0.5837
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2085,
+        "box": [
+          0.1241,
+          0.4938,
+          0.1481,
+          0.5353
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.208,
+        "box": [
+          0.6462,
+          0.5378,
+          0.6689,
+          0.565
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2079,
+        "box": [
+          0.1528,
+          0.5222,
+          0.1704,
+          0.6004
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2054,
+        "box": [
+          0.6516,
+          0.5579,
+          0.6691,
+          0.5938
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2043,
+        "box": [
+          0.1584,
+          0.4613,
+          0.1723,
+          0.5024
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2041,
+        "box": [
+          0.3592,
+          0.5586,
+          0.3744,
+          0.6037
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.2041,
+        "box": [
+          0.3258,
+          0.8234,
+          0.3538,
+          0.8669
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2039,
+        "box": [
+          0.0688,
+          0.4326,
+          0.0783,
+          0.4979
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2031,
+        "box": [
+          0.1228,
+          0.5389,
+          0.1773,
+          0.6011
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2026,
+        "box": [
+          0.1577,
+          0.529,
+          0.1726,
+          0.6005
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.2021,
+        "box": [
+          0.3357,
+          0.6209,
+          0.3664,
+          0.6822
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.2012,
+        "box": [
+          0.0542,
+          0.4471,
+          0.0649,
+          0.4997
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.1979,
+        "box": [
+          0.4613,
+          0.8162,
+          0.5222,
+          0.8641
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1962,
+        "box": [
+          0.3441,
+          0.438,
+          0.3547,
+          0.5088
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1957,
+        "box": [
+          0.3455,
+          0.4744,
+          0.3569,
+          0.5139
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1945,
+        "box": [
+          0.6493,
+          0.4646,
+          0.6596,
+          0.5188
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.1941,
+        "box": [
+          0.4613,
+          0.7648,
+          0.5078,
+          0.8352
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1904,
+        "box": [
+          0.0728,
+          0.416,
+          0.0876,
+          0.4998
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1887,
+        "box": [
+          0.438,
+          0.4471,
+          0.4464,
+          0.5157
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1881,
+        "box": [
+          0.0373,
+          0.4075,
+          0.0899,
+          0.4582
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.1847,
+        "box": [
+          0.2708,
+          0.6437,
+          0.3139,
+          0.6933
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.184,
+        "box": [
+          0.4326,
+          0.474,
+          0.4471,
+          0.5176
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1838,
+        "box": [
+          0.6596,
+          0.507,
+          0.6803,
+          0.5354
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1803,
+        "box": [
+          0.3704,
+          0.4373,
+          0.3838,
+          0.5121
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.179,
+        "box": [
+          0.3258,
+          0.8234,
+          0.3538,
+          0.8669
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1784,
+        "box": [
+          0.0758,
+          0.4511,
+          0.0883,
+          0.5008
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.176,
+        "box": [
+          0.3457,
+          0.5567,
+          0.3553,
+          0.604
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1759,
+        "box": [
+          0.4345,
+          0.4818,
+          0.4459,
+          0.5195
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1758,
+        "box": [
+          0.3779,
+          0.5239,
+          0.3874,
+          0.6006
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1749,
+        "box": [
+          0.3561,
+          0.5505,
+          0.3685,
+          0.6037
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1746,
+        "box": [
+          0.0411,
+          0.411,
+          0.0534,
+          0.4552
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1734,
+        "box": [
+          0.1465,
+          0.5278,
+          0.1573,
+          0.6013
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1725,
+        "box": [
+          0.3582,
+          0.4349,
+          0.3785,
+          0.4704
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1725,
+        "box": [
+          0.6466,
+          0.4675,
+          0.6549,
+          0.5179
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1721,
+        "box": [
+          0.0882,
+          0.5125,
+          0.1049,
+          0.5805
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1711,
+        "box": [
+          0.0457,
+          0.518,
+          0.0599,
+          0.5922
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1701,
+        "box": [
+          0.04,
+          0.4525,
+          0.0521,
+          0.5
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1699,
+        "box": [
+          0.3591,
+          0.5172,
+          0.3817,
+          0.5543
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1693,
+        "box": [
+          0.4343,
+          0.5565,
+          0.4476,
+          0.601
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1692,
+        "box": [
+          0.1273,
+          0.4331,
+          0.1366,
+          0.5003
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1683,
+        "box": [
+          0.6399,
+          0.5392,
+          0.6527,
+          0.5997
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1678,
+        "box": [
+          0.0467,
+          0.4719,
+          0.058,
+          0.503
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1677,
+        "box": [
+          0.0609,
+          0.413,
+          0.0705,
+          0.4577
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1658,
+        "box": [
+          0.4119,
+          0.5328,
+          0.4196,
+          0.5983
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.1648,
+        "box": [
+          0.3431,
+          0.5229,
+          0.3564,
+          0.5644
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 0
+  }
+}

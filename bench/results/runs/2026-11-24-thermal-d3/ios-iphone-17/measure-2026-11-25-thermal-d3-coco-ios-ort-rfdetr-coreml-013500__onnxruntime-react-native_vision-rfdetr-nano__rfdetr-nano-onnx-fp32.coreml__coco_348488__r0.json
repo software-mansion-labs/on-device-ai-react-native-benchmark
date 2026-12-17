@@ -1,0 +1,1180 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-25-thermal-d3-coco-ios-ort-rfdetr-coreml-013500__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.coreml__coco_348488__r0",
+  "planId": "measure-2026-11-25-thermal-d3-coco-ios-ort-rfdetr-coreml-013500",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "coreml",
+    "requested": "coreml",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.2); requested [{\"name\":\"coreml\",\"coreMlFlags\":16}, cpu]; registered EPs [cpu, xnnpack, coreml]; intraOpNumThreads 4; ORT profiler (probe run 164 ms): CoreMLExecutionProvider 11 kernels 99% time, CPUExecutionProvider 51 kernels 1% time; CPU ops: Reshapex12 Gatherx6 Mulx6 Transposex5 Cosx4 Sinx4 Tilex2 Divx2 Addx2 Subx2 Wherex1 TopKx1"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:348488",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "coreml",
+          "coreMlFlags": 16
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CoreMLExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CoreMLExecutionProvider": 11,
+          "CPUExecutionProvider": 51
+        },
+        "kernelUs": {
+          "CoreMLExecutionProvider": 162535,
+          "CPUExecutionProvider": 1059
+        },
+        "cpuOps": {
+          "Reshape": 12,
+          "Transpose": 5,
+          "Tile": 2,
+          "Where": 1,
+          "TopK": 1,
+          "GatherElements": 1,
+          "Concat": 1,
+          "Gather": 6,
+          "Cos": 4,
+          "Sin": 4,
+          "Unsqueeze": 1,
+          "Split": 1,
+          "Div": 2,
+          "Mul": 6,
+          "Add": 2,
+          "Sub": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "coreml",
+            "coreMlFlags": 16
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 640,
+      "inputH": 480,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 229,
+      "preprocessMs": 23,
+      "sessionRunMs": 44,
+      "postprocessMs": 17
+    }
+  },
+  "timing": {
+    "e2eMs": 84.07387495040894,
+    "clock": "performance.now",
+    "loadColdMs": 29153.55054104328,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-25T02:49:25.462Z",
+  "memory": {
+    "baselineMb": 24.469558715820312,
+    "loadedMb": 215.45459747314453,
+    "peakMb": 1414.361557006836,
+    "metric": "phys_footprint",
+    "peakSamples": 119,
+    "disposedMb": 470.03295135498047,
+    "disposeWaitMs": 750
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "horse",
+        "score": 0.5826,
+        "box": [
+          0.5283,
+          0.1791,
+          0.7455,
+          0.6201
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.4667,
+        "box": [
+          0.0471,
+          0.2006,
+          0.4578,
+          0.7569
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.4273,
+        "box": [
+          0.0677,
+          0.1501,
+          0.1745,
+          0.4991
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.4191,
+        "box": [
+          0.3793,
+          0.188,
+          0.6104,
+          0.735
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.4146,
+        "box": [
+          0.4106,
+          0.1878,
+          0.6041,
+          0.5
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.3976,
+        "box": [
+          0.6822,
+          0.1872,
+          0.8632,
+          0.6219
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.2854,
+        "box": [
+          0.0556,
+          0.2042,
+          0.4593,
+          0.6029
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.2605,
+        "box": [
+          0.4085,
+          0.1878,
+          0.6068,
+          0.6073
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2603,
+        "box": [
+          0.0533,
+          0.1491,
+          0.1757,
+          0.7258
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.222,
+        "box": [
+          0.6811,
+          0.1834,
+          0.905,
+          0.7854
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1782,
+        "box": [
+          0.0677,
+          0.1501,
+          0.1745,
+          0.4991
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1716,
+        "box": [
+          0.6813,
+          0.1831,
+          0.9114,
+          0.6618
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.168,
+        "box": [
+          0.5253,
+          0.179,
+          0.9058,
+          0.7845
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1673,
+        "box": [
+          0.3791,
+          0.1784,
+          0.8972,
+          0.7787
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1648,
+        "box": [
+          0.5096,
+          0.1808,
+          0.8737,
+          0.6506
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1603,
+        "box": [
+          0.2912,
+          0.2046,
+          0.4565,
+          0.4853
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.1505,
+        "box": [
+          0.0975,
+          0.6372,
+          0.8766,
+          0.9609
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1501,
+        "box": [
+          0.2697,
+          0.2062,
+          0.4567,
+          0.5989
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1465,
+        "box": [
+          0.2807,
+          0.1869,
+          0.6114,
+          0.7307
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.1438,
+        "box": [
+          0.0327,
+          0.0026,
+          0.9415,
+          0.9796
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1361,
+        "box": [
+          0.4901,
+          0.1795,
+          0.9073,
+          0.7862
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1353,
+        "box": [
+          0.1482,
+          0.2059,
+          0.4567,
+          0.6061
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1325,
+        "box": [
+          0.071,
+          0.203,
+          0.4578,
+          0.6003
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1289,
+        "box": [
+          0.1378,
+          0.2055,
+          0.4583,
+          0.7103
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1265,
+        "box": [
+          0.3777,
+          0.1778,
+          0.917,
+          0.7821
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1247,
+        "box": [
+          0.0533,
+          0.1491,
+          0.1757,
+          0.7258
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1178,
+        "box": [
+          0.3188,
+          0.2039,
+          0.4549,
+          0.3318
+        ]
+      },
+      {
+        "label": "bicycle",
+        "score": 0.1139,
+        "box": [
+          0.0327,
+          0.0026,
+          0.9415,
+          0.9796
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1107,
+        "box": [
+          0.0654,
+          0.2107,
+          0.1089,
+          0.3748
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1077,
+        "box": [
+          0.2663,
+          0.193,
+          0.6061,
+          0.7314
+        ]
+      },
+      {
+        "label": "cake",
+        "score": 0.1076,
+        "box": [
+          0.0327,
+          0.0026,
+          0.9415,
+          0.9796
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.1051,
+        "box": [
+          0.2381,
+          0.6275,
+          0.8812,
+          0.9588
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.1013,
+        "box": [
+          0.0393,
+          0.1879,
+          0.602,
+          0.7513
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0976,
+        "box": [
+          0.4103,
+          0.1831,
+          0.7453,
+          0.6717
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0956,
+        "box": [
+          0.0764,
+          0.1803,
+          0.7409,
+          0.7277
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0934,
+        "box": [
+          0.0622,
+          0.1488,
+          0.2858,
+          0.5134
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.091,
+        "box": [
+          0.3729,
+          0.1778,
+          0.8624,
+          0.7823
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0903,
+        "box": [
+          0.4028,
+          0.1798,
+          0.7471,
+          0.7377
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0901,
+        "box": [
+          0.3779,
+          0.1742,
+          0.9165,
+          0.7974
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0876,
+        "box": [
+          0.6616,
+          0.1834,
+          0.9062,
+          0.7909
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0855,
+        "box": [
+          0.7318,
+          0.1816,
+          0.861,
+          0.3949
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0851,
+        "box": [
+          0.0676,
+          0.2087,
+          0.114,
+          0.4992
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.085,
+        "box": [
+          0.2823,
+          0.1893,
+          0.6037,
+          0.4931
+        ]
+      },
+      {
+        "label": "fire hydrant",
+        "score": 0.0836,
+        "box": [
+          0.0327,
+          0.0026,
+          0.9415,
+          0.9796
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0834,
+        "box": [
+          0.0327,
+          0.0026,
+          0.9415,
+          0.9796
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0819,
+        "box": [
+          0.0635,
+          0.189,
+          0.6135,
+          0.9619
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0816,
+        "box": [
+          0.0493,
+          0.4711,
+          0.1053,
+          0.7162
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0808,
+        "box": [
+          0.0657,
+          0.2124,
+          0.1096,
+          0.5032
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0795,
+        "box": [
+          0.0534,
+          0.1533,
+          0.2629,
+          0.7329
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0787,
+        "box": [
+          0.0327,
+          0.0026,
+          0.9415,
+          0.9796
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.0786,
+        "box": [
+          0.0327,
+          0.0026,
+          0.9415,
+          0.9796
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0771,
+        "box": [
+          0.1097,
+          0.277,
+          0.2908,
+          0.5038
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.0763,
+        "box": [
+          0.3224,
+          0.6425,
+          0.8704,
+          0.9111
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0761,
+        "box": [
+          0.0671,
+          0.2174,
+          0.1638,
+          0.492
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.0744,
+        "box": [
+          0.0327,
+          0.0026,
+          0.9415,
+          0.9796
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0738,
+        "box": [
+          0.7965,
+          0.5005,
+          0.9128,
+          0.6143
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0735,
+        "box": [
+          0.7153,
+          0.1832,
+          0.8595,
+          0.4136
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0732,
+        "box": [
+          0.0451,
+          0.1758,
+          0.8115,
+          0.7576
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0729,
+        "box": [
+          0.0423,
+          0.1224,
+          0.4616,
+          0.7375
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.0724,
+        "box": [
+          0.2969,
+          0.6455,
+          0.8685,
+          0.9541
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0713,
+        "box": [
+          0.461,
+          0.1781,
+          0.8885,
+          0.6758
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0698,
+        "box": [
+          0.0654,
+          0.2107,
+          0.1089,
+          0.3748
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.0688,
+        "box": [
+          0.0657,
+          0.4964,
+          0.9252,
+          0.9666
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.068,
+        "box": [
+          0.0755,
+          0.348,
+          0.1531,
+          0.4968
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0673,
+        "box": [
+          0.2143,
+          0.1783,
+          0.9043,
+          0.9577
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0672,
+        "box": [
+          0.0655,
+          0.195,
+          0.1743,
+          0.498
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.0667,
+        "box": [
+          0.0327,
+          0.0026,
+          0.9415,
+          0.9796
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0664,
+        "box": [
+          0.0676,
+          0.2087,
+          0.114,
+          0.4992
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0659,
+        "box": [
+          0.0471,
+          0.2006,
+          0.4578,
+          0.7569
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0652,
+        "box": [
+          0.634,
+          0.1791,
+          0.7448,
+          0.3837
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0635,
+        "box": [
+          0.682,
+          0.2572,
+          0.9185,
+          0.7803
+        ]
+      },
+      {
+        "label": "dog",
+        "score": 0.0634,
+        "box": [
+          0.0677,
+          0.1501,
+          0.1745,
+          0.4991
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0623,
+        "box": [
+          0.0534,
+          0.1533,
+          0.2629,
+          0.7329
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.0622,
+        "box": [
+          0.0327,
+          0.0026,
+          0.9415,
+          0.9796
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.062,
+        "box": [
+          0.5404,
+          0.1827,
+          0.8647,
+          0.6215
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0619,
+        "box": [
+          0.1201,
+          0.2908,
+          0.2142,
+          0.4982
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0616,
+        "box": [
+          0.1189,
+          0.1523,
+          0.296,
+          0.5068
+        ]
+      },
+      {
+        "label": "baseball glove",
+        "score": 0.0614,
+        "box": [
+          0.061,
+          0.4913,
+          0.918,
+          0.9632
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0611,
+        "box": [
+          0.7783,
+          0.4967,
+          0.9132,
+          0.7719
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0605,
+        "box": [
+          0.0467,
+          0.4627,
+          0.1763,
+          0.7354
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0593,
+        "box": [
+          0.1318,
+          0.1884,
+          0.6075,
+          0.6081
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0592,
+        "box": [
+          0.0854,
+          0.1866,
+          0.6055,
+          0.9572
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0592,
+        "box": [
+          0.0394,
+          0.1893,
+          0.4553,
+          0.9631
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0587,
+        "box": [
+          0.0467,
+          0.4627,
+          0.1763,
+          0.7354
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0582,
+        "box": [
+          0.7844,
+          0.1825,
+          0.92,
+          0.6077
+        ]
+      },
+      {
+        "label": "motorcycle",
+        "score": 0.058,
+        "box": [
+          0.0327,
+          0.0026,
+          0.9415,
+          0.9796
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0577,
+        "box": [
+          0.0327,
+          0.0026,
+          0.9415,
+          0.9796
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0569,
+        "box": [
+          0.0622,
+          0.1488,
+          0.2858,
+          0.5134
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0559,
+        "box": [
+          0.4106,
+          0.1878,
+          0.6041,
+          0.5
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0558,
+        "box": [
+          0.1136,
+          0.2166,
+          0.2186,
+          0.4979
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0555,
+        "box": [
+          0.0538,
+          0.5118,
+          0.0978,
+          0.7154
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0549,
+        "box": [
+          0.0327,
+          0.0026,
+          0.9415,
+          0.9796
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0545,
+        "box": [
+          0.0344,
+          0.203,
+          0.4549,
+          0.9613
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0542,
+        "box": [
+          0.0327,
+          0.0026,
+          0.9415,
+          0.9796
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.054,
+        "box": [
+          0.1156,
+          0.35,
+          0.3066,
+          0.5067
+        ]
+      },
+      {
+        "label": "handbag",
+        "score": 0.054,
+        "box": [
+          0.0467,
+          0.4627,
+          0.1763,
+          0.7354
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0527,
+        "box": [
+          0.0576,
+          0.1985,
+          0.5983,
+          0.8109
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0516,
+        "box": [
+          0.5323,
+          0.1792,
+          0.7438,
+          0.6021
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0515,
+        "box": [
+          0.1213,
+          0.1763,
+          0.8762,
+          0.6507
+        ]
+      },
+      {
+        "label": "horse",
+        "score": 0.0513,
+        "box": [
+          0.0628,
+          0.2055,
+          0.1636,
+          0.4973
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 13
+  }
+}

@@ -1,0 +1,594 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-20-d3-vision-android-ort-yolo-xnnpack-112739__onnxruntime-react-native_vision-yolo__yolo26n-640-onnx-fp32.xnnpack__coco_514914__r0",
+  "planId": "measure-2026-11-20-d3-vision-android-ort-yolo-xnnpack-112739",
+  "adapterId": "onnxruntime-react-native/vision-yolo",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "yolo26n-640-onnx-fp32",
+    "name": "YOLO26n (640)",
+    "file": "yolo26n.onnx",
+    "sha256": "2e947b787d9e787b93a16772a5f55b1d4d8c4d86f53146149c5d6a642442d6f7",
+    "bytes": 9941957,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "yolo26n.onnx",
+        "sha256": "2e947b787d9e787b93a16772a5f55b1d4d8c4d86f53146149c5d6a642442d6f7",
+        "bytes": 9941957
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "xnnpack",
+    "requested": "xnnpack",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"xnnpack\"}, cpu]; registered EPs [cpu, xnnpack, nnapi]; intraOpNumThreads 4; ORT profiler (probe run 152 ms): CPUExecutionProvider 197 kernels 19% time, XnnpackExecutionProvider 107 kernels 81% time; CPU ops: QuickGelux87 Concatx24 Addx21 Transposex15 Splitx13 Reshapex12 FusedMatMulx4 Unsqueezex3 Resizex2 TopKx2 Tilex2 GatherElementsx2"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:514914",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        640,
+        640
+      ],
+      "resizeMode": "letterbox",
+      "padValue": 114,
+      "normalisation": "/255",
+      "mean": null,
+      "std": null,
+      "tensor": "float32 1x3x640x640 NCHW RGB",
+      "head": "YOLO26 end2end output0 [1,300,6] = x1,y1,x2,y2,score,class (letterbox px)",
+      "labels": "COCO80",
+      "postprocess": "@bench/vision-pre-post decodeYoloEnd2End (JS)",
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "xnnpack"
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider",
+        "XnnpackExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 197,
+          "XnnpackExecutionProvider": 107
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 28228,
+          "XnnpackExecutionProvider": 119308
+        },
+        "cpuOps": {
+          "Transpose": 15,
+          "QuickGelu": 87,
+          "Split": 13,
+          "Add": 21,
+          "Concat": 24,
+          "Reshape": 12,
+          "FusedMatMul": 4,
+          "Resize": 2,
+          "Sigmoid": 1,
+          "Sub": 1,
+          "Mul": 1,
+          "ReduceMax": 1,
+          "TopK": 2,
+          "Unsqueeze": 3,
+          "Tile": 2,
+          "GatherElements": 2,
+          "Flatten": 2,
+          "Div": 1,
+          "Gather": 1,
+          "Mod": 1,
+          "Cast": 1
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "xnnpack"
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4
+      },
+      "inputW": 640,
+      "inputH": 366,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 277,
+      "preprocessMs": 65,
+      "sessionRunMs": 162,
+      "postprocessMs": 1
+    }
+  },
+  "timing": {
+    "e2eMs": 228.32124999165535,
+    "clock": "performance.now",
+    "loadColdMs": 103.33963498473167,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-20T11:34:32.550Z",
+  "memory": {
+    "baselineMb": 106.732421875,
+    "loadedMb": 156.7119140625,
+    "peakMb": 813.2568359375,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 954.7568359375,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "toilet",
+        "score": 0.8152,
+        "box": [
+          0.8798,
+          0.457,
+          0.9664,
+          0.6078
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.7721,
+        "box": [
+          0.3131,
+          0.4115,
+          0.5082,
+          0.5833
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0774,
+        "box": [
+          0,
+          0.7058,
+          0.5402,
+          0.9941
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0504,
+        "box": [
+          0.2624,
+          0.4065,
+          0.5092,
+          0.5978
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0246,
+        "box": [
+          0.2631,
+          0.4784,
+          0.4005,
+          0.6084
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.023,
+        "box": [
+          0.3708,
+          0.3699,
+          0.3868,
+          0.4407
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0167,
+        "box": [
+          0.3472,
+          0.4163,
+          0.4994,
+          0.5024
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0159,
+        "box": [
+          0.3125,
+          0.4622,
+          0.3959,
+          0.5425
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0053,
+        "box": [
+          0.2726,
+          0.4099,
+          0.2974,
+          0.4799
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0044,
+        "box": [
+          0.3147,
+          0.4136,
+          0.5013,
+          0.5241
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0042,
+        "box": [
+          0.2597,
+          0.4076,
+          0.514,
+          0.7918
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.004,
+        "box": [
+          0.3387,
+          0.435,
+          0.4405,
+          0.488
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0036,
+        "box": [
+          0.3767,
+          0.373,
+          0.397,
+          0.4399
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0034,
+        "box": [
+          0.3463,
+          0.4125,
+          0.4783,
+          0.4873
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0032,
+        "box": [
+          0.35,
+          0.4139,
+          0.4916,
+          0.489
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "score": 0.0031,
+        "box": [
+          0.3708,
+          0.3699,
+          0.3868,
+          0.4407
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0029,
+        "box": [
+          0.0184,
+          0.9181,
+          0.0867,
+          0.993
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0029,
+        "box": [
+          0.3701,
+          0.3686,
+          0.3816,
+          0.4424
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0027,
+        "box": [
+          0.3366,
+          0.4511,
+          0.4243,
+          0.4829
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0027,
+        "box": [
+          0.2627,
+          0.4118,
+          0.5105,
+          0.5962
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0025,
+        "box": [
+          0.3103,
+          0.4892,
+          0.3937,
+          0.5478
+        ]
+      },
+      {
+        "label": "hair drier",
+        "score": 0.0024,
+        "box": [
+          0.8031,
+          0.3692,
+          0.8388,
+          0.4206
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.002,
+        "box": [
+          0.0001,
+          0.9032,
+          0.048,
+          0.9996
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0018,
+        "box": [
+          0.3131,
+          0.4115,
+          0.5082,
+          0.5833
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0018,
+        "box": [
+          0.0184,
+          0.9181,
+          0.0867,
+          0.993
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0017,
+        "box": [
+          0.3205,
+          0.4517,
+          0.4091,
+          0.4877
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0017,
+        "box": [
+          0.3721,
+          0.3685,
+          0.3869,
+          0.4213
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "score": 0.0016,
+        "box": [
+          0.3701,
+          0.3686,
+          0.3816,
+          0.4424
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0016,
+        "box": [
+          0.3826,
+          0.3341,
+          0.3971,
+          0.367
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0016,
+        "box": [
+          0,
+          0.9186,
+          0.0461,
+          1
+        ]
+      },
+      {
+        "label": "toilet",
+        "score": 0.0016,
+        "box": [
+          0.8658,
+          0.4517,
+          0.9685,
+          0.6768
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0015,
+        "box": [
+          0.3826,
+          0.3341,
+          0.3971,
+          0.367
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0014,
+        "box": [
+          0.3687,
+          0.4179,
+          0.494,
+          0.4732
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0013,
+        "box": [
+          0.372,
+          0.3707,
+          0.3943,
+          0.4436
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0013,
+        "box": [
+          0.3178,
+          0.4328,
+          0.4364,
+          0.4796
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "score": 0.0012,
+        "box": [
+          0.3721,
+          0.3685,
+          0.3869,
+          0.4213
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "score": 0.0011,
+        "box": [
+          0.3708,
+          0.3648,
+          0.3813,
+          0.4346
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0011,
+        "box": [
+          0,
+          0.9051,
+          0.0419,
+          1
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.0011,
+        "box": [
+          0.3165,
+          0.4675,
+          0.4145,
+          0.5119
+        ]
+      },
+      {
+        "label": "toilet",
+        "score": 0.0011,
+        "box": [
+          0.8749,
+          0.4546,
+          0.9678,
+          0.6648
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.001,
+        "box": [
+          0.3402,
+          0.4743,
+          0.4501,
+          0.4991
+        ]
+      },
+      {
+        "label": "sink",
+        "score": 0.001,
+        "box": [
+          0.3118,
+          0.4461,
+          0.417,
+          0.483
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.001,
+        "box": [
+          0.3802,
+          0.3469,
+          0.4005,
+          0.4227
+        ]
+      }
+    ],
+    "count": 43,
+    "persons": 0
+  }
+}

@@ -1,0 +1,1173 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.qnn__coco_430056__r0",
+  "planId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "qnn",
+    "requested": "qnn",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"qnn\",\"backendType\":\"htp\",\"enableFp16Precision\":true}, cpu]; registered EPs [cpu, xnnpack, qnn]; intraOpNumThreads 4; ORT profiler (probe run 82 ms): QNNExecutionProvider 3 kernels 93% time, CPUExecutionProvider 18 kernels 7% time; CPU ops: Mulx6 Reshapex2 Divx2 Addx2 Subx2 Gatherx2 Unsqueezex1 Splitx1"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:430056",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "qnn",
+          "backendType": "htp",
+          "enableFp16Precision": true
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "QNNExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "QNNExecutionProvider": 3,
+          "CPUExecutionProvider": 18
+        },
+        "kernelUs": {
+          "QNNExecutionProvider": 73817,
+          "CPUExecutionProvider": 5651
+        },
+        "cpuOps": {
+          "Unsqueeze": 1,
+          "Split": 1,
+          "Reshape": 2,
+          "Div": 2,
+          "Mul": 6,
+          "Add": 2,
+          "Sub": 2,
+          "Gather": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "qnn",
+            "backendType": "htp",
+            "enableFp16Precision": true
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 500,
+      "inputH": 375,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 215,
+      "preprocessMs": 33,
+      "sessionRunMs": 75,
+      "postprocessMs": 41
+    }
+  },
+  "timing": {
+    "e2eMs": 148.54614600166678,
+    "clock": "performance.now",
+    "loadColdMs": 5996.1023419983685,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-24T14:29:07.148Z",
+  "memory": {
+    "baselineMb": 107.0908203125,
+    "loadedMb": 578.984375,
+    "peakMb": 1135.8740234375,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1055.2373046875,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "sandwich",
+        "score": 0.8927,
+        "box": [
+          0.0895,
+          0.3232,
+          0.4755,
+          0.7314
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.7353,
+        "box": [
+          0.3954,
+          0.2588,
+          0.796,
+          0.7451
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.5534,
+        "box": [
+          0.1699,
+          0.0004,
+          0.9482,
+          0.174
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.5096,
+        "box": [
+          0.491,
+          0.3031,
+          0.9993,
+          0.4332
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.4548,
+        "box": [
+          0.1985,
+          0.3037,
+          1,
+          0.4365
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.2539,
+        "box": [
+          0.2046,
+          0.3094,
+          1,
+          0.4348
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.2356,
+        "box": [
+          0.475,
+          0.3226,
+          0.7985,
+          0.6046
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.2134,
+        "box": [
+          0.389,
+          0.2554,
+          0.7965,
+          0.605
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.2021,
+        "box": [
+          0.4762,
+          0.3235,
+          0.8002,
+          0.6013
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.1883,
+        "box": [
+          0.4534,
+          0.4999,
+          0.7097,
+          0.7423
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.169,
+        "box": [
+          0.405,
+          0.2574,
+          0.7991,
+          0.6039
+        ]
+      },
+      {
+        "label": "remote",
+        "score": 0.1674,
+        "box": [
+          0.04,
+          0.2434,
+          0.1464,
+          0.2918
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.1638,
+        "box": [
+          0.3856,
+          0.2549,
+          0.7999,
+          0.603
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.1182,
+        "box": [
+          0.2371,
+          0.2869,
+          0.9983,
+          0.4362
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.1174,
+        "box": [
+          0.0942,
+          0.2716,
+          0.7959,
+          0.746
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1148,
+        "box": [
+          0.0024,
+          0.0022,
+          0.9985,
+          0.9924
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.1061,
+        "box": [
+          0.4681,
+          0.322,
+          0.8024,
+          0.6462
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0991,
+        "box": [
+          0.0037,
+          0.2278,
+          1,
+          0.9919
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0977,
+        "box": [
+          0.3866,
+          0.2549,
+          0.7706,
+          0.7451
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0972,
+        "box": [
+          0.0015,
+          0.4504,
+          1,
+          0.99
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.0922,
+        "box": [
+          0.04,
+          0.2434,
+          0.1464,
+          0.2918
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0914,
+        "box": [
+          0.0044,
+          0.2283,
+          1,
+          0.9875
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0899,
+        "box": [
+          0.0905,
+          0.3229,
+          0.4769,
+          0.7328
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0888,
+        "box": [
+          0.6942,
+          0.4651,
+          0.8,
+          0.6033
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0845,
+        "box": [
+          0.1592,
+          0.5548,
+          0.2197,
+          0.6073
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.0825,
+        "box": [
+          0.1382,
+          0.3011,
+          1,
+          0.4406
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0824,
+        "box": [
+          0.4547,
+          0.3274,
+          0.8002,
+          0.739
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.0821,
+        "box": [
+          0.1721,
+          0.2643,
+          1,
+          0.642
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.0818,
+        "box": [
+          0.208,
+          0.3041,
+          1,
+          0.4361
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0811,
+        "box": [
+          0.4662,
+          0.4979,
+          0.7095,
+          0.6789
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0806,
+        "box": [
+          0.0117,
+          0.4614,
+          0.9971,
+          0.9858
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0799,
+        "box": [
+          0.002,
+          0.2793,
+          1,
+          0.9854
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0795,
+        "box": [
+          0.1926,
+          0.2841,
+          0.8035,
+          0.6046
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0764,
+        "box": [
+          0.0874,
+          0.3123,
+          0.8013,
+          0.7512
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0721,
+        "box": [
+          0,
+          0.4463,
+          1,
+          0.9854
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0716,
+        "box": [
+          0.1729,
+          0.0001,
+          0.9463,
+          0.1742
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0708,
+        "box": [
+          0.653,
+          0.6383,
+          0.7377,
+          0.7269
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "score": 0.0703,
+        "box": [
+          0.0024,
+          0.0022,
+          0.9985,
+          0.9924
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0679,
+        "box": [
+          0.453,
+          0.3237,
+          0.7755,
+          0.6978
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0678,
+        "box": [
+          0.4526,
+          0.4962,
+          0.7183,
+          0.746
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0672,
+        "box": [
+          0.1528,
+          0.0016,
+          0.9507,
+          0.3239
+        ]
+      },
+      {
+        "label": "laptop",
+        "score": 0.0668,
+        "box": [
+          0.1699,
+          0.0004,
+          0.9482,
+          0.174
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0645,
+        "box": [
+          0.0907,
+          0.5134,
+          0.4586,
+          0.7268
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0637,
+        "box": [
+          0.4724,
+          0.5771,
+          0.6135,
+          0.6768
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0631,
+        "box": [
+          0.1687,
+          0.0013,
+          0.9504,
+          0.328
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0606,
+        "box": [
+          0.1663,
+          0.0048,
+          0.9529,
+          0.3702
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.059,
+        "box": [
+          0.1682,
+          0.0026,
+          0.9509,
+          0.3207
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.0582,
+        "box": [
+          0.1997,
+          0.3024,
+          1,
+          0.3724
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0581,
+        "box": [
+          0.04,
+          0.2434,
+          0.1464,
+          0.2918
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.0563,
+        "box": [
+          0.4637,
+          0.2447,
+          0.6896,
+          0.3114
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0562,
+        "box": [
+          0.1687,
+          0.0017,
+          0.9485,
+          0.2832
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.0542,
+        "box": [
+          0.1377,
+          0.3046,
+          1,
+          0.444
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.054,
+        "box": [
+          0.3954,
+          0.2588,
+          0.796,
+          0.7451
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0539,
+        "box": [
+          0.4724,
+          0.5771,
+          0.6135,
+          0.6768
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.053,
+        "box": [
+          0.4804,
+          0.5803,
+          0.5987,
+          0.6726
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0523,
+        "box": [
+          0.0042,
+          0.4854,
+          0.8142,
+          0.9873
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0522,
+        "box": [
+          0.1729,
+          0.0007,
+          0.9443,
+          0.1745
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0513,
+        "box": [
+          0.3859,
+          0.2563,
+          0.5159,
+          0.4146
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0503,
+        "box": [
+          0.5055,
+          0.0021,
+          0.9476,
+          0.17
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0501,
+        "box": [
+          0.3899,
+          0.2566,
+          0.6951,
+          0.741
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.05,
+        "box": [
+          0.1985,
+          0.3037,
+          1,
+          0.4365
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0499,
+        "box": [
+          0.4804,
+          0.5803,
+          0.5987,
+          0.6726
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.0497,
+        "box": [
+          0.6946,
+          0.3091,
+          0.9988,
+          0.4297
+        ]
+      },
+      {
+        "label": "oven",
+        "score": 0.0494,
+        "box": [
+          0.0024,
+          0.0022,
+          0.9985,
+          0.9924
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0493,
+        "box": [
+          0.3853,
+          0.2589,
+          0.7339,
+          0.6425
+        ]
+      },
+      {
+        "label": "clock",
+        "score": 0.049,
+        "box": [
+          0.04,
+          0.2434,
+          0.1464,
+          0.2918
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.049,
+        "box": [
+          0.0029,
+          0.0713,
+          1,
+          0.9912
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0486,
+        "box": [
+          0.4804,
+          0.5803,
+          0.5987,
+          0.6726
+        ]
+      },
+      {
+        "label": "keyboard",
+        "score": 0.0477,
+        "box": [
+          0.1904,
+          0.2873,
+          1,
+          0.4432
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0475,
+        "box": [
+          0.653,
+          0.6383,
+          0.7377,
+          0.7269
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.047,
+        "box": [
+          0.0888,
+          0.5638,
+          0.1527,
+          0.652
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0466,
+        "box": [
+          0.0024,
+          0.0022,
+          0.9985,
+          0.9924
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.046,
+        "box": [
+          0.2371,
+          0.2869,
+          0.9983,
+          0.4362
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0459,
+        "box": [
+          0.488,
+          0.3226,
+          0.7347,
+          0.5075
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0454,
+        "box": [
+          0.7023,
+          0.0063,
+          1,
+          0.2666
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.045,
+        "box": [
+          0.4487,
+          0.4681,
+          0.7925,
+          0.7438
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0446,
+        "box": [
+          0.4724,
+          0.5771,
+          0.6135,
+          0.6768
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0442,
+        "box": [
+          0.0034,
+          0.4578,
+          0.8096,
+          0.9827
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.043,
+        "box": [
+          0.0012,
+          0.322,
+          0.9998,
+          0.9924
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0426,
+        "box": [
+          0.6499,
+          0.4568,
+          0.9985,
+          0.9944
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0424,
+        "box": [
+          0.4477,
+          0.6285,
+          0.6627,
+          0.7455
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0422,
+        "box": [
+          0.1653,
+          0,
+          0.9382,
+          0.1732
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0421,
+        "box": [
+          0.6467,
+          0.0018,
+          0.9451,
+          0.1697
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0419,
+        "box": [
+          0.405,
+          0.2574,
+          0.7991,
+          0.6039
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0415,
+        "box": [
+          0.5917,
+          0,
+          0.9572,
+          0.1768
+        ]
+      },
+      {
+        "label": "laptop",
+        "score": 0.0415,
+        "box": [
+          0.1736,
+          0.0021,
+          0.9993,
+          0.4391
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0413,
+        "box": [
+          0.1536,
+          0,
+          0.9666,
+          0.7263
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0411,
+        "box": [
+          0.2188,
+          0,
+          0.9434,
+          0.1799
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0405,
+        "box": [
+          0.2046,
+          0.3094,
+          1,
+          0.4348
+        ]
+      },
+      {
+        "label": "mouse",
+        "score": 0.0401,
+        "box": [
+          0.4797,
+          0.2469,
+          0.6101,
+          0.2863
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0399,
+        "box": [
+          0.0024,
+          0.0022,
+          0.9985,
+          0.9924
+        ]
+      },
+      {
+        "label": "laptop",
+        "score": 0.0398,
+        "box": [
+          0.0024,
+          0.0022,
+          0.9985,
+          0.9924
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0392,
+        "box": [
+          0.6095,
+          0.4222,
+          0.8007,
+          0.6091
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0382,
+        "box": [
+          0.491,
+          0.3031,
+          0.9993,
+          0.4332
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0382,
+        "box": [
+          0.1748,
+          0.0012,
+          0.6851,
+          0.1716
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.038,
+        "box": [
+          0.3954,
+          0.2588,
+          0.796,
+          0.7451
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.038,
+        "box": [
+          0.4666,
+          0.1685,
+          0.6536,
+          0.2438
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0373,
+        "box": [
+          0.4575,
+          0.5032,
+          0.7075,
+          0.6404
+        ]
+      },
+      {
+        "label": "sandwich",
+        "score": 0.0373,
+        "box": [
+          0.4808,
+          0.3271,
+          0.734,
+          0.5132
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0366,
+        "box": [
+          0.4662,
+          0.4979,
+          0.7095,
+          0.6789
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 1
+  }
+}

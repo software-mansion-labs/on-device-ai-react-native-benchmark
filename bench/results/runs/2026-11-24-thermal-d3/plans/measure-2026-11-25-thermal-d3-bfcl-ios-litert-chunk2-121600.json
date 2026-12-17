@@ -1,0 +1,584 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-11-25-thermal-d3-bfcl-ios-litert-chunk2-121600",
+ "mode": "measure",
+ "description": "Thermal rerun (session 40, cool phone, shuffled order) of measure-2026-11-17-d3-bfcl-ios-litert-chunk2-103017 | D3 task level 3.2 (bfcl), ios litert, session 30, chunk 2/7 of 15 items (one app start per chunk: the app dies at the 18th engine reload) | selection: explicit ids (15) | 15 inputs x 1 steps",
+ "createdAt": "2026-11-17T09:30:17Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-litert-lm/tools",
+   "modelId": "qwen3-1.7b-litertlm-wi4b32-rt018",
+   "backend": "gpu",
+   "inputs": [
+    {
+     "id": "bfcl:simple_116",
+     "dataset": "bfcl",
+     "text": "What's the probability of drawing a king from a well shuffled standard deck of 52 cards?",
+     "payload": {
+      "tools": [
+       {
+        "name": "probabilities.calculate_single",
+        "description": "Calculate the probability of an event.",
+        "parameters": {
+         "properties": {
+          "event_outcomes": {
+           "description": "The number of outcomes where the event occurs.",
+           "type": "integer"
+          },
+          "round": {
+           "description": "Round the answer to a specified number of decimal places. Defaults to 2.",
+           "type": "integer"
+          },
+          "total_outcomes": {
+           "description": "The total number of outcomes.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "total_outcomes",
+          "event_outcomes"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_123",
+     "dataset": "bfcl",
+     "text": "Perform a two-sample t-test to determine if there is a significant difference between the mean of group1 (e.g., 12.4, 15.6, 11.2, 18.9) and group2 (e.g., 10.5, 9.8, 15.2, 13.8) at the significance level 0.05.",
+     "payload": {
+      "tools": [
+       {
+        "name": "hypothesis_testing.two_sample_t_test",
+        "description": "Perform a two-sample t-test to determine if there is a significant difference between the means of two independent samples.",
+        "parameters": {
+         "properties": {
+          "alpha": {
+           "description": "Significance level for the t-test. Default is 0.05.",
+           "type": "number"
+          },
+          "group1": {
+           "description": "Sample observations from group 1.",
+           "items": {
+            "type": "number"
+           },
+           "type": "array"
+          },
+          "group2": {
+           "description": "Sample observations from group 2.",
+           "items": {
+            "type": "number"
+           },
+           "type": "array"
+          }
+         },
+         "required": [
+          "group1",
+          "group2"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_134",
+     "dataset": "bfcl",
+     "text": "Predict the total expected profit of stocks XYZ in 5 years given I have invested $5000 and annual return rate is 7%.",
+     "payload": {
+      "tools": [
+       {
+        "name": "investment.predictProfit",
+        "description": "Predict the profit for given investment after specified number of years.",
+        "parameters": {
+         "properties": {
+          "annual_return": {
+           "description": "The annual return rate of the investment.",
+           "type": "number"
+          },
+          "investment_amount": {
+           "description": "The amount invested in dollars.",
+           "type": "integer"
+          },
+          "years": {
+           "description": "The time period in years for which the investment is made.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "investment_amount",
+          "annual_return",
+          "years"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_136",
+     "dataset": "bfcl",
+     "text": "Find the compound interest for an investment of $10000 with an annual interest rate of 5% compounded monthly for 5 years.",
+     "payload": {
+      "tools": [
+       {
+        "name": "compound_interest",
+        "description": "Calculate compound interest for a certain time period.",
+        "parameters": {
+         "properties": {
+          "annual_rate": {
+           "description": "The interest rate for a year as a percentage.",
+           "type": "number"
+          },
+          "compounding_freq": {
+           "description": "The number of times that interest is compounded per unit period.",
+           "enum": [
+            "monthly",
+            "quarterly",
+            "annually"
+           ],
+           "type": "string"
+          },
+          "principal": {
+           "description": "The initial amount of money that was invested or loaned out.",
+           "type": "integer"
+          },
+          "time_in_years": {
+           "description": "The time the money is invested for in years.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "principal",
+          "annual_rate",
+          "compounding_freq",
+          "time_in_years"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_139",
+     "dataset": "bfcl",
+     "text": "What is the estimated return on a mutual fund, given that it has a yearly yield of 5%, an investment amount of $2000 and a time period of 3 years?",
+     "payload": {
+      "tools": [
+       {
+        "name": "estimate_mutual_fund_return",
+        "description": "Calculate the estimated return on a mutual fund given the yearly yield, the investment amount and the time period.",
+        "parameters": {
+         "properties": {
+          "investment_amount": {
+           "description": "The initial investment amount in the mutual fund.",
+           "type": "integer"
+          },
+          "yearly_yield": {
+           "description": "The yearly yield of the mutual fund as a percentage.",
+           "type": "number"
+          },
+          "years": {
+           "description": "The time period for which the investment is made in years.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "yearly_yield",
+          "investment_amount",
+          "years"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_162",
+     "dataset": "bfcl",
+     "text": "Generate a customized law contract between John and Alice for rental agreement in California.",
+     "payload": {
+      "tools": [
+       {
+        "name": "generate_law_contract",
+        "description": "Generates a customized law contract given involved parties, contract type and location.",
+        "parameters": {
+         "properties": {
+          "contract_type": {
+           "description": "Type of the contract.",
+           "type": "string"
+          },
+          "location": {
+           "description": "Location where the contract will be in effect.",
+           "type": "string"
+          },
+          "parties": {
+           "description": "Parties involved in the contract.",
+           "items": {
+            "type": "string"
+           },
+           "type": "array"
+          }
+         },
+         "required": [
+          "parties",
+          "contract_type",
+          "location"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_177",
+     "dataset": "bfcl",
+     "text": "Find all Patent lawsuit cases of Facebook in 2018.",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_lawsuit_cases",
+        "description": "Retrieve all lawsuit cases related to a specific company during a particular year.",
+        "parameters": {
+         "properties": {
+          "company_name": {
+           "description": "The name of the company.",
+           "type": "string"
+          },
+          "status": {
+           "description": "The status of the lawsuit cases to retrieve. If not specified, defaults to 'all'.",
+           "enum": [
+            "open",
+            "closed",
+            "all"
+           ],
+           "type": "string"
+          },
+          "year": {
+           "description": "The specific year to search for lawsuit cases.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "company_name",
+          "year"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_180",
+     "dataset": "bfcl",
+     "text": "Find the lawsuits filed against the company Google in California in the year 2020.",
+     "payload": {
+      "tools": [
+       {
+        "name": "lawsuits_search",
+        "description": "Search for lawsuits against a specific company within a specific time and location.",
+        "parameters": {
+         "properties": {
+          "case_type": {
+           "description": "The type of the case. Options include: 'civil', 'criminal', 'small_claims', etc. Default is 'all'.",
+           "type": "string"
+          },
+          "company_name": {
+           "description": "The name of the company.",
+           "type": "string"
+          },
+          "location": {
+           "description": "The location where the lawsuit was filed.",
+           "type": "string"
+          },
+          "year": {
+           "description": "The year when the lawsuit was filed.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "company_name",
+          "location",
+          "year"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_195",
+     "dataset": "bfcl",
+     "text": "Calculate the carbon footprint of my lifestyle, assuming I drive 20 miles a day, consume 3 meat meals a week, and produce 500 lbs of trash in a year.",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_carbon_footprint",
+        "description": "Calculate the estimated carbon footprint of a lifestyle based on factors such as daily driving distance, weekly meat consumption, and yearly trash production.",
+        "parameters": {
+         "properties": {
+          "annual_trash_weight": {
+           "description": "The yearly weight of trash production in pounds.",
+           "type": "integer"
+          },
+          "daily_miles": {
+           "description": "The daily driving distance in miles.",
+           "type": "integer"
+          },
+          "flights_per_year": {
+           "description": "The number of flights taken per year. Default is 0.",
+           "type": "integer"
+          },
+          "meat_meals_per_week": {
+           "description": "The number of meat-based meals consumed per week.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "daily_miles",
+          "meat_meals_per_week",
+          "annual_trash_weight"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_200",
+     "dataset": "bfcl",
+     "text": "How much CO2 is produced annually by a gas-fueled car that travels 12,000 miles per year, with fuel efficiency of 25 MPG ?",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_emissions",
+        "description": "Calculates the annual carbon dioxide emissions produced by a vehicle based on the distance traveled, the fuel type and the fuel efficiency of the vehicle.",
+        "parameters": {
+         "properties": {
+          "distance": {
+           "description": "The distance travelled in miles.",
+           "type": "integer"
+          },
+          "efficiency_reduction": {
+           "description": "The percentage decrease in fuel efficiency per year (optional). Default is 0",
+           "type": "integer"
+          },
+          "fuel_efficiency": {
+           "description": "The vehicle's fuel efficiency in miles per gallon.",
+           "type": "number"
+          },
+          "fuel_type": {
+           "description": "Type of fuel used by the vehicle.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "distance",
+          "fuel_type",
+          "fuel_efficiency"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_215",
+     "dataset": "bfcl",
+     "text": "Give me a brief on movie 'Interstellar'",
+     "payload": {
+      "tools": [
+       {
+        "name": "movie_details.brief",
+        "description": "This function retrieves a brief about a specified movie.",
+        "parameters": {
+         "properties": {
+          "extra_info": {
+           "default": "false",
+           "description": "Option to get additional information like Director, Cast, Awards etc.",
+           "type": "boolean"
+          },
+          "title": {
+           "description": "Title of the movie",
+           "type": "string"
+          }
+         },
+         "required": [
+          "title"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_227",
+     "dataset": "bfcl",
+     "text": "Get me strength and weakness traits for ENFJ personality type.",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_personality_traits",
+        "description": "Retrieve the personality traits for a specific personality type, including their strengths and weaknesses.",
+        "parameters": {
+         "properties": {
+          "traits": {
+           "description": "List of traits to be retrieved, default is ['strengths'].",
+           "items": {
+            "enum": [
+             "strengths",
+             "weaknesses"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "type": {
+           "description": "The personality type.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "type"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_228",
+     "dataset": "bfcl",
+     "text": "Find three personality traits of people who like jogging.",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_personality_traits",
+        "description": "Retrieve the common personality traits of people based on their hobbies or activities.",
+        "parameters": {
+         "properties": {
+          "hobby": {
+           "description": "The hobby or activity of interest.",
+           "type": "string"
+          },
+          "trait_count": {
+           "description": "The number of top traits to return, default is 5",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "hobby"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_229",
+     "dataset": "bfcl",
+     "text": "What's my Big Five Personality trait scores given that I am efficient, organized, easy going and compassionate?",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_bigfive_scores",
+        "description": "Retrieve Big Five Personality trait scores based on individual's behavioural characteristics.",
+        "parameters": {
+         "properties": {
+          "characteristics": {
+           "description": "List of user's behavioural characteristics.",
+           "items": {
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "scale": {
+           "description": "The scoring scale of traits (default is medium).",
+           "enum": [
+            "high",
+            "medium",
+            "low"
+           ],
+           "type": "string"
+          }
+         },
+         "required": [
+          "characteristics"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_248",
+     "dataset": "bfcl",
+     "text": "Who invented the theory of relativity and in which year?",
+     "payload": {
+      "tools": [
+       {
+        "name": "science_history.get_invention",
+        "description": "Retrieve the inventor and year of invention based on the invention's name.",
+        "parameters": {
+         "properties": {
+          "invention_name": {
+           "description": "The name of the invention.",
+           "type": "string"
+          },
+          "want_year": {
+           "default": false,
+           "description": "Return the year of invention if set to true.",
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "invention_name",
+          "want_year"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

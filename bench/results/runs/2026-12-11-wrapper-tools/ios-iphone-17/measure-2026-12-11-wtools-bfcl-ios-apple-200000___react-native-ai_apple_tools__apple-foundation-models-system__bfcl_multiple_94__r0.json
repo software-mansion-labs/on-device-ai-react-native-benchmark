@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-12-11-wtools-bfcl-ios-apple-200000___react-native-ai_apple_tools__apple-foundation-models-system__bfcl_multiple_94__r0",
+  "planId": "measure-2026-12-11-wtools-bfcl-ios-apple-200000",
+  "adapterId": "@react-native-ai/apple/tools",
+  "tool": "@react-native-ai/apple",
+  "toolVersion": "0.12.0",
+  "variant": "main",
+  "family": "tools",
+  "model": {
+    "id": "apple-foundation-models-system",
+    "name": "Apple Foundation Models (on-device, ~3B)",
+    "file": "",
+    "sha256": "unverified",
+    "bytes": 0,
+    "quant": null,
+    "files": []
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "system",
+    "threads": null,
+    "evidence": "config",
+    "detail": "FoundationModels SystemLanguageModel.default, tools (guided generation of arguments) (OS-managed; compute unit not exposed by @react-native-ai/apple 0.12.0)"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "bfcl:multiple_94",
+    "dataset": "bfcl",
+    "params": {
+      "temperature": 0,
+      "maxOutputTokens": 512,
+      "api": "createAppleProvider({ availableTools }) + ai.generateText({ tools }); calls recorded in execute",
+      "sampling": "greedy (native default when topK/topP unset)",
+      "toolNamesSentToModel": "original",
+      "declaredTools": [
+        "hotel_room_pricing.get",
+        "car_rental_pricing.get",
+        "flight_ticket_pricing.get"
+      ],
+      "schemaTitles": "added by the adapter (withObjectTitles)",
+      "stubDelayMs": 150,
+      "timeToFirstCallMs": 721,
+      "callsFirstTurn": 1,
+      "callsLaterTurns": 0,
+      "firstTurnRule": "calls handed to the app before the first stub returned (stub waits stubDelayMs)",
+      "loopStop": "a call of a later turn is refused, which ends the library loop",
+      "loopStopped": false,
+      "tools": [
+        "hotel_room_pricing.get",
+        "car_rental_pricing.get",
+        "flight_ticket_pricing.get"
+      ],
+      "toolSource": "payload.tools",
+      "singleTurn": true,
+      "toolExecution": "stub result; the framework owns the loop",
+      "singleTurnNote": "framework-owned loop: the stub result is fed back and the model answers once more inside the timed run",
+      "thinking": "n/a",
+      "thinkingDetail": "Apple Foundation Models (no thinking mode)",
+      "ttftBasis": "none",
+      "ttftNote": "generateText, no stream; see timeToFirstCallMs"
+    }
+  },
+  "timing": {
+    "e2eMs": 1779.567666053772,
+    "clock": "performance.now",
+    "loadColdMs": 1.2287919521331787,
+    "loadWarmMs": 0.7819159030914307,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+main",
+  "ts": "2026-12-11T18:50:45.102Z",
+  "memory": {
+    "baselineMb": 67.23529815673828,
+    "loadedMb": 67.23529815673828,
+    "peakMb": 96.43844604492188,
+    "metric": "phys_footprint",
+    "peakSamples": 10,
+    "disposedMb": 96.43844604492188,
+    "disposeWaitMs": 0
+  },
+  "output": {
+    "toolCalls": [
+      {
+        "name": "hotel_room_pricing.get",
+        "arguments": {
+          "nights": 3,
+          "hotelName": "Hilton New York",
+          "roomType": "suite"
+        },
+        "result": null,
+        "step": 0,
+        "atMs": 721
+      }
+    ],
+    "text": "I couldn't find any available suites with queen size beds for 3 nights in Hilton New York. It's possible that the hotel is fully booked or that the room type you're looking for is not available at that time.",
+    "loopError": null,
+    "libraryToolCalls": [
+      {
+        "type": "tool-call",
+        "toolName": "hotel_room_pricing.get",
+        "input": {
+          "roomType": "suite",
+          "nights": 3,
+          "hotelName": "Hilton New York"
+        }
+      },
+      {
+        "type": "tool-result",
+        "toolName": "hotel_room_pricing.get",
+        "input": {
+          "roomType": "suite",
+          "nights": 3,
+          "hotelName": "Hilton New York"
+        },
+        "output": "not executed (single-turn measurement)"
+      }
+    ]
+  }
+}

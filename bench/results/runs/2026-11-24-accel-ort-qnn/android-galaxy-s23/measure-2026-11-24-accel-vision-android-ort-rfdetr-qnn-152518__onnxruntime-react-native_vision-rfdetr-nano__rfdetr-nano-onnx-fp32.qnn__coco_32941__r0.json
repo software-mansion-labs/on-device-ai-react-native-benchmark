@@ -1,0 +1,1173 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.qnn__coco_32941__r0",
+  "planId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "qnn",
+    "requested": "qnn",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"qnn\",\"backendType\":\"htp\",\"enableFp16Precision\":true}, cpu]; registered EPs [cpu, xnnpack, qnn]; intraOpNumThreads 4; ORT profiler (probe run 82 ms): QNNExecutionProvider 3 kernels 93% time, CPUExecutionProvider 18 kernels 7% time; CPU ops: Mulx6 Reshapex2 Divx2 Addx2 Subx2 Gatherx2 Unsqueezex1 Splitx1"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:32941",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "qnn",
+          "backendType": "htp",
+          "enableFp16Precision": true
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "QNNExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "QNNExecutionProvider": 3,
+          "CPUExecutionProvider": 18
+        },
+        "kernelUs": {
+          "QNNExecutionProvider": 73817,
+          "CPUExecutionProvider": 5651
+        },
+        "cpuOps": {
+          "Unsqueeze": 1,
+          "Split": 1,
+          "Reshape": 2,
+          "Div": 2,
+          "Mul": 6,
+          "Add": 2,
+          "Sub": 2,
+          "Gather": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "qnn",
+            "backendType": "htp",
+            "enableFp16Precision": true
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 458,
+      "inputH": 640,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 314,
+      "preprocessMs": 32,
+      "sessionRunMs": 78,
+      "postprocessMs": 46
+    }
+  },
+  "timing": {
+    "e2eMs": 155.58911399915814,
+    "clock": "performance.now",
+    "loadColdMs": 5996.1023419983685,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-24T14:25:51.899Z",
+  "memory": {
+    "baselineMb": 107.0908203125,
+    "loadedMb": 578.984375,
+    "peakMb": 657.986328125,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1055.2373046875,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "car",
+        "score": 0.8742,
+        "box": [
+          0.6904,
+          0.3054,
+          0.7657,
+          0.3494
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.715,
+        "box": [
+          0.4497,
+          0.1968,
+          0.4722,
+          0.2519
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.7048,
+        "box": [
+          0.661,
+          0.297,
+          0.6877,
+          0.3206
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.6923,
+        "box": [
+          0.5768,
+          0.265,
+          0.6595,
+          0.3517
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.6598,
+        "box": [
+          0.6922,
+          0.2632,
+          0.7483,
+          0.3164
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.5981,
+        "box": [
+          0.2177,
+          0.2975,
+          0.2408,
+          0.3431
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.5821,
+        "box": [
+          0.1144,
+          0.3004,
+          0.138,
+          0.348
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.5212,
+        "box": [
+          0.3932,
+          0.3039,
+          0.4496,
+          0.3363
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.4351,
+        "box": [
+          0.5784,
+          0.3086,
+          0.6599,
+          0.3545
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.4154,
+        "box": [
+          0.8933,
+          0.2964,
+          0.9104,
+          0.3418
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.4139,
+        "box": [
+          0.808,
+          0.2995,
+          0.8258,
+          0.3304
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.3858,
+        "box": [
+          0.4898,
+          0.228,
+          0.5092,
+          0.2634
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.3575,
+        "box": [
+          0.8433,
+          0.2988,
+          0.8569,
+          0.3267
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.3244,
+        "box": [
+          0.3932,
+          0.3039,
+          0.4496,
+          0.3363
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2918,
+        "box": [
+          0.1065,
+          0.3013,
+          0.1237,
+          0.3461
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.2874,
+        "box": [
+          0.061,
+          0.2383,
+          0.0893,
+          0.2759
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.2839,
+        "box": [
+          0.6922,
+          0.2632,
+          0.7483,
+          0.3164
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.2678,
+        "box": [
+          0.5768,
+          0.265,
+          0.6595,
+          0.3517
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2627,
+        "box": [
+          0.0901,
+          0.2995,
+          0.1106,
+          0.3435
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2526,
+        "box": [
+          0.793,
+          0.2999,
+          0.8095,
+          0.329
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2302,
+        "box": [
+          0.2309,
+          0.2995,
+          0.2466,
+          0.3411
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2208,
+        "box": [
+          0.2398,
+          0.2998,
+          0.2561,
+          0.3438
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.2145,
+        "box": [
+          0.3932,
+          0.3039,
+          0.4496,
+          0.3363
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.2042,
+        "box": [
+          0.5094,
+          0.3065,
+          0.5355,
+          0.3224
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.2031,
+        "box": [
+          0.8117,
+          0.2983,
+          0.824,
+          0.3282
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.1992,
+        "box": [
+          0.4418,
+          0.3083,
+          0.4645,
+          0.3343
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1981,
+        "box": [
+          0.7986,
+          0.2973,
+          0.8127,
+          0.3277
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.1945,
+        "box": [
+          0.34,
+          0.2596,
+          0.4491,
+          0.3347
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.1877,
+        "box": [
+          0.5431,
+          0.3047,
+          0.5682,
+          0.3228
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1861,
+        "box": [
+          0.0687,
+          0.3013,
+          0.0865,
+          0.3452
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1834,
+        "box": [
+          0.1202,
+          0.3052,
+          0.1379,
+          0.3477
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.1792,
+        "box": [
+          0.5247,
+          0.2341,
+          0.5437,
+          0.2635
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.1761,
+        "box": [
+          0.4365,
+          0.3065,
+          0.4605,
+          0.3312
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.1751,
+        "box": [
+          0.5369,
+          0.3032,
+          0.5598,
+          0.3209
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1708,
+        "box": [
+          0.7808,
+          0.3021,
+          0.7973,
+          0.3292
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1701,
+        "box": [
+          0.129,
+          0.3026,
+          0.1444,
+          0.3458
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1674,
+        "box": [
+          0.2295,
+          0.3007,
+          0.2451,
+          0.3414
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.159,
+        "box": [
+          0.0711,
+          0.3,
+          0.09,
+          0.347
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.1552,
+        "box": [
+          0.5624,
+          0.2304,
+          0.5763,
+          0.2467
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1551,
+        "box": [
+          0.2518,
+          0.3001,
+          0.2672,
+          0.3425
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1519,
+        "box": [
+          0.7819,
+          0.2994,
+          0.7942,
+          0.3276
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1473,
+        "box": [
+          0.1095,
+          0.3064,
+          0.1257,
+          0.3459
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.1426,
+        "box": [
+          0.4376,
+          0.3012,
+          0.4628,
+          0.3268
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.1419,
+        "box": [
+          0.3758,
+          0.3132,
+          0.4054,
+          0.3353
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1412,
+        "box": [
+          0.8237,
+          0.2989,
+          0.8365,
+          0.3271
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.136,
+        "box": [
+          0.4732,
+          0.3083,
+          0.4892,
+          0.3275
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.1347,
+        "box": [
+          0.6483,
+          0.2995,
+          0.669,
+          0.3186
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.1333,
+        "box": [
+          0.5397,
+          0.2323,
+          0.5569,
+          0.2541
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.133,
+        "box": [
+          0.8059,
+          0.2947,
+          0.8181,
+          0.3279
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1322,
+        "box": [
+          0.7804,
+          0.2994,
+          0.7928,
+          0.3271
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1313,
+        "box": [
+          0.7939,
+          0.2972,
+          0.8058,
+          0.3268
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1304,
+        "box": [
+          0.0979,
+          0.3046,
+          0.1118,
+          0.3409
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.1293,
+        "box": [
+          0.5526,
+          0.3048,
+          0.5685,
+          0.3217
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.1283,
+        "box": [
+          0.3841,
+          0.5396,
+          0.4748,
+          0.7036
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.1265,
+        "box": [
+          0.5662,
+          0.303,
+          0.5852,
+          0.3245
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.1261,
+        "box": [
+          0.6992,
+          0.2813,
+          0.754,
+          0.3135
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.1258,
+        "box": [
+          0.5356,
+          0.3017,
+          0.5533,
+          0.3199
+        ]
+      },
+      {
+        "label": "parking meter",
+        "score": 0.1252,
+        "box": [
+          0.4121,
+          0.3654,
+          0.5815,
+          0.6581
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1162,
+        "box": [
+          0.9059,
+          0.2978,
+          0.9193,
+          0.3335
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.1158,
+        "box": [
+          0.4918,
+          0.3084,
+          0.5238,
+          0.3264
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1138,
+        "box": [
+          0.7719,
+          0.2977,
+          0.7838,
+          0.3258
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.113,
+        "box": [
+          0.1169,
+          0.5413,
+          0.3457,
+          0.864
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.1103,
+        "box": [
+          0.5831,
+          0.2644,
+          0.6561,
+          0.3132
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1093,
+        "box": [
+          0.215,
+          0.3013,
+          0.2291,
+          0.3403
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.1089,
+        "box": [
+          0.5626,
+          0.3039,
+          0.578,
+          0.3231
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.1086,
+        "box": [
+          0.5169,
+          0.3028,
+          0.5427,
+          0.3183
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1078,
+        "box": [
+          0.867,
+          0.2942,
+          0.881,
+          0.3254
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1065,
+        "box": [
+          0.0888,
+          0.2958,
+          0.1043,
+          0.3419
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.1061,
+        "box": [
+          0.4732,
+          0.3083,
+          0.4892,
+          0.3275
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1061,
+        "box": [
+          0.1103,
+          0.2998,
+          0.1263,
+          0.3438
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.105,
+        "box": [
+          0.7947,
+          0.2732,
+          0.8098,
+          0.2917
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1034,
+        "box": [
+          0.4531,
+          0.3092,
+          0.4717,
+          0.3412
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.1028,
+        "box": [
+          0.4489,
+          0.1987,
+          0.4705,
+          0.2467
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1016,
+        "box": [
+          0.1415,
+          0.3082,
+          0.1551,
+          0.3457
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.1012,
+        "box": [
+          0.6992,
+          0.2813,
+          0.754,
+          0.3135
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.1002,
+        "box": [
+          0.6481,
+          0.295,
+          0.6713,
+          0.3144
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1,
+        "box": [
+          0.4418,
+          0.3083,
+          0.4645,
+          0.3343
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0993,
+        "box": [
+          0.4121,
+          0.3654,
+          0.5815,
+          0.6581
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0986,
+        "box": [
+          0.6846,
+          0.3018,
+          0.7021,
+          0.3183
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0984,
+        "box": [
+          0.6486,
+          0.2989,
+          0.6678,
+          0.3183
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0979,
+        "box": [
+          0.1523,
+          0.3007,
+          0.1668,
+          0.3429
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0976,
+        "box": [
+          0.1056,
+          0.3033,
+          0.1199,
+          0.3364
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0947,
+        "box": [
+          0.5831,
+          0.2644,
+          0.6561,
+          0.3132
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0933,
+        "box": [
+          0.8818,
+          0.2486,
+          0.9014,
+          0.2812
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0929,
+        "box": [
+          0.0702,
+          0.3055,
+          0.0826,
+          0.3429
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.092,
+        "box": [
+          0.8578,
+          0.2945,
+          0.8707,
+          0.3246
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0901,
+        "box": [
+          0.5526,
+          0.3048,
+          0.5685,
+          0.3217
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0899,
+        "box": [
+          0.0714,
+          0.2951,
+          0.0854,
+          0.3436
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0898,
+        "box": [
+          0.4121,
+          0.3654,
+          0.5815,
+          0.6581
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0898,
+        "box": [
+          0.34,
+          0.2596,
+          0.4491,
+          0.3347
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.0898,
+        "box": [
+          0.6992,
+          0.2813,
+          0.754,
+          0.3135
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0895,
+        "box": [
+          0.5775,
+          0.2812,
+          0.6598,
+          0.3546
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0853,
+        "box": [
+          0.9281,
+          0.2977,
+          0.945,
+          0.3307
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0853,
+        "box": [
+          0.8002,
+          0.3064,
+          0.8141,
+          0.3293
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0842,
+        "box": [
+          0.5626,
+          0.3039,
+          0.578,
+          0.3231
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0842,
+        "box": [
+          0.2349,
+          0.5377,
+          0.4756,
+          0.7094
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0839,
+        "box": [
+          0.7527,
+          0.3022,
+          0.7668,
+          0.3272
+        ]
+      },
+      {
+        "label": "traffic light",
+        "score": 0.0825,
+        "box": [
+          0.5249,
+          0.2576,
+          0.5444,
+          0.2858
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0821,
+        "box": [
+          0.7554,
+          0.2999,
+          0.769,
+          0.3266
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0821,
+        "box": [
+          0.0687,
+          0.301,
+          0.0834,
+          0.343
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 48
+  }
+}

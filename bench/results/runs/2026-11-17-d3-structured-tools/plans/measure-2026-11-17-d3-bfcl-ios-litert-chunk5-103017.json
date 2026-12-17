@@ -1,0 +1,1089 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-11-17-d3-bfcl-ios-litert-chunk5-103017",
+ "mode": "measure",
+ "description": "D3 task level 3.2 (bfcl), ios litert, session 30, chunk 5/7 of 15 items (one app start per chunk: the app dies at the 18th engine reload) | selection: explicit ids (15) | 15 inputs x 1 steps",
+ "createdAt": "2026-11-17T09:30:17Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-litert-lm/tools",
+   "modelId": "qwen3-1.7b-litertlm-wi4b32-rt018",
+   "backend": "gpu",
+   "inputs": [
+    {
+     "id": "bfcl:multiple_30",
+     "dataset": "bfcl",
+     "text": "What is the area of a rectangle with length 12 meters and width 5 meters?",
+     "payload": {
+      "tools": [
+       {
+        "name": "rectangle.area",
+        "description": "Calculate the area of a rectangle with given length and width",
+        "parameters": {
+         "properties": {
+          "length": {
+           "description": "Length of the rectangle",
+           "type": "integer"
+          },
+          "width": {
+           "description": "Width of the rectangle",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "length",
+          "width"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "circle.area",
+        "description": "Calculate the area of a circle with given radius",
+        "parameters": {
+         "properties": {
+          "isDiameter": {
+           "default": false,
+           "description": "Whether the given length is the diameter of the circle, default is false",
+           "type": "boolean"
+          },
+          "radius": {
+           "description": "Radius of the circle",
+           "type": "number"
+          }
+         },
+         "required": [
+          "radius"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "triangle.area",
+        "description": "Calculate the area of a triangle with given base and height",
+        "parameters": {
+         "properties": {
+          "base": {
+           "description": "Base of the triangle",
+           "type": "number"
+          },
+          "height": {
+           "description": "Height of the triangle",
+           "type": "number"
+          }
+         },
+         "required": [
+          "base",
+          "height"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_32",
+     "dataset": "bfcl",
+     "text": "Calculate the volume of a cone with radius 4 and height 7.",
+     "payload": {
+      "tools": [
+       {
+        "name": "geometry.calculate_cone_volume",
+        "description": "Calculate the volume of a cone given the radius and height.",
+        "parameters": {
+         "properties": {
+          "height": {
+           "description": "Height of the cone.",
+           "type": "integer"
+          },
+          "radius": {
+           "description": "Radius of the cone base.",
+           "type": "integer"
+          },
+          "round_off": {
+           "description": "Number of decimal places to round off the answer. Default 0",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "radius",
+          "height"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "physics.calculate_cone_mass",
+        "description": "Calculate the mass of a cone given the radius, height, and density.",
+        "parameters": {
+         "properties": {
+          "density": {
+           "description": "Density of the material the cone is made of.",
+           "type": "number"
+          },
+          "height": {
+           "description": "Height of the cone.",
+           "type": "number"
+          },
+          "radius": {
+           "description": "Radius of the cone base.",
+           "type": "number"
+          }
+         },
+         "required": [
+          "radius",
+          "height",
+          "density"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_33",
+     "dataset": "bfcl",
+     "text": "Find the integral of the function f(x) = 3x^2 from 1 to 2.",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_derivative",
+        "description": "Calculate the derivative of a single-variable function.",
+        "parameters": {
+         "properties": {
+          "func": {
+           "description": "The function to be differentiated.",
+           "type": "string"
+          },
+          "order": {
+           "default": 1,
+           "description": "The order of the derivative (optional). Default is 1st order.",
+           "type": "integer"
+          },
+          "x_value": {
+           "description": "The x-value at which the derivative should be calculated.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "func",
+          "x_value"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "calculate_integral",
+        "description": "Calculate the definite integral of a single-variable function.",
+        "parameters": {
+         "properties": {
+          "a": {
+           "description": "The lower bound of the integration.",
+           "type": "integer"
+          },
+          "b": {
+           "description": "The upper bound of the integration.",
+           "type": "integer"
+          },
+          "func": {
+           "description": "The function to be integrated.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "func",
+          "a",
+          "b"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_35",
+     "dataset": "bfcl",
+     "text": "Calculate the greatest common divisor between 128 and 256.",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_lcm",
+        "description": "Calculate the least common multiple (lcm) between two integers.",
+        "parameters": {
+         "properties": {
+          "method": {
+           "description": "The specific method to use in the calculation. Supported values: 'standard', 'reduced'. Default 'standard'",
+           "type": "string"
+          },
+          "num1": {
+           "description": "First number to calculate lcm for.",
+           "type": "integer"
+          },
+          "num2": {
+           "description": "Second number to calculate lcm for.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "num1",
+          "num2"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "calculate_gcd",
+        "description": "Calculate the greatest common divisor (gcd) between two integers.",
+        "parameters": {
+         "properties": {
+          "algorithm": {
+           "description": "The specific algorithm to use in the calculation. Supported values: 'euclidean', 'binary'. Default 'euclidean'",
+           "enum": [
+            "euclidean",
+            "binary"
+           ],
+           "type": "string"
+          },
+          "num1": {
+           "description": "First number to calculate gcd for.",
+           "type": "integer"
+          },
+          "num2": {
+           "description": "Second number to calculate gcd for.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "num1",
+          "num2"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_42",
+     "dataset": "bfcl",
+     "text": "Calculate the final temperature when 2 moles of gas at 300 K are mixed with 3 moles of the same gas at 400 K.",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_final_temperature",
+        "description": "Calculate the final temperature when different quantities of the same gas at different temperatures are mixed.",
+        "parameters": {
+         "properties": {
+          "quantity1": {
+           "description": "The quantity of the first sample of gas.",
+           "type": "integer"
+          },
+          "quantity2": {
+           "description": "The quantity of the second sample of gas.",
+           "type": "integer"
+          },
+          "temperature1": {
+           "description": "The temperature of the first sample of gas.",
+           "type": "integer"
+          },
+          "temperature2": {
+           "description": "The temperature of the second sample of gas.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "quantity1",
+          "temperature1",
+          "quantity2",
+          "temperature2"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "calculate_mass",
+        "description": "Calculate the mass of a gas given its quantity and molar mass.",
+        "parameters": {
+         "properties": {
+          "molar_mass": {
+           "description": "The molar mass of the gas.",
+           "type": "integer"
+          },
+          "quantity": {
+           "description": "The quantity of the gas.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "quantity",
+          "molar_mass"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_43",
+     "dataset": "bfcl",
+     "text": "What is the energy produced by 5 mol of glucose (C6H12O6)?",
+     "payload": {
+      "tools": [
+       {
+        "name": "biological.calc_biomass",
+        "description": "Calculate the biomass from the energy given the energy conversion efficiency.",
+        "parameters": {
+         "properties": {
+          "efficiency": {
+           "default": 0.1,
+           "description": "The conversion efficiency, default value is 10%.",
+           "type": "number"
+          },
+          "energy": {
+           "description": "The total energy produced.",
+           "type": "number"
+          }
+         },
+         "required": [
+          "energy"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "biological.calc_energy",
+        "description": "Calculate energy from amount of substance based on its molecular composition.",
+        "parameters": {
+         "properties": {
+          "joules_per_mol": {
+           "default": 2800,
+           "description": "The energy produced or required for the reaction, default value for glucose is 2800 kJ/mol",
+           "type": "integer"
+          },
+          "mols": {
+           "description": "Amount of substance in moles.",
+           "type": "integer"
+          },
+          "substance": {
+           "description": "The chemical formula of the substance.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "mols",
+          "substance"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "physical.calc_work",
+        "description": "Calculate the work from energy.",
+        "parameters": {
+         "properties": {
+          "distance": {
+           "description": "The distance over which the work is done.",
+           "type": "number"
+          },
+          "energy": {
+           "description": "The total energy produced.",
+           "type": "number"
+          }
+         },
+         "required": [
+          "energy",
+          "distance"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_53",
+     "dataset": "bfcl",
+     "text": "Predict the house prices for next 5 years based on interest rates and unemployment rates.",
+     "payload": {
+      "tools": [
+       {
+        "name": "linear_regression",
+        "description": "Applies linear regression to a given set of independent variables to make a prediction.",
+        "parameters": {
+         "properties": {
+          "dependent_var": {
+           "description": "The dependent variable.",
+           "type": "string"
+          },
+          "forecast_period": {
+           "description": "The number of years to forecast the prices. Default 1",
+           "optional": true,
+           "type": "integer"
+          },
+          "independent_var": {
+           "description": "The independent variables.",
+           "items": {
+            "type": "string"
+           },
+           "type": "array"
+          }
+         },
+         "required": [
+          "independent_var",
+          "dependent_var"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "random_forest_regression",
+        "description": "Applies Random Forest Regression to a given set of independent variables to make a prediction.",
+        "parameters": {
+         "properties": {
+          "dependent_var": {
+           "description": "The dependent variable.",
+           "type": "string"
+          },
+          "forecast_period": {
+           "description": "The number of years to forecast the prices. Default 1",
+           "optional": true,
+           "type": "integer"
+          },
+          "independent_var": {
+           "description": "The independent variables.",
+           "items": {
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "n_estimators": {
+           "description": "The number of trees in the forest. Default 1",
+           "optional": true,
+           "type": "integer"
+          }
+         },
+         "required": [
+          "independent_var",
+          "dependent_var"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_56",
+     "dataset": "bfcl",
+     "text": "Find the average closing price of Apple stock in the past 60 days",
+     "payload": {
+      "tools": [
+       {
+        "name": "volume_traded",
+        "description": "Calculate the total volume of stocks traded over a certain period of time",
+        "parameters": {
+         "properties": {
+          "company": {
+           "description": "Name of the company to get data for",
+           "type": "string"
+          },
+          "data_source": {
+           "description": "Source to fetch the financial data. default is 'yahoo finance'",
+           "type": "string"
+          },
+          "days": {
+           "description": "Number of past days to calculate volume traded for",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "company",
+          "days"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "total_revenue",
+        "description": "Calculate the total revenue of a company over a specific period of time",
+        "parameters": {
+         "properties": {
+          "company": {
+           "description": "Name of the company to get data for",
+           "type": "string"
+          },
+          "data_source": {
+           "description": "Source to fetch the financial data. default is 'google finance'",
+           "type": "string"
+          },
+          "days": {
+           "description": "Number of past days to calculate total revenue for",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "company",
+          "days"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "avg_closing_price",
+        "description": "Calculate the average closing price of a specific company over a given period of time",
+        "parameters": {
+         "properties": {
+          "company": {
+           "description": "Name of the company to get data for",
+           "type": "string"
+          },
+          "data_source": {
+           "description": "Source to fetch the stock data. default is 'yahoo finance'",
+           "type": "string"
+          },
+          "days": {
+           "description": "Number of past days to calculate average closing price for",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "company",
+          "days"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_61",
+     "dataset": "bfcl",
+     "text": "Find a Landscape Architect who is experienced 5 years in small space garden design in Portland",
+     "payload": {
+      "tools": [
+       {
+        "name": "home_renovation_expert.find_specialty",
+        "description": "Search for a home renovation expert based on the location and specialization",
+        "parameters": {
+         "properties": {
+          "location": {
+           "description": "City and state where the professional is based, e.g. Portland, OR.",
+           "type": "string"
+          },
+          "specialization": {
+           "description": "A specific area of expertise, such as kitchen or bathroom renovation.",
+           "type": "string"
+          },
+          "years_experience": {
+           "default": 0,
+           "description": "Number of years the professional has been practicing in their field. (optional)",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "location",
+          "specialization"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "landscape_architect.find_specialty",
+        "description": "Search for a landscape architect based on the location and specialization",
+        "parameters": {
+         "properties": {
+          "location": {
+           "description": "City and state where the professional is based, e.g. Portland, OR.",
+           "type": "string"
+          },
+          "specialization": {
+           "description": "A specific area of expertise. Common areas include residential design, commercial design, urban design, and park design.",
+           "type": "string"
+          },
+          "years_experience": {
+           "default": 0,
+           "description": "Number of years the professional has been practicing in their field. (optional)",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "location",
+          "specialization"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_62",
+     "dataset": "bfcl",
+     "text": "Find me the closest nature park that allows camping and has scenic views in Boston, MA.",
+     "payload": {
+      "tools": [
+       {
+        "name": "nature_park.find_nearby",
+        "description": "Locate nearby nature parks based on specific criteria like camping availability and scenic views.",
+        "parameters": {
+         "properties": {
+          "features": {
+           "description": "Preferred features in nature park.",
+           "items": {
+            "enum": [
+             "Camping",
+             "Scenic View",
+             "Trails",
+             "Picnic Areas"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "location": {
+           "description": "The city and state, e.g. Boston, MA.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "location",
+          "features"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "restaurant.find_nearby",
+        "description": "Locate nearby restaurants based on specific criteria.",
+        "parameters": {
+         "properties": {
+          "amenities": {
+           "description": "Preferred amenities in restaurant. Default empty array []",
+           "items": {
+            "enum": [
+             "Delivery",
+             "Outdoor Seating",
+             "Vegetarian Options"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "location": {
+           "description": "The city and state, e.g. Boston, MA.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "location"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_71",
+     "dataset": "bfcl",
+     "text": "How many veterans were there in the United States in the year 1954?",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_bureau_statistics",
+        "description": "Retrieve statistical data for a specific year and statistical category",
+        "parameters": {
+         "properties": {
+          "category": {
+           "description": "The statistical category (e.g., employment, crime, health)",
+           "type": "string"
+          },
+          "year": {
+           "description": "The year for which to retrieve the statistical data",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "year",
+          "category"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "get_population",
+        "description": "Retrieve population data for a specific year and population category",
+        "parameters": {
+         "properties": {
+          "category": {
+           "description": "The population category (e.g., total, veterans, women)",
+           "type": "string"
+          },
+          "year": {
+           "description": "The year for which to retrieve the population data",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "year",
+          "category"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "get_demographics",
+        "description": "Retrieve demographic data for a specific year and demographic category",
+        "parameters": {
+         "properties": {
+          "category": {
+           "description": "The demographic category (e.g., gender, race, age)",
+           "type": "string"
+          },
+          "year": {
+           "description": "The year for which to retrieve the demographic data",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "year",
+          "category"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_75",
+     "dataset": "bfcl",
+     "text": "Which paint color is currently most popular for living rooms?",
+     "payload": {
+      "tools": [
+       {
+        "name": "weather_forecast",
+        "description": "Retrieve a weather forecast for a specific location and time frame.",
+        "parameters": {
+         "properties": {
+          "days": {
+           "description": "Number of days for the forecast.",
+           "type": "integer"
+          },
+          "location": {
+           "description": "The city that you want to get the weather for.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "location",
+          "days"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "paint_color.trends",
+        "description": "Find the most popular paint color for a specific area in the home.",
+        "parameters": {
+         "properties": {
+          "period": {
+           "description": "The period over which to check the paint color trend. Default 'Daily'",
+           "enum": [
+            "Daily",
+            "Weekly",
+            "Monthly",
+            "Yearly"
+           ],
+           "type": "string"
+          },
+          "room": {
+           "description": "Type of the room e.g. Living room, Bathroom etc.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "room"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "house_price_trends",
+        "description": "Find the average house price in a specific area.",
+        "parameters": {
+         "properties": {
+          "location": {
+           "description": "City and state, e.g. New York, NY.",
+           "type": "string"
+          },
+          "period": {
+           "description": "The period over which to check the price trend. Default 'Yearly'",
+           "enum": [
+            "Daily",
+            "Weekly",
+            "Monthly",
+            "Yearly"
+           ],
+           "type": "string"
+          }
+         },
+         "required": [
+          "location"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_78",
+     "dataset": "bfcl",
+     "text": "Get me information about Natural History Museum in London including timings, exhibitions, and accessibility.",
+     "payload": {
+      "tools": [
+       {
+        "name": "tourist_spot_info",
+        "description": "Retrieve information about a specific tourist spot.",
+        "parameters": {
+         "properties": {
+          "city": {
+           "description": "The city where the tourist spot is located.",
+           "type": "string"
+          },
+          "details": {
+           "default": "timing, attractions",
+           "description": "Details of the tourist spot to get information on. For multiple details, separate them by comma.",
+           "items": {
+            "enum": [
+             "timing",
+             "attractions",
+             "tickets",
+             "accessibility",
+             "history"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "spot": {
+           "description": "The name of the tourist spot you want to get information for.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "spot",
+          "city"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "museum_info",
+        "description": "Retrieve information about a specific museum.",
+        "parameters": {
+         "properties": {
+          "city": {
+           "description": "The city where the museum is located.",
+           "type": "string"
+          },
+          "features": {
+           "default": "timings, exhibitions",
+           "description": "Features of the museum to get information on. For multiple features, separate them by comma.",
+           "items": {
+            "enum": [
+             "timings",
+             "exhibitions",
+             "accessibility",
+             "events",
+             "history"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "museum": {
+           "description": "The name of the museum you want to get information for.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "museum",
+          "city"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_84",
+     "dataset": "bfcl",
+     "text": "Give me the top 10 goal scorers in the UEFA Champions League from Barcelona team.",
+     "payload": {
+      "tools": [
+       {
+        "name": "getTopGoalScorers",
+        "description": "Returns the top goal scorers for a specific competition and team",
+        "parameters": {
+         "properties": {
+          "competition": {
+           "description": "The name of the competition (for example, 'UEFA Champions League').",
+           "type": "string"
+          },
+          "number": {
+           "description": "The number of top goal scorers to retrieve.",
+           "type": "integer"
+          },
+          "team": {
+           "description": "The name of the team (for example, 'Barcelona').",
+           "type": "string"
+          }
+         },
+         "required": [
+          "competition",
+          "team",
+          "number"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "getTopAssists",
+        "description": "Returns the top assist makers for a specific competition and team",
+        "parameters": {
+         "properties": {
+          "competition": {
+           "description": "The name of the competition (for example, 'UEFA Champions League').",
+           "type": "string"
+          },
+          "number": {
+           "description": "The number of top assist makers to retrieve.",
+           "type": "integer"
+          },
+          "team": {
+           "description": "The name of the team (for example, 'Barcelona').",
+           "type": "string"
+          }
+         },
+         "required": [
+          "competition",
+          "team",
+          "number"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_90",
+     "dataset": "bfcl",
+     "text": "I want a seafood restaurant in Seattle that can accommodate a group of 5.",
+     "payload": {
+      "tools": [
+       {
+        "name": "events.find_event",
+        "description": "Find events suitable for groups based on specified criteria such as location and event type.",
+        "parameters": {
+         "properties": {
+          "event_type": {
+           "description": "Type of event. Default empty array",
+           "items": {
+            "enum": [
+             "Concert",
+             "Sports",
+             "Exhibition",
+             "Festival"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "group_size": {
+           "description": "Size of the group that the event should accommodate.",
+           "type": "integer"
+          },
+          "location": {
+           "description": "The city and state, e.g. Seattle, WA",
+           "type": "string"
+          }
+         },
+         "required": [
+          "location",
+          "group_size"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "restaurant.find_group",
+        "description": "Find restaurants suitable for groups based on specified criteria such as location and cuisine.",
+        "parameters": {
+         "properties": {
+          "cuisine": {
+           "description": "Preferred cuisine at the restaurant. Default empty array",
+           "items": {
+            "enum": [
+             "Seafood",
+             "Italian",
+             "Indian",
+             "Chinese"
+            ],
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "group_size": {
+           "description": "Size of the group that the restaurant should accommodate.",
+           "type": "integer"
+          },
+          "location": {
+           "description": "The city and state, e.g. Seattle, WA",
+           "type": "string"
+          }
+         },
+         "required": [
+          "location",
+          "group_size"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

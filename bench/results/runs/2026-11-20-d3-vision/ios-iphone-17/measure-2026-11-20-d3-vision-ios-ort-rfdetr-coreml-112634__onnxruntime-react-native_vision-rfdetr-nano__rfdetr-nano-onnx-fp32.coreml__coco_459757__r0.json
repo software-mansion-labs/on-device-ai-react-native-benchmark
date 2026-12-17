@@ -1,0 +1,1180 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-20-d3-vision-ios-ort-rfdetr-coreml-112634__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.coreml__coco_459757__r0",
+  "planId": "measure-2026-11-20-d3-vision-ios-ort-rfdetr-coreml-112634",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "ios",
+    "model": "iPhone 17",
+    "os": "iOS",
+    "osVersion": "26.5.2",
+    "isSimulator": false,
+    "marketingName": "iPhone 17",
+    "modelId": "iPhone18,3",
+    "manufacturer": "Apple",
+    "osBuild": "23F84"
+  },
+  "backend": {
+    "kind": "coreml",
+    "requested": "coreml",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.2); requested [{\"name\":\"coreml\",\"coreMlFlags\":16}, cpu]; registered EPs [cpu, xnnpack, coreml]; intraOpNumThreads 4; ORT profiler (probe run 162 ms): CoreMLExecutionProvider 11 kernels 99% time, CPUExecutionProvider 51 kernels 1% time; CPU ops: Reshapex12 Gatherx6 Mulx6 Transposex5 Cosx4 Sinx4 Tilex2 Divx2 Addx2 Subx2 Wherex1 TopKx1"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:459757",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "coreml",
+          "coreMlFlags": 16
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CoreMLExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CoreMLExecutionProvider": 11,
+          "CPUExecutionProvider": 51
+        },
+        "kernelUs": {
+          "CoreMLExecutionProvider": 160735,
+          "CPUExecutionProvider": 1098
+        },
+        "cpuOps": {
+          "Reshape": 12,
+          "Transpose": 5,
+          "Tile": 2,
+          "Where": 1,
+          "TopK": 1,
+          "GatherElements": 1,
+          "Concat": 1,
+          "Gather": 6,
+          "Cos": 4,
+          "Sin": 4,
+          "Unsqueeze": 1,
+          "Split": 1,
+          "Div": 2,
+          "Mul": 6,
+          "Add": 2,
+          "Sub": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "coreml",
+            "coreMlFlags": 16
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 640,
+      "inputH": 480,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 261,
+      "preprocessMs": 26,
+      "sessionRunMs": 46,
+      "postprocessMs": 10
+    }
+  },
+  "timing": {
+    "e2eMs": 82.51208305358887,
+    "clock": "performance.now",
+    "loadColdMs": 31473.190040946007,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-20T11:16:57.563Z",
+  "memory": {
+    "baselineMb": 24.672683715820312,
+    "loadedMb": 208.20457458496094,
+    "peakMb": 1394.0802841186523,
+    "metric": "phys_footprint",
+    "peakSamples": 128,
+    "disposedMb": 456.8454284667969,
+    "disposeWaitMs": 750
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "giraffe",
+        "score": 0.9203,
+        "box": [
+          0.3161,
+          0.3988,
+          0.5835,
+          0.651
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.1891,
+        "box": [
+          0.0002,
+          0.1906,
+          0.0215,
+          0.2425
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.1617,
+        "box": [
+          0.562,
+          0.2935,
+          0.6049,
+          0.3723
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.153,
+        "box": [
+          0.4536,
+          0.3756,
+          0.4879,
+          0.4117
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.1508,
+        "box": [
+          0.5542,
+          0.3451,
+          0.59,
+          0.4493
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.1418,
+        "box": [
+          0.2832,
+          0.3723,
+          0.3379,
+          0.4377
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.1377,
+        "box": [
+          0.0002,
+          0.1906,
+          0.0215,
+          0.2425
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.1338,
+        "box": [
+          0.506,
+          0.3451,
+          0.5567,
+          0.424
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.1292,
+        "box": [
+          0.4209,
+          0.3451,
+          0.466,
+          0.4117
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.1281,
+        "box": [
+          0.5542,
+          0.3451,
+          0.59,
+          0.4493
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.1171,
+        "box": [
+          0.2832,
+          0.3723,
+          0.3379,
+          0.4377
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.116,
+        "box": [
+          0.4209,
+          0.3451,
+          0.466,
+          0.4117
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.1152,
+        "box": [
+          0.506,
+          0.3451,
+          0.5567,
+          0.424
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.1113,
+        "box": [
+          0.4536,
+          0.3756,
+          0.4879,
+          0.4117
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.1052,
+        "box": [
+          0.3337,
+          0.4021,
+          0.3711,
+          0.4363
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0983,
+        "box": [
+          0.3536,
+          0.4033,
+          0.3808,
+          0.4303
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.086,
+        "box": [
+          0,
+          0.1899,
+          0.0268,
+          0.2427
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0801,
+        "box": [
+          0.562,
+          0.2935,
+          0.6049,
+          0.3723
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0769,
+        "box": [
+          0.0002,
+          0.1885,
+          0.022,
+          0.2436
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0707,
+        "box": [
+          0.0737,
+          0.1802,
+          0.1049,
+          0.2112
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.067,
+        "box": [
+          0.4536,
+          0.3756,
+          0.4879,
+          0.4117
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0634,
+        "box": [
+          0.6504,
+          0.2839,
+          0.7202,
+          0.3637
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0624,
+        "box": [
+          0.5537,
+          0.381,
+          0.5892,
+          0.4489
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0622,
+        "box": [
+          0.5501,
+          0.2945,
+          0.6072,
+          0.4208
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0607,
+        "box": [
+          0.3114,
+          0.3934,
+          0.34,
+          0.4399
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0598,
+        "box": [
+          0.5559,
+          0.3459,
+          0.5796,
+          0.3983
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0571,
+        "box": [
+          0.4072,
+          0.3598,
+          0.4361,
+          0.4167
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0568,
+        "box": [
+          0.3337,
+          0.4021,
+          0.3711,
+          0.4363
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0556,
+        "box": [
+          0.4566,
+          0.3761,
+          0.5888,
+          0.6403
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0555,
+        "box": [
+          0,
+          0.1899,
+          0.0268,
+          0.2427
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0553,
+        "box": [
+          0.4921,
+          0.3784,
+          0.5205,
+          0.4234
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.0544,
+        "box": [
+          0.0002,
+          0.1906,
+          0.0215,
+          0.2425
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0542,
+        "box": [
+          0.3151,
+          0.4121,
+          0.3511,
+          0.4768
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.054,
+        "box": [
+          0.3536,
+          0.4033,
+          0.3808,
+          0.4303
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0504,
+        "box": [
+          0.3199,
+          0.338,
+          0.5834,
+          0.6482
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0499,
+        "box": [
+          0.3114,
+          0.3934,
+          0.34,
+          0.4399
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0493,
+        "box": [
+          0.5272,
+          0.3729,
+          0.5537,
+          0.4227
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0493,
+        "box": [
+          0.4095,
+          0.3613,
+          0.4572,
+          0.4156
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.049,
+        "box": [
+          0.4209,
+          0.3451,
+          0.466,
+          0.4117
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0484,
+        "box": [
+          0.0002,
+          0.1885,
+          0.022,
+          0.2436
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0483,
+        "box": [
+          0.5537,
+          0.381,
+          0.5892,
+          0.4489
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0479,
+        "box": [
+          0.0001,
+          0.1912,
+          0.021,
+          0.2401
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0477,
+        "box": [
+          0.4037,
+          0.384,
+          0.4278,
+          0.4195
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0448,
+        "box": [
+          0.0001,
+          0.1912,
+          0.021,
+          0.2401
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0444,
+        "box": [
+          0.2832,
+          0.3723,
+          0.3379,
+          0.4377
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0442,
+        "box": [
+          0.5542,
+          0.3451,
+          0.59,
+          0.4493
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0439,
+        "box": [
+          0.6886,
+          0.293,
+          0.721,
+          0.3633
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0437,
+        "box": [
+          0.4037,
+          0.384,
+          0.4278,
+          0.4195
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.043,
+        "box": [
+          0.5559,
+          0.3459,
+          0.5796,
+          0.3983
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0429,
+        "box": [
+          0.5272,
+          0.3729,
+          0.5537,
+          0.4227
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.042,
+        "box": [
+          0.4608,
+          0.3749,
+          0.5218,
+          0.5376
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0413,
+        "box": [
+          0.4072,
+          0.3598,
+          0.4361,
+          0.4167
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0413,
+        "box": [
+          0.4595,
+          0.3739,
+          0.5321,
+          0.5872
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.041,
+        "box": [
+          0.5907,
+          0.3194,
+          0.6076,
+          0.3721
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0408,
+        "box": [
+          0.3558,
+          0.4044,
+          0.4205,
+          0.4318
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0407,
+        "box": [
+          0.6541,
+          0.2764,
+          0.7208,
+          0.3379
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0402,
+        "box": [
+          0.0001,
+          0.193,
+          0.0118,
+          0.2463
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.04,
+        "box": [
+          0.5559,
+          0.3459,
+          0.5796,
+          0.3983
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.04,
+        "box": [
+          0.4095,
+          0.3613,
+          0.4572,
+          0.4156
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0398,
+        "box": [
+          0.4042,
+          0.3997,
+          0.5762,
+          0.5284
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0396,
+        "box": [
+          0.4072,
+          0.3598,
+          0.4361,
+          0.4167
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0396,
+        "box": [
+          0.0737,
+          0.1802,
+          0.1049,
+          0.2112
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0395,
+        "box": [
+          0.4921,
+          0.3784,
+          0.5205,
+          0.4234
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0393,
+        "box": [
+          0.4949,
+          0.3816,
+          0.5222,
+          0.4215
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0392,
+        "box": [
+          0.5062,
+          0.342,
+          0.5571,
+          0.4122
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0389,
+        "box": [
+          0.3142,
+          0.4164,
+          0.3337,
+          0.4716
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0386,
+        "box": [
+          0.4097,
+          0.3884,
+          0.5089,
+          0.4277
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0384,
+        "box": [
+          0.5907,
+          0.3194,
+          0.6076,
+          0.3721
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0382,
+        "box": [
+          0.419,
+          0.3445,
+          0.4494,
+          0.3819
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0378,
+        "box": [
+          0.4037,
+          0.384,
+          0.4278,
+          0.4195
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.0377,
+        "box": [
+          0.5537,
+          0.381,
+          0.5892,
+          0.4489
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0375,
+        "box": [
+          0.3536,
+          0.4033,
+          0.3808,
+          0.4303
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0372,
+        "box": [
+          0.4466,
+          0.3648,
+          0.4798,
+          0.4087
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.0372,
+        "box": [
+          0.5559,
+          0.3459,
+          0.5796,
+          0.3983
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.0371,
+        "box": [
+          0,
+          0.1899,
+          0.0268,
+          0.2427
+        ]
+      },
+      {
+        "label": "cow",
+        "score": 0.0367,
+        "box": [
+          0.4536,
+          0.3756,
+          0.4879,
+          0.4117
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.0367,
+        "box": [
+          0.0001,
+          0.193,
+          0.0118,
+          0.2463
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.036,
+        "box": [
+          0.3114,
+          0.3934,
+          0.34,
+          0.4399
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.036,
+        "box": [
+          0.5587,
+          0.3109,
+          0.595,
+          0.3547
+        ]
+      },
+      {
+        "label": "truck",
+        "score": 0.0356,
+        "box": [
+          0,
+          0.1894,
+          0.0167,
+          0.2836
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.035,
+        "box": [
+          0.4118,
+          0.3206,
+          0.5869,
+          0.6436
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0349,
+        "box": [
+          0.309,
+          0.3969,
+          0.38,
+          0.4512
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0342,
+        "box": [
+          0.5501,
+          0.2945,
+          0.6072,
+          0.4208
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.034,
+        "box": [
+          0.4858,
+          0.3592,
+          0.5912,
+          0.634
+        ]
+      },
+      {
+        "label": "bus",
+        "score": 0.0334,
+        "box": [
+          0.0002,
+          0.1885,
+          0.022,
+          0.2436
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0332,
+        "box": [
+          0.506,
+          0.3451,
+          0.5567,
+          0.424
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0331,
+        "box": [
+          0.4879,
+          0.3727,
+          0.5161,
+          0.4209
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0331,
+        "box": [
+          0.3337,
+          0.4021,
+          0.3711,
+          0.4363
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0328,
+        "box": [
+          0.3165,
+          0.4003,
+          0.5842,
+          0.6473
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0322,
+        "box": [
+          0.4466,
+          0.3648,
+          0.4798,
+          0.4087
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.0322,
+        "box": [
+          0.5453,
+          0.2894,
+          0.589,
+          0.3371
+        ]
+      },
+      {
+        "label": "bicycle",
+        "score": 0.0321,
+        "box": [
+          0.5537,
+          0.381,
+          0.5892,
+          0.4489
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.032,
+        "box": [
+          0.4978,
+          0.3647,
+          0.5245,
+          0.4216
+        ]
+      },
+      {
+        "label": "stop sign",
+        "score": 0.0313,
+        "box": [
+          0.0002,
+          0.1906,
+          0.0215,
+          0.2425
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.0313,
+        "box": [
+          0.4921,
+          0.3784,
+          0.5205,
+          0.4234
+        ]
+      },
+      {
+        "label": "giraffe",
+        "score": 0.031,
+        "box": [
+          0.4744,
+          0.3936,
+          0.5034,
+          0.4319
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0304,
+        "box": [
+          0.6504,
+          0.2839,
+          0.7202,
+          0.3637
+        ]
+      },
+      {
+        "label": "zebra",
+        "score": 0.0303,
+        "box": [
+          0.4318,
+          0.345,
+          0.4648,
+          0.3964
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0303,
+        "box": [
+          0.0001,
+          0.193,
+          0.0118,
+          0.2463
+        ]
+      },
+      {
+        "label": "sheep",
+        "score": 0.0295,
+        "box": [
+          0.4536,
+          0.3756,
+          0.4879,
+          0.4117
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 1
+  }
+}

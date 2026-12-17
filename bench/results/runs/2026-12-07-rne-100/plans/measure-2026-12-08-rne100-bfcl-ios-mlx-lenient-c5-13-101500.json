@@ -1,0 +1,344 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-08-rne100-bfcl-ios-mlx-lenient-c5-13-101500",
+ "mode": "measure",
+ "description": "RNE 1.0.0, Qwen3 MLX in chunks of 5 cases with an app restart between them (memory grows per new input length, the full plan is killed): cases 61-65 of measure-2026-12-07-rne100-bfcl-ios-mlx-lenient-231500",
+ "createdAt": "2026-12-01T09:30:00Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-executorch/tools-lenient",
+   "modelId": "qwen3-1.7b-rne-mlx-int4-v100",
+   "inputs": [
+    {
+     "id": "bfcl:multiple_30",
+     "dataset": "bfcl",
+     "text": "What is the area of a rectangle with length 12 meters and width 5 meters?",
+     "payload": {
+      "tools": [
+       {
+        "name": "rectangle.area",
+        "description": "Calculate the area of a rectangle with given length and width",
+        "parameters": {
+         "properties": {
+          "length": {
+           "description": "Length of the rectangle",
+           "type": "integer"
+          },
+          "width": {
+           "description": "Width of the rectangle",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "length",
+          "width"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "circle.area",
+        "description": "Calculate the area of a circle with given radius",
+        "parameters": {
+         "properties": {
+          "isDiameter": {
+           "default": false,
+           "description": "Whether the given length is the diameter of the circle, default is false",
+           "type": "boolean"
+          },
+          "radius": {
+           "description": "Radius of the circle",
+           "type": "number"
+          }
+         },
+         "required": [
+          "radius"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "triangle.area",
+        "description": "Calculate the area of a triangle with given base and height",
+        "parameters": {
+         "properties": {
+          "base": {
+           "description": "Base of the triangle",
+           "type": "number"
+          },
+          "height": {
+           "description": "Height of the triangle",
+           "type": "number"
+          }
+         },
+         "required": [
+          "base",
+          "height"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_32",
+     "dataset": "bfcl",
+     "text": "Calculate the volume of a cone with radius 4 and height 7.",
+     "payload": {
+      "tools": [
+       {
+        "name": "geometry.calculate_cone_volume",
+        "description": "Calculate the volume of a cone given the radius and height.",
+        "parameters": {
+         "properties": {
+          "height": {
+           "description": "Height of the cone.",
+           "type": "integer"
+          },
+          "radius": {
+           "description": "Radius of the cone base.",
+           "type": "integer"
+          },
+          "round_off": {
+           "description": "Number of decimal places to round off the answer. Default 0",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "radius",
+          "height"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "physics.calculate_cone_mass",
+        "description": "Calculate the mass of a cone given the radius, height, and density.",
+        "parameters": {
+         "properties": {
+          "density": {
+           "description": "Density of the material the cone is made of.",
+           "type": "number"
+          },
+          "height": {
+           "description": "Height of the cone.",
+           "type": "number"
+          },
+          "radius": {
+           "description": "Radius of the cone base.",
+           "type": "number"
+          }
+         },
+         "required": [
+          "radius",
+          "height",
+          "density"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_33",
+     "dataset": "bfcl",
+     "text": "Find the integral of the function f(x) = 3x^2 from 1 to 2.",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_derivative",
+        "description": "Calculate the derivative of a single-variable function.",
+        "parameters": {
+         "properties": {
+          "func": {
+           "description": "The function to be differentiated.",
+           "type": "string"
+          },
+          "order": {
+           "default": 1,
+           "description": "The order of the derivative (optional). Default is 1st order.",
+           "type": "integer"
+          },
+          "x_value": {
+           "description": "The x-value at which the derivative should be calculated.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "func",
+          "x_value"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "calculate_integral",
+        "description": "Calculate the definite integral of a single-variable function.",
+        "parameters": {
+         "properties": {
+          "a": {
+           "description": "The lower bound of the integration.",
+           "type": "integer"
+          },
+          "b": {
+           "description": "The upper bound of the integration.",
+           "type": "integer"
+          },
+          "func": {
+           "description": "The function to be integrated.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "func",
+          "a",
+          "b"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_35",
+     "dataset": "bfcl",
+     "text": "Calculate the greatest common divisor between 128 and 256.",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_lcm",
+        "description": "Calculate the least common multiple (lcm) between two integers.",
+        "parameters": {
+         "properties": {
+          "method": {
+           "description": "The specific method to use in the calculation. Supported values: 'standard', 'reduced'. Default 'standard'",
+           "type": "string"
+          },
+          "num1": {
+           "description": "First number to calculate lcm for.",
+           "type": "integer"
+          },
+          "num2": {
+           "description": "Second number to calculate lcm for.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "num1",
+          "num2"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "calculate_gcd",
+        "description": "Calculate the greatest common divisor (gcd) between two integers.",
+        "parameters": {
+         "properties": {
+          "algorithm": {
+           "description": "The specific algorithm to use in the calculation. Supported values: 'euclidean', 'binary'. Default 'euclidean'",
+           "enum": [
+            "euclidean",
+            "binary"
+           ],
+           "type": "string"
+          },
+          "num1": {
+           "description": "First number to calculate gcd for.",
+           "type": "integer"
+          },
+          "num2": {
+           "description": "Second number to calculate gcd for.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "num1",
+          "num2"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:multiple_42",
+     "dataset": "bfcl",
+     "text": "Calculate the final temperature when 2 moles of gas at 300 K are mixed with 3 moles of the same gas at 400 K.",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_final_temperature",
+        "description": "Calculate the final temperature when different quantities of the same gas at different temperatures are mixed.",
+        "parameters": {
+         "properties": {
+          "quantity1": {
+           "description": "The quantity of the first sample of gas.",
+           "type": "integer"
+          },
+          "quantity2": {
+           "description": "The quantity of the second sample of gas.",
+           "type": "integer"
+          },
+          "temperature1": {
+           "description": "The temperature of the first sample of gas.",
+           "type": "integer"
+          },
+          "temperature2": {
+           "description": "The temperature of the second sample of gas.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "quantity1",
+          "temperature1",
+          "quantity2",
+          "temperature2"
+         ],
+         "type": "object"
+        }
+       },
+       {
+        "name": "calculate_mass",
+        "description": "Calculate the mass of a gas given its quantity and molar mass.",
+        "parameters": {
+         "properties": {
+          "molar_mass": {
+           "description": "The molar mass of the gas.",
+           "type": "integer"
+          },
+          "quantity": {
+           "description": "The quantity of the gas.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "quantity",
+          "molar_mass"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1193 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-28-thermal-d3-coco-android-ort-rfdetr-xnnpack-b-003500__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.xnnpack__coco_544519__r0",
+  "planId": "measure-2026-11-28-thermal-d3-coco-android-ort-rfdetr-xnnpack-b-003500",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "xnnpack",
+    "requested": "xnnpack",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"xnnpack\"}, cpu]; registered EPs [cpu, xnnpack, nnapi]; intraOpNumThreads 4; ORT profiler (probe run 716 ms): CPUExecutionProvider 676 kernels 18% time, XnnpackExecutionProvider 127 kernels 82% time; CPU ops: Reshapex238 Transposex79 Mulx75 Addx51 LayerNormalizationx29 MatMulx26 ReduceMeanx18 Slicex17 Unsqueezex16 Divx15 Concatx13 Gelux12"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:544519",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "xnnpack"
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "CPUExecutionProvider",
+        "XnnpackExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "CPUExecutionProvider": 676,
+          "XnnpackExecutionProvider": 127
+        },
+        "kernelUs": {
+          "CPUExecutionProvider": 124557,
+          "XnnpackExecutionProvider": 578241
+        },
+        "cpuOps": {
+          "Transpose": 79,
+          "Reshape": 238,
+          "Concat": 13,
+          "Add": 51,
+          "Split": 7,
+          "Tile": 2,
+          "LayerNormalization": 29,
+          "Mul": 75,
+          "Squeeze": 5,
+          "MatMul": 26,
+          "Gelu": 12,
+          "SkipLayerNormalization": 7,
+          "Slice": 17,
+          "ReduceMean": 18,
+          "Sub": 11,
+          "Pow": 9,
+          "Sqrt": 9,
+          "Div": 15,
+          "QuickGelu": 8,
+          "Where": 1,
+          "Relu": 7,
+          "Exp": 2,
+          "ReduceMax": 1,
+          "TopK": 1,
+          "Unsqueeze": 16,
+          "GatherElements": 1,
+          "Cos": 4,
+          "Sin": 4,
+          "FusedMatMul": 2,
+          "Gather": 2,
+          "GridSample": 2,
+          "ReduceSum": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "xnnpack"
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 640,
+      "inputH": 427,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 246,
+      "preprocessMs": 27,
+      "sessionRunMs": 594,
+      "postprocessMs": 29
+    }
+  },
+  "timing": {
+    "e2eMs": 649.7629170119762,
+    "clock": "performance.now",
+    "loadColdMs": 1324.8616140186787,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-27T23:41:34.954Z",
+  "memory": {
+    "baselineMb": 95.8828125,
+    "loadedMb": 366.2060546875,
+    "peakMb": 1172.4404296875,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1097.7109375,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "person",
+        "score": 0.9696,
+        "box": [
+          0.0053,
+          0.001,
+          0.9984,
+          0.9847
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "score": 0.9157,
+        "box": [
+          0.2789,
+          0.587,
+          0.6032,
+          0.6785
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.4039,
+        "box": [
+          0.001,
+          0.367,
+          0.2923,
+          0.7572
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.1378,
+        "box": [
+          0.4929,
+          0.5702,
+          0.5913,
+          0.6553
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.1353,
+        "box": [
+          0,
+          0.3716,
+          0.604,
+          0.7544
+        ]
+      },
+      {
+        "label": "cake",
+        "score": 0.0948,
+        "box": [
+          0.4929,
+          0.5702,
+          0.5913,
+          0.6553
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0914,
+        "box": [
+          0.4929,
+          0.5702,
+          0.5913,
+          0.6553
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0895,
+        "box": [
+          0.001,
+          0.0107,
+          0.293,
+          0.757
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0706,
+        "box": [
+          0.0012,
+          0.3601,
+          0.2925,
+          0.9892
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0684,
+        "box": [
+          0.0031,
+          0.3699,
+          0.5966,
+          0.9893
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "score": 0.0683,
+        "box": [
+          0.4929,
+          0.5702,
+          0.5913,
+          0.6553
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0621,
+        "box": [
+          0.0002,
+          0.7176,
+          0.1176,
+          0.9957
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0603,
+        "box": [
+          0.0001,
+          0.361,
+          0.2908,
+          0.9837
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0597,
+        "box": [
+          0,
+          0.3689,
+          0.1865,
+          0.7583
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.059,
+        "box": [
+          0.0005,
+          0.088,
+          0.2892,
+          0.7567
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.058,
+        "box": [
+          0,
+          0.007,
+          0.294,
+          0.7585
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0551,
+        "box": [
+          0.9244,
+          0.0142,
+          0.9999,
+          0.1964
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0526,
+        "box": [
+          0.0044,
+          0.0061,
+          0.9958,
+          0.9871
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0503,
+        "box": [
+          0.4947,
+          0.5708,
+          0.5863,
+          0.6484
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0479,
+        "box": [
+          0.2789,
+          0.587,
+          0.6032,
+          0.6785
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "score": 0.0475,
+        "box": [
+          0.2803,
+          0.5859,
+          0.3752,
+          0.6216
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0464,
+        "box": [
+          0.9032,
+          0.002,
+          0.9995,
+          0.2159
+        ]
+      },
+      {
+        "label": "remote",
+        "score": 0.0458,
+        "box": [
+          0.9244,
+          0.0142,
+          0.9999,
+          0.1964
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "score": 0.0457,
+        "box": [
+          0.2822,
+          0.5864,
+          0.5821,
+          0.6736
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0454,
+        "box": [
+          0.0026,
+          0.3577,
+          0.6081,
+          0.9807
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0451,
+        "box": [
+          0.0029,
+          0.371,
+          0.9996,
+          0.9866
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "score": 0.0442,
+        "box": [
+          0.2786,
+          0.5815,
+          0.6009,
+          0.6804
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0437,
+        "box": [
+          0.0004,
+          0.3664,
+          0.2145,
+          0.9934
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0425,
+        "box": [
+          0.9034,
+          0.0035,
+          1,
+          0.6679
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0424,
+        "box": [
+          0.9009,
+          0.0031,
+          1,
+          0.6625
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0421,
+        "box": [
+          0,
+          0.0023,
+          0.2836,
+          0.9873
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0412,
+        "box": [
+          0.0006,
+          0.3693,
+          0.4457,
+          0.7601
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.0411,
+        "box": [
+          0.9244,
+          0.0142,
+          0.9999,
+          0.1964
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0398,
+        "box": [
+          0.0002,
+          0.7244,
+          0.2638,
+          0.9939
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0387,
+        "box": [
+          0.9244,
+          0.0142,
+          0.9999,
+          0.1964
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0385,
+        "box": [
+          0.0049,
+          0.3399,
+          1,
+          0.7617
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0375,
+        "box": [
+          0.9171,
+          0.0227,
+          0.9742,
+          0.1405
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0374,
+        "box": [
+          0.9492,
+          0.0286,
+          0.999,
+          0.1887
+        ]
+      },
+      {
+        "label": "banana",
+        "score": 0.0369,
+        "box": [
+          0.4947,
+          0.5708,
+          0.5863,
+          0.6484
+        ]
+      },
+      {
+        "label": "remote",
+        "score": 0.0361,
+        "box": [
+          0.9492,
+          0.0286,
+          0.999,
+          0.1887
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0356,
+        "box": [
+          0.0056,
+          0.0026,
+          0.9966,
+          0.9901
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0356,
+        "box": [
+          0.0015,
+          0.3652,
+          0.2923,
+          0.7598
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0355,
+        "box": [
+          0.0041,
+          0.3684,
+          0.9947,
+          0.9863
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.0354,
+        "box": [
+          0.0012,
+          0.0023,
+          0.521,
+          0.4777
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0354,
+        "box": [
+          0.0017,
+          0.3667,
+          0.2638,
+          0.5306
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0351,
+        "box": [
+          0.0037,
+          0.3198,
+          0.6147,
+          0.7591
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.035,
+        "box": [
+          0.0046,
+          0.0038,
+          0.3724,
+          0.9894
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0339,
+        "box": [
+          0.0001,
+          0.0059,
+          0.5234,
+          0.9853
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "score": 0.0337,
+        "box": [
+          0.2813,
+          0.5859,
+          0.5974,
+          0.6835
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0335,
+        "box": [
+          0.9492,
+          0.01,
+          0.9998,
+          0.6972
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "score": 0.0329,
+        "box": [
+          0,
+          0.3716,
+          0.604,
+          0.7544
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0327,
+        "box": [
+          0,
+          0.0209,
+          0.2896,
+          0.7543
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0325,
+        "box": [
+          0,
+          0.3744,
+          0.1945,
+          0.7545
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0321,
+        "box": [
+          0.9055,
+          0.0045,
+          0.9991,
+          0.1515
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0319,
+        "box": [
+          0.4753,
+          0.0111,
+          0.9935,
+          0.9825
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0319,
+        "box": [
+          0.0016,
+          0.1555,
+          0.3008,
+          0.9895
+        ]
+      },
+      {
+        "label": "cell phone",
+        "score": 0.0317,
+        "box": [
+          0.9032,
+          0.002,
+          0.9995,
+          0.2159
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "score": 0.0314,
+        "box": [
+          0.2908,
+          0.5846,
+          0.5999,
+          0.6894
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "score": 0.0307,
+        "box": [
+          0.497,
+          0.5747,
+          0.6056,
+          0.6934
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0307,
+        "box": [
+          0,
+          0.0018,
+          0.0468,
+          0.3823
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0306,
+        "box": [
+          0.0019,
+          0.036,
+          0.4685,
+          0.7547
+        ]
+      },
+      {
+        "label": "donut",
+        "score": 0.0306,
+        "box": [
+          0.4929,
+          0.5702,
+          0.5913,
+          0.6553
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0303,
+        "box": [
+          0.0011,
+          0.1497,
+          0.2897,
+          0.753
+        ]
+      },
+      {
+        "label": "couch",
+        "score": 0.0301,
+        "box": [
+          0.0044,
+          0.0061,
+          0.9958,
+          0.9871
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.03,
+        "box": [
+          0,
+          0.0076,
+          0.2723,
+          0.9942
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0297,
+        "box": [
+          0.0026,
+          0.3703,
+          0.4626,
+          0.7554
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0296,
+        "box": [
+          0.0012,
+          0.0023,
+          0.521,
+          0.4777
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.0293,
+        "box": [
+          0.9492,
+          0.0286,
+          0.999,
+          0.1887
+        ]
+      },
+      {
+        "label": "cake",
+        "score": 0.0293,
+        "box": [
+          0.4947,
+          0.5708,
+          0.5863,
+          0.6484
+        ]
+      },
+      {
+        "label": "bottle",
+        "score": 0.0291,
+        "box": [
+          0.9244,
+          0.0142,
+          0.9999,
+          0.1964
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.029,
+        "box": [
+          0.0053,
+          0.3676,
+          0.9964,
+          0.9902
+        ]
+      },
+      {
+        "label": "remote",
+        "score": 0.0287,
+        "box": [
+          0.9171,
+          0.0227,
+          0.9742,
+          0.1405
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.0286,
+        "box": [
+          0.9032,
+          0.002,
+          0.9995,
+          0.2159
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0285,
+        "box": [
+          0.0006,
+          0.3674,
+          0.2918,
+          0.7564
+        ]
+      },
+      {
+        "label": "bench",
+        "score": 0.0285,
+        "box": [
+          0.0002,
+          0.7176,
+          0.1176,
+          0.9957
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0284,
+        "box": [
+          0.9121,
+          0.0059,
+          0.9994,
+          0.3267
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0276,
+        "box": [
+          0.0015,
+          0.368,
+          0.1813,
+          0.534
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0275,
+        "box": [
+          0.0066,
+          0.3662,
+          0.2942,
+          0.9747
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0274,
+        "box": [
+          0.0012,
+          0.3682,
+          0.4675,
+          0.9828
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.027,
+        "box": [
+          0,
+          0.3674,
+          0.0786,
+          0.7564
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0268,
+        "box": [
+          0.0002,
+          0.7176,
+          0.1176,
+          0.9957
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.0268,
+        "box": [
+          0.9171,
+          0.0227,
+          0.9742,
+          0.1405
+        ]
+      },
+      {
+        "label": "tie",
+        "score": 0.0267,
+        "box": [
+          0.9244,
+          0.0142,
+          0.9999,
+          0.1964
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0266,
+        "box": [
+          0.9244,
+          0.0142,
+          0.9999,
+          0.1964
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0265,
+        "box": [
+          0.0005,
+          0.0049,
+          0.1242,
+          0.3957
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.0263,
+        "box": [
+          0.2789,
+          0.587,
+          0.6032,
+          0.6785
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0263,
+        "box": [
+          0.9244,
+          0.0142,
+          0.9999,
+          0.1964
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0261,
+        "box": [
+          0.0044,
+          0.0061,
+          0.9958,
+          0.9871
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.0259,
+        "box": [
+          0.0002,
+          0.7176,
+          0.1176,
+          0.9957
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0259,
+        "box": [
+          0.0002,
+          0.7244,
+          0.2638,
+          0.9939
+        ]
+      },
+      {
+        "label": "sports ball",
+        "score": 0.0255,
+        "box": [
+          0.4929,
+          0.5702,
+          0.5913,
+          0.6553
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "score": 0.0255,
+        "box": [
+          0.2653,
+          0.5164,
+          0.3089,
+          0.5802
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0254,
+        "box": [
+          0.497,
+          0.5747,
+          0.6056,
+          0.6934
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "score": 0.0253,
+        "box": [
+          0.2132,
+          0.5757,
+          0.61,
+          0.6881
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0252,
+        "box": [
+          0.4934,
+          0.572,
+          0.588,
+          0.6592
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.025,
+        "box": [
+          0.0033,
+          0.0095,
+          0.5255,
+          0.9853
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0246,
+        "box": [
+          0,
+          0.0031,
+          0.0415,
+          0.3787
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0245,
+        "box": [
+          0.7428,
+          0.0034,
+          0.9994,
+          0.2158
+        ]
+      },
+      {
+        "label": "couch",
+        "score": 0.0244,
+        "box": [
+          0.0002,
+          0.7244,
+          0.2638,
+          0.9939
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0244,
+        "box": [
+          0.0017,
+          0.0029,
+          0.5433,
+          0.7518
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 51
+  }
+}

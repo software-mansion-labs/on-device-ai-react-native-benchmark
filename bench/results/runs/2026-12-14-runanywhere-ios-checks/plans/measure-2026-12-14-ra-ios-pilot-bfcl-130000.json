@@ -1,0 +1,113 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-14-ra-ios-pilot-bfcl-130000",
+ "mode": "measure",
+ "description": "Pilot (3 inputs): runanywhere/tools, qwen3-1.7b-gguf-q4_0, iPhone 17 (variant ra)",
+ "createdAt": "2026-12-14T13:00:00+01:00",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "runanywhere/tools",
+   "modelId": "qwen3-1.7b-gguf-q4_0",
+   "inputs": [
+    {
+     "id": "bfcl:simple_0",
+     "dataset": "bfcl",
+     "text": "Find the area of a triangle with a base of 10 units and height of 5 units.",
+     "payload": {
+      "tools": [
+       {
+        "name": "calculate_triangle_area",
+        "description": "Calculate the area of a triangle given its base and height.",
+        "parameters": {
+         "properties": {
+          "base": {
+           "description": "The base of the triangle.",
+           "type": "integer"
+          },
+          "height": {
+           "description": "The height of the triangle.",
+           "type": "integer"
+          },
+          "unit": {
+           "description": "The unit of measure (defaults to 'units' if not specified)",
+           "type": "string"
+          }
+         },
+         "required": [
+          "base",
+          "height"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_1",
+     "dataset": "bfcl",
+     "text": "Calculate the factorial of 5 using math functions.",
+     "payload": {
+      "tools": [
+       {
+        "name": "math.factorial",
+        "description": "Calculate the factorial of a given number.",
+        "parameters": {
+         "properties": {
+          "number": {
+           "description": "The number for which factorial needs to be calculated.",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "number"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_12",
+     "dataset": "bfcl",
+     "text": "Calculate the circumference of a circle with radius 3",
+     "payload": {
+      "tools": [
+       {
+        "name": "geometry.circumference",
+        "description": "Calculate the circumference of a circle given the radius.",
+        "parameters": {
+         "properties": {
+          "radius": {
+           "description": "The radius of the circle.",
+           "type": "integer"
+          },
+          "units": {
+           "description": "Units for the output circumference measurement. Default is 'cm'.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "radius"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,193 @@
+{
+ "schemaVersion": "1.0.0",
+ "planId": "measure-2026-12-08-rne100-bfcl-ios-mlx-lenient-c5-02-101500",
+ "mode": "measure",
+ "description": "RNE 1.0.0, Qwen3 MLX in chunks of 5 cases with an app restart between them (memory grows per new input length, the full plan is killed): cases 6-10 of measure-2026-12-07-rne100-bfcl-ios-mlx-lenient-231500",
+ "createdAt": "2026-12-01T09:30:00Z",
+ "settings": {
+  "warmups": 0,
+  "repeats": 1,
+  "interleave": true,
+  "measureMemory": true,
+  "stopOnError": false
+ },
+ "steps": [
+  {
+   "adapterId": "react-native-executorch/tools-lenient",
+   "modelId": "qwen3-1.7b-rne-mlx-int4-v100",
+   "inputs": [
+    {
+     "id": "bfcl:simple_36",
+     "dataset": "bfcl",
+     "text": "Find the shortest driving distance between New York City and Washington D.C.",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_shortest_driving_distance",
+        "description": "Calculate the shortest driving distance between two locations.",
+        "parameters": {
+         "properties": {
+          "destination": {
+           "description": "End point of the journey. You should format it as city name like Boston.",
+           "type": "string"
+          },
+          "origin": {
+           "description": "Starting point of the journey. You should format it as city name like Boston.",
+           "type": "string"
+          },
+          "unit": {
+           "description": "Preferred unit of distance (optional, default is 'km').",
+           "type": "string"
+          }
+         },
+         "required": [
+          "origin",
+          "destination"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_45",
+     "dataset": "bfcl",
+     "text": "Calculate the energy (in Joules) absorbed or released during the phase change of 100g of water from liquid to steam at its boiling point.",
+     "payload": {
+      "tools": [
+       {
+        "name": "thermo.calculate_energy",
+        "description": "Calculate the energy required or released during a phase change using mass, the phase transition temperature and the specific latent heat.",
+        "parameters": {
+         "properties": {
+          "mass": {
+           "description": "Mass of the substance in grams.",
+           "type": "integer"
+          },
+          "phase_transition": {
+           "description": "Phase transition. Can be 'melting', 'freezing', 'vaporization', 'condensation'.",
+           "type": "string"
+          },
+          "substance": {
+           "description": "The substance which is undergoing phase change, default is 'water'",
+           "type": "string"
+          }
+         },
+         "required": [
+          "mass",
+          "phase_transition"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_47",
+     "dataset": "bfcl",
+     "text": "Find the boiling point and melting point of water under the sea level of 5000m.",
+     "payload": {
+      "tools": [
+       {
+        "name": "get_boiling_melting_points",
+        "description": "Retrieve the boiling point and melting point of a substance based on its name and the sea level.",
+        "parameters": {
+         "properties": {
+          "sea_level": {
+           "description": "The sea level in meters.",
+           "type": "integer"
+          },
+          "substance": {
+           "description": "The name of the substance.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "substance",
+          "sea_level"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_53",
+     "dataset": "bfcl",
+     "text": "Retrieve the sequence of DNA molecule with id `DNA123`.",
+     "payload": {
+      "tools": [
+       {
+        "name": "fetch_DNA_sequence",
+        "description": "Retrieve the sequence of a DNA molecule with the given id from a public database.",
+        "parameters": {
+         "properties": {
+          "DNA_id": {
+           "description": "Unique ID of the DNA molecule in the database.",
+           "type": "string"
+          },
+          "format": {
+           "description": "Optional parameter to get sequence in specific format (default to 'fasta').",
+           "type": "string"
+          },
+          "upstream": {
+           "description": "Optional parameter to include certain number of base pairs upstream the DNA sequence (default to 0).",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "DNA_id"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    },
+    {
+     "id": "bfcl:simple_58",
+     "dataset": "bfcl",
+     "text": "What is the function of ATP synthase in mitochondria?",
+     "payload": {
+      "tools": [
+       {
+        "name": "cell_biology.function_lookup",
+        "description": "Look up the function of a given molecule in a specified organelle.",
+        "parameters": {
+         "properties": {
+          "molecule": {
+           "description": "The molecule of interest.",
+           "type": "string"
+          },
+          "organelle": {
+           "description": "The organelle of interest.",
+           "type": "string"
+          },
+          "specific_function": {
+           "description": "If set to true, a specific function of the molecule within the organelle will be provided, if such information exists.",
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "molecule",
+          "organelle",
+          "specific_function"
+         ],
+         "type": "object"
+        }
+       }
+      ],
+      "maxNewTokens": 512
+     }
+    }
+   ]
+  }
+ ]
+}

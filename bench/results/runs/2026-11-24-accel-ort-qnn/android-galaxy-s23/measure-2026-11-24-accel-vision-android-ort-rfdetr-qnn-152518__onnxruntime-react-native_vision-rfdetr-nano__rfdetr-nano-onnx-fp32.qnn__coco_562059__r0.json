@@ -1,0 +1,1173 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518__onnxruntime-react-native_vision-rfdetr-nano__rfdetr-nano-onnx-fp32.qnn__coco_562059__r0",
+  "planId": "measure-2026-11-24-accel-vision-android-ort-rfdetr-qnn-152518",
+  "adapterId": "onnxruntime-react-native/vision-rfdetr-nano",
+  "tool": "onnxruntime-react-native",
+  "toolVersion": "1.24.3",
+  "variant": "onnx",
+  "family": "vision",
+  "model": {
+    "id": "rfdetr-nano-onnx-fp32",
+    "name": "RF-DETR Nano",
+    "file": "model.onnx",
+    "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+    "bytes": 108074865,
+    "quant": "fp32",
+    "files": [
+      {
+        "name": "model.onnx",
+        "sha256": "9cbac6b11ce34a03034e4d5a24cfac5f18632fd6761d1311dd640232088d7fee",
+        "bytes": 108074865
+      }
+    ]
+  },
+  "phone": {
+    "platform": "android",
+    "model": "SM-S911B",
+    "os": "Android",
+    "osVersion": "17",
+    "isSimulator": false,
+    "manufacturer": "samsung",
+    "osBuild": "CP2A.260605.016.S911BXXUAGZIF",
+    "osBuildFingerprint": "samsung/dm1qxeea/dm1q:17/CP2A.260605.016/S911BXXUAGZIF:user/release-keys"
+  },
+  "backend": {
+    "kind": "qnn",
+    "requested": "qnn",
+    "threads": 4,
+    "evidence": "library-reported",
+    "detail": "onnxruntime-react-native 1.24.3 (native ORT 1.24.3); requested [{\"name\":\"qnn\",\"backendType\":\"htp\",\"enableFp16Precision\":true}, cpu]; registered EPs [cpu, xnnpack, qnn]; intraOpNumThreads 4; ORT profiler (probe run 82 ms): QNNExecutionProvider 3 kernels 93% time, CPUExecutionProvider 18 kernels 7% time; CPU ops: Mulx6 Reshapex2 Divx2 Addx2 Subx2 Gatherx2 Unsqueezex1 Splitx1"
+  },
+  "mode": "measure",
+  "repeat": {
+    "index": 0,
+    "warmup": false,
+    "block": 0
+  },
+  "input": {
+    "id": "coco:562059",
+    "dataset": "coco",
+    "params": {
+      "inputSize": [
+        384,
+        384
+      ],
+      "resizeMode": "stretch",
+      "padValue": null,
+      "normalisation": "imagenet mean/std after /255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tensor": "float32 1x3x384x384 NCHW RGB",
+      "head": "RF-DETR logits [1,300,91] sigmoid, top-300 over queries x classes; pred_boxes cxcywh normalised",
+      "labels": "COCO91 (category ids)",
+      "postprocess": "@bench/vision-pre-post decodeDetr sigmoid (JS)",
+      "freeDimensionOverrides": {
+        "batch_size": 1,
+        "height": 384,
+        "width": 384
+      },
+      "confidenceThreshold": 0.001,
+      "maxDetections": 100,
+      "detectionPolicy": "measure",
+      "iouThreshold": null,
+      "nms": "none (NMS-free head)",
+      "executionProvidersRequested": [
+        {
+          "name": "qnn",
+          "backendType": "htp",
+          "enableFp16Precision": true
+        },
+        "cpu"
+      ],
+      "executionProviderUsed": [
+        "QNNExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "epAssignment": {
+        "nodes": {
+          "QNNExecutionProvider": 3,
+          "CPUExecutionProvider": 18
+        },
+        "kernelUs": {
+          "QNNExecutionProvider": 73817,
+          "CPUExecutionProvider": 5651
+        },
+        "cpuOps": {
+          "Unsqueeze": 1,
+          "Split": 1,
+          "Reshape": 2,
+          "Div": 2,
+          "Mul": 6,
+          "Add": 2,
+          "Sub": 2,
+          "Gather": 2
+        }
+      },
+      "epEvidence": "ORT profiler JSON (enableProfiling) of one untimed probe run, args.provider per kernel",
+      "sessionOptions": {
+        "executionProviders": [
+          {
+            "name": "qnn",
+            "backendType": "htp",
+            "enableFp16Precision": true
+          },
+          "cpu"
+        ],
+        "graphOptimizationLevel": "all",
+        "intraOpNumThreads": 4,
+        "freeDimensionOverrides": {
+          "batch_size": 1,
+          "height": 384,
+          "width": 384
+        }
+      },
+      "inputW": 427,
+      "inputH": 640,
+      "roi": null,
+      "imageDecode": "jpeg-js (JS), RGB HWC, untimed",
+      "imageDecodeMs": 334,
+      "preprocessMs": 32,
+      "sessionRunMs": 77,
+      "postprocessMs": 29
+    }
+  },
+  "timing": {
+    "e2eMs": 138.2205209992826,
+    "clock": "performance.now",
+    "loadColdMs": 5996.1023419983685,
+    "loadWarmMs": null,
+    "ttftMs": null,
+    "engineMs": null,
+    "prefillMs": null,
+    "decodeMs": null,
+    "firstAudioMs": null
+  },
+  "sanity": "skipped",
+  "harnessVersion": "0.1.0",
+  "appVersion": "0.1.0+onnx",
+  "ts": "2026-11-24T14:29:59.612Z",
+  "memory": {
+    "baselineMb": 107.0908203125,
+    "loadedMb": 578.984375,
+    "peakMb": 1271.0341796875,
+    "metric": "pss",
+    "peakSamples": 3,
+    "disposedMb": 1055.2373046875,
+    "disposeWaitMs": 3000
+  },
+  "output": {
+    "detections": [
+      {
+        "label": "spoon",
+        "score": 0.947,
+        "box": [
+          0.4727,
+          0.579,
+          1,
+          0.8409
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.9312,
+        "box": [
+          0.2786,
+          0.2057,
+          1,
+          0.6698
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.9215,
+        "box": [
+          0.5221,
+          0.0825,
+          0.8793,
+          0.2681
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.8705,
+        "box": [
+          0.0005,
+          0.4447,
+          0.343,
+          0.6842
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.8317,
+        "box": [
+          0.0016,
+          0.1101,
+          0.4545,
+          0.4827
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.4858,
+        "box": [
+          0.0017,
+          0.0005,
+          1,
+          0.9922
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.2544,
+        "box": [
+          0.0005,
+          0.2053,
+          1,
+          0.989
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1832,
+        "box": [
+          0.0037,
+          0.8353,
+          0.9993,
+          0.9957
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.1498,
+        "box": [
+          0.0042,
+          0.5715,
+          0.9988,
+          0.9929
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.119,
+        "box": [
+          0.0002,
+          0,
+          0.9998,
+          0.4851
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.1052,
+        "box": [
+          0.2766,
+          0.2051,
+          1,
+          0.6694
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.1023,
+        "box": [
+          0.001,
+          0.1091,
+          0.4561,
+          0.4817
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0995,
+        "box": [
+          0.0005,
+          0.2053,
+          1,
+          0.989
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.086,
+        "box": [
+          0.0011,
+          0.4464,
+          0.3436,
+          0.6855
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.086,
+        "box": [
+          0.0018,
+          0.8387,
+          0.4186,
+          0.9963
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.083,
+        "box": [
+          0.001,
+          0.4397,
+          1,
+          0.991
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0757,
+        "box": [
+          0.002,
+          0.0005,
+          0.9971,
+          0.3491
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0753,
+        "box": [
+          0.4727,
+          0.579,
+          1,
+          0.8409
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0746,
+        "box": [
+          0.3813,
+          0.8425,
+          0.9995,
+          0.9974
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0744,
+        "box": [
+          0.0032,
+          0.1084,
+          0.4575,
+          0.4849
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0737,
+        "box": [
+          0.0046,
+          0.0006,
+          0.9973,
+          0.218
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0733,
+        "box": [
+          0.0044,
+          0,
+          0.9985,
+          0.2841
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0655,
+        "box": [
+          0.0046,
+          0.4351,
+          0.9993,
+          0.9937
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0655,
+        "box": [
+          0.4709,
+          0.3181,
+          1,
+          0.8391
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0649,
+        "box": [
+          0,
+          0,
+          0.9863,
+          0.4849
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0623,
+        "box": [
+          0.252,
+          0.2046,
+          1,
+          0.9897
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0612,
+        "box": [
+          0.0018,
+          0.1113,
+          0.4528,
+          0.3911
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0605,
+        "box": [
+          0.4756,
+          0.4348,
+          1,
+          0.8406
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0599,
+        "box": [
+          0.001,
+          0.7862,
+          1,
+          0.998
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0594,
+        "box": [
+          0.0017,
+          0.0005,
+          1,
+          0.9922
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0585,
+        "box": [
+          0.0083,
+          0.0002,
+          0.9966,
+          0.2014
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.058,
+        "box": [
+          0.0032,
+          0.1084,
+          0.4575,
+          0.4849
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0505,
+        "box": [
+          0.001,
+          0.0002,
+          1,
+          0.1636
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0484,
+        "box": [
+          0.4573,
+          0.8427,
+          0.9998,
+          0.9962
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0476,
+        "box": [
+          0.0042,
+          0.572,
+          1,
+          0.9944
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0472,
+        "box": [
+          0.0007,
+          0.124,
+          0.9993,
+          0.9922
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0464,
+        "box": [
+          0.5234,
+          0.0829,
+          0.8789,
+          0.2711
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0464,
+        "box": [
+          0.252,
+          0.2046,
+          1,
+          0.9897
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0419,
+        "box": [
+          0.2783,
+          0.2043,
+          0.9971,
+          0.9744
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0417,
+        "box": [
+          0.5221,
+          0.0825,
+          0.8793,
+          0.2681
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0417,
+        "box": [
+          0.0022,
+          0.0022,
+          0.9988,
+          0.9915
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0417,
+        "box": [
+          0.4731,
+          0.5785,
+          0.9985,
+          0.8414
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0415,
+        "box": [
+          0.0022,
+          0.2214,
+          0.9968,
+          0.676
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0414,
+        "box": [
+          0.2783,
+          0.2043,
+          0.9971,
+          0.9744
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.041,
+        "box": [
+          0.0032,
+          0.1084,
+          0.4575,
+          0.4849
+        ]
+      },
+      {
+        "label": "couch",
+        "score": 0.0405,
+        "box": [
+          0.0005,
+          0.2053,
+          1,
+          0.989
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0404,
+        "box": [
+          0.2786,
+          0.2057,
+          1,
+          0.6698
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0399,
+        "box": [
+          0.672,
+          0.5275,
+          0.7128,
+          0.5516
+        ]
+      },
+      {
+        "label": "fork",
+        "score": 0.0393,
+        "box": [
+          0.4731,
+          0.5785,
+          0.9985,
+          0.8414
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0387,
+        "box": [
+          0.0015,
+          0.7958,
+          0.6479,
+          0.9942
+        ]
+      },
+      {
+        "label": "bed",
+        "score": 0.0386,
+        "box": [
+          0.0005,
+          0.2053,
+          1,
+          0.989
+        ]
+      },
+      {
+        "label": "apple",
+        "score": 0.0383,
+        "box": [
+          0.0012,
+          0.4454,
+          0.3455,
+          0.6903
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0378,
+        "box": [
+          0.0017,
+          0.0005,
+          1,
+          0.9922
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0373,
+        "box": [
+          0.0039,
+          0.228,
+          0.4583,
+          0.4795
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0369,
+        "box": [
+          0.0029,
+          0.8389,
+          0.5088,
+          0.997
+        ]
+      },
+      {
+        "label": "cake",
+        "score": 0.0362,
+        "box": [
+          0.4495,
+          0.3292,
+          0.9822,
+          0.5473
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0362,
+        "box": [
+          0.0002,
+          0.0305,
+          0.9988,
+          0.6741
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0353,
+        "box": [
+          0.0042,
+          0.8429,
+          0.6648,
+          0.996
+        ]
+      },
+      {
+        "label": "carrot",
+        "score": 0.0353,
+        "box": [
+          0.672,
+          0.5275,
+          0.7128,
+          0.5516
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0353,
+        "box": [
+          0.0037,
+          0,
+          0.9993,
+          0.4767
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0349,
+        "box": [
+          0.2756,
+          0.2056,
+          1,
+          0.6709
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0342,
+        "box": [
+          0.0039,
+          0.4519,
+          1,
+          0.9827
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0337,
+        "box": [
+          0.3098,
+          0.5381,
+          0.9978,
+          0.9922
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0337,
+        "box": [
+          0.467,
+          0.2027,
+          0.9978,
+          0.3412
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0333,
+        "box": [
+          0.0039,
+          0.5005,
+          1,
+          0.9849
+        ]
+      },
+      {
+        "label": "broccoli",
+        "score": 0.0331,
+        "box": [
+          0.4601,
+          0.3708,
+          0.8759,
+          0.5442
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0331,
+        "box": [
+          0.4626,
+          0.2351,
+          1,
+          0.843
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0331,
+        "box": [
+          0.469,
+          0.3296,
+          0.9978,
+          0.8394
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.033,
+        "box": [
+          0.0024,
+          0.1118,
+          0.4309,
+          0.3174
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.0329,
+        "box": [
+          0.0016,
+          0.1101,
+          0.4545,
+          0.4827
+        ]
+      },
+      {
+        "label": "couch",
+        "score": 0.0329,
+        "box": [
+          0.0017,
+          0.0005,
+          1,
+          0.9922
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0329,
+        "box": [
+          0.0005,
+          0,
+          1,
+          0.6597
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0328,
+        "box": [
+          0.0044,
+          0.1105,
+          0.427,
+          0.233
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0327,
+        "box": [
+          0.0105,
+          0.0537,
+          1,
+          0.9863
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0319,
+        "box": [
+          0.2747,
+          0.2023,
+          0.9968,
+          0.6927
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0318,
+        "box": [
+          0.0015,
+          0,
+          1,
+          0.667
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.0316,
+        "box": [
+          0.0017,
+          0.0005,
+          1,
+          0.9922
+        ]
+      },
+      {
+        "label": "wine glass",
+        "score": 0.0316,
+        "box": [
+          0.001,
+          0.1091,
+          0.4561,
+          0.4817
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0314,
+        "box": [
+          0.7606,
+          0.0004,
+          0.9991,
+          0.1617
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0314,
+        "box": [
+          0.9167,
+          0.579,
+          1,
+          0.6652
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0313,
+        "box": [
+          0.0002,
+          0.0305,
+          0.9988,
+          0.6741
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0311,
+        "box": [
+          0.2761,
+          0.2012,
+          0.9973,
+          0.6758
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.031,
+        "box": [
+          0.5234,
+          0.0829,
+          0.8789,
+          0.2711
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0309,
+        "box": [
+          0.0002,
+          0.0305,
+          0.9988,
+          0.6741
+        ]
+      },
+      {
+        "label": "cake",
+        "score": 0.0303,
+        "box": [
+          0.4601,
+          0.3708,
+          0.8759,
+          0.5442
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0303,
+        "box": [
+          0.5093,
+          0.5558,
+          1,
+          0.8475
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.03,
+        "box": [
+          0.001,
+          0.4397,
+          1,
+          0.991
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.03,
+        "box": [
+          0.0228,
+          0.135,
+          0.4572,
+          0.3674
+        ]
+      },
+      {
+        "label": "orange",
+        "score": 0.0299,
+        "box": [
+          0.672,
+          0.5275,
+          0.7128,
+          0.5516
+        ]
+      },
+      {
+        "label": "spoon",
+        "score": 0.0297,
+        "box": [
+          0.4789,
+          0.6994,
+          0.7438,
+          0.8397
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0296,
+        "box": [
+          0.2766,
+          0.2051,
+          1,
+          0.6694
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.0295,
+        "box": [
+          0.0042,
+          0.5715,
+          0.9988,
+          0.9929
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0295,
+        "box": [
+          0.0018,
+          0.1113,
+          0.4528,
+          0.3911
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.0287,
+        "box": [
+          0.0016,
+          0.1124,
+          0.4308,
+          0.3656
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0286,
+        "box": [
+          0.0017,
+          0.0015,
+          0.9993,
+          0.9897
+        ]
+      },
+      {
+        "label": "cake",
+        "score": 0.0286,
+        "box": [
+          0.4319,
+          0.2771,
+          0.9949,
+          0.5403
+        ]
+      },
+      {
+        "label": "bed",
+        "score": 0.0284,
+        "box": [
+          0.0017,
+          0.0005,
+          1,
+          0.9922
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0284,
+        "box": [
+          0.0039,
+          0.3794,
+          0.9971,
+          0.9858
+        ]
+      },
+      {
+        "label": "bowl",
+        "score": 0.0284,
+        "box": [
+          0,
+          0.1082,
+          0.4445,
+          0.6736
+        ]
+      },
+      {
+        "label": "dining table",
+        "score": 0.0284,
+        "box": [
+          0.697,
+          0.8376,
+          0.9973,
+          0.9963
+        ]
+      }
+    ],
+    "count": 100,
+    "persons": 2
+  }
+}
